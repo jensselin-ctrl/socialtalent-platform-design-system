@@ -1,0 +1,39 @@
+/* ─── Font Face Declarations ─────────────────────────────────────────────── */
+
+@font-face {
+  font-family: "TT Hoves Pro";
+  src: url("./Fonts/TT_Hoves_Pro_Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "TT Hoves Pro";
+  src: url("./Fonts/TT_Hoves_Pro_Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "TT Hoves Pro";
+  src: url("./Fonts/TT_Hoves_Pro_DemiBold.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ─── Tailwind ───────────────────────────────────────────────────────────── */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Base Styles ────────────────────────────────────────────────────────── */
+
+body {
+  font-family: "TT Hoves Pro", sans-serif;
+  font-weight: 400;
+  color: #1D1D1B;
+}

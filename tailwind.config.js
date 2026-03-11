@@ -1,0 +1,87 @@
+/** @type {import('tailwindcss').Config} */
+module.exports = {
+  content: ["./src/**/*.{js,jsx,ts,tsx}"],
+  theme: {
+    extend: {
+      // ─── Colours ──────────────────────────────────────────────
+      colors: {
+        // Primary
+        emerald:  "#147D5C",
+        ocean:    "#02271F",
+        black:    "#1D1D1B",
+        white:    "#FFFFFF",
+
+        // Complementary
+        leaf:     "#00A75D",
+        lime:     "#97F881",
+        pastel:   "#C2F4C4",
+        frost:    "#EBF5EB",
+        moss:     "#6B9F83",
+        forest:   "#124035",
+        pistache: "#CBE8C5",
+        pear:     "#E2FFDC",
+
+        // Black scale
+        "black-75": "#545452",
+        "black-50": "#8A8A89",
+        "black-25": "#C1C1C1",
+        "black-10": "#E2E2E2",
+        "black-5":  "#EDEDED",
+
+        // Warning / Stop / Link
+        warning: "#E1931D",
+        stop:    "#D91919",
+        link:    "#0038FF",
+
+        // Overlay
+        overlay: "rgba(29, 29, 27, 0.35)",
+      },
+
+      // ─── Gradients ────────────────────────────────────────────
+      backgroundImage: {
+        "gradient-1": "linear-gradient(135deg, #147D5C 0%, #02271F 100%)",
+        "gradient-2": "linear-gradient(135deg, #C2F4C4 0%, #E4EFEA 100%)",
+        "gradient-3": "linear-gradient(135deg, #124035 0%, #97F881 100%)",
+        "gradient-4": "linear-gradient(135deg, #C2F4C4 0%, #6B9F83 100%)",
+        "gradient-5": "linear-gradient(135deg, #6B9F83 0%, #97F881 100%)",
+        "gradient-6": "linear-gradient(135deg, #EBF5EB 0%, #97F881 100%)",
+        "gradient-7": "linear-gradient(135deg, #CEE8D5 0%, #E4EFEA 100%)",
+        "gradient-8": "linear-gradient(135deg, #C2F4C4 0%, #EBF5EB 100%)",
+        "overlay-gradient": "linear-gradient(107.57deg, rgba(29, 29, 27, 0.8) 0%, rgba(217, 217, 217, 0) 85.5%)",
+      },
+
+      // ─── Font Families ────────────────────────────────────────
+      fontFamily: {
+        sans: ["TT Hoves Pro", "sans-serif"],
+      },
+
+      // ─── Font Sizes & Line Heights ────────────────────────────
+      fontSize: {
+        "h1": ["64px", { lineHeight: "74px",   fontWeight: "600" }],
+        "h2": ["40px", { lineHeight: "48px",   fontWeight: "600" }],
+        "h3": ["24px", { lineHeight: "29.3px", fontWeight: "600" }],
+        "h4": ["18px", { lineHeight: "21.9px", fontWeight: "600" }],
+        "accent":    ["16px", { lineHeight: "20px" }],
+        "semi":      ["16px", { lineHeight: "20px" }],
+        "body":      ["16px", { lineHeight: "20px" }],
+        "sm-strong": ["14px", { lineHeight: "18px" }],
+        "sm":        ["14px", { lineHeight: "18px" }],
+        "xs-strong": ["12px", { lineHeight: "14px" }],
+        "xs-semi":   ["12px", { lineHeight: "14px" }],
+        "xs":        ["12px", { lineHeight: "14px" }],
+        "xxs-strong": ["10px", { lineHeight: "14px" }],
+        "xxs-semi":   ["10px", { lineHeight: "14px" }],
+        "xxs":        ["10px", { lineHeight: "14px" }],
+      },
+
+      // ─── Font Weights ─────────────────────────────────────────
+      fontWeight: {
+        regular:   "400",
+        medium:    "500",
+        demibold:  "600",
+        bold:      "700",
+      },
+    },
+  },
+  plugins: [],
+};
