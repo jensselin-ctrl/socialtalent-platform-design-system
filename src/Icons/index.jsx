@@ -142,6 +142,12 @@ import RetiringContentSvg  from './svg/retiring-content.svg?react';
 import LinkCopiedSvg       from './svg/link-copied.svg?react';
 import CertifiedSvg        from './svg/certified.svg?react';
 import PlaySvg             from './svg/play.svg?react';
+import PauseSvg            from './svg/pause.svg?react';
+import RecSvg              from './svg/rec.svg?react';
+import MoveLeftSvg         from './svg/move-left.svg?react';
+import MoveRightSvg        from './svg/move-right.svg?react';
+import PauseFilledSvg      from './svg/pause-filled.svg?react';
+import RecFilledSvg        from './svg/rec-filled.svg?react';
 
 // Levels
 import LevelFundamentalsSvg  from './svg/level-fundamentals.svg?react';
@@ -171,7 +177,7 @@ function wrap(Svg) {
         width={size}
         height={size}
         style={{ color }}
-        className={className}
+        className={`[&_path]:fill-current [&_circle]:fill-current [&_rect]:fill-current [&_polygon]:fill-current [&_ellipse]:fill-current ${className}`.trim()}
         aria-hidden="true"
       />
     );
@@ -314,6 +320,12 @@ export const RetiringContentIcon = wrap(RetiringContentSvg);
 export const LinkCopiedIcon      = wrap(LinkCopiedSvg);
 export const CertifiedIcon       = wrap(CertifiedSvg);
 export const PlayIcon            = wrap(PlaySvg);
+export const PauseIcon           = wrap(PauseSvg);
+export const RecIcon             = wrap(RecSvg);
+export const MoveLeftIcon        = wrap(MoveLeftSvg);
+export const MoveRightIcon       = wrap(MoveRightSvg);
+export const PauseFilledIcon     = wrap(PauseFilledSvg);
+export const RecFilledIcon       = wrap(RecFilledSvg);
 
 // ─── Levels ───────────────────────────────────────────────────────────────────
 export const LevelFundamentalsIcon = wrap(LevelFundamentalsSvg);
