@@ -1,0 +1,92 @@
+import { cloneElement } from 'react'
+
+/**
+ * Button — CTA component
+ *
+ * Props:
+ *   variant   "primary" | "secondary"           default: "primary"
+ *   alt       boolean — dark (ocean) colour scheme  default: false
+ *   intent    "default" | "danger" | "ghost"    default: "default"
+ *   size      "normal" | "small"                default: "normal"
+ *   iconLeft  ReactElement (icon component)
+ *   iconRight ReactElement (icon component)
+ *   iconOnly  ReactElement (icon component, no label)
+ *   disabled  boolean
+ *   onClick   function
+ *   type      "button" | "submit" | "reset"     default: "button"
+ *   className string — extra classes appended last
+ */
+export default function Button({
+  children,
+  variant = 'primary',
+  alt = false,
+  intent = 'default',
+  size = 'normal',
+  iconLeft,
+  iconRight,
+  iconOnly,
+  disabled = false,
+  onClick,
+  type = 'button',
+  className = '',
+}) {
+  const isIconOnly = Boolean(iconOnly)
+  const iconSize = size === 'normal' ? 16 : 12
+
+  const injectSize = (icon) =>
+    icon ? cloneElement(icon, { size: iconSize }) : null
+
+  // ── Base ──────────────────────────────────────────────────────────
+  const base = [
+    'inline-flex items-center justify-center rounded font-demibold whitespace-nowrap transition-colors',
+    disabled ? 'cursor-not-allowed' : 'cursor-pointer',
+  ].join(' ')
+
+  // ── Sizing ────────────────────────────────────────────────────────
+  const sizeClasses = isIconOnly
+    ? size === 'normal' ? 'p-[13px]' : 'p-[9px]'
+    : size === 'normal'
+      ? 'px-5 py-3 text-sm-strong gap-4'
+      : 'px-4 py-2 text-xs-strong gap-3'
+
+  // ── Colour / variant ─────────────────────────────────────────────
+  let variantClasses
+  if (disabled) {
+    variantClasses = 'bg-black-10 text-black border border-transparent'
+  } else if (intent === 'danger') {
+    // Secondary Stop
+    variantClasses = 'bg-white text-stop border border-stop hover:bg-frost'
+  } else if (intent === 'ghost') {
+    // Transparent
+    variantClasses = 'text-black border border-transparent hover:bg-pear'
+  } else if (variant === 'primary') {
+    variantClasses = alt
+      ? 'bg-ocean text-white hover:bg-forest'
+      : 'bg-emerald text-white hover:bg-leaf'
+  } else {
+    // secondary
+    variantClasses = alt
+      ? 'bg-white text-ocean border border-ocean hover:bg-pear'
+      : 'bg-white text-emerald border border-emerald hover:bg-frost'
+  }
+
+  return (
+    <button
+      type={type}
+      disabled={disabled}
+      onClick={onClick}
+      className={`${base} ${sizeClasses} ${variantClasses} ${className}`.trim()}
+    >
+      {isIconOnly
+        ? injectSize(iconOnly)
+        : (
+          <>
+            {injectSize(iconLeft)}
+            {children}
+            {injectSize(iconRight)}
+          </>
+        )
+      }
+    </button>
+  )
+}
