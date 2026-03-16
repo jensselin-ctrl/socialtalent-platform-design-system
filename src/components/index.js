@@ -1,2 +1,6 @@
 export { default as Button } from './Button'
 export { default as RoundFilledButton } from './RoundFilledButton'
+export { default as NpsSmileyButton } from './NpsSmileyButton'
+export { default as MoveButton } from './MoveButton'
+export { default as TabButton } from './TabButton'
+export { default as FilterButton } from './FilterButton'

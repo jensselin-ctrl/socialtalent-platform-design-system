@@ -4,17 +4,21 @@ import { cloneElement } from 'react'
  * Button — CTA component
  *
  * Props:
- *   variant   "primary" | "secondary"           default: "primary"
- *   alt       boolean — dark (ocean) colour scheme  default: false
- *   intent    "default" | "danger" | "ghost"    default: "default"
- *   size      "normal" | "small"                default: "normal"
- *   iconLeft  ReactElement (icon component)
- *   iconRight ReactElement (icon component)
- *   iconOnly  ReactElement (icon component, no label)
- *   disabled  boolean
- *   onClick   function
- *   type      "button" | "submit" | "reset"     default: "button"
- *   className string — extra classes appended last
+ *   variant     "primary" | "secondary"              default: "primary"
+ *   alt         boolean — dark (ocean) colour scheme  default: false
+ *   intent      "default" | "danger" | "ghost"       default: "default"
+ *   size        "normal" | "small"                   default: "normal"
+ *   iconLeft    ReactElement (icon component)
+ *   iconRight   ReactElement (icon component)
+ *   iconOnly    ReactElement (icon component, no label)
+ *   ariaLabel   string — required when using iconOnly (WCAG 4.1.2)
+ *   disabled    boolean
+ *   onClick     function
+ *   type        "button" | "submit" | "reset"        default: "button"
+ *   className   string
+ *
+ * ⚠ WCAG note: white text on bg-leaf (primary hover) is ~3.1:1 — below 4.5:1 AA.
+ *   Flagged for design review; colour unchanged to preserve design intent.
  */
 export default function Button({
   children,
@@ -25,6 +29,7 @@ export default function Button({
   iconLeft,
   iconRight,
   iconOnly,
+  ariaLabel,
   disabled = false,
   onClick,
   type = 'button',
@@ -39,6 +44,7 @@ export default function Button({
   // ── Base ──────────────────────────────────────────────────────────
   const base = [
     'inline-flex items-center justify-center rounded font-demibold whitespace-nowrap transition-colors',
+    'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-black',
     disabled ? 'cursor-not-allowed' : 'cursor-pointer',
   ].join(' ')
 
@@ -54,15 +60,13 @@ export default function Button({
   if (disabled) {
     variantClasses = 'bg-black-10 text-black border border-transparent'
   } else if (intent === 'danger') {
-    // Secondary Stop
     variantClasses = 'bg-white text-stop border border-stop hover:bg-frost'
   } else if (intent === 'ghost') {
-    // Transparent
     variantClasses = 'text-black border border-transparent hover:bg-pear'
   } else if (variant === 'primary') {
     variantClasses = alt
-      ? 'bg-ocean text-white hover:bg-forest'
-      : 'bg-emerald text-white hover:bg-leaf'
+      ? 'bg-ocean text-white hover:bg-forest focus-visible:ring-white'
+      : 'bg-emerald text-white hover:bg-leaf focus-visible:ring-white'
   } else {
     // secondary
     variantClasses = alt
@@ -75,6 +79,7 @@ export default function Button({
       type={type}
       disabled={disabled}
       onClick={onClick}
+      aria-label={isIconOnly ? ariaLabel : undefined}
       className={`${base} ${sizeClasses} ${variantClasses} ${className}`.trim()}
     >
       {isIconOnly

@@ -1,5 +1,5 @@
 import './index.css'
-import { Button, RoundFilledButton } from './components'
+import { Button, RoundFilledButton, NpsSmileyButton, MoveButton, TabButton, FilterButton } from './components'
 import { ArrowRightIcon, AddIcon } from './Icons'
 
 // ── Showcase layout helpers ────────────────────────────────────────────────────
@@ -172,6 +172,106 @@ export default function App() {
           </SizeRow>
         </div>
 
+      </Section>
+
+      {/* ── NPS Smiley ───────────────────────────────────────────────────────── */}
+      <h1 className="text-h2 font-demibold text-black mt-4">NPS Smiley</h1>
+
+      <Section title="Outlined (default)">
+        <div className="flex flex-col gap-3">
+          <VariantBlock label="Big" />
+          <div className="flex flex-wrap items-center gap-4">
+            <NpsSmileyButton state="nonExisting" size="big" />
+            <NpsSmileyButton state="sad" size="big" />
+            <NpsSmileyButton state="somewhatSad" size="big" />
+            <NpsSmileyButton state="neutral" size="big" />
+            <NpsSmileyButton state="somewhatHappy" size="big" />
+            <NpsSmileyButton state="happy" size="big" />
+          </div>
+        </div>
+        <div className="flex flex-col gap-3">
+          <VariantBlock label="Small" />
+          <div className="flex flex-wrap items-center gap-4">
+            <NpsSmileyButton state="nonExisting" size="small" />
+            <NpsSmileyButton state="sad" size="small" />
+            <NpsSmileyButton state="somewhatSad" size="small" />
+            <NpsSmileyButton state="neutral" size="small" />
+            <NpsSmileyButton state="somewhatHappy" size="small" />
+            <NpsSmileyButton state="happy" size="small" />
+          </div>
+        </div>
+      </Section>
+
+      <Section title="Filled (selected)">
+        <div className="flex flex-col gap-3">
+          <VariantBlock label="Big" />
+          <div className="flex flex-wrap items-center gap-4">
+            <NpsSmileyButton state="nonExisting" size="big" selected />
+            <NpsSmileyButton state="sad" size="big" selected />
+            <NpsSmileyButton state="somewhatSad" size="big" selected />
+            <NpsSmileyButton state="neutral" size="big" selected />
+            <NpsSmileyButton state="somewhatHappy" size="big" selected />
+            <NpsSmileyButton state="happy" size="big" selected />
+          </div>
+        </div>
+        <div className="flex flex-col gap-3">
+          <VariantBlock label="Small" />
+          <div className="flex flex-wrap items-center gap-4">
+            <NpsSmileyButton state="nonExisting" size="small" selected />
+            <NpsSmileyButton state="sad" size="small" selected />
+            <NpsSmileyButton state="somewhatSad" size="small" selected />
+            <NpsSmileyButton state="neutral" size="small" selected />
+            <NpsSmileyButton state="somewhatHappy" size="small" selected />
+            <NpsSmileyButton state="happy" size="small" selected />
+          </div>
+        </div>
+      </Section>
+
+      {/* ── Move Button ──────────────────────────────────────────────────────── */}
+      <h1 className="text-h2 font-demibold text-black mt-4">Move Button</h1>
+
+      <Section title="Default">
+        <div className="flex flex-col gap-3">
+          <VariantBlock label="White → Frost on hover" />
+          <div className="flex flex-wrap items-center gap-4">
+            <MoveButton direction="down" />
+            <MoveButton direction="up" />
+          </div>
+        </div>
+      </Section>
+
+      {/* ── Tab Button ───────────────────────────────────────────────────────── */}
+      <h1 className="text-h2 font-demibold text-black mt-4">Tab Button</h1>
+
+      <Section title="Big">
+        <div className="flex flex-col gap-3">
+          <VariantBlock label="States" />
+          <div className="flex items-end gap-0">
+            <TabButton size="big">What's new</TabButton>
+            <TabButton size="big" active>What's new</TabButton>
+          </div>
+        </div>
+      </Section>
+
+      <Section title="Small">
+        <div className="flex flex-col gap-3">
+          <VariantBlock label="States" />
+          <div className="flex items-end gap-0">
+            <TabButton size="small">What's new</TabButton>
+            <TabButton size="small" active>What's new</TabButton>
+          </div>
+        </div>
+      </Section>
+
+      {/* ── Filter Button ────────────────────────────────────────────────────── */}
+      <h1 className="text-h2 font-demibold text-black mt-4">Filter Button</h1>
+
+      <Section title="States">
+        <div className="flex flex-wrap items-center gap-3">
+          <FilterButton>All</FilterButton>
+          <FilterButton>Courses</FilterButton>
+          <FilterButton active>Active filter</FilterButton>
+        </div>
       </Section>
 
       {/* ── Round Filled ─────────────────────────────────────────────────────── */}

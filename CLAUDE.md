@@ -41,9 +41,13 @@ src/
 ├── index.css             # @tailwind directives + @font-face declarations
 ├── App.css               # App-level styles
 ├── components/
-│   ├── index.js          # Barrel export for all components
-│   ├── Button.jsx        # Button component
-│   └── RoundFilledButton.jsx  # Round media-control button
+│   ├── index.js              # Barrel export for all components
+│   ├── Button.jsx            # General-purpose CTA button
+│   ├── RoundFilledButton.jsx # Round media-control button
+│   ├── NpsSmileyButton.jsx   # NPS survey smiley face button
+│   ├── MoveButton.jsx        # Scroll-to-top / scroll-to-bottom button
+│   ├── TabButton.jsx         # Navigation tab button
+│   └── FilterButton.jsx      # Pill-shaped filter/chip button
 ├── Icons/
 │   ├── index.jsx         # Icon library — all icons exported here
 │   └── svg/              # Raw SVG files (import via ?react, not directly)
@@ -160,6 +164,12 @@ import RecFilledSvg from '../Icons/svg/rec-filled.svg?react'
 
 Add `group` to the parent button and `transition-colors` to the SVG for a smooth hover transition.
 
+### Face SVG icons (NPS smiley)
+
+Five face SVGs live in `src/Icons/svg/`: `face-happy`, `face-neutral`, `face-sad`, `face-somewhat-happy`, `face-somewhat-sad`. Each is 60×60 viewBox with 4 elements: 2 `<circle>` eyes + ring `<path>` + mouth `<path>`, all `fill="#1D1D1B"`.
+
+Used exclusively by `NpsSmileyButton` — do not wrap with `wrap()`. The component applies `fill-current` for the outlined state and `fill-white` for the filled state via Tailwind arbitrary variants.
+
 ### Icon Categories
 
 Brand, Content Types (Course, Certificate, Learning Path), Navigation, Arrows & Direction, Actions (Add, Edit, Delete, etc.), Content/Media (Video, Article, Podcast), Status/Feedback (Warning, Lock, Star), Levels (Fundamentals → Expert), Third-party Logos (Google, Microsoft, Teams, Zoom, browsers, App Stores), Media Controls (pause, play, rec, move-left, move-right — bare + filled variants)
@@ -171,7 +181,7 @@ Brand, Content Types (Course, Certificate, Learning Path), Navigation, Arrows & 
 All components live in `src/components/` and are exported from `src/components/index.js`.
 
 ```jsx
-import { Button, RoundFilledButton } from './components'
+import { Button, RoundFilledButton, NpsSmileyButton, MoveButton, TabButton, FilterButton } from './components'
 ```
 
 ---
@@ -196,9 +206,10 @@ General-purpose button used throughout the platform.
 | `iconLeft` | JSX | — | Icon rendered before label |
 | `iconRight` | JSX | — | Icon rendered after label |
 | `iconOnly` | JSX | — | Icon-only button (no children rendered) |
+| `ariaLabel` | string | — | Required when using `iconOnly` (WCAG 4.1.2) |
 | `disabled` | boolean | `false` | |
 | `onClick` | function | — | |
-| `buttonType` | string | `"button"` | Maps to HTML `type` attribute |
+| `type` | string | `"button"` | Maps to HTML `type` attribute |
 | `className` | string | `""` | |
 
 **Colour scheme summary:**
@@ -226,6 +237,7 @@ General-purpose button used throughout the platform.
 | Prop | Type | Default | Notes |
 |---|---|---|---|
 | `type` | `"pause"` \| `"play"` \| `"rec"` \| `"moveLeft"` \| `"moveRight"` | `"pause"` | |
+| `ariaLabel` | string | — | Overrides default label (Pause/Play/Record/Previous/Next) |
 | `disabled` | boolean | `false` | Applies `opacity-40 pointer-events-none` |
 | `onClick` | function | — | |
 | `buttonType` | string | `"button"` | |
@@ -234,6 +246,102 @@ General-purpose button used throughout the platform.
 **Colours:** lime circle + ocean icon shape by default; inverts to ocean + lime on hover (`transition-colors`).
 
 Uses the self-contained filled SVGs directly (bypasses `wrap()`) with Tailwind `group`/`group-hover:` two-tone targeting — see Filled Icons section above.
+
+---
+
+### NpsSmileyButton
+
+NPS survey smiley face button. Outlined (default) or filled (selected) in 6 sentiment states, two sizes.
+
+```jsx
+<NpsSmileyButton state="happy" />
+<NpsSmileyButton state="sad" size="small" />
+<NpsSmileyButton state="neutral" selected />
+<NpsSmileyButton state="nonExisting" selected size="small" />
+```
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `state` | `"nonExisting"` \| `"sad"` \| `"somewhatSad"` \| `"neutral"` \| `"somewhatHappy"` \| `"happy"` | `"nonExisting"` | |
+| `size` | `"big"` \| `"small"` | `"big"` | `72px` / `32px` |
+| `selected` | boolean | `false` | `false` = outlined, `true` = filled |
+| `disabled` | boolean | `false` | Applies `opacity-40 pointer-events-none` |
+| `ariaLabel` | string | — | Overrides default label (WCAG 4.1.2) |
+| `onClick` | function | — | |
+| `buttonType` | string | `"button"` | |
+| `className` | string | `""` | |
+
+**Default `aria-label` per state:** `nonExisting` → "Not applicable", `sad` → "Very dissatisfied", `somewhatSad` → "Dissatisfied", `neutral` → "Neutral", `somewhatHappy` → "Satisfied", `happy` → "Very satisfied".
+
+**Colours:** `nonExisting` = link (blue), `sad` = stop (red), `somewhatSad` = warning (orange), `neutral` = forest (dark green), `somewhatHappy` = emerald (mid green), `happy` = leaf (bright green).
+
+**Outlined:** state colour via `fill-current`. **Filled:** full-size coloured disc background (buttonSize) with white face SVG at 4px smaller (faceSize) — creating a 2px coloured outer ring matching the Figma design.
+
+**`nonExisting`** has no face SVG — rendered as an inline SVG with the ring path + a diagonal cross (`\`).
+
+---
+
+### MoveButton
+
+60×60 circular floating button for scroll-to-top / scroll-to-bottom. No disabled state.
+
+```jsx
+<MoveButton direction="up" onClick={scrollToTop} />
+<MoveButton direction="down" onClick={scrollToBottom} />
+```
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `direction` | `"up"` \| `"down"` | `"down"` | Controls icon and default aria-label |
+| `ariaLabel` | string | — | Overrides "Scroll to top" / "Scroll to bottom" |
+| `onClick` | function | — | |
+| `buttonType` | string | `"button"` | |
+| `className` | string | `""` | |
+
+**Appearance:** white bg → frost on hover, 10px diffuse shadow, `ArrowUpIcon` / `ArrowDownIcon` at 24px.
+
+---
+
+### TabButton
+
+Navigation tab button. Use inside a `role="tablist"` container. No disabled state.
+
+```jsx
+<TabButton active>Overview</TabButton>
+<TabButton size="small">Details</TabButton>
+```
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `children` | string | — | Tab label |
+| `size` | `"big"` \| `"small"` | `"big"` | `big`: 16px demibold, taller; `small`: 14px, fixed 194px width |
+| `active` | boolean | `false` | Current/selected tab |
+| `onClick` | function | — | |
+| `buttonType` | string | `"button"` | |
+| `className` | string | `""` | |
+
+**States:** default = frost bg; hover = pistache bg; active = forest bg + white text. Rounded top corners only (`rounded-t-[5px]`). Has `role="tab"` and `aria-selected` for WCAG compliance.
+
+---
+
+### FilterButton
+
+Pill-shaped filter/chip button. No disabled state.
+
+```jsx
+<FilterButton>All</FilterButton>
+<FilterButton active>Courses</FilterButton>
+```
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `children` | string | — | Filter label |
+| `active` | boolean | `false` | Filled black selected state |
+| `onClick` | function | — | |
+| `buttonType` | string | `"button"` | |
+| `className` | string | `""` | |
+
+**States:** default = transparent bg, black border + text; hover = pistache bg + border; active = black bg + border, white demibold text. Uses `aria-pressed` for WCAG compliance.
 
 ---
 
@@ -274,8 +382,12 @@ Custom font: **TT Hoves Pro** — loaded via `@font-face` in `src/index.css` fro
 | `src/Icons/index.jsx` | Icon library — single source of truth |
 | `src/Icons/svg/` | Raw SVG assets — import via `?react`, never directly |
 | `src/components/index.js` | Components barrel export |
-| `src/components/Button.jsx` | Button component |
+| `src/components/Button.jsx` | General-purpose CTA button |
 | `src/components/RoundFilledButton.jsx` | Round media-control button |
+| `src/components/NpsSmileyButton.jsx` | NPS survey smiley face button |
+| `src/components/MoveButton.jsx` | Scroll-to-top / scroll-to-bottom button |
+| `src/components/TabButton.jsx` | Navigation tab button |
+| `src/components/FilterButton.jsx` | Pill-shaped filter/chip button |
 | `src/index.css` | Font loading + Tailwind directives |
 | `src/App.jsx` | Root component / component showcase |
 | `vite.config.js` | Build configuration (includes vite-plugin-svgr) |
