@@ -47,7 +47,8 @@ src/
 │   ├── NpsSmileyButton.jsx   # NPS survey smiley face button
 │   ├── MoveButton.jsx        # Scroll-to-top / scroll-to-bottom button
 │   ├── TabButton.jsx         # Navigation tab button
-│   └── FilterButton.jsx      # Pill-shaped filter/chip button
+│   ├── FilterButton.jsx      # Pill-shaped filter/chip button
+│   └── Checkbox.jsx          # Small form control
 ├── Icons/
 │   ├── index.jsx         # Icon library — all icons exported here
 │   └── svg/              # Raw SVG files (import via ?react, not directly)
@@ -181,7 +182,7 @@ Brand, Content Types (Course, Certificate, Learning Path), Navigation, Arrows & 
 All components live in `src/components/` and are exported from `src/components/index.js`.
 
 ```jsx
-import { Button, RoundFilledButton, NpsSmileyButton, MoveButton, TabButton, FilterButton } from './components'
+import { Button, RoundFilledButton, NpsSmileyButton, MoveButton, TabButton, FilterButton, Checkbox } from './components'
 ```
 
 ---
@@ -314,7 +315,7 @@ Navigation tab button. Use inside a `role="tablist"` container. No disabled stat
 | Prop | Type | Default | Notes |
 |---|---|---|---|
 | `children` | string | — | Tab label |
-| `size` | `"big"` \| `"small"` | `"big"` | `big`: 16px demibold, taller; `small`: 14px, fixed 194px width |
+| `size` | `"big"` \| `"small"` | `"big"` | `big`: 16px demibold, taller; `small`: 14px demibold, text-hugging with 16px h-padding, `whitespace-nowrap` |
 | `active` | boolean | `false` | Current/selected tab |
 | `onClick` | function | — | |
 | `buttonType` | string | `"button"` | |
@@ -342,6 +343,34 @@ Pill-shaped filter/chip button. No disabled state.
 | `className` | string | `""` | |
 
 **States:** default = transparent bg, black border + text; hover = pistache bg + border; active = black bg + border, white demibold text. Uses `aria-pressed` for WCAG compliance.
+
+---
+
+### Checkbox
+
+Small form control. Controlled component — always pass `checked` + `onChange` together.
+
+```jsx
+<Checkbox ariaLabel="Option" />
+<Checkbox checked onChange={handleChange} label="Option A" />
+<Checkbox indeterminate onChange={handleChange} label="Select all" />
+<Checkbox disabled label="Disabled option" />
+```
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `checked` | boolean | `false` | Controlled checked state |
+| `indeterminate` | boolean | `false` | Indeterminate (–) state |
+| `disabled` | boolean | `false` | |
+| `onChange` | function | — | `(e) => void` |
+| `label` | string | — | Optional visible label |
+| `ariaLabel` | string | — | Required if no `label` (WCAG 4.1.2) |
+| `id` | string | — | Ties label to input |
+| `className` | string | `""` | |
+
+**States:** unchecked = white bg + black border; hover = emerald border; checked/indeterminate = emerald bg + border, white icon; disabled = `opacity-40 pointer-events-none`.
+
+Uses native `<input type="checkbox">` visually hidden (`sr-only`) with a custom visual span (`peer` pattern). `indeterminate` is set imperatively via `useRef`.
 
 ---
 
@@ -388,6 +417,7 @@ Custom font: **TT Hoves Pro** — loaded via `@font-face` in `src/index.css` fro
 | `src/components/MoveButton.jsx` | Scroll-to-top / scroll-to-bottom button |
 | `src/components/TabButton.jsx` | Navigation tab button |
 | `src/components/FilterButton.jsx` | Pill-shaped filter/chip button |
+| `src/components/Checkbox.jsx` | Small form control |
 | `src/index.css` | Font loading + Tailwind directives |
 | `src/App.jsx` | Root component / component showcase |
 | `vite.config.js` | Build configuration (includes vite-plugin-svgr) |

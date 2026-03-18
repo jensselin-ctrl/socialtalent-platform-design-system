@@ -51,7 +51,7 @@ import SlideLeftSvg          from './svg/slide-left.svg?react';
 import SlideRightSvg         from './svg/slide-right.svg?react';
 import FoldLeftSvg           from './svg/fold-left.svg?react';
 import FoldRightSvg          from './svg/fold-right.svg?react';
-import TopOfPageSvg          from './svg/top-of-page.svg?react';
+
 
 // Actions
 import AddSvg              from './svg/add.svg?react';
@@ -155,6 +155,13 @@ import LevelIntermediateSvg  from './svg/level-intermediate.svg?react';
 import LevelAdvancedSvg      from './svg/level-advanced.svg?react';
 import LevelExpertSvg        from './svg/level-expert.svg?react';
 
+// NPS face icons
+import FaceHappySvg          from './svg/face-happy.svg?react';
+import FaceNeutralSvg        from './svg/face-neutral.svg?react';
+import FaceSadSvg            from './svg/face-sad.svg?react';
+import FaceSomewhatHappySvg  from './svg/face-somewhat-happy.svg?react';
+import FaceSomewhatSadSvg    from './svg/face-somewhat-sad.svg?react';
+
 // Third party logos
 import GoogleLogoSvg         from './svg/logo-google.svg?react';
 import MicrosoftLogoSvg      from './svg/logo-microsoft.svg?react';
@@ -184,6 +191,21 @@ function wrap(Svg) {
   };
 }
 
+// For self-contained two-tone icons (black outer + white inner).
+// Only controls size — never overrides fill colours baked into the SVG.
+function wrapFixed(Svg) {
+  return function Icon({ size = 24, className = "" }) {
+    return (
+      <Svg
+        width={size}
+        height={size}
+        className={className}
+        aria-hidden="true"
+      />
+    );
+  };
+}
+
 // ─── Brand ───────────────────────────────────────────────────────────────────
 export const StIcon = wrap(StIconSvg);
 
@@ -195,9 +217,9 @@ export function LogoTextUnder({ width = 160, className = "" }) {
 }
 
 // ─── Content types ────────────────────────────────────────────────────────────
-export const MissionBadgeIcon  = wrap(MissionBadgeSvg);
+export const MissionBadgeIcon  = wrapFixed(MissionBadgeSvg);
 export const LearningPathIcon  = wrap(LearningPathSvg);
-export const CourseIcon        = wrap(CourseSvg);
+export const CourseIcon        = wrapFixed(CourseSvg);
 export const CertificateIcon   = wrap(CertificateSvg);
 
 // ─── Navigation ───────────────────────────────────────────────────────────────
@@ -225,11 +247,10 @@ export const DropdownArrowDownIcon  = wrap(DropdownArrowDownSvg);
 export const DropdownArrowUpIcon    = wrap(DropdownArrowUpSvg);
 export const DropdownArrowLeftIcon  = wrap(DropdownArrowLeftSvg);
 export const DropdownArrowRightIcon = wrap(DropdownArrowRightSvg);
-export const SlideLeftIcon          = wrap(SlideLeftSvg);
-export const SlideRightIcon         = wrap(SlideRightSvg);
+export const SlideLeftIcon          = wrapFixed(SlideLeftSvg);
+export const SlideRightIcon         = wrapFixed(SlideRightSvg);
 export const FoldLeftIcon           = wrap(FoldLeftSvg);
 export const FoldRightIcon          = wrap(FoldRightSvg);
-export const TopOfPageIcon          = wrap(TopOfPageSvg);
 
 // ─── Actions ──────────────────────────────────────────────────────────────────
 export const AddIcon            = wrap(AddSvg);
@@ -268,7 +289,7 @@ export const TemplateIcon       = wrap(TemplateSvg);
 
 // ─── Status / feedback ────────────────────────────────────────────────────────
 export const InfoIcon               = wrap(InfoSvg);
-export const WarningIcon            = wrap(WarningSvg);
+export const WarningIcon            = wrapFixed(WarningSvg);
 export const HeartIcon              = wrap(HeartSvg);
 export const StarIcon               = wrap(StarSvg);
 export const LockIcon               = wrap(LockSvg);
@@ -276,7 +297,7 @@ export const ReportIssueIcon        = wrap(ReportIssueSvg);
 export const CommentIcon            = wrap(CommentSvg);
 export const HideIcon               = wrap(HideSvg);
 export const ShowIcon               = wrap(ShowSvg);
-export const FlagIcon               = wrap(FlagSvg);
+export const FlagIcon               = wrapFixed(FlagSvg);
 export const GoalIcon               = wrap(GoalSvg);
 export const FeedbackIcon           = wrap(FeedbackSvg);
 export const ClockIcon              = wrap(ClockSvg);
@@ -305,27 +326,27 @@ export const ReflectionIcon         = wrap(ReflectionSvg);
 export const CoachStIcon            = wrap(CoachStSvg);
 export const HelpCentreIcon         = wrap(HelpCentreSvg);
 export const PlatformIcon           = wrap(PlatformSvg);
-export const TagIcon                = wrap(TagSvg);
+export const TagIcon                = wrapFixed(TagSvg);
 
 // ─── Filled / solid ───────────────────────────────────────────────────────────
 export const HeartFilledIcon     = wrap(HeartFilledSvg);
 export const SaveFilledIcon      = wrap(SaveFilledSvg);
 export const WarningFilledIcon   = wrap(WarningFilledSvg);
-export const InfoFilledIcon      = wrap(InfoFilledSvg);
-export const ChecklistCircleIcon = wrap(ChecklistCircleSvg);
-export const PlayFilledIcon      = wrap(PlayFilledSvg);
-export const FailFilledIcon      = wrap(FailFilledSvg);
+export const InfoFilledIcon      = wrapFixed(InfoFilledSvg);
+export const ChecklistCircleIcon = wrapFixed(ChecklistCircleSvg);
+export const PlayFilledIcon      = wrapFixed(PlayFilledSvg);
+export const FailFilledIcon      = wrapFixed(FailFilledSvg);
 export const StarFilledIcon      = wrap(StarFilledSvg);
-export const RetiringContentIcon = wrap(RetiringContentSvg);
+export const RetiringContentIcon = wrapFixed(RetiringContentSvg);
 export const LinkCopiedIcon      = wrap(LinkCopiedSvg);
-export const CertifiedIcon       = wrap(CertifiedSvg);
+export const CertifiedIcon       = wrapFixed(CertifiedSvg);
 export const PlayIcon            = wrap(PlaySvg);
 export const PauseIcon           = wrap(PauseSvg);
 export const RecIcon             = wrap(RecSvg);
 export const MoveLeftIcon        = wrap(MoveLeftSvg);
 export const MoveRightIcon       = wrap(MoveRightSvg);
-export const PauseFilledIcon     = wrap(PauseFilledSvg);
-export const RecFilledIcon       = wrap(RecFilledSvg);
+export const PauseFilledIcon     = wrapFixed(PauseFilledSvg);
+export const RecFilledIcon       = wrapFixed(RecFilledSvg);
 
 // ─── Levels ───────────────────────────────────────────────────────────────────
 export const LevelFundamentalsIcon = wrap(LevelFundamentalsSvg);
@@ -334,16 +355,27 @@ export const LevelAdvancedIcon     = wrap(LevelAdvancedSvg);
 export const LevelExpertIcon       = wrap(LevelExpertSvg);
 
 // ─── Third party logos ────────────────────────────────────────────────────────
-export const GoogleLogo          = wrap(GoogleLogoSvg);
-export const MicrosoftLogo       = wrap(MicrosoftLogoSvg);
-export const MicrosoftTeamsLogo  = wrap(MicrosoftTeamsLogoSvg);
-export const ZoomLogo            = wrap(ZoomLogoSvg);
-export const FirefoxLogo         = wrap(FirefoxLogoSvg);
-export const ChromeLogo          = wrap(ChromeLogoSvg);
-export const SafariLogo          = wrap(SafariLogoSvg);
-export const EdgeLogo            = wrap(EdgeLogoSvg);
-export const AppStoreLogo        = wrap(AppStoreSvg);
-export const GooglePlayLogo      = wrap(GooglePlaySvg);
+export const GoogleLogo          = wrapFixed(GoogleLogoSvg);
+export const MicrosoftLogo       = wrapFixed(MicrosoftLogoSvg);
+export const MicrosoftTeamsLogo  = wrapFixed(MicrosoftTeamsLogoSvg);
+export const ZoomLogo            = wrapFixed(ZoomLogoSvg);
+export const FirefoxLogo         = wrapFixed(FirefoxLogoSvg);
+export const ChromeLogo          = wrapFixed(ChromeLogoSvg);
+export const SafariLogo          = wrapFixed(SafariLogoSvg);
+export const EdgeLogo            = wrapFixed(EdgeLogoSvg);
+export function AppStoreLogo({ width = 120, className = "" }) {
+  return <AppStoreSvg width={width} className={className} aria-hidden="true" />;
+}
+export function GooglePlayLogo({ width = 120, className = "" }) {
+  return <GooglePlaySvg width={width} className={className} aria-hidden="true" />;
+}
+
+// ─── NPS faces ────────────────────────────────────────────────────────────────
+export const FaceHappyIcon         = wrap(FaceHappySvg);
+export const FaceNeutralIcon       = wrap(FaceNeutralSvg);
+export const FaceSadIcon           = wrap(FaceSadSvg);
+export const FaceSomewhatHappyIcon = wrap(FaceSomewhatHappySvg);
+export const FaceSomewhatSadIcon   = wrap(FaceSomewhatSadSvg);
 
 // ─── Beta badge ───────────────────────────────────────────────────────────────
 export function BetaIcon({ className = "" }) {
