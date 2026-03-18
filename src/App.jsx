@@ -1,22 +1,55 @@
+import { useState } from 'react'
 import './index.css'
-import { Button, RoundFilledButton, NpsSmileyButton, MoveButton, TabButton, FilterButton } from './components'
-import { ArrowRightIcon, AddIcon } from './Icons'
+import {
+  Button, RoundFilledButton, NpsSmileyButton, MoveButton, TabButton, FilterButton, Checkbox
+} from './components'
+import {
+  StIcon, LogoHorizontal, LogoTextUnder, BetaIcon,
+  MissionBadgeIcon, LearningPathIcon, CourseIcon, CertificateIcon,
+  HomeIcon, AdminIcon, ExploreIcon, ReportsIcon, NotificationsIcon,
+  MySettingsIcon, LogOutIcon, ProgramIcon, SidebarIcon, MyProgressIcon,
+  InsightsIcon, TeamIcon, RecommendIcon, AchievementIcon,
+  ArrowRightIcon, ArrowLeftIcon, ArrowUpIcon, ArrowDownIcon,
+  DropdownArrowDownIcon, DropdownArrowUpIcon, DropdownArrowLeftIcon, DropdownArrowRightIcon,
+  SlideLeftIcon, SlideRightIcon, FoldLeftIcon, FoldRightIcon,
+  AddIcon, LessIcon, RemoveIcon, CheckIcon, XIcon, EditPencilIcon, SaveIcon,
+  DownloadIcon, CopyLinkIcon, OpenInNewWindowIcon, FilterIcon, DragIcon,
+  ReorderIcon, ResetIcon, EraseIcon, DotsHorizontalIcon, DotsVerticalIcon,
+  SearchIcon, SubmitIcon,
+  ArticleIcon, VideoIcon, ExternalVideoIcon, PodcastIcon, QuizIcon,
+  PresentationIcon, DocumentIcon, ImageIcon, ContentIcon, DocumentUploadIcon,
+  RecentlyWatchedIcon, TemplateIcon,
+  InfoIcon, WarningIcon, HeartIcon, StarIcon, LockIcon, ReportIssueIcon,
+  CommentIcon, HideIcon, ShowIcon, FlagIcon, GoalIcon, FeedbackIcon,
+  ClockIcon, CalenderIcon, GridIcon, GlobeIcon, EmailIcon, LinkedinIcon,
+  LoadSpinIcon, AiPoweredIcon, AiEditIcon, SoundOnIcon, SoundOffIcon,
+  ExpandIcon, MinimizeIcon, CcOnIcon, CcOffIcon, UserIcon, AccessKeyIcon,
+  LanguagesIcon, IntegrationsIcon, InternetConnectedIcon, InternetNotConnectedIcon,
+  VoiceExperienceIcon, ReflectionIcon, CoachStIcon, HelpCentreIcon, PlatformIcon, TagIcon,
+  HeartFilledIcon, SaveFilledIcon, InfoFilledIcon, ChecklistCircleIcon,
+  PlayFilledIcon, FailFilledIcon, StarFilledIcon, RetiringContentIcon, LinkCopiedIcon,
+  CertifiedIcon, PauseFilledIcon, RecFilledIcon,
+  LevelFundamentalsIcon, LevelIntermediateIcon, LevelAdvancedIcon, LevelExpertIcon,
+  GoogleLogo, MicrosoftLogo, MicrosoftTeamsLogo, ZoomLogo, FirefoxLogo, ChromeLogo,
+  SafariLogo, EdgeLogo, AppStoreLogo, GooglePlayLogo,
+  FaceHappyIcon, FaceNeutralIcon, FaceSadIcon, FaceSomewhatHappyIcon, FaceSomewhatSadIcon,
+} from './Icons'
 
-// ── Showcase layout helpers ────────────────────────────────────────────────────
+// ── Layout helpers ─────────────────────────────────────────────────────────────
 
-function Section({ title, bg, children }) {
+function Section({ title, children }) {
   return (
-    <section className={`flex flex-col gap-6 p-8 rounded-lg ${bg ?? ''}`}>
-      <h2 className={`text-h4 font-demibold ${bg ? 'text-white' : 'text-black'}`}>{title}</h2>
-      <div className="flex flex-col gap-8">{children}</div>
+    <section className="flex flex-col gap-4">
+      <h2 className="text-h4 font-demibold text-black">{title}</h2>
+      <div className="flex flex-col gap-6">{children}</div>
     </section>
   )
 }
 
-function VariantBlock({ label, bg }) {
+function Label({ children }) {
   return (
-    <p className={`text-xs-strong font-demibold uppercase tracking-wider ${bg ? 'text-black-25' : 'text-black-50'}`}>
-      {label}
+    <p className="text-xs-strong font-demibold uppercase tracking-wider text-black-50">
+      {children}
     </p>
   )
 }
@@ -30,156 +63,450 @@ function SizeRow({ size, children }) {
   )
 }
 
-// ── App ───────────────────────────────────────────────────────────────────────
+// ── Colour helpers ─────────────────────────────────────────────────────────────
 
-export default function App() {
+function Swatch({ name, hex, isLight = false }) {
   return (
-    <div className="p-10 flex flex-col gap-6 bg-white min-h-screen">
-      <h1 className="text-h2 font-demibold text-black">Button</h1>
+    <div className="flex flex-col gap-1.5">
+      <div
+        className={`h-14 rounded-lg border ${isLight ? 'border-black-10' : 'border-transparent'}`}
+        style={{ backgroundColor: hex }}
+      />
+      <p className="text-xs-strong font-demibold text-black">{name}</p>
+      <p className="text-xxs font-regular text-black-50">{hex}</p>
+    </div>
+  )
+}
 
-      {/* ── Default ─────────────────────────────────────────────────────────── */}
+function GradientSwatch({ name, value }) {
+  return (
+    <div className="flex flex-col gap-1.5">
+      <div className="h-14 rounded-lg" style={{ backgroundImage: value }} />
+      <p className="text-xs-strong font-demibold text-black">{name}</p>
+    </div>
+  )
+}
+
+// ── Icon helpers ───────────────────────────────────────────────────────────────
+
+function IconCard({ Icon, name }) {
+  return (
+    <div className="flex flex-col items-center gap-2 p-3 rounded-lg hover:bg-frost transition-colors cursor-default">
+      <Icon size={24} />
+      <span className="text-xxs font-regular text-black-50 text-center break-words leading-tight w-16">{name}</span>
+    </div>
+  )
+}
+
+function IconGroup({ title, items }) {
+  return (
+    <div className="flex flex-col gap-3">
+      <Label>{title}</Label>
+      <div className="grid grid-cols-[repeat(auto-fill,minmax(80px,1fr))] gap-1">
+        {items.map(([Icon, name]) => (
+          <IconCard key={name} Icon={Icon} name={name} />
+        ))}
+      </div>
+    </div>
+  )
+}
+
+// ── Type specimen ──────────────────────────────────────────────────────────────
+
+function TypeSpecimen({ label, spec, className, sample = 'The quick brown fox jumps over the lazy dog' }) {
+  return (
+    <div className="flex items-start gap-6 py-4 border-b border-black-5 last:border-0">
+      <div className="w-36 shrink-0 pt-1">
+        <p className="text-xs-strong font-demibold text-black">{label}</p>
+        {spec && <p className="text-xxs font-regular text-black-25 mt-0.5">{spec}</p>}
+      </div>
+      <span className={className}>{sample}</span>
+    </div>
+  )
+}
+
+// ── Tab panels ─────────────────────────────────────────────────────────────────
+
+function ColoursTab() {
+  return (
+    <div className="flex flex-col gap-12">
+      <Section title="Primary">
+        <div className="grid grid-cols-4 gap-4">
+          <Swatch name="emerald" hex="#147D5C" />
+          <Swatch name="ocean" hex="#02271F" />
+          <Swatch name="black" hex="#1D1D1B" />
+          <Swatch name="white" hex="#FFFFFF" isLight />
+        </div>
+      </Section>
+
+      <Section title="Complementary">
+        <div className="grid grid-cols-4 gap-4">
+          <Swatch name="leaf" hex="#00A75D" />
+          <Swatch name="lime" hex="#97F881" isLight />
+          <Swatch name="pastel" hex="#C2F4C4" isLight />
+          <Swatch name="frost" hex="#EBF5EB" isLight />
+          <Swatch name="moss" hex="#6B9F83" />
+          <Swatch name="forest" hex="#124035" />
+          <Swatch name="pistache" hex="#CBE8C5" isLight />
+          <Swatch name="pear" hex="#E2FFDC" isLight />
+        </div>
+      </Section>
+
+      <Section title="Gray Scale">
+        <div className="grid grid-cols-5 gap-4">
+          <Swatch name="black-75" hex="#545452" />
+          <Swatch name="black-50" hex="#8A8A89" />
+          <Swatch name="black-25" hex="#C1C1C1" isLight />
+          <Swatch name="black-10" hex="#E2E2E2" isLight />
+          <Swatch name="black-5"  hex="#EDEDED" isLight />
+        </div>
+      </Section>
+
+      <Section title="Status">
+        <div className="grid grid-cols-4 gap-4">
+          <Swatch name="warning" hex="#E1931D" />
+          <Swatch name="stop" hex="#D91919" />
+          <Swatch name="link" hex="#0038FF" />
+          <div className="flex flex-col gap-1.5">
+            <div className="h-14 rounded-lg border border-black-10 relative overflow-hidden bg-black-5">
+              <div className="absolute inset-0 rounded-lg" style={{ backgroundColor: 'rgba(29,29,27,0.35)' }} />
+            </div>
+            <p className="text-xs-strong font-demibold text-black">overlay</p>
+            <p className="text-xxs font-regular text-black-50">rgba(29,29,27,0.35)</p>
+          </div>
+        </div>
+      </Section>
+
+      <Section title="Gradients">
+        <div className="grid grid-cols-4 gap-4">
+          {[
+            ['gradient-1', 'linear-gradient(135deg, #147D5C 0%, #02271F 100%)'],
+            ['gradient-2', 'linear-gradient(135deg, #C2F4C4 0%, #E4EFEA 100%)'],
+            ['gradient-3', 'linear-gradient(135deg, #124035 0%, #97F881 100%)'],
+            ['gradient-4', 'linear-gradient(135deg, #C2F4C4 0%, #6B9F83 100%)'],
+            ['gradient-5', 'linear-gradient(135deg, #6B9F83 0%, #97F881 100%)'],
+            ['gradient-6', 'linear-gradient(135deg, #EBF5EB 0%, #97F881 100%)'],
+            ['gradient-7', 'linear-gradient(135deg, #CEE8D5 0%, #E4EFEA 100%)'],
+            ['gradient-8', 'linear-gradient(135deg, #C2F4C4 0%, #EBF5EB 100%)'],
+          ].map(([name, value]) => (
+            <GradientSwatch key={name} name={name} value={value} />
+          ))}
+        </div>
+        <GradientSwatch
+          name="overlay-gradient"
+          value="linear-gradient(107.57deg, rgba(29,29,27,0.8) 0%, rgba(217,217,217,0) 85.5%)"
+        />
+      </Section>
+    </div>
+  )
+}
+
+function FontsTab() {
+  return (
+    <div className="flex flex-col gap-12">
+      <Section title="Headings">
+        <div>
+          <TypeSpecimen label="h1 · 64px" spec="DemiBold 600" className="text-h1 font-demibold text-black" sample="Heading 1" />
+          <TypeSpecimen label="h2 · 40px" spec="DemiBold 600" className="text-h2 font-demibold text-black" sample="Heading 2" />
+          <TypeSpecimen label="h3 · 24px" spec="DemiBold 600" className="text-h3 font-demibold text-black" sample="Heading 3" />
+          <TypeSpecimen label="h4 · 18px" spec="DemiBold 600" className="text-h4 font-demibold text-black" sample="Heading 4" />
+        </div>
+      </Section>
+
+      <Section title="Body — 16px">
+        <div>
+          <TypeSpecimen label="accent" spec="Bold 700"     className="text-accent font-bold text-black" />
+          <TypeSpecimen label="semi"   spec="DemiBold 600" className="text-semi font-demibold text-black" />
+          <TypeSpecimen label="body"   spec="Regular 400"  className="text-body font-regular text-black" />
+        </div>
+      </Section>
+
+      <Section title="Small — 14px">
+        <div>
+          <TypeSpecimen label="sm-strong" spec="Bold 700"    className="text-sm-strong font-bold text-black" />
+          <TypeSpecimen label="sm"        spec="Regular 400" className="text-sm font-regular text-black" />
+        </div>
+      </Section>
+
+      <Section title="Extra Small — 12px">
+        <div>
+          <TypeSpecimen label="xs-strong" spec="Bold 700"     className="text-xs-strong font-bold text-black" />
+          <TypeSpecimen label="xs-semi"   spec="DemiBold 600" className="text-xs-semi font-demibold text-black" />
+          <TypeSpecimen label="xs"        spec="Regular 400"  className="text-xs font-regular text-black" />
+        </div>
+      </Section>
+
+      <Section title="2× Extra Small — 10px">
+        <div>
+          <TypeSpecimen label="xxs-strong" spec="Bold 700"     className="text-xxs-strong font-bold text-black" />
+          <TypeSpecimen label="xxs-semi"   spec="DemiBold 600" className="text-xxs-semi font-demibold text-black" />
+          <TypeSpecimen label="xxs"        spec="Regular 400"  className="text-xxs font-regular text-black" />
+        </div>
+      </Section>
+
+      <Section title="Weights">
+        <div>
+          <TypeSpecimen label="regular / 400"  spec="" className="text-body font-regular text-black"  sample="The quick brown fox jumps over the lazy dog" />
+          <TypeSpecimen label="medium / 500"   spec="" className="text-body font-medium text-black"   sample="The quick brown fox jumps over the lazy dog" />
+          <TypeSpecimen label="demibold / 600" spec="" className="text-body font-demibold text-black" sample="The quick brown fox jumps over the lazy dog" />
+          <TypeSpecimen label="bold / 700"     spec="" className="text-body font-bold text-black"     sample="The quick brown fox jumps over the lazy dog" />
+        </div>
+      </Section>
+    </div>
+  )
+}
+
+function IconsTab() {
+  return (
+    <div className="flex flex-col gap-10">
+      <Section title="Brand">
+        <div className="flex flex-wrap items-end gap-8">
+          <div className="flex flex-col items-center gap-2">
+            <StIcon size={48} />
+            <span className="text-xxs text-black-50">StIcon</span>
+          </div>
+          <div className="flex flex-col gap-2">
+            <LogoHorizontal width={180} />
+            <span className="text-xxs text-black-50">LogoHorizontal</span>
+          </div>
+          <div className="flex flex-col gap-2">
+            <LogoTextUnder width={80} />
+            <span className="text-xxs text-black-50">LogoTextUnder</span>
+          </div>
+          <div className="flex flex-col gap-2">
+            <BetaIcon />
+            <span className="text-xxs text-black-50">BetaIcon</span>
+          </div>
+        </div>
+      </Section>
+
+      <IconGroup title="Content Types" items={[
+        [MissionBadgeIcon, 'MissionBadge'], [LearningPathIcon, 'LearningPath'],
+        [CourseIcon, 'Course'], [CertificateIcon, 'Certificate'],
+      ]} />
+
+      <IconGroup title="Navigation" items={[
+        [HomeIcon, 'Home'], [AdminIcon, 'Admin'], [ExploreIcon, 'Explore'],
+        [ReportsIcon, 'Reports'], [NotificationsIcon, 'Notifications'],
+        [MySettingsIcon, 'MySettings'], [LogOutIcon, 'LogOut'],
+        [ProgramIcon, 'Program'], [SidebarIcon, 'Sidebar'],
+        [MyProgressIcon, 'MyProgress'], [InsightsIcon, 'Insights'],
+        [TeamIcon, 'Team'], [RecommendIcon, 'Recommend'], [AchievementIcon, 'Achievement'],
+      ]} />
+
+      <IconGroup title="Arrows & Direction" items={[
+        [ArrowRightIcon, 'ArrowRight'], [ArrowLeftIcon, 'ArrowLeft'],
+        [ArrowUpIcon, 'ArrowUp'], [ArrowDownIcon, 'ArrowDown'],
+        [DropdownArrowDownIcon, 'DropdownDown'], [DropdownArrowUpIcon, 'DropdownUp'],
+        [DropdownArrowLeftIcon, 'DropdownLeft'], [DropdownArrowRightIcon, 'DropdownRight'],
+        [FoldLeftIcon, 'FoldLeft'], [FoldRightIcon, 'FoldRight'],
+      ]} />
+
+      <IconGroup title="Actions" items={[
+        [AddIcon, 'Add'], [LessIcon, 'Less'], [RemoveIcon, 'Remove'],
+        [CheckIcon, 'Check'], [XIcon, 'X'], [EditPencilIcon, 'EditPencil'],
+        [SaveIcon, 'Save'], [DownloadIcon, 'Download'], [CopyLinkIcon, 'CopyLink'],
+        [OpenInNewWindowIcon, 'OpenNew'], [FilterIcon, 'Filter'],
+        [DragIcon, 'Drag'], [ReorderIcon, 'Reorder'], [ResetIcon, 'Reset'],
+        [EraseIcon, 'Erase'], [DotsHorizontalIcon, 'DotsH'],
+        [DotsVerticalIcon, 'DotsV'], [SearchIcon, 'Search'], [SubmitIcon, 'Submit'],
+      ]} />
+
+      <IconGroup title="Content & Media" items={[
+        [ArticleIcon, 'Article'], [VideoIcon, 'Video'],
+        [ExternalVideoIcon, 'ExtVideo'], [PodcastIcon, 'Podcast'],
+        [QuizIcon, 'Quiz'], [PresentationIcon, 'Presentation'],
+        [DocumentIcon, 'Document'], [ImageIcon, 'Image'],
+        [ContentIcon, 'Content'], [DocumentUploadIcon, 'DocUpload'],
+        [RecentlyWatchedIcon, 'RecentlyWatched'], [TemplateIcon, 'Template'],
+      ]} />
+
+      <IconGroup title="Status & Feedback" items={[
+        [InfoIcon, 'Info'], [HeartIcon, 'Heart'],
+        [StarIcon, 'Star'], [LockIcon, 'Lock'], [ReportIssueIcon, 'ReportIssue'],
+        [CommentIcon, 'Comment'], [HideIcon, 'Hide'], [ShowIcon, 'Show'],
+        [GoalIcon, 'Goal'], [FeedbackIcon, 'Feedback'],
+        [ClockIcon, 'Clock'], [CalenderIcon, 'Calender'], [GridIcon, 'Grid'],
+        [GlobeIcon, 'Globe'], [EmailIcon, 'Email'], [LinkedinIcon, 'LinkedIn'],
+        [LoadSpinIcon, 'LoadSpin'], [AiPoweredIcon, 'AiPowered'],
+        [AiEditIcon, 'AiEdit'], [SoundOnIcon, 'SoundOn'], [SoundOffIcon, 'SoundOff'],
+        [ExpandIcon, 'Expand'], [MinimizeIcon, 'Minimize'],
+        [CcOnIcon, 'CCOn'], [CcOffIcon, 'CCOff'], [UserIcon, 'User'],
+        [AccessKeyIcon, 'AccessKey'], [LanguagesIcon, 'Languages'],
+        [IntegrationsIcon, 'Integrations'],
+        [InternetConnectedIcon, 'InternetOn'], [InternetNotConnectedIcon, 'InternetOff'],
+        [VoiceExperienceIcon, 'Voice'], [ReflectionIcon, 'Reflection'],
+        [CoachStIcon, 'CoachST'], [HelpCentreIcon, 'HelpCentre'],
+        [PlatformIcon, 'Platform'],
+        [FaceSadIcon, 'FaceSad'], [FaceSomewhatSadIcon, 'FaceSomewhatSad'],
+        [FaceNeutralIcon, 'FaceNeutral'], [FaceSomewhatHappyIcon, 'FaceSomewhatHappy'],
+        [FaceHappyIcon, 'FaceHappy'],
+      ]} />
+
+      <IconGroup title="Filled / Solid" items={[
+        [HeartFilledIcon, 'HeartFilled'], [SaveFilledIcon, 'SaveFilled'],
+        [InfoFilledIcon, 'InfoFilled'], [ChecklistCircleIcon, 'ChecklistFilled'],
+        [PlayFilledIcon, 'PlayFilled'], [FailFilledIcon, 'FailFilled'],
+        [StarFilledIcon, 'StarFilled'], [RetiringContentIcon, 'RetiringFilled'],
+        [LinkCopiedIcon, 'LinkCopiedFilled'], [CertifiedIcon, 'CertifiedFilled'],
+        [PauseFilledIcon, 'PauseFilled'], [RecFilledIcon, 'RecFilled'],
+        [TagIcon, 'TagFilled'], [WarningIcon, 'WarningFilled'], [FlagIcon, 'FlagFilled'],
+        [SlideLeftIcon, 'SlideLeftFilled'], [SlideRightIcon, 'SlideRightFilled'],
+      ]} />
+
+      <IconGroup title="Levels" items={[
+        [LevelFundamentalsIcon, 'Fundamentals'], [LevelIntermediateIcon, 'Intermediate'],
+        [LevelAdvancedIcon, 'Advanced'], [LevelExpertIcon, 'Expert'],
+      ]} />
+
+      <IconGroup title="Third-party Logos" items={[
+        [GoogleLogo, 'Google'], [MicrosoftLogo, 'Microsoft'],
+        [MicrosoftTeamsLogo, 'Teams'], [ZoomLogo, 'Zoom'],
+        [FirefoxLogo, 'Firefox'], [ChromeLogo, 'Chrome'],
+        [SafariLogo, 'Safari'], [EdgeLogo, 'Edge'],
+      ]} />
+      <div className="flex flex-row gap-4 mt-2">
+        <div className="flex flex-col gap-2">
+          <AppStoreLogo width={120} />
+          <span className="text-xxs text-black-50">App Store</span>
+        </div>
+        <div className="flex flex-col gap-2">
+          <GooglePlayLogo width={120} />
+          <span className="text-xxs text-black-50">Google Play</span>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+function ButtonsTab() {
+  return (
+    <div className="flex flex-col gap-10">
+
+      <h2 className="text-h3 font-demibold text-black">Button</h2>
+
       <Section title="Default">
-
         <div className="flex flex-col gap-3">
-          <VariantBlock label="Primary" />
+          <Label>Primary</Label>
           <SizeRow size="Normal">
-            <Button size="normal">Label</Button>
-            <Button size="normal" iconLeft={<ArrowRightIcon />}>Label</Button>
-            <Button size="normal" iconRight={<ArrowRightIcon />}>Label</Button>
-            <Button size="normal" iconOnly={<ArrowRightIcon />} />
+            <Button>Label</Button>
+            <Button iconLeft={<ArrowRightIcon />}>Label</Button>
+            <Button iconRight={<ArrowRightIcon />}>Label</Button>
+            <Button iconOnly={<ArrowRightIcon />} ariaLabel="Arrow right" />
           </SizeRow>
           <SizeRow size="Small">
             <Button size="small">Label</Button>
             <Button size="small" iconLeft={<ArrowRightIcon />}>Label</Button>
             <Button size="small" iconRight={<ArrowRightIcon />}>Label</Button>
-            <Button size="small" iconOnly={<ArrowRightIcon />} />
+            <Button size="small" iconOnly={<ArrowRightIcon />} ariaLabel="Arrow right" />
           </SizeRow>
         </div>
-
         <div className="flex flex-col gap-3">
-          <VariantBlock label="Secondary" />
+          <Label>Secondary</Label>
           <SizeRow size="Normal">
-            <Button variant="secondary" size="normal">Label</Button>
-            <Button variant="secondary" size="normal" iconLeft={<ArrowRightIcon />}>Label</Button>
-            <Button variant="secondary" size="normal" iconRight={<ArrowRightIcon />}>Label</Button>
-            <Button variant="secondary" size="normal" iconOnly={<ArrowRightIcon />} />
+            <Button variant="secondary">Label</Button>
+            <Button variant="secondary" iconLeft={<ArrowRightIcon />}>Label</Button>
+            <Button variant="secondary" iconRight={<ArrowRightIcon />}>Label</Button>
+            <Button variant="secondary" iconOnly={<ArrowRightIcon />} ariaLabel="Arrow right" />
           </SizeRow>
           <SizeRow size="Small">
             <Button variant="secondary" size="small">Label</Button>
             <Button variant="secondary" size="small" iconLeft={<ArrowRightIcon />}>Label</Button>
             <Button variant="secondary" size="small" iconRight={<ArrowRightIcon />}>Label</Button>
-            <Button variant="secondary" size="small" iconOnly={<ArrowRightIcon />} />
+            <Button variant="secondary" size="small" iconOnly={<ArrowRightIcon />} ariaLabel="Arrow right" />
           </SizeRow>
         </div>
-
       </Section>
 
-      {/* ── Disabled ────────────────────────────────────────────────────────── */}
       <Section title="Disabled">
-
         <div className="flex flex-col gap-3">
-          <VariantBlock label="All variants — same sleep style" />
           <SizeRow size="Normal">
-            <Button size="normal" disabled>Label</Button>
-            <Button size="normal" iconLeft={<ArrowRightIcon />} disabled>Label</Button>
-            <Button size="normal" iconRight={<ArrowRightIcon />} disabled>Label</Button>
-            <Button size="normal" iconOnly={<ArrowRightIcon />} disabled />
+            <Button disabled>Label</Button>
+            <Button iconLeft={<ArrowRightIcon />} disabled>Label</Button>
+            <Button iconRight={<ArrowRightIcon />} disabled>Label</Button>
+            <Button iconOnly={<ArrowRightIcon />} disabled ariaLabel="Arrow right" />
           </SizeRow>
           <SizeRow size="Small">
             <Button size="small" disabled>Label</Button>
             <Button size="small" iconLeft={<ArrowRightIcon />} disabled>Label</Button>
             <Button size="small" iconRight={<ArrowRightIcon />} disabled>Label</Button>
-            <Button size="small" iconOnly={<ArrowRightIcon />} disabled />
+            <Button size="small" iconOnly={<ArrowRightIcon />} disabled ariaLabel="Arrow right" />
           </SizeRow>
         </div>
-
       </Section>
 
-      {/* ── Alt ─────────────────────────────────────────────────────────────── */}
       <Section title="Alt (ocean)">
-
         <div className="flex flex-col gap-3">
-          <VariantBlock label="Primary alt" />
+          <Label>Primary alt</Label>
           <SizeRow size="Normal">
-            <Button alt size="normal">Label</Button>
-            <Button alt size="normal" iconLeft={<ArrowRightIcon />}>Label</Button>
-            <Button alt size="normal" iconRight={<ArrowRightIcon />}>Label</Button>
-            <Button alt size="normal" iconOnly={<ArrowRightIcon />} />
+            <Button alt>Label</Button>
+            <Button alt iconLeft={<ArrowRightIcon />}>Label</Button>
+            <Button alt iconRight={<ArrowRightIcon />}>Label</Button>
+            <Button alt iconOnly={<ArrowRightIcon />} ariaLabel="Arrow right" />
           </SizeRow>
           <SizeRow size="Small">
             <Button alt size="small">Label</Button>
             <Button alt size="small" iconLeft={<ArrowRightIcon />}>Label</Button>
             <Button alt size="small" iconRight={<ArrowRightIcon />}>Label</Button>
-            <Button alt size="small" iconOnly={<ArrowRightIcon />} />
+            <Button alt size="small" iconOnly={<ArrowRightIcon />} ariaLabel="Arrow right" />
           </SizeRow>
         </div>
-
         <div className="flex flex-col gap-3">
-          <VariantBlock label="Secondary alt" />
+          <Label>Secondary alt</Label>
           <SizeRow size="Normal">
-            <Button variant="secondary" alt size="normal">Label</Button>
-            <Button variant="secondary" alt size="normal" iconLeft={<ArrowRightIcon />}>Label</Button>
-            <Button variant="secondary" alt size="normal" iconRight={<ArrowRightIcon />}>Label</Button>
-            <Button variant="secondary" alt size="normal" iconOnly={<ArrowRightIcon />} />
+            <Button variant="secondary" alt>Label</Button>
+            <Button variant="secondary" alt iconLeft={<ArrowRightIcon />}>Label</Button>
+            <Button variant="secondary" alt iconRight={<ArrowRightIcon />}>Label</Button>
+            <Button variant="secondary" alt iconOnly={<ArrowRightIcon />} ariaLabel="Arrow right" />
           </SizeRow>
           <SizeRow size="Small">
             <Button variant="secondary" alt size="small">Label</Button>
             <Button variant="secondary" alt size="small" iconLeft={<ArrowRightIcon />}>Label</Button>
             <Button variant="secondary" alt size="small" iconRight={<ArrowRightIcon />}>Label</Button>
-            <Button variant="secondary" alt size="small" iconOnly={<ArrowRightIcon />} />
+            <Button variant="secondary" alt size="small" iconOnly={<ArrowRightIcon />} ariaLabel="Arrow right" />
           </SizeRow>
         </div>
-
       </Section>
 
-      {/* ── Danger ──────────────────────────────────────────────────────────── */}
       <Section title="Danger">
-
         <div className="flex flex-col gap-3">
-          <VariantBlock label="Secondary stop" />
           <SizeRow size="Normal">
-            <Button intent="danger" size="normal">Delete</Button>
-            <Button intent="danger" size="normal" iconLeft={<AddIcon />}>Delete</Button>
-            <Button intent="danger" size="normal" iconRight={<AddIcon />}>Delete</Button>
-            <Button intent="danger" size="normal" iconOnly={<AddIcon />} />
+            <Button intent="danger">Delete</Button>
+            <Button intent="danger" iconLeft={<AddIcon />}>Delete</Button>
+            <Button intent="danger" iconRight={<AddIcon />}>Delete</Button>
+            <Button intent="danger" iconOnly={<AddIcon />} ariaLabel="Delete" />
           </SizeRow>
           <SizeRow size="Small">
             <Button intent="danger" size="small">Delete</Button>
             <Button intent="danger" size="small" iconLeft={<AddIcon />}>Delete</Button>
             <Button intent="danger" size="small" iconRight={<AddIcon />}>Delete</Button>
-            <Button intent="danger" size="small" iconOnly={<AddIcon />} />
+            <Button intent="danger" size="small" iconOnly={<AddIcon />} ariaLabel="Delete" />
           </SizeRow>
         </div>
-
       </Section>
 
-      {/* ── Ghost ───────────────────────────────────────────────────────────── */}
       <Section title="Ghost / Transparent">
-
         <div className="flex flex-col gap-3">
-          <VariantBlock label="Transparent" />
           <SizeRow size="Normal">
-            <Button intent="ghost" size="normal">Cancel</Button>
-            <Button intent="ghost" size="normal" iconLeft={<ArrowRightIcon />}>Cancel</Button>
-            <Button intent="ghost" size="normal" iconRight={<ArrowRightIcon />}>Cancel</Button>
-            <Button intent="ghost" size="normal" iconOnly={<ArrowRightIcon />} />
+            <Button intent="ghost">Cancel</Button>
+            <Button intent="ghost" iconLeft={<ArrowRightIcon />}>Cancel</Button>
+            <Button intent="ghost" iconRight={<ArrowRightIcon />}>Cancel</Button>
+            <Button intent="ghost" iconOnly={<ArrowRightIcon />} ariaLabel="Cancel" />
           </SizeRow>
           <SizeRow size="Small">
             <Button intent="ghost" size="small">Cancel</Button>
             <Button intent="ghost" size="small" iconLeft={<ArrowRightIcon />}>Cancel</Button>
             <Button intent="ghost" size="small" iconRight={<ArrowRightIcon />}>Cancel</Button>
-            <Button intent="ghost" size="small" iconOnly={<ArrowRightIcon />} />
+            <Button intent="ghost" size="small" iconOnly={<ArrowRightIcon />} ariaLabel="Cancel" />
           </SizeRow>
         </div>
-
       </Section>
 
-      {/* ── NPS Smiley ───────────────────────────────────────────────────────── */}
-      <h1 className="text-h2 font-demibold text-black mt-4">NPS Smiley</h1>
+      <h2 className="text-h3 font-demibold text-black pt-4">NPS Smiley</h2>
 
       <Section title="Outlined (default)">
         <div className="flex flex-col gap-3">
-          <VariantBlock label="Big" />
+          <Label>Big</Label>
           <div className="flex flex-wrap items-center gap-4">
             <NpsSmileyButton state="nonExisting" size="big" />
             <NpsSmileyButton state="sad" size="big" />
@@ -190,7 +517,7 @@ export default function App() {
           </div>
         </div>
         <div className="flex flex-col gap-3">
-          <VariantBlock label="Small" />
+          <Label>Small</Label>
           <div className="flex flex-wrap items-center gap-4">
             <NpsSmileyButton state="nonExisting" size="small" />
             <NpsSmileyButton state="sad" size="small" />
@@ -204,7 +531,7 @@ export default function App() {
 
       <Section title="Filled (selected)">
         <div className="flex flex-col gap-3">
-          <VariantBlock label="Big" />
+          <Label>Big</Label>
           <div className="flex flex-wrap items-center gap-4">
             <NpsSmileyButton state="nonExisting" size="big" selected />
             <NpsSmileyButton state="sad" size="big" selected />
@@ -215,7 +542,7 @@ export default function App() {
           </div>
         </div>
         <div className="flex flex-col gap-3">
-          <VariantBlock label="Small" />
+          <Label>Small</Label>
           <div className="flex flex-wrap items-center gap-4">
             <NpsSmileyButton state="nonExisting" size="small" selected />
             <NpsSmileyButton state="sad" size="small" selected />
@@ -227,44 +554,32 @@ export default function App() {
         </div>
       </Section>
 
-      {/* ── Move Button ──────────────────────────────────────────────────────── */}
-      <h1 className="text-h2 font-demibold text-black mt-4">Move Button</h1>
+      <h2 className="text-h3 font-demibold text-black pt-4">Move Button</h2>
 
       <Section title="Default">
-        <div className="flex flex-col gap-3">
-          <VariantBlock label="White → Frost on hover" />
-          <div className="flex flex-wrap items-center gap-4">
-            <MoveButton direction="down" />
-            <MoveButton direction="up" />
-          </div>
+        <div className="flex flex-wrap items-center gap-4">
+          <MoveButton direction="down" />
+          <MoveButton direction="up" />
         </div>
       </Section>
 
-      {/* ── Tab Button ───────────────────────────────────────────────────────── */}
-      <h1 className="text-h2 font-demibold text-black mt-4">Tab Button</h1>
+      <h2 className="text-h3 font-demibold text-black pt-4">Tab Button</h2>
 
       <Section title="Big">
-        <div className="flex flex-col gap-3">
-          <VariantBlock label="States" />
-          <div className="flex items-end gap-0">
-            <TabButton size="big">What's new</TabButton>
-            <TabButton size="big" active>What's new</TabButton>
-          </div>
+        <div className="flex items-end gap-0" role="tablist" aria-label="Example tabs">
+          <TabButton size="big">Default</TabButton>
+          <TabButton size="big" active>Active</TabButton>
         </div>
       </Section>
 
       <Section title="Small">
-        <div className="flex flex-col gap-3">
-          <VariantBlock label="States" />
-          <div className="flex items-end gap-0">
-            <TabButton size="small">What's new</TabButton>
-            <TabButton size="small" active>What's new</TabButton>
-          </div>
+        <div className="flex items-end gap-0" role="tablist" aria-label="Example tabs small">
+          <TabButton size="small">Default</TabButton>
+          <TabButton size="small" active>Active</TabButton>
         </div>
       </Section>
 
-      {/* ── Filter Button ────────────────────────────────────────────────────── */}
-      <h1 className="text-h2 font-demibold text-black mt-4">Filter Button</h1>
+      <h2 className="text-h3 font-demibold text-black pt-4">Filter Button</h2>
 
       <Section title="States">
         <div className="flex flex-wrap items-center gap-3">
@@ -274,12 +589,11 @@ export default function App() {
         </div>
       </Section>
 
-      {/* ── Round Filled ─────────────────────────────────────────────────────── */}
-      <h1 className="text-h2 font-demibold text-black mt-4">Round Filled</h1>
+      <h2 className="text-h3 font-demibold text-black pt-4">Round Filled Button</h2>
 
       <Section title="Default">
         <div className="flex flex-col gap-3">
-          <VariantBlock label="Lime → Ocean on hover" />
+          <Label>Lime → Ocean on hover</Label>
           <div className="flex flex-wrap items-center gap-4">
             <RoundFilledButton type="pause" />
             <RoundFilledButton type="play" />
@@ -290,7 +604,71 @@ export default function App() {
         </div>
       </Section>
 
+    </div>
+  )
+}
 
+function SmallComponentsTab() {
+  return (
+    <div className="flex flex-col gap-10">
+      <h2 className="text-h3 font-demibold text-black">Checkbox</h2>
+
+      <Section title="States">
+        <div className="flex flex-wrap items-center gap-6">
+          <Checkbox ariaLabel="Unchecked" />
+          <Checkbox checked ariaLabel="Checked" />
+          <Checkbox indeterminate ariaLabel="Indeterminate" />
+          <Checkbox disabled ariaLabel="Disabled unchecked" />
+          <Checkbox checked disabled ariaLabel="Disabled checked" />
+        </div>
+      </Section>
+
+      <Section title="With label">
+        <div className="flex flex-col gap-3">
+          <Checkbox label="Option A" />
+          <Checkbox label="Option B" checked />
+          <Checkbox label="Select all" indeterminate />
+          <Checkbox label="Disabled option" disabled />
+        </div>
+      </Section>
+    </div>
+  )
+}
+
+// ── App ────────────────────────────────────────────────────────────────────────
+
+const TABS = [
+  { id: 'colours',    label: 'Colours' },
+  { id: 'fonts',      label: 'Fonts' },
+  { id: 'icons',      label: 'Icons' },
+  { id: 'buttons',    label: 'Buttons' },
+  { id: 'components', label: 'Small Components' },
+]
+
+export default function App() {
+  const [tab, setTab] = useState('colours')
+
+  return (
+    <div className="min-h-screen bg-white">
+      <div className="sticky top-0 z-10 bg-white">
+        <div className="max-w-[1440px] mx-auto px-10">
+        <div className="flex items-end gap-1 border-b border-black pt-4" role="tablist" aria-label="Design system sections">
+          {TABS.map(({ id, label }) => (
+            <TabButton key={id} active={tab === id} onClick={() => setTab(id)} size="small">
+              {label}
+            </TabButton>
+          ))}
+        </div>
+        </div>
+      </div>
+
+      <main className="max-w-[1440px] mx-auto px-10 py-10">
+        {tab === 'colours'    && <ColoursTab />}
+        {tab === 'fonts'      && <FontsTab />}
+        {tab === 'icons'      && <IconsTab />}
+        {tab === 'buttons'    && <ButtonsTab />}
+        {tab === 'components' && <SmallComponentsTab />}
+      </main>
     </div>
   )
 }

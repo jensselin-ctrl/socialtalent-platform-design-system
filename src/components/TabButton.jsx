@@ -30,7 +30,7 @@ export default function TabButton({
     // Size
     size === 'big'
       ? 'px-3 py-6 text-accent font-demibold'
-      : 'px-[46px] py-4 w-[194px] text-sm-strong font-demibold',
+      : 'px-4 py-4 text-sm-strong font-demibold whitespace-nowrap',
     // State — active overrides hover
     active
       ? 'bg-forest text-white'
@@ -47,7 +47,7 @@ export default function TabButton({
       aria-selected={active}
       className={base}
     >
-      <span className="w-[140px] text-center">{children}</span>
+      <span>{children}</span>
     </button>
   )
 }
