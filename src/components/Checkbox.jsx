@@ -74,7 +74,7 @@ export default function Checkbox({
               <path
                 d="M1 4L3.5 6.5L9 1"
                 stroke="white"
-                strokeWidth="1.5"
+                strokeWidth="2"
                 strokeLinecap="round"
                 strokeLinejoin="round"
               />
@@ -85,7 +85,7 @@ export default function Checkbox({
               <path
                 d="M0 1H8"
                 stroke="white"
-                strokeWidth="1.5"
+                strokeWidth="2"
                 strokeLinecap="round"
               />
             </svg>

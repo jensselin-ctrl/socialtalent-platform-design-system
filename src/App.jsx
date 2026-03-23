@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import './index.css'
 import {
-  Button, RoundFilledButton, NpsSmileyButton, MoveButton, TabButton, FilterButton, Checkbox
+  Button, RoundFilledButton, NpsSmileyButton, MoveButton, TabButton, FilterButton, Checkbox, RadioButton
 } from './components'
 import {
   StIcon, LogoHorizontal, LogoTextUnder, BetaIcon,
@@ -611,24 +611,21 @@ function ButtonsTab() {
 function SmallComponentsTab() {
   return (
     <div className="flex flex-col gap-10">
-      <h2 className="text-h3 font-demibold text-black">Checkbox</h2>
+      <h2 className="text-h3 font-demibold text-black">Select options</h2>
 
-      <Section title="States">
+      <Section title="Checkbox">
         <div className="flex flex-wrap items-center gap-6">
           <Checkbox ariaLabel="Unchecked" />
           <Checkbox checked ariaLabel="Checked" />
-          <Checkbox indeterminate ariaLabel="Indeterminate" />
-          <Checkbox disabled ariaLabel="Disabled unchecked" />
-          <Checkbox checked disabled ariaLabel="Disabled checked" />
         </div>
       </Section>
 
-      <Section title="With label">
-        <div className="flex flex-col gap-3">
-          <Checkbox label="Option A" />
-          <Checkbox label="Option B" checked />
-          <Checkbox label="Select all" indeterminate />
-          <Checkbox label="Disabled option" disabled />
+      <Section title="Radio button">
+        <div className="flex flex-wrap items-center gap-6">
+          <RadioButton ariaLabel="Unselected small" />
+          <RadioButton checked ariaLabel="Selected small" />
+          <RadioButton size="big" ariaLabel="Unselected big" />
+          <RadioButton size="big" checked ariaLabel="Selected big" />
         </div>
       </Section>
     </div>
