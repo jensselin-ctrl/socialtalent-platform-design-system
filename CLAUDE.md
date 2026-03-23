@@ -48,7 +48,13 @@ src/
 │   ├── MoveButton.jsx        # Scroll-to-top / scroll-to-bottom button
 │   ├── TabButton.jsx         # Navigation tab button
 │   ├── FilterButton.jsx      # Pill-shaped filter/chip button
-│   └── Checkbox.jsx          # Small form control
+│   ├── Checkbox.jsx          # Small form control
+│   ├── RadioButton.jsx       # Radio button (small/big)
+│   ├── CheckItem.jsx         # Labeled checkbox row (checkbox or radio)
+│   ├── SearchTag.jsx         # Applied search term pill with remove button
+│   ├── AlertBadge.jsx        # Notification count badge (lime, max 9+)
+│   ├── ProgressCircle.jsx    # Circular progress indicator
+│   └── ItemsPerPage.jsx      # Items-per-page selector with dropdown
 ├── Icons/
 │   ├── index.jsx         # Icon library — all icons exported here
 │   └── svg/              # Raw SVG files (import via ?react, not directly)
@@ -182,7 +188,8 @@ Brand, Content Types (Course, Certificate, Learning Path), Navigation, Arrows & 
 All components live in `src/components/` and are exported from `src/components/index.js`.
 
 ```jsx
-import { Button, RoundFilledButton, NpsSmileyButton, MoveButton, TabButton, FilterButton, Checkbox } from './components'
+import { Button, RoundFilledButton, NpsSmileyButton, MoveButton, TabButton, FilterButton,
+  Checkbox, RadioButton, CheckItem, SearchTag, AlertBadge, ProgressCircle, ItemsPerPage } from './components'
 ```
 
 ---
@@ -374,6 +381,138 @@ Uses native `<input type="checkbox">` visually hidden (`sr-only`) with a custom 
 
 ---
 
+### RadioButton
+
+Small circular radio input. Two sizes.
+
+```jsx
+<RadioButton ariaLabel="Option A" />
+<RadioButton checked onChange={handleChange} size="big" />
+```
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `checked` | boolean | `false` | Controlled checked state |
+| `size` | `"small"` \| `"big"` | `"small"` | `16px` / `20px` |
+| `disabled` | boolean | `false` | |
+| `onChange` | function | — | `(e) => void` |
+| `name` | string | — | Radio group name |
+| `value` | string | — | Radio value |
+| `label` | string | — | Optional visible label |
+| `ariaLabel` | string | — | Required if no `label` (WCAG 4.1.2) |
+| `id` | string | — | |
+| `className` | string | `""` | |
+
+**States:** unselected = white bg + black border ring; hover = emerald border; selected = emerald border + 75% emerald center dot; disabled = `opacity-40 pointer-events-none`.
+
+---
+
+### CheckItem
+
+Labeled select option row — checkbox or radio paired with styled label text. Two size variants matching Figma "Checklist item".
+
+```jsx
+<CheckItem label="Option A" />
+<CheckItem label="Option A" checked onChange={handleChange} />
+<CheckItem label="Option A" size="big" />
+<CheckItem type="radio" label="Option A" name="group" value="a" />
+```
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `label` | string | `""` | Visible label text |
+| `type` | `"checkbox"` \| `"radio"` | `"checkbox"` | Control type |
+| `size` | `"default"` \| `"big"` | `"default"` | `default`: 12px medium label; `big`: 16px medium label |
+| `checked` | boolean | `false` | Controlled checked state |
+| `indeterminate` | boolean | `false` | Indeterminate state (checkbox only) |
+| `disabled` | boolean | `false` | |
+| `onChange` | function | — | `(e) => void` |
+| `name` | string | — | Radio group name (radio only) |
+| `value` | string | — | Radio value (radio only) |
+| `ariaLabel` | string | — | Overrides label for aria |
+| `id` | string | — | |
+| `className` | string | `""` | |
+
+---
+
+### SearchTag
+
+Applied search term pill with a remove button. Uses `FailFilledIcon` for the × action.
+
+```jsx
+<SearchTag label="JavaScript" onRemove={() => removeTag()} />
+```
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `label` | string | `""` | Search term text |
+| `onRemove` | function | — | Called when × is clicked |
+| `className` | string | `""` | |
+
+**Appearance:** `pear` bg + border, `rounded-[12.5px]`, `text-xs-strong font-demibold`, 16px `FailFilledIcon` remove button.
+
+---
+
+### AlertBadge
+
+Notification count badge. Displays a number up to 9, then shows `9+`.
+
+```jsx
+<AlertBadge count={3} />
+<AlertBadge count={12} />  {/* shows "9+" */}
+```
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `count` | number | `0` | Notification count |
+| `className` | string | `""` | |
+
+**Appearance:** 16px lime circle, black `text-xxs-strong font-demibold` text.
+
+---
+
+### ProgressCircle
+
+SVG-based circular progress indicator.
+
+```jsx
+<ProgressCircle progress={0} />    {/* empty pastel ring */}
+<ProgressCircle progress={50} />   {/* half emerald arc */}
+<ProgressCircle progress={100} />  {/* full emerald ring */}
+<ProgressCircle progress={25} size={32} />
+```
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `progress` | number | `0` | 0–100 completion percentage |
+| `size` | number | `24` | Diameter in px |
+| `className` | string | `""` | |
+
+**Appearance:** 1px stroke, `pastel` background ring + `emerald` progress arc, `strokeLinecap="round"`, starts from top (`rotate -90deg`).
+
+---
+
+### ItemsPerPage
+
+Items-per-page selector with a dropdown list.
+
+```jsx
+const [perPage, setPerPage] = useState(10)
+<ItemsPerPage value={perPage} onChange={setPerPage} />
+<ItemsPerPage value={perPage} options={[5, 10, 25, 50]} onChange={setPerPage} />
+```
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `value` | number | `10` | Currently selected value |
+| `options` | number[] | `[10,20,30,40,50]` | Available options |
+| `onChange` | function | — | `(value: number) => void` |
+| `className` | string | `""` | |
+
+**Appearance:** "Items" label + trigger button (white bg, black border, `text-xs font-regular`); open state uses `frost` bg + up arrow. Dropdown: white bg, black border, `rounded-[4px]`, 4px gap from trigger; option rows use `hover:bg-pear`.
+
+---
+
 ## Fonts
 
 Custom font: **TT Hoves Pro** — loaded via `@font-face` in `src/index.css` from `src/Fonts/`.
@@ -418,6 +557,12 @@ Custom font: **TT Hoves Pro** — loaded via `@font-face` in `src/index.css` fro
 | `src/components/TabButton.jsx` | Navigation tab button |
 | `src/components/FilterButton.jsx` | Pill-shaped filter/chip button |
 | `src/components/Checkbox.jsx` | Small form control |
+| `src/components/RadioButton.jsx` | Radio button (small/big) |
+| `src/components/CheckItem.jsx` | Labeled checkbox/radio row |
+| `src/components/SearchTag.jsx` | Applied search term pill |
+| `src/components/AlertBadge.jsx` | Notification count badge |
+| `src/components/ProgressCircle.jsx` | Circular progress indicator |
+| `src/components/ItemsPerPage.jsx` | Items-per-page selector |
 | `src/index.css` | Font loading + Tailwind directives |
 | `src/App.jsx` | Root component / component showcase |
 | `vite.config.js` | Build configuration (includes vite-plugin-svgr) |
