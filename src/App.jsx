@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import './index.css'
 import {
-  Button, RoundFilledButton, NpsSmileyButton, MoveButton, TabButton, FilterButton, Checkbox, RadioButton
+  Button, RoundFilledButton, NpsSmileyButton, MoveButton, TabButton, FilterButton, Checkbox, RadioButton, CheckItem, SearchTag, AlertBadge, ProgressCircle, ItemsPerPage
 } from './components'
 import {
   StIcon, LogoHorizontal, LogoTextUnder, BetaIcon,
@@ -609,6 +609,7 @@ function ButtonsTab() {
 }
 
 function SmallComponentsTab() {
+  const [itemsPerPage, setItemsPerPage] = useState(10)
   return (
     <div className="flex flex-col gap-10">
       <h2 className="text-h3 font-demibold text-black">Select options</h2>
@@ -627,6 +628,41 @@ function SmallComponentsTab() {
           <RadioButton size="big" ariaLabel="Unselected big" />
           <RadioButton size="big" checked ariaLabel="Selected big" />
         </div>
+      </Section>
+
+      <Section title="Check item">
+        <div className="flex flex-wrap items-center gap-6">
+          <CheckItem label="Social Talent" />
+          <CheckItem label="Social Talent" checked />
+          <CheckItem label="Social Talent" size="big" />
+          <CheckItem label="Social Talent" size="big" checked />
+        </div>
+      </Section>
+
+      <Section title="Search tag">
+        <div className="flex flex-wrap items-center gap-4">
+          <SearchTag label="Selected search term" />
+        </div>
+      </Section>
+
+      <Section title="Alert badge">
+        <div className="flex flex-wrap items-center gap-4">
+          <AlertBadge count={7} />
+          <AlertBadge count={10} />
+        </div>
+      </Section>
+
+      <Section title="Progress circle">
+        <div className="flex flex-wrap items-center gap-6">
+          <ProgressCircle progress={0} />
+          <ProgressCircle progress={25} />
+          <ProgressCircle progress={75} />
+          <ProgressCircle progress={100} />
+        </div>
+      </Section>
+
+      <Section title="Items per page">
+        <ItemsPerPage value={itemsPerPage} onChange={setItemsPerPage} />
       </Section>
     </div>
   )
