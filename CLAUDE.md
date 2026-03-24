@@ -54,7 +54,8 @@ src/
 │   ├── SearchTag.jsx         # Applied search term pill with remove button
 │   ├── AlertBadge.jsx        # Notification count badge (lime, max 9+)
 │   ├── ProgressCircle.jsx    # Circular progress indicator
-│   └── ItemsPerPage.jsx      # Items-per-page selector with dropdown
+│   ├── ItemsPerPage.jsx      # Items-per-page selector with dropdown
+│   └── Scrollbar.jsx         # Vertical custom scrollbar
 ├── Icons/
 │   ├── index.jsx         # Icon library — all icons exported here
 │   └── svg/              # Raw SVG files (import via ?react, not directly)
@@ -189,7 +190,7 @@ All components live in `src/components/` and are exported from `src/components/i
 
 ```jsx
 import { Button, RoundFilledButton, NpsSmileyButton, MoveButton, TabButton, FilterButton,
-  Checkbox, RadioButton, CheckItem, SearchTag, AlertBadge, ProgressCircle, ItemsPerPage } from './components'
+  Checkbox, RadioButton, CheckItem, SearchTag, AlertBadge, ProgressCircle, ItemsPerPage, Scrollbar } from './components'
 ```
 
 ---
@@ -513,6 +514,25 @@ const [perPage, setPerPage] = useState(10)
 
 ---
 
+### Scrollbar
+
+Vertical custom scrollbar. 4px wide with a `black-10` track and `black-50` thumb.
+
+```jsx
+<Scrollbar className="h-40" />
+<Scrollbar className="h-40" thumbRatio={0.3} scrollProgress={0.5} />
+```
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `thumbRatio` | number | `0.66` | Thumb height as fraction of track (0–1) |
+| `scrollProgress` | number | `0` | Thumb position: 0 = top, 1 = bottom |
+| `className` | string | `""` | Use to set the height (e.g. `h-40`) |
+
+**Appearance:** 4px wide (`w-1`), `black-10` background track + `black-50` thumb, both `rounded-[8px]`. Thumb position and size are computed from `scrollProgress` and `thumbRatio` via inline `top`/`height` styles.
+
+---
+
 ## Fonts
 
 Custom font: **TT Hoves Pro** — loaded via `@font-face` in `src/index.css` from `src/Fonts/`.
@@ -563,6 +583,7 @@ Custom font: **TT Hoves Pro** — loaded via `@font-face` in `src/index.css` fro
 | `src/components/AlertBadge.jsx` | Notification count badge |
 | `src/components/ProgressCircle.jsx` | Circular progress indicator |
 | `src/components/ItemsPerPage.jsx` | Items-per-page selector |
+| `src/components/Scrollbar.jsx` | Vertical custom scrollbar |
 | `src/index.css` | Font loading + Tailwind directives |
 | `src/App.jsx` | Root component / component showcase |
 | `vite.config.js` | Build configuration (includes vite-plugin-svgr) |

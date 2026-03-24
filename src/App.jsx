@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import './index.css'
 import {
-  Button, RoundFilledButton, NpsSmileyButton, MoveButton, TabButton, FilterButton, Checkbox, RadioButton, CheckItem, SearchTag, AlertBadge, ProgressCircle, ItemsPerPage
+  Button, RoundFilledButton, NpsSmileyButton, MoveButton, TabButton, FilterButton, Checkbox, RadioButton, CheckItem, SearchTag, AlertBadge, ProgressCircle, ItemsPerPage, Scrollbar
 } from './components'
 import {
   StIcon, LogoHorizontal, LogoTextUnder, BetaIcon,
@@ -663,6 +663,27 @@ function SmallComponentsTab() {
 
       <Section title="Items per page">
         <ItemsPerPage value={itemsPerPage} onChange={setItemsPerPage} />
+      </Section>
+
+      <Section title="Scrollbar">
+        <div className="flex items-start gap-10">
+          <div className="flex flex-col items-center gap-2">
+            <Scrollbar className="h-40" thumbRatio={0.66} scrollProgress={0} />
+            <span className="text-xs text-black-50">Top</span>
+          </div>
+          <div className="flex flex-col items-center gap-2">
+            <Scrollbar className="h-40" thumbRatio={0.66} scrollProgress={0.5} />
+            <span className="text-xs text-black-50">Middle</span>
+          </div>
+          <div className="flex flex-col items-center gap-2">
+            <Scrollbar className="h-40" thumbRatio={0.66} scrollProgress={1} />
+            <span className="text-xs text-black-50">Bottom</span>
+          </div>
+          <div className="flex flex-col items-center gap-2">
+            <Scrollbar className="h-40" thumbRatio={0.3} scrollProgress={0.5} />
+            <span className="text-xs text-black-50">Small thumb</span>
+          </div>
+        </div>
       </Section>
     </div>
   )
