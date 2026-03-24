@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import './index.css'
 import {
-  Button, RoundFilledButton, NpsSmileyButton, MoveButton, TabButton, FilterButton, Checkbox, RadioButton, CheckItem, SearchTag, AlertBadge, ProgressCircle, ItemsPerPage
+  Button, RoundFilledButton, NpsSmileyButton, MoveButton, TabButton, FilterButton, Checkbox, RadioButton, CheckItem, SearchTag, AlertBadge, ProgressCircle, ItemsPerPage, DropdownMenuItem
 } from './components'
 import {
   StIcon, LogoHorizontal, LogoTextUnder, BetaIcon,
@@ -663,6 +663,13 @@ function SmallComponentsTab() {
 
       <Section title="Items per page">
         <ItemsPerPage value={itemsPerPage} onChange={setItemsPerPage} />
+      </Section>
+
+      <Section title="Dropdown menu item">
+        <div className="flex flex-col w-48">
+          <DropdownMenuItem>Text goes here</DropdownMenuItem>
+          <DropdownMenuItem selected>Text goes here</DropdownMenuItem>
+        </div>
       </Section>
     </div>
   )
