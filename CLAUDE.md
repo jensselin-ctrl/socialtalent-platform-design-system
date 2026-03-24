@@ -54,7 +54,8 @@ src/
 │   ├── SearchTag.jsx         # Applied search term pill with remove button
 │   ├── AlertBadge.jsx        # Notification count badge (lime, max 9+)
 │   ├── ProgressCircle.jsx    # Circular progress indicator
-│   └── ItemsPerPage.jsx      # Items-per-page selector with dropdown
+│   ├── ItemsPerPage.jsx      # Items-per-page selector with dropdown
+│   └── DropdownMenuItem.jsx  # Single dropdown row (default/hover/selected)
 ├── Icons/
 │   ├── index.jsx         # Icon library — all icons exported here
 │   └── svg/              # Raw SVG files (import via ?react, not directly)
@@ -189,7 +190,8 @@ All components live in `src/components/` and are exported from `src/components/i
 
 ```jsx
 import { Button, RoundFilledButton, NpsSmileyButton, MoveButton, TabButton, FilterButton,
-  Checkbox, RadioButton, CheckItem, SearchTag, AlertBadge, ProgressCircle, ItemsPerPage } from './components'
+  Checkbox, RadioButton, CheckItem, SearchTag, AlertBadge, ProgressCircle, ItemsPerPage,
+  DropdownMenuItem } from './components'
 ```
 
 ---
@@ -513,6 +515,35 @@ const [perPage, setPerPage] = useState(10)
 
 ---
 
+---
+
+### DropdownMenuItem
+
+Single dropdown row with three visual states: default, hover, and selected.
+
+```jsx
+<DropdownMenuItem>Label</DropdownMenuItem>
+<DropdownMenuItem selected>Label</DropdownMenuItem>
+<DropdownMenuItem disabled>Label</DropdownMenuItem>
+```
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `children` | string | — | Row label text |
+| `selected` | boolean | `false` | Ocean bg + white text |
+| `disabled` | boolean | `false` | Applies `opacity-40 pointer-events-none` |
+| `onClick` | function | — | |
+| `className` | string | `""` | |
+
+**Colour scheme:**
+- Default: `frost` bg + `black` text
+- Hover: `emerald` bg + white text (`transition-colors`)
+- Selected: `ocean` bg + white text
+
+**Sizing:** `px-[9px] py-[13px]`, `rounded-[2px]`, `text-xs-semi font-medium leading-[14px]`, `whitespace-nowrap`.
+
+---
+
 ## Fonts
 
 Custom font: **TT Hoves Pro** — loaded via `@font-face` in `src/index.css` from `src/Fonts/`.
@@ -563,6 +594,7 @@ Custom font: **TT Hoves Pro** — loaded via `@font-face` in `src/index.css` fro
 | `src/components/AlertBadge.jsx` | Notification count badge |
 | `src/components/ProgressCircle.jsx` | Circular progress indicator |
 | `src/components/ItemsPerPage.jsx` | Items-per-page selector |
+| `src/components/DropdownMenuItem.jsx` | Dropdown row (default/hover/selected) |
 | `src/index.css` | Font loading + Tailwind directives |
 | `src/App.jsx` | Root component / component showcase |
 | `vite.config.js` | Build configuration (includes vite-plugin-svgr) |
