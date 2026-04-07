@@ -22,10 +22,10 @@ export default function Toggle({ checked = false, variant = 'onoff', disabled = 
       onClick={() => onChange?.(!checked)}
       className={`flex items-center gap-[7px] ${disabled ? 'opacity-40 pointer-events-none' : ''} ${className}`}
     >
-      {/* Track — always pastel, thumb colour/position changes */}
-      <div className="relative w-[33px] h-[16px] rounded-full bg-pastel">
+      {/* Track — 10px tall, thumb (16px) overhangs 3px top & bottom */}
+      <div className="relative w-[33px] h-[10px] rounded-full bg-pastel">
         {/* Thumb */}
-        <div className={`absolute top-0 size-4 rounded-full transition-all ${checked ? 'left-[17px] bg-emerald' : 'left-0 bg-stop'}`} />
+        <div className={`absolute top-[-3px] size-4 rounded-full transition-all ${checked ? 'left-[20px] bg-emerald' : 'left-[-3px] bg-stop'}`} />
       </div>
       {/* Label */}
       <span className="text-xs-strong font-demibold text-black w-[22px] text-right leading-[14px]">
