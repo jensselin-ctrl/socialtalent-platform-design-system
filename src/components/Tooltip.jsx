@@ -11,24 +11,23 @@
 export default function Tooltip({ text = 'Tooltip text', size = 'Big', align = 'Center', className = '' }) {
   const isSmall = size === 'Small'
 
-  const caretJustify = align === 'Left' ? 'justify-start'
-    : align === 'Right' ? 'justify-end'
-    : 'justify-center'
+  const containerAlign = align === 'Left' ? 'items-start'
+    : align === 'Right' ? 'items-end'
+    : 'items-center'
 
-  const caretPadding = align === 'Left' ? 'pl-[10px]'
-    : align === 'Right' ? 'pr-[10px]'
-    : ''
+  // Caret row padding: keeps the diamond inset from the edge for Left/Right
+  const caretPadding = isSmall ? 'px-[8px]' : 'px-[10px]'
 
   return (
-    <div className={`inline-flex flex-col pb-[10px] ${className}`}>
-      {/* Bubble */}
-      <div className={`bg-ocean rounded-[5px] ${isSmall ? 'px-3 py-2' : 'px-4 py-3'}`}>
+    <div className={`flex flex-col ${containerAlign} pb-[10px] relative ${className}`}>
+      {/* Bubble — mb-[-10px] pulls caret row up so it overlaps the bubble bottom */}
+      <div className={`bg-ocean rounded-[5px] mb-[-10px] relative z-10 shrink-0 ${isSmall ? 'px-3 py-2' : 'px-4 py-3'}`}>
         <p className={`text-white whitespace-nowrap m-0 leading-[14px] ${isSmall ? 'text-xxs font-medium' : 'text-xs font-medium'}`}>
           {text}
         </p>
       </div>
-      {/* Caret */}
-      <div className={`flex items-center ${caretJustify} ${caretPadding} mb-[-10px]`}>
+      {/* Caret row — sits 10px behind the bubble bottom, diamond tip pokes out */}
+      <div className={`flex items-center shrink-0 ${caretPadding}`}>
         <div className="flex items-center justify-center size-[17px]">
           <div className="rotate-45 size-3 bg-ocean rounded-[2px]" />
         </div>
