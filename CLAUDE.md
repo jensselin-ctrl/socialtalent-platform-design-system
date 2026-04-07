@@ -56,7 +56,8 @@ src/
 │   ├── ProgressCircle.jsx    # Circular progress indicator
 │   ├── ItemsPerPage.jsx      # Items-per-page selector with dropdown
 │   ├── Scrollbar.jsx         # Vertical custom scrollbar
-│   └── Tooltip.jsx           # Dark tooltip bubble with downward caret
+│   ├── Tooltip.jsx           # Dark tooltip bubble with downward caret
+│   └── Toggle.jsx            # On/Off and Yes/No toggle switch
 ├── Icons/
 │   ├── index.jsx         # Icon library — all icons exported here
 │   └── svg/              # Raw SVG files (import via ?react, not directly)
@@ -191,7 +192,7 @@ All components live in `src/components/` and are exported from `src/components/i
 
 ```jsx
 import { Button, RoundFilledButton, NpsSmileyButton, MoveButton, TabButton, FilterButton,
-  Checkbox, RadioButton, CheckItem, SearchTag, AlertBadge, ProgressCircle, ItemsPerPage, Scrollbar, Tooltip } from './components'
+  Checkbox, RadioButton, CheckItem, SearchTag, AlertBadge, ProgressCircle, ItemsPerPage, Scrollbar, Tooltip, Toggle } from './components'
 ```
 
 ---
@@ -555,6 +556,29 @@ Dark tooltip bubble with a downward-pointing caret. Two sizes, three caret align
 
 ---
 
+### Toggle
+
+On/Off or Yes/No toggle switch. Controlled component.
+
+```jsx
+const [enabled, setEnabled] = useState(false)
+<Toggle checked={enabled} onChange={setEnabled} />
+<Toggle checked={enabled} variant="yesno" onChange={setEnabled} />
+<Toggle checked={true} disabled onChange={() => {}} />
+```
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `checked` | boolean | `false` | Controlled on/off state |
+| `variant` | `"onoff"` \| `"yesno"` | `"onoff"` | Label text: On/Off or Yes/No |
+| `disabled` | boolean | `false` | Applies `opacity-40 pointer-events-none` |
+| `onChange` | function | — | `(checked: boolean) => void` |
+| `className` | string | `""` | |
+
+**Appearance:** 33×16px `rounded-full` track — `emerald` when on, `pastel` when off. 12px circular thumb — `white` on the right when on, `stop` (red) on the left when off. Label: `text-xs-strong font-demibold text-black`, 22px fixed width, right-aligned. `transition-colors` and `transition-all` for smooth animation.
+
+---
+
 ## Fonts
 
 Custom font: **TT Hoves Pro** — loaded via `@font-face` in `src/index.css` from `src/Fonts/`.
@@ -607,6 +631,7 @@ Custom font: **TT Hoves Pro** — loaded via `@font-face` in `src/index.css` fro
 | `src/components/ItemsPerPage.jsx` | Items-per-page selector |
 | `src/components/Scrollbar.jsx` | Vertical custom scrollbar |
 | `src/components/Tooltip.jsx` | Dark tooltip bubble with downward caret |
+| `src/components/Toggle.jsx` | On/Off and Yes/No toggle switch |
 | `src/index.css` | Font loading + Tailwind directives |
 | `src/App.jsx` | Root component / component showcase |
 | `vite.config.js` | Build configuration (includes vite-plugin-svgr) |

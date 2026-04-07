@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import './index.css'
 import {
-  Button, RoundFilledButton, NpsSmileyButton, MoveButton, TabButton, FilterButton, Checkbox, RadioButton, CheckItem, SearchTag, AlertBadge, ProgressCircle, ItemsPerPage, Scrollbar, Tooltip
+  Button, RoundFilledButton, NpsSmileyButton, MoveButton, TabButton, FilterButton, Checkbox, RadioButton, CheckItem, SearchTag, AlertBadge, ProgressCircle, ItemsPerPage, Scrollbar, Tooltip, Toggle
 } from './components'
 import {
   StIcon, LogoHorizontal, LogoTextUnder, BetaIcon,
@@ -610,6 +610,8 @@ function ButtonsTab() {
 
 function SmallComponentsTab() {
   const [itemsPerPage, setItemsPerPage] = useState(10)
+  const [toggleOnOff, setToggleOnOff] = useState(false)
+  const [toggleYesNo, setToggleYesNo] = useState(false)
   return (
     <div className="flex flex-col gap-10">
       <h2 className="text-h3 font-demibold text-black">Select options</h2>
@@ -719,6 +721,52 @@ function SmallComponentsTab() {
               <div className="flex flex-col items-center gap-2">
                 <Tooltip text="Save to favourites" size="Small" align="Right" />
                 <span className="text-xs text-black-50">Right</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </Section>
+      <Section title="Toggle">
+        <div className="flex flex-col gap-6">
+          <div>
+            <Label>On / Off</Label>
+            <div className="flex items-center gap-8 mt-4">
+              <div className="flex flex-col items-center gap-2">
+                <Toggle checked={false} variant="onoff" onChange={() => {}} />
+                <span className="text-xs text-black-50">Off</span>
+              </div>
+              <div className="flex flex-col items-center gap-2">
+                <Toggle checked={true} variant="onoff" onChange={() => {}} />
+                <span className="text-xs text-black-50">On</span>
+              </div>
+              <div className="flex flex-col items-center gap-2">
+                <Toggle checked={toggleOnOff} variant="onoff" onChange={setToggleOnOff} />
+                <span className="text-xs text-black-50">Interactive</span>
+              </div>
+              <div className="flex flex-col items-center gap-2">
+                <Toggle checked={false} variant="onoff" disabled onChange={() => {}} />
+                <span className="text-xs text-black-50">Disabled</span>
+              </div>
+            </div>
+          </div>
+          <div>
+            <Label>Yes / No</Label>
+            <div className="flex items-center gap-8 mt-4">
+              <div className="flex flex-col items-center gap-2">
+                <Toggle checked={false} variant="yesno" onChange={() => {}} />
+                <span className="text-xs text-black-50">No</span>
+              </div>
+              <div className="flex flex-col items-center gap-2">
+                <Toggle checked={true} variant="yesno" onChange={() => {}} />
+                <span className="text-xs text-black-50">Yes</span>
+              </div>
+              <div className="flex flex-col items-center gap-2">
+                <Toggle checked={toggleYesNo} variant="yesno" onChange={setToggleYesNo} />
+                <span className="text-xs text-black-50">Interactive</span>
+              </div>
+              <div className="flex flex-col items-center gap-2">
+                <Toggle checked={false} variant="yesno" disabled onChange={() => {}} />
+                <span className="text-xs text-black-50">Disabled</span>
               </div>
             </div>
           </div>
