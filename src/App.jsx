@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import './index.css'
 import {
-  Button, RoundFilledButton, NpsSmileyButton, MoveButton, TabButton, FilterButton, Checkbox, RadioButton, CheckItem, SearchTag, AlertBadge, ProgressCircle, ItemsPerPage, Scrollbar
+  Button, RoundFilledButton, NpsSmileyButton, MoveButton, TabButton, FilterButton, Checkbox, RadioButton, CheckItem, SearchTag, AlertBadge, ProgressCircle, ItemsPerPage, Scrollbar, Tooltip
 } from './components'
 import {
   StIcon, LogoHorizontal, LogoTextUnder, BetaIcon,
@@ -682,6 +682,45 @@ function SmallComponentsTab() {
           <div className="flex flex-col items-center gap-2">
             <Scrollbar className="h-40" thumbRatio={0.3} scrollProgress={0.5} />
             <span className="text-xs text-black-50">Small thumb</span>
+          </div>
+        </div>
+      </Section>
+
+      <Section title="Tooltip">
+        <div className="flex flex-col gap-8">
+          <div>
+            <Label>Big</Label>
+            <div className="flex items-start gap-10 mt-4">
+              <div className="flex flex-col items-center gap-2">
+                <Tooltip text="Save to favourites" />
+                <span className="text-xs text-black-50">Center</span>
+              </div>
+              <div className="flex flex-col items-center gap-2">
+                <Tooltip text="Save to favourites" align="Left" />
+                <span className="text-xs text-black-50">Left</span>
+              </div>
+              <div className="flex flex-col items-center gap-2">
+                <Tooltip text="Save to favourites" align="Right" />
+                <span className="text-xs text-black-50">Right</span>
+              </div>
+            </div>
+          </div>
+          <div>
+            <Label>Small</Label>
+            <div className="flex items-start gap-10 mt-4">
+              <div className="flex flex-col items-center gap-2">
+                <Tooltip text="Save to favourites" size="Small" />
+                <span className="text-xs text-black-50">Center</span>
+              </div>
+              <div className="flex flex-col items-center gap-2">
+                <Tooltip text="Save to favourites" size="Small" align="Left" />
+                <span className="text-xs text-black-50">Left</span>
+              </div>
+              <div className="flex flex-col items-center gap-2">
+                <Tooltip text="Save to favourites" size="Small" align="Right" />
+                <span className="text-xs text-black-50">Right</span>
+              </div>
+            </div>
           </div>
         </div>
       </Section>

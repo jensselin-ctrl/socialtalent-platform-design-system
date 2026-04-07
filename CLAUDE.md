@@ -55,7 +55,8 @@ src/
 │   ├── AlertBadge.jsx        # Notification count badge (lime, max 9+)
 │   ├── ProgressCircle.jsx    # Circular progress indicator
 │   ├── ItemsPerPage.jsx      # Items-per-page selector with dropdown
-│   └── Scrollbar.jsx         # Vertical custom scrollbar
+│   ├── Scrollbar.jsx         # Vertical custom scrollbar
+│   └── Tooltip.jsx           # Dark tooltip bubble with downward caret
 ├── Icons/
 │   ├── index.jsx         # Icon library — all icons exported here
 │   └── svg/              # Raw SVG files (import via ?react, not directly)
@@ -190,7 +191,7 @@ All components live in `src/components/` and are exported from `src/components/i
 
 ```jsx
 import { Button, RoundFilledButton, NpsSmileyButton, MoveButton, TabButton, FilterButton,
-  Checkbox, RadioButton, CheckItem, SearchTag, AlertBadge, ProgressCircle, ItemsPerPage, Scrollbar } from './components'
+  Checkbox, RadioButton, CheckItem, SearchTag, AlertBadge, ProgressCircle, ItemsPerPage, Scrollbar, Tooltip } from './components'
 ```
 
 ---
@@ -533,6 +534,27 @@ Vertical custom scrollbar. 4px wide with a `black-10` track and `black-50` thumb
 
 ---
 
+### Tooltip
+
+Dark tooltip bubble with a downward-pointing caret. Two sizes, three caret alignments.
+
+```jsx
+<Tooltip text="Save to favourites" />
+<Tooltip text="Save to favourites" size="Small" align="Left" />
+<Tooltip text="Save to favourites" size="Big" align="Right" />
+```
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `text` | string | `"Tooltip text"` | Tooltip label |
+| `size` | `"Big"` \| `"Small"` | `"Big"` | Big: 12px text, 16px/12px padding; Small: 10px text, 12px/8px padding |
+| `align` | `"Center"` \| `"Left"` \| `"Right"` | `"Center"` | Caret horizontal position |
+| `className` | string | `""` | |
+
+**Appearance:** `ocean` background, white `text-xs` (Big) or `text-xxs` (Small) `font-medium` text, `rounded-[5px]` bubble. Caret: 12px `rotate-45` ocean square, `rounded-[2px]`, positioned at bottom-center/left/right.
+
+---
+
 ## Fonts
 
 Custom font: **TT Hoves Pro** — loaded via `@font-face` in `src/index.css` from `src/Fonts/`.
@@ -584,6 +606,7 @@ Custom font: **TT Hoves Pro** — loaded via `@font-face` in `src/index.css` fro
 | `src/components/ProgressCircle.jsx` | Circular progress indicator |
 | `src/components/ItemsPerPage.jsx` | Items-per-page selector |
 | `src/components/Scrollbar.jsx` | Vertical custom scrollbar |
+| `src/components/Tooltip.jsx` | Dark tooltip bubble with downward caret |
 | `src/index.css` | Font loading + Tailwind directives |
 | `src/App.jsx` | Root component / component showcase |
 | `vite.config.js` | Build configuration (includes vite-plugin-svgr) |
