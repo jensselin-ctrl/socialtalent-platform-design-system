@@ -743,10 +743,6 @@ function SmallComponentsTab() {
                 <Toggle checked={toggleOnOff} variant="onoff" onChange={setToggleOnOff} />
                 <span className="text-xs text-black-50">Interactive</span>
               </div>
-              <div className="flex flex-col items-center gap-2">
-                <Toggle checked={false} variant="onoff" disabled onChange={() => {}} />
-                <span className="text-xs text-black-50">Disabled</span>
-              </div>
             </div>
           </div>
           <div>
@@ -763,10 +759,6 @@ function SmallComponentsTab() {
               <div className="flex flex-col items-center gap-2">
                 <Toggle checked={toggleYesNo} variant="yesno" onChange={setToggleYesNo} />
                 <span className="text-xs text-black-50">Interactive</span>
-              </div>
-              <div className="flex flex-col items-center gap-2">
-                <Toggle checked={false} variant="yesno" disabled onChange={() => {}} />
-                <span className="text-xs text-black-50">Disabled</span>
               </div>
             </div>
           </div>
