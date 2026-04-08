@@ -66,7 +66,8 @@ src/
 │   ├── BrowserDownloadButton.jsx # Browser download row button
 │   ├── SurveyOption.jsx      # Survey / Likert-scale selection card
 │   ├── LoadSpinner.jsx       # Animated circular loading indicator
-│   └── CarouselDots.jsx      # Slide/carousel position indicator dots
+│   ├── CarouselDots.jsx      # Slide/carousel position indicator dots
+│   └── IconActionButton.jsx  # Small icon button with lime hover + tooltip
 ├── Icons/
 │   ├── index.jsx         # Icon library — all icons exported here
 │   └── svg/              # Raw SVG files (import via ?react, not directly)
@@ -201,7 +202,7 @@ All components live in `src/components/` and are exported from `src/components/i
 
 ```jsx
 import { Button, RoundFilledButton, NpsSmileyButton, MoveButton, TabButton, FilterButton,
-  Checkbox, RadioButton, CheckItem, SearchTag, AlertBadge, ProgressCircle, ItemsPerPage, Scrollbar, Tooltip, Toggle, ContentFilter, ProgressBadge, Pagination, ProgressBar, InfoBar, BrowserDownloadButton, SurveyOption, LoadSpinner, CarouselDots } from './components'
+  Checkbox, RadioButton, CheckItem, SearchTag, AlertBadge, ProgressCircle, ItemsPerPage, Scrollbar, Tooltip, Toggle, ContentFilter, ProgressBadge, Pagination, ProgressBar, InfoBar, BrowserDownloadButton, SurveyOption, LoadSpinner, CarouselDots, IconActionButton } from './components'
 ```
 
 ---
@@ -624,6 +625,27 @@ Labelled row of pill filter buttons — one active (filled black) at a time.
 
 ---
 
+### IconActionButton
+
+Small transparent icon button that switches to `bg-lime` on hover and shows an ocean tooltip above. Reuses the existing `Tooltip` component internally. Lives in the **Buttons** tab.
+
+```jsx
+<IconActionButton icon={<ArrowDownIcon size={20} />} label="Move down" onClick={() => {}} />
+<IconActionButton icon={<EditPencilIcon size={20} />} label="Edit" onClick={() => {}} />
+<IconActionButton icon={<RemoveIcon size={20} />} label="Delete" onClick={() => {}} />
+```
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `icon` | JSX | — | 20px icon, e.g. `<ArrowDownIcon size={20} />` |
+| `label` | string | `""` | Tooltip text and `aria-label` |
+| `onClick` | function | — | |
+| `className` | string | `""` | |
+
+**Appearance:** Transparent bg → `bg-lime` on hover, `p-[4px] rounded-[4px]`. Icon container is `size-[20px]`. Tooltip (reuses `Tooltip` component, `size="Big" align="Center"`) appears `8px` above the button, fades in via `opacity-0 → opacity-100` using the Tailwind `group`/`group-hover:` pattern. Tooltip has `pointer-events-none` and `whitespace-nowrap` to prevent layout shifts.
+
+---
+
 ### CarouselDots
 
 Slide / carousel position indicator dots. Renders a horizontal row of 8px circles — the active dot is `bg-black`, inactive are `bg-black-25`. Pass `onChange` to make dots clickable for direct slide navigation.
@@ -903,6 +925,7 @@ Custom font: **TT Hoves Pro** — loaded via `@font-face` in `src/index.css` fro
 | `src/components/SurveyOption.jsx` | Survey / Likert-scale selection card |
 | `src/components/LoadSpinner.jsx` | Animated circular loading indicator |
 | `src/components/CarouselDots.jsx` | Slide/carousel position indicator dots |
+| `src/components/IconActionButton.jsx` | Small icon button with lime hover + tooltip |
 | `src/index.css` | Font loading + Tailwind directives |
 | `src/App.jsx` | Root component / component showcase |
 | `vite.config.js` | Build configuration (includes vite-plugin-svgr) |

@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import './index.css'
 import {
-  Button, RoundFilledButton, NpsSmileyButton, MoveButton, TabButton, FilterButton, Checkbox, RadioButton, CheckItem, SearchTag, AlertBadge, ProgressCircle, ItemsPerPage, Scrollbar, Tooltip, Toggle, ContentFilter, ProgressBadge, Pagination, ProgressBar, InfoBar, BrowserDownloadButton, SurveyOption, LoadSpinner, CarouselDots
+  Button, RoundFilledButton, NpsSmileyButton, MoveButton, TabButton, FilterButton, Checkbox, RadioButton, CheckItem, SearchTag, AlertBadge, ProgressCircle, ItemsPerPage, Scrollbar, Tooltip, Toggle, ContentFilter, ProgressBadge, Pagination, ProgressBar, InfoBar, BrowserDownloadButton, SurveyOption, LoadSpinner, CarouselDots, IconActionButton
 } from './components'
 import {
   StIcon, LogoHorizontal, LogoTextUnder, BetaIcon,
@@ -601,6 +601,18 @@ function ButtonsTab() {
             <RoundFilledButton type="moveLeft" />
             <RoundFilledButton type="moveRight" />
           </div>
+        </div>
+      </Section>
+
+      <h2 className="text-h3 font-demibold text-black pt-4">Icon Action Button</h2>
+
+      <Section title="Default — hover to see tooltip + lime bg">
+        <div className="flex items-center gap-6 pt-8">
+          <IconActionButton icon={<ArrowDownIcon size={20} />} label="Move down" onClick={() => {}} />
+          <IconActionButton icon={<ArrowUpIcon size={20} />} label="Move up" onClick={() => {}} />
+          <IconActionButton icon={<EditPencilIcon size={20} />} label="Edit" onClick={() => {}} />
+          <IconActionButton icon={<RemoveIcon size={20} />} label="Delete" onClick={() => {}} />
+          <IconActionButton icon={<AddIcon size={20} />} label="Add" onClick={() => {}} />
         </div>
       </Section>
 
