@@ -630,19 +630,31 @@ Labelled row of pill filter buttons — one active (filled black) at a time.
 Small transparent icon button that switches to `bg-lime` on hover and shows an ocean tooltip above. Reuses the existing `Tooltip` component internally. Lives in the **Buttons** tab.
 
 ```jsx
+{/* Normal (default) */}
 <IconActionButton icon={<ArrowDownIcon size={20} />} label="Move down" onClick={() => {}} />
 <IconActionButton icon={<EditPencilIcon size={20} />} label="Edit" onClick={() => {}} />
-<IconActionButton icon={<RemoveIcon size={20} />} label="Delete" onClick={() => {}} />
+
+{/* Small */}
+<IconActionButton size="small" icon={<ArrowDownIcon size={12} />} label="Move down" onClick={() => {}} />
+<IconActionButton size="small" icon={<RemoveIcon size={12} />} label="Delete" onClick={() => {}} />
 ```
 
 | Prop | Type | Default | Notes |
 |---|---|---|---|
-| `icon` | JSX | — | 20px icon, e.g. `<ArrowDownIcon size={20} />` |
+| `icon` | JSX | — | Icon sized to match `size` prop — 20px for normal, 12px for small |
 | `label` | string | `""` | Tooltip text and `aria-label` |
+| `size` | `"normal"` \| `"small"` | `"normal"` | Controls icon slot size, tooltip size, and tooltip gap |
 | `onClick` | function | — | |
 | `className` | string | `""` | |
 
-**Appearance:** Transparent bg → `bg-lime` on hover, `p-[4px] rounded-[4px]`. Icon container is `size-[20px]`. Tooltip (reuses `Tooltip` component, `size="Big" align="Center"`) appears `8px` above the button, fades in via `opacity-0 → opacity-100` using the Tailwind `group`/`group-hover:` pattern. Tooltip has `pointer-events-none` and `whitespace-nowrap` to prevent layout shifts.
+**Sizes:**
+
+| | Icon slot | Tooltip size | Tooltip gap |
+|---|---|---|---|
+| `normal` | `size-[20px]` | `Big` (12px text) | 8px above button |
+| `small` | `size-[12px]` | `Small` (10px text) | 4px above button |
+
+**Appearance:** Transparent bg → `bg-lime` on hover, `p-[4px] rounded-[4px]`. Tooltip (reuses `Tooltip` component, `align="Center"`) appears above the button, fades in via `opacity-0 → opacity-100` using the Tailwind `group`/`group-hover:` pattern. Tooltip has `pointer-events-none` and `whitespace-nowrap` to prevent layout shifts.
 
 ---
 

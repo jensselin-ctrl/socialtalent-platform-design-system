@@ -606,13 +606,23 @@ function ButtonsTab() {
 
       <h2 className="text-h3 font-demibold text-black pt-4">Icon Action Button</h2>
 
-      <Section title="Default — hover to see tooltip + lime bg">
+      <Section title="Normal — hover to see tooltip + lime bg">
         <div className="flex items-center gap-6 pt-8">
           <IconActionButton icon={<ArrowDownIcon size={20} />} label="Move down" onClick={() => {}} />
           <IconActionButton icon={<ArrowUpIcon size={20} />} label="Move up" onClick={() => {}} />
           <IconActionButton icon={<EditPencilIcon size={20} />} label="Edit" onClick={() => {}} />
           <IconActionButton icon={<RemoveIcon size={20} />} label="Delete" onClick={() => {}} />
           <IconActionButton icon={<AddIcon size={20} />} label="Add" onClick={() => {}} />
+        </div>
+      </Section>
+
+      <Section title="Small — hover to see tooltip + lime bg">
+        <div className="flex items-center gap-6 pt-6">
+          <IconActionButton size="small" icon={<ArrowDownIcon size={12} />} label="Move down" onClick={() => {}} />
+          <IconActionButton size="small" icon={<ArrowUpIcon size={12} />} label="Move up" onClick={() => {}} />
+          <IconActionButton size="small" icon={<EditPencilIcon size={12} />} label="Edit" onClick={() => {}} />
+          <IconActionButton size="small" icon={<RemoveIcon size={12} />} label="Delete" onClick={() => {}} />
+          <IconActionButton size="small" icon={<AddIcon size={12} />} label="Add" onClick={() => {}} />
         </div>
       </Section>
 
