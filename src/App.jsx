@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import './index.css'
 import {
-  Button, RoundFilledButton, NpsSmileyButton, MoveButton, TabButton, FilterButton, Checkbox, RadioButton, CheckItem, SearchTag, AlertBadge, ProgressCircle, ItemsPerPage, Scrollbar, Tooltip, Toggle, ContentFilter, ProgressBadge, Pagination, ProgressBar, InfoBar, BrowserDownloadButton, SurveyOption
+  Button, RoundFilledButton, NpsSmileyButton, MoveButton, TabButton, FilterButton, Checkbox, RadioButton, CheckItem, SearchTag, AlertBadge, ProgressCircle, ItemsPerPage, Scrollbar, Tooltip, Toggle, ContentFilter, ProgressBadge, Pagination, ProgressBar, InfoBar, BrowserDownloadButton, SurveyOption, LoadSpinner
 } from './components'
 import {
   StIcon, LogoHorizontal, LogoTextUnder, BetaIcon,
@@ -873,6 +873,29 @@ function SmallComponentsTab() {
           <div className="flex flex-col gap-2">
             <Pagination currentPage={page} totalPages={23} onChange={setPage} />
             <span className="text-xs text-black-50">Interactive — page {page} of 23</span>
+          </div>
+        </div>
+      </Section>
+
+      <Section title="Load spinner">
+        <div className="flex flex-col gap-4">
+          <div>
+            <Label>Sizes</Label>
+            <div className="flex items-center gap-8 mt-4">
+              <LoadSpinner size={24} />
+              <LoadSpinner size={32} />
+              <LoadSpinner size={40} />
+              <LoadSpinner size={48} />
+              <LoadSpinner size={64} />
+            </div>
+          </div>
+          <div>
+            <Label>Colours</Label>
+            <div className="flex items-center gap-8 mt-4">
+              <LoadSpinner size={40} />
+              <LoadSpinner size={40} className="text-ocean" />
+              <LoadSpinner size={40} className="text-black" />
+            </div>
           </div>
         </div>
       </Section>

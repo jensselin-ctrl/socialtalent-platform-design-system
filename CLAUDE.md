@@ -64,7 +64,8 @@ src/
 │   ├── ProgressBar.jsx       # Horizontal progress bar (pastel track, emerald fill)
 │   ├── InfoBar.jsx           # Content badge: New / Added AI / Refreshed
 │   ├── BrowserDownloadButton.jsx # Browser download row button
-│   └── SurveyOption.jsx      # Survey / Likert-scale selection card
+│   ├── SurveyOption.jsx      # Survey / Likert-scale selection card
+│   └── LoadSpinner.jsx       # Animated circular loading indicator
 ├── Icons/
 │   ├── index.jsx         # Icon library — all icons exported here
 │   └── svg/              # Raw SVG files (import via ?react, not directly)
@@ -199,7 +200,7 @@ All components live in `src/components/` and are exported from `src/components/i
 
 ```jsx
 import { Button, RoundFilledButton, NpsSmileyButton, MoveButton, TabButton, FilterButton,
-  Checkbox, RadioButton, CheckItem, SearchTag, AlertBadge, ProgressCircle, ItemsPerPage, Scrollbar, Tooltip, Toggle, ContentFilter, ProgressBadge, Pagination, ProgressBar, InfoBar, BrowserDownloadButton, SurveyOption } from './components'
+  Checkbox, RadioButton, CheckItem, SearchTag, AlertBadge, ProgressCircle, ItemsPerPage, Scrollbar, Tooltip, Toggle, ContentFilter, ProgressBadge, Pagination, ProgressBar, InfoBar, BrowserDownloadButton, SurveyOption, LoadSpinner } from './components'
 ```
 
 ---
@@ -622,6 +623,27 @@ Labelled row of pill filter buttons — one active (filled black) at a time.
 
 ---
 
+### LoadSpinner
+
+Animated circular loading indicator. The Figma shows 4 rotation-state frames — in code this is a single component using Tailwind's `animate-spin`. Colour defaults to `emerald` and can be overridden via `className`.
+
+```jsx
+<LoadSpinner />                              // 40px emerald (default)
+<LoadSpinner size={24} />                   // small
+<LoadSpinner size={64} />                   // large
+<LoadSpinner size={40} className="text-ocean" />   // ocean colour
+<LoadSpinner size={40} className="text-black" />   // black
+```
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `size` | number | `40` | Diameter in px |
+| `className` | string | `""` | Use `text-{colour}` to override spin colour |
+
+**Internals:** Imports `Loadspin.svg` directly via `?react` (not through `LoadSpinIcon` wrapper) so width/height can be set directly on the SVG element. Applies `[&_path]:fill-current` to honour `currentColor`. Has `role="status"` and `aria-label="Loading"` for screen readers.
+
+---
+
 ### SurveyOption
 
 Likert-scale / agree-disagree selection card for surveys and feedback forms. Controlled toggle — one card is pressed at a time by managing `selected` across the set. Lives in the **Buttons** tab.
@@ -848,6 +870,7 @@ Custom font: **TT Hoves Pro** — loaded via `@font-face` in `src/index.css` fro
 | `src/components/InfoBar.jsx` | Content badge: New / Added AI / Refreshed |
 | `src/components/BrowserDownloadButton.jsx` | Browser download row button |
 | `src/components/SurveyOption.jsx` | Survey / Likert-scale selection card |
+| `src/components/LoadSpinner.jsx` | Animated circular loading indicator |
 | `src/index.css` | Font loading + Tailwind directives |
 | `src/App.jsx` | Root component / component showcase |
 | `vite.config.js` | Build configuration (includes vite-plugin-svgr) |
