@@ -43,7 +43,7 @@ export default function SurveyOption({ label = 'Option', selected = false, size 
       ) : (
         /* Empty circle ring */
         <div
-          className="rounded-full border border-black shrink-0"
+          className="rounded-full border border-black bg-white shrink-0"
           style={{ width: iconSize, height: iconSize }}
         />
       )}
