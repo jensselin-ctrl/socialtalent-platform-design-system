@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import './index.css'
 import {
-  Button, RoundFilledButton, NpsSmileyButton, MoveButton, TabButton, FilterButton, Checkbox, RadioButton, CheckItem, SearchTag, AlertBadge, ProgressCircle, ItemsPerPage, Scrollbar, Tooltip, Toggle, ContentFilter, ProgressBadge, Pagination
+  Button, RoundFilledButton, NpsSmileyButton, MoveButton, TabButton, FilterButton, Checkbox, RadioButton, CheckItem, SearchTag, AlertBadge, ProgressCircle, ItemsPerPage, Scrollbar, Tooltip, Toggle, ContentFilter, ProgressBadge, Pagination, ProgressBar
 } from './components'
 import {
   StIcon, LogoHorizontal, LogoTextUnder, BetaIcon,
@@ -775,6 +775,16 @@ function SmallComponentsTab() {
           <ContentFilter value="Courses" onChange={() => {}} />
           <ContentFilter value={contentFilter} onChange={setContentFilter} />
           <span className="text-xs text-black-50">Interactive</span>
+        </div>
+      </Section>
+
+      <Section title="Progress bar">
+        <div className="flex flex-col gap-3 w-[200px]">
+          <ProgressBar progress={0} />
+          <ProgressBar progress={25} />
+          <ProgressBar progress={50} />
+          <ProgressBar progress={75} />
+          <ProgressBar progress={100} />
         </div>
       </Section>
 

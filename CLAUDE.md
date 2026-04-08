@@ -60,7 +60,8 @@ src/
 │   ├── Toggle.jsx            # On/Off and Yes/No toggle switch
 │   ├── ContentFilter.jsx     # Labelled row of pill filter buttons
 │   ├── ProgressBadge.jsx     # Progress ring with icon + label overlay
-│   └── Pagination.jsx        # Page navigation with prev/next arrows and page numbers
+│   ├── Pagination.jsx        # Page navigation with prev/next arrows and page numbers
+│   └── ProgressBar.jsx       # Horizontal progress bar (pastel track, emerald fill)
 ├── Icons/
 │   ├── index.jsx         # Icon library — all icons exported here
 │   └── svg/              # Raw SVG files (import via ?react, not directly)
@@ -195,7 +196,7 @@ All components live in `src/components/` and are exported from `src/components/i
 
 ```jsx
 import { Button, RoundFilledButton, NpsSmileyButton, MoveButton, TabButton, FilterButton,
-  Checkbox, RadioButton, CheckItem, SearchTag, AlertBadge, ProgressCircle, ItemsPerPage, Scrollbar, Tooltip, Toggle, ContentFilter, ProgressBadge, Pagination } from './components'
+  Checkbox, RadioButton, CheckItem, SearchTag, AlertBadge, ProgressCircle, ItemsPerPage, Scrollbar, Tooltip, Toggle, ContentFilter, ProgressBadge, Pagination, ProgressBar } from './components'
 ```
 
 ---
@@ -618,6 +619,26 @@ Labelled row of pill filter buttons — one active (filled black) at a time.
 
 ---
 
+### ProgressBar
+
+Horizontal progress bar with a `pastel` track and `emerald` fill.
+
+```jsx
+<ProgressBar progress={0} />       {/* empty track */}
+<ProgressBar progress={50} />      {/* half-filled */}
+<ProgressBar progress={100} />     {/* fully complete */}
+<ProgressBar progress={75} className="w-[120px]" />
+```
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `progress` | number | `0` | 0–100 completion percentage |
+| `className` | string | `"w-full"` | Use to set width (e.g. `w-[80px]`, `w-48`) |
+
+**Appearance:** `h-[10px]` with `rounded-[5px]` track in `bg-pastel`; `bg-emerald` fill positioned absolutely from the left, width driven by `progress` %. `overflow-hidden` on the track clips the fill. `transition-all duration-300` for smooth animated fills.
+
+---
+
 ### Pagination
 
 Page navigation component with prev/next arrows and numbered page buttons.
@@ -723,6 +744,7 @@ Custom font: **TT Hoves Pro** — loaded via `@font-face` in `src/index.css` fro
 | `src/components/ContentFilter.jsx` | Labelled row of pill filter buttons |
 | `src/components/ProgressBadge.jsx` | Progress ring with icon + label overlay |
 | `src/components/Pagination.jsx` | Page navigation with prev/next arrows and page numbers |
+| `src/components/ProgressBar.jsx` | Horizontal progress bar (pastel track, emerald fill) |
 | `src/index.css` | Font loading + Tailwind directives |
 | `src/App.jsx` | Root component / component showcase |
 | `vite.config.js` | Build configuration (includes vite-plugin-svgr) |
