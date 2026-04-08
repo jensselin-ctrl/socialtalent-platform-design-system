@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import './index.css'
 import {
-  Button, RoundFilledButton, NpsSmileyButton, MoveButton, TabButton, FilterButton, Checkbox, RadioButton, CheckItem, SearchTag, AlertBadge, ProgressCircle, ItemsPerPage, Scrollbar, Tooltip, Toggle, ContentFilter, ProgressBadge, Pagination, ProgressBar, InfoBar, BrowserDownloadButton, SurveyOption, LoadSpinner
+  Button, RoundFilledButton, NpsSmileyButton, MoveButton, TabButton, FilterButton, Checkbox, RadioButton, CheckItem, SearchTag, AlertBadge, ProgressCircle, ItemsPerPage, Scrollbar, Tooltip, Toggle, ContentFilter, ProgressBadge, Pagination, ProgressBar, InfoBar, BrowserDownloadButton, SurveyOption, LoadSpinner, CarouselDots
 } from './components'
 import {
   StIcon, LogoHorizontal, LogoTextUnder, BetaIcon,
@@ -645,6 +645,16 @@ function ButtonsTab() {
   )
 }
 
+function CarouselDotsDemo() {
+  const [active, setActive] = useState(0)
+  return (
+    <div className="flex flex-col gap-3 mt-4">
+      <CarouselDots count={5} active={active} onChange={setActive} />
+      <span className="text-xs text-black-50">Slide {active + 1} of 5</span>
+    </div>
+  )
+}
+
 function SurveyOptionDemo() {
   const [selected, setSelected] = useState(null)
   const options = ['Strongly disagree', 'Disagree', 'Neutral', 'Agree', 'Strongly agree']
@@ -886,6 +896,23 @@ function SmallComponentsTab() {
             <LoadSpinner size={40} />
             <LoadSpinner size={48} />
             <LoadSpinner size={64} />
+          </div>
+        </div>
+      </Section>
+
+      <Section title="Carousel dots">
+        <div className="flex flex-col gap-4">
+          <div>
+            <Label>Static</Label>
+            <div className="flex flex-col gap-4 mt-4">
+              <CarouselDots count={3} active={0} />
+              <CarouselDots count={5} active={2} />
+              <CarouselDots count={8} active={7} />
+            </div>
+          </div>
+          <div>
+            <Label>Interactive</Label>
+            <CarouselDotsDemo />
           </div>
         </div>
       </Section>

@@ -65,7 +65,8 @@ src/
 │   ├── InfoBar.jsx           # Content badge: New / Added AI / Refreshed
 │   ├── BrowserDownloadButton.jsx # Browser download row button
 │   ├── SurveyOption.jsx      # Survey / Likert-scale selection card
-│   └── LoadSpinner.jsx       # Animated circular loading indicator
+│   ├── LoadSpinner.jsx       # Animated circular loading indicator
+│   └── CarouselDots.jsx      # Slide/carousel position indicator dots
 ├── Icons/
 │   ├── index.jsx         # Icon library — all icons exported here
 │   └── svg/              # Raw SVG files (import via ?react, not directly)
@@ -200,7 +201,7 @@ All components live in `src/components/` and are exported from `src/components/i
 
 ```jsx
 import { Button, RoundFilledButton, NpsSmileyButton, MoveButton, TabButton, FilterButton,
-  Checkbox, RadioButton, CheckItem, SearchTag, AlertBadge, ProgressCircle, ItemsPerPage, Scrollbar, Tooltip, Toggle, ContentFilter, ProgressBadge, Pagination, ProgressBar, InfoBar, BrowserDownloadButton, SurveyOption, LoadSpinner } from './components'
+  Checkbox, RadioButton, CheckItem, SearchTag, AlertBadge, ProgressCircle, ItemsPerPage, Scrollbar, Tooltip, Toggle, ContentFilter, ProgressBadge, Pagination, ProgressBar, InfoBar, BrowserDownloadButton, SurveyOption, LoadSpinner, CarouselDots } from './components'
 ```
 
 ---
@@ -623,6 +624,30 @@ Labelled row of pill filter buttons — one active (filled black) at a time.
 
 ---
 
+### CarouselDots
+
+Slide / carousel position indicator dots. Renders a horizontal row of 8px circles — the active dot is `bg-black`, inactive are `bg-black-25`. Pass `onChange` to make dots clickable for direct slide navigation.
+
+```jsx
+{/* Display only */}
+<CarouselDots count={5} active={2} />
+
+{/* Interactive */}
+const [slide, setSlide] = useState(0)
+<CarouselDots count={5} active={slide} onChange={setSlide} />
+```
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `count` | number | `3` | Total number of dots |
+| `active` | number | `0` | 0-based index of the active dot |
+| `onChange` | function | — | `(index: number) => void` — makes dots clickable; omit for display-only |
+| `className` | string | `""` | |
+
+**Appearance:** `size-2` (8px) circles, `gap-[6px]`, `rounded-full`. Active: `bg-black`. Inactive: `bg-black-25`, `hover:bg-black-50` when clickable. `role="tablist"` / `role="tab"` + `aria-selected` for accessibility. `transition-colors` on each dot.
+
+---
+
 ### LoadSpinner
 
 Animated circular loading indicator. The Figma shows 4 rotation frames — in code this is a single component with a custom CSS animation that handles **both rotation and colour** simultaneously, cycling `emerald → ocean → emerald → ocean` at each quarter turn (matching the 4 Figma frames exactly).
@@ -877,6 +902,7 @@ Custom font: **TT Hoves Pro** — loaded via `@font-face` in `src/index.css` fro
 | `src/components/BrowserDownloadButton.jsx` | Browser download row button |
 | `src/components/SurveyOption.jsx` | Survey / Likert-scale selection card |
 | `src/components/LoadSpinner.jsx` | Animated circular loading indicator |
+| `src/components/CarouselDots.jsx` | Slide/carousel position indicator dots |
 | `src/index.css` | Font loading + Tailwind directives |
 | `src/App.jsx` | Root component / component showcase |
 | `vite.config.js` | Build configuration (includes vite-plugin-svgr) |
