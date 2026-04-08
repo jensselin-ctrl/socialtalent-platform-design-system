@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import './index.css'
 import {
-  Button, RoundFilledButton, NpsSmileyButton, MoveButton, TabButton, FilterButton, Checkbox, RadioButton, CheckItem, SearchTag, AlertBadge, ProgressCircle, ItemsPerPage, Scrollbar, Tooltip, Toggle, ContentFilter, ProgressBadge
+  Button, RoundFilledButton, NpsSmileyButton, MoveButton, TabButton, FilterButton, Checkbox, RadioButton, CheckItem, SearchTag, AlertBadge, ProgressCircle, ItemsPerPage, Scrollbar, Tooltip, Toggle, ContentFilter, ProgressBadge, Pagination
 } from './components'
 import {
   StIcon, LogoHorizontal, LogoTextUnder, BetaIcon,
@@ -613,6 +613,7 @@ function SmallComponentsTab() {
   const [toggleOnOff, setToggleOnOff] = useState(false)
   const [toggleYesNo, setToggleYesNo] = useState(false)
   const [contentFilter, setContentFilter] = useState('Learning paths')
+  const [page, setPage] = useState(1)
   return (
     <div className="flex flex-col gap-10">
       <h2 className="text-h3 font-demibold text-black">Select options</h2>
@@ -774,6 +775,19 @@ function SmallComponentsTab() {
           <ContentFilter value="Courses" onChange={() => {}} />
           <ContentFilter value={contentFilter} onChange={setContentFilter} />
           <span className="text-xs text-black-50">Interactive</span>
+        </div>
+      </Section>
+
+      <Section title="Pagination">
+        <div className="flex flex-col gap-4">
+          <Pagination currentPage={1} totalPages={23} onChange={() => {}} />
+          <Pagination currentPage={12} totalPages={23} onChange={() => {}} />
+          <Pagination currentPage={23} totalPages={23} onChange={() => {}} />
+          <Pagination currentPage={1} totalPages={4} onChange={() => {}} />
+          <div className="flex flex-col gap-2">
+            <Pagination currentPage={page} totalPages={23} onChange={setPage} />
+            <span className="text-xs text-black-50">Interactive — page {page} of 23</span>
+          </div>
         </div>
       </Section>
 

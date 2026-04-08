@@ -59,7 +59,8 @@ src/
 │   ├── Tooltip.jsx           # Dark tooltip bubble with downward caret
 │   ├── Toggle.jsx            # On/Off and Yes/No toggle switch
 │   ├── ContentFilter.jsx     # Labelled row of pill filter buttons
-│   └── ProgressBadge.jsx     # Progress ring with icon + label overlay
+│   ├── ProgressBadge.jsx     # Progress ring with icon + label overlay
+│   └── Pagination.jsx        # Page navigation with prev/next arrows and page numbers
 ├── Icons/
 │   ├── index.jsx         # Icon library — all icons exported here
 │   └── svg/              # Raw SVG files (import via ?react, not directly)
@@ -194,7 +195,7 @@ All components live in `src/components/` and are exported from `src/components/i
 
 ```jsx
 import { Button, RoundFilledButton, NpsSmileyButton, MoveButton, TabButton, FilterButton,
-  Checkbox, RadioButton, CheckItem, SearchTag, AlertBadge, ProgressCircle, ItemsPerPage, Scrollbar, Tooltip, Toggle, ContentFilter, ProgressBadge } from './components'
+  Checkbox, RadioButton, CheckItem, SearchTag, AlertBadge, ProgressCircle, ItemsPerPage, Scrollbar, Tooltip, Toggle, ContentFilter, ProgressBadge, Pagination } from './components'
 ```
 
 ---
@@ -617,6 +618,32 @@ Labelled row of pill filter buttons — one active (filled black) at a time.
 
 ---
 
+### Pagination
+
+Page navigation component with prev/next arrows and numbered page buttons.
+
+```jsx
+<Pagination currentPage={1} totalPages={23} onChange={setPage} />
+<Pagination currentPage={12} totalPages={23} onChange={setPage} />
+```
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `currentPage` | number | `1` | Currently active page (1-based) |
+| `totalPages` | number | `1` | Total number of pages |
+| `onChange` | function | — | `(page: number) => void` |
+| `className` | string | `""` | |
+
+**Page range logic:**
+- ≤ 6 pages: all pages shown
+- currentPage ≤ 3: `1 2 3 ... N`
+- currentPage ≥ N-2: `1 ... N-2 N-1 N`
+- otherwise: `1 ... p-1 p p+1 ... N`
+
+**Appearance:** `flex items-center gap-[17px]` row — `DropdownArrowLeftIcon` / `DropdownArrowRightIcon` at 14px; current page in `text-sm font-demibold`; other pages `text-sm font-regular`; prev/next disabled at `opacity-30` when at the boundary.
+
+---
+
 ### Toggle
 
 On/Off or Yes/No toggle switch. Controlled component.
@@ -695,6 +722,7 @@ Custom font: **TT Hoves Pro** — loaded via `@font-face` in `src/index.css` fro
 | `src/components/Toggle.jsx` | On/Off and Yes/No toggle switch |
 | `src/components/ContentFilter.jsx` | Labelled row of pill filter buttons |
 | `src/components/ProgressBadge.jsx` | Progress ring with icon + label overlay |
+| `src/components/Pagination.jsx` | Page navigation with prev/next arrows and page numbers |
 | `src/index.css` | Font loading + Tailwind directives |
 | `src/App.jsx` | Root component / component showcase |
 | `vite.config.js` | Build configuration (includes vite-plugin-svgr) |
