@@ -1,5 +1,6 @@
 /**
  * ContentFilter — Labelled row of pill filter buttons, one active at a time.
+ * Uses FilterButton internally for consistent styling.
  *
  * Props:
  *   label    string    — Row label shown before the buttons   default: 'Type of content'
@@ -8,6 +9,8 @@
  *   onChange function  — (value: string) => void
  *   className string
  */
+
+import FilterButton from './FilterButton'
 
 export default function ContentFilter({
   label = 'Type of content',
@@ -21,26 +24,16 @@ export default function ContentFilter({
       {/* Label */}
       <span className="text-sm font-demibold text-black shrink-0">{label}</span>
 
-      {/* Pill buttons */}
-      {options.map((option) => {
-        const active = option === value
-        return (
-          <button
-            key={option}
-            type="button"
-            aria-pressed={active}
-            onClick={() => onChange?.(option)}
-            className={[
-              'rounded-[12.5px] border px-4 py-1 text-sm transition-colors whitespace-nowrap',
-              active
-                ? 'bg-black border-black text-white font-demibold'
-                : 'bg-transparent border-black text-black font-regular hover:bg-pistache hover:border-pistache',
-            ].join(' ')}
-          >
-            {option}
-          </button>
-        )
-      })}
+      {/* Reuse FilterButton for consistent pill styling */}
+      {options.map((option) => (
+        <FilterButton
+          key={option}
+          active={option === value}
+          onClick={() => onChange?.(option)}
+        >
+          {option}
+        </FilterButton>
+      ))}
     </div>
   )
 }
