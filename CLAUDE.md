@@ -560,7 +560,7 @@ Dark tooltip bubble with a downward-pointing caret. Two sizes, three caret align
 
 ### ProgressBadge
 
-Progress ring with an icon + label overlaid in the center. Extends `ProgressCircle`. Uses `ClockIcon` (progress) and `MissionBadgeIcon` (challenge) from the icon library.
+Progress ring with an icon + label overlaid in the center. Extends `ProgressCircle`. Uses `ClockIcon` (progress) and `ContentIcon` (challenge) from the icon library.
 
 ```jsx
 <ProgressBadge type="progress" progress={80} />
@@ -583,7 +583,7 @@ Progress ring with an icon + label overlaid in the center. Extends `ProgressCirc
 
 **Types:**
 - `progress` — `ClockIcon` (16px) + `${progress}%` in `text-xxs font-demibold`
-- `challenge` — `MissionBadgeIcon` (16px) + `label` in `text-xxs font-demibold`; `state="open"` → solid `bg-emerald` circle, white icon + text
+- `challenge` — `ContentIcon` (16px) + `label` in `text-xxs font-demibold`; `state="open"` → solid `bg-emerald` circle, white icon + text
 - `score` — centred `value` in `text-accent font-demibold` (16px), no icon
 - `percentage` — centred `${progress}%` in `text-accent font-demibold` (16px), no icon
 

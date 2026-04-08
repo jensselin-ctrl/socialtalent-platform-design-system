@@ -18,7 +18,7 @@
  */
 
 import ProgressCircle from './ProgressCircle'
-import { ClockIcon, MissionBadgeIcon } from '../Icons'
+import { ClockIcon, ContentIcon } from '../Icons'
 
 export default function ProgressBadge({
   type = 'progress',
@@ -57,7 +57,7 @@ export default function ProgressBadge({
         {hasIcon && (
           type === 'progress'
             ? <ClockIcon size={16} />
-            : <MissionBadgeIcon size={16} />
+            : <ContentIcon size={16} />
         )}
         {displayLabel && (
           <span className={largeText
