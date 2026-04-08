@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import './index.css'
 import {
-  Button, RoundFilledButton, NpsSmileyButton, MoveButton, TabButton, FilterButton, Checkbox, RadioButton, CheckItem, SearchTag, AlertBadge, ProgressCircle, ItemsPerPage, Scrollbar, Tooltip, Toggle, ContentFilter, ProgressBadge, Pagination, ProgressBar, InfoBar, BrowserDownloadButton, SurveyOption, LoadSpinner, CarouselDots
+  Button, RoundFilledButton, NpsSmileyButton, MoveButton, TabButton, FilterButton, Checkbox, RadioButton, CheckItem, SearchTag, AlertBadge, ProgressCircle, ItemsPerPage, Scrollbar, Tooltip, Toggle, ContentFilter, ProgressBadge, Pagination, ProgressBar, InfoBar, BrowserDownloadButton, SurveyOption, LoadSpinner, CarouselDots, ShareActions
 } from './components'
 import {
   StIcon, LogoHorizontal, LogoTextUnder, BetaIcon,
@@ -600,6 +600,25 @@ function ButtonsTab() {
             <RoundFilledButton type="rec" />
             <RoundFilledButton type="moveLeft" />
             <RoundFilledButton type="moveRight" />
+          </div>
+        </div>
+      </Section>
+
+      <h2 className="text-h3 font-demibold text-black pt-4">Share Actions</h2>
+
+      <Section title="States">
+        <div className="flex flex-col gap-6">
+          <div>
+            <Label>Default — hover icons to see tooltips</Label>
+            <div className="mt-4">
+              <ShareActions onLinkedIn={() => {}} onDownload={() => {}} />
+            </div>
+          </div>
+          <div>
+            <Label>Already added</Label>
+            <div className="mt-4">
+              <ShareActions added onLinkedIn={() => {}} onDownload={() => {}} />
+            </div>
           </div>
         </div>
       </Section>
