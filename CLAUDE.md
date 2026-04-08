@@ -747,7 +747,7 @@ LinkedIn share + Download icon button pair for achievement and certificate cards
 | `onDownload` | function | — | Download button click handler |
 | `className` | string | `""` | |
 
-**Appearance:** `flex items-center gap-[14px]`. Icons: `LinkedinIcon` + `DownloadIcon` at 24px. Normal: `text-emerald`; added: `text-pastel`. Tooltips: `bg-forest rounded-[2px] px-[6px] py-[2px]`, `text-xxs-strong font-demibold text-white`, fade in with `group-hover:opacity-100 transition-opacity`. Each button is wrapped in a `relative group` div so the tooltip positions above the correct icon.
+**Appearance:** `flex items-center gap-[14px]`. Icons: `LinkedinIcon` + `DownloadIcon` at 24px. Normal: `text-emerald`; added: `text-moss`. Tooltips: `bg-forest rounded-[2px] px-[6px] py-[2px]`, `text-xxs-strong font-demibold text-white`, 6px gap above the icon (`bottom-[calc(100%+6px)]`), fade in with `group-hover:opacity-100 transition-opacity`. Each button is wrapped in a `relative group` div so the tooltip positions above the correct icon.
 
 ---
 

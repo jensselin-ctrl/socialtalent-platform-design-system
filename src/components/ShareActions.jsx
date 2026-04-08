@@ -20,7 +20,7 @@ import { LinkedinIcon, DownloadIcon } from '../Icons'
 function TooltipLabel({ children }) {
   return (
     <div className="
-      absolute bottom-[calc(100%+4px)] left-1/2 -translate-x-1/2
+      absolute bottom-[calc(100%+6px)] left-1/2 -translate-x-1/2
       bg-forest rounded-[2px] px-[6px] py-[2px]
       whitespace-nowrap pointer-events-none
       opacity-0 group-hover:opacity-100 transition-opacity z-10
@@ -40,7 +40,7 @@ export default function ShareActions({
   onDownload,
   className     = '',
 }) {
-  const iconColor = added ? 'text-pastel' : 'text-emerald'
+  const iconColor = added ? 'text-moss' : 'text-emerald'
 
   return (
     <div className={`flex items-center gap-[14px] ${className}`}>
