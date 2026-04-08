@@ -29,7 +29,7 @@ export default function Pagination({ currentPage = 1, totalPages = 1, onChange, 
   const canNext = currentPage < totalPages
 
   return (
-    <nav aria-label="Pagination" className={`flex items-center gap-[17px] ${className}`}>
+    <nav aria-label="Pagination" className={`flex items-center gap-[12px] ${className}`}>
 
       {/* ← Prev */}
       <button
@@ -39,7 +39,7 @@ export default function Pagination({ currentPage = 1, totalPages = 1, onChange, 
         aria-label="Previous page"
         className={`flex items-center justify-center transition-opacity ${!canPrev ? 'opacity-30 pointer-events-none' : 'hover:opacity-60'}`}
       >
-        <DropdownArrowLeftIcon size={14} />
+        <DropdownArrowLeftIcon size={24} />
       </button>
 
       {/* Page numbers */}
@@ -75,7 +75,7 @@ export default function Pagination({ currentPage = 1, totalPages = 1, onChange, 
         aria-label="Next page"
         className={`flex items-center justify-center transition-opacity ${!canNext ? 'opacity-30 pointer-events-none' : 'hover:opacity-60'}`}
       >
-        <DropdownArrowRightIcon size={14} />
+        <DropdownArrowRightIcon size={24} />
       </button>
 
     </nav>
