@@ -1,12 +1,16 @@
 /**
- * BrowserDownloadButton — Browser download row button
+ * BrowserDownloadButton — Icon row button with a right-side action icon
  *
- * Used on browser-compatibility screens to prompt users to download
- * a supported browser.
+ * Primarily used on browser-compatibility screens to prompt users to download
+ * a supported browser, but the left icon and right icon are both flexible so
+ * this component can be repurposed anywhere a similar layout is needed —
+ * e.g. "Sign in with Google" / "Continue with Microsoft" on a login page
+ * (swap the left icon for GoogleLogo / MicrosoftLogo and the rightIcon for
+ * ArrowRightIcon or similar).
  *
  * Props:
- *   label     string  — e.g. "Download Firefox"           default: 'Download'
- *   icon      JSX     — browser logo at 24px, e.g. <FirefoxLogo size={24} />
+ *   label     string  — e.g. "Download Firefox", "Sign in with Google"   default: 'Download'
+ *   icon      JSX     — left logo/icon at 24px, e.g. <FirefoxLogo size={24} />, <GoogleLogo size={24} />
  *   onClick   function
  *   className string  — use to set width (e.g. 'w-[258px]')
  */

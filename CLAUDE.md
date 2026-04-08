@@ -623,22 +623,27 @@ Labelled row of pill filter buttons — one active (filled black) at a time.
 
 ### BrowserDownloadButton
 
-Browser download row button, used on browser-compatibility screens to prompt users to install a supported browser. Lives in the **Buttons** tab.
+Icon row button with a flexible left icon and right-side action icon. Primarily used on browser-compatibility screens to prompt users to download a supported browser, but the `icon` prop accepts any 24px icon/logo so it can be repurposed for other row-button patterns — for example **"Sign in with Google"** or **"Continue with Microsoft"** on a login page (swap `icon` for `<GoogleLogo size={24} />` or `<MicrosoftLogo size={24} />` and adjust the label accordingly). Lives in the **Buttons** tab.
 
 ```jsx
+{/* Browser download */}
 <BrowserDownloadButton label="Download Firefox" icon={<FirefoxLogo size={24} />} className="w-[258px]" />
 <BrowserDownloadButton label="Download Chrome"  icon={<ChromeLogo  size={24} />} className="w-[258px]" />
 <BrowserDownloadButton label="Download Firefox" className="w-[214px]" /> {/* no logo */}
+
+{/* Login / SSO */}
+<BrowserDownloadButton label="Sign in with Google"    icon={<GoogleLogo    size={24} />} className="w-[258px]" />
+<BrowserDownloadButton label="Sign in with Microsoft" icon={<MicrosoftLogo size={24} />} className="w-[258px]" />
 ```
 
 | Prop | Type | Default | Notes |
 |---|---|---|---|
-| `label` | string | `"Download"` | Button text, e.g. "Download Firefox" |
-| `icon` | JSX | — | Browser logo at 24px, e.g. `<FirefoxLogo size={24} />` |
+| `label` | string | `"Download"` | Button text, e.g. "Download Firefox" or "Sign in with Google" |
+| `icon` | JSX | — | Left logo/icon at 24px — any icon from the library works here |
 | `onClick` | function | — | |
 | `className` | string | `""` | Use to set width; Figma: `w-[258px]` (with icon) / `w-[214px]` (without) |
 
-**Appearance:** `border border-black rounded-[5px]`, `px-[20px] py-[16px]`, white bg → `hover:bg-frost`. Left side: optional browser logo + `text-sm-strong font-demibold text-black` label with `gap-[20px]`. Right side: `DownloadIcon` at 24px. `justify-between` spreads the two sides.
+**Appearance:** `border border-black rounded-[5px]`, `px-[20px] py-[16px]`, white bg → `hover:bg-frost`. Left side: optional icon + `text-sm-strong font-demibold text-black` label with `gap-[20px]`. Right side: `DownloadIcon` at 24px. `justify-between` spreads the two sides.
 
 ---
 
