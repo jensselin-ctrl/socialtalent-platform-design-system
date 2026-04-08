@@ -81,6 +81,21 @@ module.exports = {
         demibold:  "600",
         bold:      "700",
       },
+
+      // ─── Animations ───────────────────────────────────────────
+      animation: {
+        // Spin + cycle emerald→ocean→emerald→ocean each quarter turn
+        'spin-color': 'spin-color 1s linear infinite',
+      },
+      keyframes: {
+        'spin-color': {
+          '0%':   { transform: 'rotate(0deg)',   color: '#147D5C' },
+          '25%':  { transform: 'rotate(90deg)',  color: '#02271F' },
+          '50%':  { transform: 'rotate(180deg)', color: '#147D5C' },
+          '75%':  { transform: 'rotate(270deg)', color: '#02271F' },
+          '100%': { transform: 'rotate(360deg)', color: '#147D5C' },
+        },
+      },
     },
   },
   plugins: [],

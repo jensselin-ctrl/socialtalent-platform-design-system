@@ -1,12 +1,15 @@
 /**
  * LoadSpinner — Animated circular loading indicator
  *
- * Uses the LoadSpin SVG arc rotated continuously via CSS animation.
- * Colour is inherited from the parent's text colour or overridden via className.
+ * Spins continuously and cycles colour emerald → ocean → emerald → ocean
+ * at each quarter turn, matching the 4 Figma animation frames.
+ * The colour animation is driven by a custom 'spin-color' keyframe in
+ * tailwind.config.js which animates both transform and color together;
+ * [&_path]:fill-current ensures the SVG paths follow currentColor.
  *
  * Props:
  *   size      number  — diameter in px    default: 40
- *   className string  — use for colour overrides, e.g. 'text-ocean'
+ *   className string  — additional classes (e.g. positioning helpers)
  */
 
 import LoadSpinSvg from '../Icons/svg/Loadspin.svg?react'
@@ -18,7 +21,7 @@ export default function LoadSpinner({ size = 40, className = '' }) {
       height={size}
       aria-label="Loading"
       role="status"
-      className={`animate-spin text-emerald [&_path]:fill-current ${className}`}
+      className={`animate-spin-color [&_path]:fill-current ${className}`}
     />
   )
 }

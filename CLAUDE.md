@@ -625,22 +625,28 @@ Labelled row of pill filter buttons — one active (filled black) at a time.
 
 ### LoadSpinner
 
-Animated circular loading indicator. The Figma shows 4 rotation-state frames — in code this is a single component using Tailwind's `animate-spin`. Colour defaults to `emerald` and can be overridden via `className`.
+Animated circular loading indicator. The Figma shows 4 rotation frames — in code this is a single component with a custom CSS animation that handles **both rotation and colour** simultaneously, cycling `emerald → ocean → emerald → ocean` at each quarter turn (matching the 4 Figma frames exactly).
 
 ```jsx
-<LoadSpinner />                              // 40px emerald (default)
-<LoadSpinner size={24} />                   // small
-<LoadSpinner size={64} />                   // large
-<LoadSpinner size={40} className="text-ocean" />   // ocean colour
-<LoadSpinner size={40} className="text-black" />   // black
+<LoadSpinner />           // 40px, colour cycles automatically
+<LoadSpinner size={24} /> // small
+<LoadSpinner size={64} /> // large
 ```
 
 | Prop | Type | Default | Notes |
 |---|---|---|---|
 | `size` | number | `40` | Diameter in px |
-| `className` | string | `""` | Use `text-{colour}` to override spin colour |
+| `className` | string | `""` | Positioning/layout helpers (colour is baked into the animation) |
 
-**Internals:** Imports `Loadspin.svg` directly via `?react` (not through `LoadSpinIcon` wrapper) so width/height can be set directly on the SVG element. Applies `[&_path]:fill-current` to honour `currentColor`. Has `role="status"` and `aria-label="Loading"` for screen readers.
+**Animation:** A custom `spin-color` keyframe is defined in `tailwind.config.js` under `extend.keyframes`. It animates both `transform: rotate()` and `color` together:
+- 0° → `emerald` (#147D5C)
+- 90° → `ocean` (#02271F)
+- 180° → `emerald`
+- 270° → `ocean`
+
+`[&_path]:fill-current` on the SVG element ensures all paths follow `currentColor`, so the animated `color` property drives the fill. Applied via `animate-spin-color` Tailwind class (defined in `extend.animation`).
+
+Imports `Loadspin.svg` directly via `?react` (bypasses `wrap()`) so `width`/`height` can be set on the SVG element. Has `role="status"` + `aria-label="Loading"` for accessibility.
 
 ---
 
