@@ -61,7 +61,8 @@ src/
 │   ├── ContentFilter.jsx     # Labelled row of pill filter buttons
 │   ├── ProgressBadge.jsx     # Progress ring with icon + label overlay
 │   ├── Pagination.jsx        # Page navigation with prev/next arrows and page numbers
-│   └── ProgressBar.jsx       # Horizontal progress bar (pastel track, emerald fill)
+│   ├── ProgressBar.jsx       # Horizontal progress bar (pastel track, emerald fill)
+│   └── InfoBar.jsx           # Content badge: New / Added AI / Refreshed
 ├── Icons/
 │   ├── index.jsx         # Icon library — all icons exported here
 │   └── svg/              # Raw SVG files (import via ?react, not directly)
@@ -196,7 +197,7 @@ All components live in `src/components/` and are exported from `src/components/i
 
 ```jsx
 import { Button, RoundFilledButton, NpsSmileyButton, MoveButton, TabButton, FilterButton,
-  Checkbox, RadioButton, CheckItem, SearchTag, AlertBadge, ProgressCircle, ItemsPerPage, Scrollbar, Tooltip, Toggle, ContentFilter, ProgressBadge, Pagination, ProgressBar } from './components'
+  Checkbox, RadioButton, CheckItem, SearchTag, AlertBadge, ProgressCircle, ItemsPerPage, Scrollbar, Tooltip, Toggle, ContentFilter, ProgressBadge, Pagination, ProgressBar, InfoBar } from './components'
 ```
 
 ---
@@ -619,6 +620,35 @@ Labelled row of pill filter buttons — one active (filled black) at a time.
 
 ---
 
+### InfoBar
+
+Content badge indicating a piece of content is new, has added AI, or has been refreshed.
+
+```jsx
+<InfoBar type="new" />
+<InfoBar type="addedAI" size="small" />
+<InfoBar type="refreshed" size="normal" />
+```
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `type` | `"new"` \| `"addedAI"` \| `"refreshed"` | `"new"` | Controls label, background, and icon |
+| `size` | `"normal"` \| `"small"` | `"normal"` | |
+| `className` | string | `""` | |
+
+**Types:**
+- `new` — `bg-forest` (dark green), white text + `StarFilledIcon`, label "New"
+- `addedAI` — `bg-pistache` (light green), black text + `AiPoweredIcon`, label "Added"
+- `refreshed` — `bg-pear` (pale green), black text + `ResetIcon`, label "Refreshed"
+
+**Sizes:**
+- `normal` — `px-[12px] py-[8px]`, `gap-[8px]`, `text-xs-strong font-demibold`, icon 16px
+- `small` — `px-[8px] py-[6px]`, `gap-[6px]`, `text-xxs-strong font-demibold`, icon 12px
+
+All variants: `inline-flex items-center rounded-[4px]`. Icon inherits `currentColor` from the parent text colour.
+
+---
+
 ### ProgressBar
 
 Horizontal progress bar with a `pastel` track and `emerald` fill.
@@ -745,6 +775,7 @@ Custom font: **TT Hoves Pro** — loaded via `@font-face` in `src/index.css` fro
 | `src/components/ProgressBadge.jsx` | Progress ring with icon + label overlay |
 | `src/components/Pagination.jsx` | Page navigation with prev/next arrows and page numbers |
 | `src/components/ProgressBar.jsx` | Horizontal progress bar (pastel track, emerald fill) |
+| `src/components/InfoBar.jsx` | Content badge: New / Added AI / Refreshed |
 | `src/index.css` | Font loading + Tailwind directives |
 | `src/App.jsx` | Root component / component showcase |
 | `vite.config.js` | Build configuration (includes vite-plugin-svgr) |

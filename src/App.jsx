@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import './index.css'
 import {
-  Button, RoundFilledButton, NpsSmileyButton, MoveButton, TabButton, FilterButton, Checkbox, RadioButton, CheckItem, SearchTag, AlertBadge, ProgressCircle, ItemsPerPage, Scrollbar, Tooltip, Toggle, ContentFilter, ProgressBadge, Pagination, ProgressBar
+  Button, RoundFilledButton, NpsSmileyButton, MoveButton, TabButton, FilterButton, Checkbox, RadioButton, CheckItem, SearchTag, AlertBadge, ProgressCircle, ItemsPerPage, Scrollbar, Tooltip, Toggle, ContentFilter, ProgressBadge, Pagination, ProgressBar, InfoBar
 } from './components'
 import {
   StIcon, LogoHorizontal, LogoTextUnder, BetaIcon,
@@ -775,6 +775,27 @@ function SmallComponentsTab() {
           <ContentFilter value="Courses" onChange={() => {}} />
           <ContentFilter value={contentFilter} onChange={setContentFilter} />
           <span className="text-xs text-black-50">Interactive</span>
+        </div>
+      </Section>
+
+      <Section title="Info bar">
+        <div className="flex flex-col gap-4">
+          <div>
+            <Label>Normal</Label>
+            <div className="flex items-center gap-4 mt-4">
+              <InfoBar type="new" size="normal" />
+              <InfoBar type="addedAI" size="normal" />
+              <InfoBar type="refreshed" size="normal" />
+            </div>
+          </div>
+          <div>
+            <Label>Small</Label>
+            <div className="flex items-center gap-4 mt-4">
+              <InfoBar type="new" size="small" />
+              <InfoBar type="addedAI" size="small" />
+              <InfoBar type="refreshed" size="small" />
+            </div>
+          </div>
         </div>
       </Section>
 
