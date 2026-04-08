@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import './index.css'
 import {
-  Button, RoundFilledButton, NpsSmileyButton, MoveButton, TabButton, FilterButton, Checkbox, RadioButton, CheckItem, SearchTag, AlertBadge, ProgressCircle, ItemsPerPage, Scrollbar, Tooltip, Toggle, ContentFilter, ProgressBadge, Pagination, ProgressBar, InfoBar
+  Button, RoundFilledButton, NpsSmileyButton, MoveButton, TabButton, FilterButton, Checkbox, RadioButton, CheckItem, SearchTag, AlertBadge, ProgressCircle, ItemsPerPage, Scrollbar, Tooltip, Toggle, ContentFilter, ProgressBadge, Pagination, ProgressBar, InfoBar, BrowserDownloadButton
 } from './components'
 import {
   StIcon, LogoHorizontal, LogoTextUnder, BetaIcon,
@@ -601,6 +601,23 @@ function ButtonsTab() {
             <RoundFilledButton type="moveLeft" />
             <RoundFilledButton type="moveRight" />
           </div>
+        </div>
+      </Section>
+
+      <h2 className="text-h3 font-demibold text-black pt-4">Browser Download Button</h2>
+
+      <Section title="With browser logo">
+        <div className="flex flex-col gap-3">
+          <BrowserDownloadButton label="Download Firefox" icon={<FirefoxLogo size={24} />} className="w-[258px]" />
+          <BrowserDownloadButton label="Download Chrome"  icon={<ChromeLogo  size={24} />} className="w-[258px]" />
+          <BrowserDownloadButton label="Download Safari"  icon={<SafariLogo  size={24} />} className="w-[258px]" />
+          <BrowserDownloadButton label="Download Edge"    icon={<EdgeLogo    size={24} />} className="w-[258px]" />
+        </div>
+      </Section>
+
+      <Section title="Without logo">
+        <div className="flex flex-col gap-3">
+          <BrowserDownloadButton label="Download Firefox" className="w-[214px]" />
         </div>
       </Section>
 

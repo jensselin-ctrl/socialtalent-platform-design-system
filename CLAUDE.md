@@ -62,7 +62,8 @@ src/
 │   ├── ProgressBadge.jsx     # Progress ring with icon + label overlay
 │   ├── Pagination.jsx        # Page navigation with prev/next arrows and page numbers
 │   ├── ProgressBar.jsx       # Horizontal progress bar (pastel track, emerald fill)
-│   └── InfoBar.jsx           # Content badge: New / Added AI / Refreshed
+│   ├── InfoBar.jsx           # Content badge: New / Added AI / Refreshed
+│   └── BrowserDownloadButton.jsx # Browser download row button
 ├── Icons/
 │   ├── index.jsx         # Icon library — all icons exported here
 │   └── svg/              # Raw SVG files (import via ?react, not directly)
@@ -197,7 +198,7 @@ All components live in `src/components/` and are exported from `src/components/i
 
 ```jsx
 import { Button, RoundFilledButton, NpsSmileyButton, MoveButton, TabButton, FilterButton,
-  Checkbox, RadioButton, CheckItem, SearchTag, AlertBadge, ProgressCircle, ItemsPerPage, Scrollbar, Tooltip, Toggle, ContentFilter, ProgressBadge, Pagination, ProgressBar, InfoBar } from './components'
+  Checkbox, RadioButton, CheckItem, SearchTag, AlertBadge, ProgressCircle, ItemsPerPage, Scrollbar, Tooltip, Toggle, ContentFilter, ProgressBadge, Pagination, ProgressBar, InfoBar, BrowserDownloadButton } from './components'
 ```
 
 ---
@@ -620,6 +621,27 @@ Labelled row of pill filter buttons — one active (filled black) at a time.
 
 ---
 
+### BrowserDownloadButton
+
+Browser download row button, used on browser-compatibility screens to prompt users to install a supported browser. Lives in the **Buttons** tab.
+
+```jsx
+<BrowserDownloadButton label="Download Firefox" icon={<FirefoxLogo size={24} />} className="w-[258px]" />
+<BrowserDownloadButton label="Download Chrome"  icon={<ChromeLogo  size={24} />} className="w-[258px]" />
+<BrowserDownloadButton label="Download Firefox" className="w-[214px]" /> {/* no logo */}
+```
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `label` | string | `"Download"` | Button text, e.g. "Download Firefox" |
+| `icon` | JSX | — | Browser logo at 24px, e.g. `<FirefoxLogo size={24} />` |
+| `onClick` | function | — | |
+| `className` | string | `""` | Use to set width; Figma: `w-[258px]` (with icon) / `w-[214px]` (without) |
+
+**Appearance:** `border border-black rounded-[5px]`, `px-[20px] py-[16px]`, white bg → `hover:bg-frost`. Left side: optional browser logo + `text-sm-strong font-demibold text-black` label with `gap-[20px]`. Right side: `DownloadIcon` at 24px. `justify-between` spreads the two sides.
+
+---
+
 ### InfoBar
 
 Content badge indicating a piece of content is new, has added AI, or has been refreshed.
@@ -776,6 +798,7 @@ Custom font: **TT Hoves Pro** — loaded via `@font-face` in `src/index.css` fro
 | `src/components/Pagination.jsx` | Page navigation with prev/next arrows and page numbers |
 | `src/components/ProgressBar.jsx` | Horizontal progress bar (pastel track, emerald fill) |
 | `src/components/InfoBar.jsx` | Content badge: New / Added AI / Refreshed |
+| `src/components/BrowserDownloadButton.jsx` | Browser download row button |
 | `src/index.css` | Font loading + Tailwind directives |
 | `src/App.jsx` | Root component / component showcase |
 | `vite.config.js` | Build configuration (includes vite-plugin-svgr) |
