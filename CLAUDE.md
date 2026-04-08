@@ -649,12 +649,14 @@ Small transparent icon button that switches to `bg-lime` on hover and shows an o
 
 **Sizes:**
 
-| | Icon slot | Tooltip size | Tooltip gap |
-|---|---|---|---|
-| `normal` | `size-[20px]` | `Big` (12px text) | 8px above button |
-| `small` | `size-[12px]` | `Small` (10px text) | 4px above button |
+| | Outer wrapper | Icon slot | Tooltip size | Tooltip gap |
+|---|---|---|---|---|
+| `normal` | `size-[28px]` | `size-[20px]` | `Big` (12px text) | 8px caret-to-button |
+| `small` | `size-[20px]` | `size-[12px]` | `Small` (10px text) | 4px caret-to-button |
 
-**Appearance:** Transparent bg → `bg-lime` on hover, `p-[4px] rounded-[4px]`. Tooltip (reuses `Tooltip` component, `align="Center"`) appears above the button, fades in via `opacity-0 → opacity-100` using the Tailwind `group`/`group-hover:` pattern. Tooltip has `pointer-events-none` and `whitespace-nowrap` to prevent layout shifts.
+**Appearance:** Transparent bg → `bg-lime` on hover, `p-[4px] rounded-[4px]`. Outer wrapper is explicitly sized (`size-[28px]` / `size-[20px]`). Tooltip (reuses `Tooltip` component, `align="Center"`) appears above the button, fades in via `opacity-0 → opacity-100` using the Tailwind `group`/`group-hover:` pattern. Tooltip has `pointer-events-none` and `whitespace-nowrap` to prevent layout shifts.
+
+**Tooltip positioning note:** The `Tooltip` component has `pb-[10px]` of transparent space below its caret tip (required to prevent caret clipping). The `bottom` offset in `IconActionButton` subtracts this 10px so the visual gap matches spec: `bottom-[calc(100%-2px)]` for normal (8−10=−2) and `bottom-[calc(100%-6px)]` for small (4−10=−6).
 
 ---
 
