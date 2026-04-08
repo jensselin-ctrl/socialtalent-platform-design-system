@@ -58,7 +58,8 @@ src/
 │   ├── Scrollbar.jsx         # Vertical custom scrollbar
 │   ├── Tooltip.jsx           # Dark tooltip bubble with downward caret
 │   ├── Toggle.jsx            # On/Off and Yes/No toggle switch
-│   └── ContentFilter.jsx     # Labelled row of pill filter buttons
+│   ├── ContentFilter.jsx     # Labelled row of pill filter buttons
+│   └── ProgressBadge.jsx     # Progress ring with icon + label overlay
 ├── Icons/
 │   ├── index.jsx         # Icon library — all icons exported here
 │   └── svg/              # Raw SVG files (import via ?react, not directly)
@@ -193,7 +194,7 @@ All components live in `src/components/` and are exported from `src/components/i
 
 ```jsx
 import { Button, RoundFilledButton, NpsSmileyButton, MoveButton, TabButton, FilterButton,
-  Checkbox, RadioButton, CheckItem, SearchTag, AlertBadge, ProgressCircle, ItemsPerPage, Scrollbar, Tooltip, Toggle, ContentFilter } from './components'
+  Checkbox, RadioButton, CheckItem, SearchTag, AlertBadge, ProgressCircle, ItemsPerPage, Scrollbar, Tooltip, Toggle, ContentFilter, ProgressBadge } from './components'
 ```
 
 ---
@@ -557,6 +558,39 @@ Dark tooltip bubble with a downward-pointing caret. Two sizes, three caret align
 
 ---
 
+### ProgressBadge
+
+Progress ring with an icon + label overlaid in the center. Extends `ProgressCircle`. Uses `ClockIcon` (progress) and `MissionBadgeIcon` (challenge) from the icon library.
+
+```jsx
+<ProgressBadge type="progress" progress={80} />
+<ProgressBadge type="challenge" progress={80} label="4/5" />
+<ProgressBadge type="challenge" progress={0} state="closed" label="Closed" />
+<ProgressBadge type="challenge" progress={0} state="open" label="Open" />
+<ProgressBadge type="score" progress={50} value="3.50" />
+<ProgressBadge type="percentage" progress={84} />
+```
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `type` | `"progress"` \| `"challenge"` \| `"score"` \| `"percentage"` | `"progress"` | Controls icon and label style |
+| `progress` | number | `0` | 0–100 for the arc ring |
+| `label` | string | — | Override label (e.g. `"4/5"`, `"Passed"`); auto-derived if omitted |
+| `value` | string | — | Score string for `type="score"` (e.g. `"3.50"`) |
+| `state` | `"default"` \| `"open"` \| `"closed"` | `"default"` | Challenge states: `"open"` → solid emerald fill + white content |
+| `size` | number | `68` | Diameter in px |
+| `className` | string | `""` | |
+
+**Types:**
+- `progress` — `ClockIcon` (16px) + `${progress}%` in `text-xxs font-demibold`
+- `challenge` — `MissionBadgeIcon` (16px) + `label` in `text-xxs font-demibold`; `state="open"` → solid `bg-emerald` circle, white icon + text
+- `score` — centred `value` in `text-accent font-demibold` (16px), no icon
+- `percentage` — centred `${progress}%` in `text-accent font-demibold` (16px), no icon
+
+**Ring:** reuses `ProgressCircle` (1px stroke, `pastel` background + `emerald` arc).
+
+---
+
 ### ContentFilter
 
 Labelled row of pill filter buttons — one active (filled black) at a time.
@@ -660,6 +694,7 @@ Custom font: **TT Hoves Pro** — loaded via `@font-face` in `src/index.css` fro
 | `src/components/Tooltip.jsx` | Dark tooltip bubble with downward caret |
 | `src/components/Toggle.jsx` | On/Off and Yes/No toggle switch |
 | `src/components/ContentFilter.jsx` | Labelled row of pill filter buttons |
+| `src/components/ProgressBadge.jsx` | Progress ring with icon + label overlay |
 | `src/index.css` | Font loading + Tailwind directives |
 | `src/App.jsx` | Root component / component showcase |
 | `vite.config.js` | Build configuration (includes vite-plugin-svgr) |

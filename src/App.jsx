@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import './index.css'
 import {
-  Button, RoundFilledButton, NpsSmileyButton, MoveButton, TabButton, FilterButton, Checkbox, RadioButton, CheckItem, SearchTag, AlertBadge, ProgressCircle, ItemsPerPage, Scrollbar, Tooltip, Toggle, ContentFilter
+  Button, RoundFilledButton, NpsSmileyButton, MoveButton, TabButton, FilterButton, Checkbox, RadioButton, CheckItem, SearchTag, AlertBadge, ProgressCircle, ItemsPerPage, Scrollbar, Tooltip, Toggle, ContentFilter, ProgressBadge
 } from './components'
 import {
   StIcon, LogoHorizontal, LogoTextUnder, BetaIcon,
@@ -727,6 +727,46 @@ function SmallComponentsTab() {
           </div>
         </div>
       </Section>
+      <Section title="Progress badge">
+        <div className="flex flex-col gap-6">
+          <div>
+            <Label>Progress</Label>
+            <div className="flex items-center gap-6 mt-4">
+              <ProgressBadge type="progress" progress={0} />
+              <ProgressBadge type="progress" progress={80} />
+              <ProgressBadge type="progress" progress={100} />
+            </div>
+          </div>
+          <div>
+            <Label>Challenge</Label>
+            <div className="flex items-center gap-6 mt-4">
+              <ProgressBadge type="challenge" progress={0} label="0/5" />
+              <ProgressBadge type="challenge" progress={80} label="4/5" />
+              <ProgressBadge type="challenge" progress={100} label="5/5" />
+              <ProgressBadge type="challenge" progress={0} state="closed" label="Closed" />
+              <ProgressBadge type="challenge" progress={0} state="open" label="Open" />
+              <ProgressBadge type="challenge" progress={100} label="Passed" />
+            </div>
+          </div>
+          <div>
+            <Label>Score</Label>
+            <div className="flex items-center gap-6 mt-4">
+              <ProgressBadge type="score" progress={0} value="3.50" />
+              <ProgressBadge type="score" progress={50} value="3.50" />
+              <ProgressBadge type="score" progress={100} value="3.50" />
+            </div>
+          </div>
+          <div>
+            <Label>Percentage</Label>
+            <div className="flex items-center gap-6 mt-4">
+              <ProgressBadge type="percentage" progress={0} />
+              <ProgressBadge type="percentage" progress={84} />
+              <ProgressBadge type="percentage" progress={100} />
+            </div>
+          </div>
+        </div>
+      </Section>
+
       <Section title="Content filter">
         <div className="flex flex-col gap-4">
           <ContentFilter value="Learning paths" onChange={() => {}} />
