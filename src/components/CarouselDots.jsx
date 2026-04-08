@@ -1,9 +1,10 @@
 /**
  * CarouselDots — Slide / carousel position indicator dots
  *
- * Renders a row of 8px dots: the active dot is filled black,
- * inactive dots are black-25 (light grey). Pass onChange to make
- * the dots clickable for direct slide navigation.
+ * Renders a row of 8px dots, both using black-25 (#c1c1c1) with a 1px border.
+ * Active dot: filled (bg-black-25 + border-black-25).
+ * Inactive dot: hollow ring (transparent bg + border-black-25).
+ * Pass onChange to make the dots clickable for direct slide navigation.
  *
  * Props:
  *   count     number   — total number of dots              default: 3
@@ -23,8 +24,8 @@ export default function CarouselDots({ count = 3, active = 0, onChange, classNam
           aria-selected={i === active}
           aria-label={`Slide ${i + 1}`}
           onClick={() => onChange?.(i)}
-          className={`size-2 rounded-full transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald
-            ${i === active ? 'bg-black' : 'bg-black-25 hover:bg-black-50'}
+          className={`size-2 rounded-full border border-black-25 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald
+            ${i === active ? 'bg-black-25' : 'bg-transparent'}
             ${!onChange ? 'pointer-events-none' : ''}`}
         />
       ))}

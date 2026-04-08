@@ -644,7 +644,7 @@ const [slide, setSlide] = useState(0)
 | `onChange` | function | — | `(index: number) => void` — makes dots clickable; omit for display-only |
 | `className` | string | `""` | |
 
-**Appearance:** `size-2` (8px) circles, `gap-[6px]`, `rounded-full`. Active: `bg-black`. Inactive: `bg-black-25`, `hover:bg-black-50` when clickable. `role="tablist"` / `role="tab"` + `aria-selected` for accessibility. `transition-colors` on each dot.
+**Appearance:** `size-2` (8px) circles, `gap-[6px]`, `rounded-full`, `border border-black-25` on all dots. Active: `bg-black-25` (solid filled). Inactive: `bg-transparent` (hollow ring). Both states use `black-25` (`#c1c1c1`) — the fill is the only differentiator. `role="tablist"` / `role="tab"` + `aria-selected` for accessibility. `transition-colors` on each dot.
 
 ---
 
