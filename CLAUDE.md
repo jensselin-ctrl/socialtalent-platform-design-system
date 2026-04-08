@@ -63,7 +63,8 @@ src/
 │   ├── Pagination.jsx        # Page navigation with prev/next arrows and page numbers
 │   ├── ProgressBar.jsx       # Horizontal progress bar (pastel track, emerald fill)
 │   ├── InfoBar.jsx           # Content badge: New / Added AI / Refreshed
-│   └── BrowserDownloadButton.jsx # Browser download row button
+│   ├── BrowserDownloadButton.jsx # Browser download row button
+│   └── SurveyOption.jsx      # Survey / Likert-scale selection card
 ├── Icons/
 │   ├── index.jsx         # Icon library — all icons exported here
 │   └── svg/              # Raw SVG files (import via ?react, not directly)
@@ -198,7 +199,7 @@ All components live in `src/components/` and are exported from `src/components/i
 
 ```jsx
 import { Button, RoundFilledButton, NpsSmileyButton, MoveButton, TabButton, FilterButton,
-  Checkbox, RadioButton, CheckItem, SearchTag, AlertBadge, ProgressCircle, ItemsPerPage, Scrollbar, Tooltip, Toggle, ContentFilter, ProgressBadge, Pagination, ProgressBar, InfoBar, BrowserDownloadButton } from './components'
+  Checkbox, RadioButton, CheckItem, SearchTag, AlertBadge, ProgressCircle, ItemsPerPage, Scrollbar, Tooltip, Toggle, ContentFilter, ProgressBadge, Pagination, ProgressBar, InfoBar, BrowserDownloadButton, SurveyOption } from './components'
 ```
 
 ---
@@ -621,6 +622,48 @@ Labelled row of pill filter buttons — one active (filled black) at a time.
 
 ---
 
+### SurveyOption
+
+Likert-scale / agree-disagree selection card for surveys and feedback forms. Controlled toggle — one card is pressed at a time by managing `selected` across the set. Lives in the **Buttons** tab.
+
+```jsx
+const [answer, setAnswer] = useState(null)
+
+{['Strongly disagree', 'Disagree', 'Neutral', 'Agree', 'Strongly agree'].map(opt => (
+  <SurveyOption
+    key={opt}
+    label={opt}
+    size="small"
+    selected={answer === opt}
+    onChange={() => setAnswer(opt)}
+  />
+))}
+```
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `label` | string | `"Option"` | Answer text shown below the icon |
+| `selected` | boolean | `false` | Controlled selected state |
+| `size` | `"big"` \| `"small"` | `"big"` | |
+| `onChange` | function | — | `() => void` — called on click |
+| `className` | string | `""` | |
+
+**Sizes:**
+
+| | Width | Height | Icon | Text |
+|---|---|---|---|---|
+| `big` | 196px | 108px | 32px | `text-accent` (16px/20px), `w-[156px]` |
+| `small` | 128px | 94px | 24px | `text-xxs-strong` (10px/14px), `w-[88px]` |
+
+**States:**
+- **Default** — white bg, empty circle ring (`border border-black rounded-full`)
+- **Hover** — `bg-pear` (`#E2FFDC`), empty circle ring (CSS only, no JS needed)
+- **Selected** — `bg-frost` (`#EBF5EB`), `ChecklistCircle.svg` with `[&_circle]:fill-emerald` to recolour the circle to emerald while keeping the white checkmark
+
+Uses `aria-pressed` for WCAG compliance. `font-demibold text-black text-center` label. `transition-colors` for smooth hover/selected changes.
+
+---
+
 ### BrowserDownloadButton
 
 Icon row button with a flexible left icon and right-side action icon. Primarily used on browser-compatibility screens to prompt users to download a supported browser, but the `icon` prop accepts any 24px icon/logo so it can be repurposed for other row-button patterns — for example **"Sign in with Google"** or **"Continue with Microsoft"** on a login page (swap `icon` for `<GoogleLogo size={24} />` or `<MicrosoftLogo size={24} />` and adjust the label accordingly). Lives in the **Buttons** tab.
@@ -804,6 +847,7 @@ Custom font: **TT Hoves Pro** — loaded via `@font-face` in `src/index.css` fro
 | `src/components/ProgressBar.jsx` | Horizontal progress bar (pastel track, emerald fill) |
 | `src/components/InfoBar.jsx` | Content badge: New / Added AI / Refreshed |
 | `src/components/BrowserDownloadButton.jsx` | Browser download row button |
+| `src/components/SurveyOption.jsx` | Survey / Likert-scale selection card |
 | `src/index.css` | Font loading + Tailwind directives |
 | `src/App.jsx` | Root component / component showcase |
 | `vite.config.js` | Build configuration (includes vite-plugin-svgr) |

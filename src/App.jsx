@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import './index.css'
 import {
-  Button, RoundFilledButton, NpsSmileyButton, MoveButton, TabButton, FilterButton, Checkbox, RadioButton, CheckItem, SearchTag, AlertBadge, ProgressCircle, ItemsPerPage, Scrollbar, Tooltip, Toggle, ContentFilter, ProgressBadge, Pagination, ProgressBar, InfoBar, BrowserDownloadButton
+  Button, RoundFilledButton, NpsSmileyButton, MoveButton, TabButton, FilterButton, Checkbox, RadioButton, CheckItem, SearchTag, AlertBadge, ProgressCircle, ItemsPerPage, Scrollbar, Tooltip, Toggle, ContentFilter, ProgressBadge, Pagination, ProgressBar, InfoBar, BrowserDownloadButton, SurveyOption
 } from './components'
 import {
   StIcon, LogoHorizontal, LogoTextUnder, BetaIcon,
@@ -621,6 +621,44 @@ function ButtonsTab() {
         </div>
       </Section>
 
+      <h2 className="text-h3 font-demibold text-black pt-4">Survey Option</h2>
+
+      <Section title="Big">
+        <div className="flex flex-wrap items-start gap-4">
+          <SurveyOption label="Strongly disagree" />
+          <SurveyOption label="Strongly disagree" selected />
+        </div>
+      </Section>
+
+      <Section title="Small">
+        <div className="flex flex-wrap items-start gap-4">
+          <SurveyOption label="Strongly disagree" size="small" />
+          <SurveyOption label="Strongly disagree" size="small" selected />
+        </div>
+      </Section>
+
+      <Section title="Interactive (click to toggle)">
+        <SurveyOptionDemo />
+      </Section>
+
+    </div>
+  )
+}
+
+function SurveyOptionDemo() {
+  const [selected, setSelected] = useState(null)
+  const options = ['Strongly disagree', 'Disagree', 'Neutral', 'Agree', 'Strongly agree']
+  return (
+    <div className="flex flex-wrap gap-3">
+      {options.map(opt => (
+        <SurveyOption
+          key={opt}
+          label={opt}
+          size="small"
+          selected={selected === opt}
+          onChange={() => setSelected(selected === opt ? null : opt)}
+        />
+      ))}
     </div>
   )
 }
