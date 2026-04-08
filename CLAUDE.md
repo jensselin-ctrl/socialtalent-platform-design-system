@@ -66,8 +66,7 @@ src/
 │   ├── BrowserDownloadButton.jsx # Browser download row button
 │   ├── SurveyOption.jsx      # Survey / Likert-scale selection card
 │   ├── LoadSpinner.jsx       # Animated circular loading indicator
-│   ├── CarouselDots.jsx      # Slide/carousel position indicator dots
-│   └── ShareActions.jsx      # LinkedIn share + Download button pair for achievements
+│   └── CarouselDots.jsx      # Slide/carousel position indicator dots
 ├── Icons/
 │   ├── index.jsx         # Icon library — all icons exported here
 │   └── svg/              # Raw SVG files (import via ?react, not directly)
@@ -202,7 +201,7 @@ All components live in `src/components/` and are exported from `src/components/i
 
 ```jsx
 import { Button, RoundFilledButton, NpsSmileyButton, MoveButton, TabButton, FilterButton,
-  Checkbox, RadioButton, CheckItem, SearchTag, AlertBadge, ProgressCircle, ItemsPerPage, Scrollbar, Tooltip, Toggle, ContentFilter, ProgressBadge, Pagination, ProgressBar, InfoBar, BrowserDownloadButton, SurveyOption, LoadSpinner, CarouselDots, ShareActions } from './components'
+  Checkbox, RadioButton, CheckItem, SearchTag, AlertBadge, ProgressCircle, ItemsPerPage, Scrollbar, Tooltip, Toggle, ContentFilter, ProgressBadge, Pagination, ProgressBar, InfoBar, BrowserDownloadButton, SurveyOption, LoadSpinner, CarouselDots } from './components'
 ```
 
 ---
@@ -718,39 +717,6 @@ Uses `aria-pressed` for WCAG compliance. `font-demibold text-black text-center` 
 
 ---
 
-### ShareActions
-
-LinkedIn share + Download icon button pair for achievement and certificate cards. Both buttons show a `forest` tooltip label on hover. The `added` state dims both icons to `pastel`, indicating the achievement has already been shared. Lives in the **Buttons** tab.
-
-```jsx
-{/* Default */}
-<ShareActions onLinkedIn={handleShare} onDownload={handleDownload} />
-
-{/* Already shared */}
-<ShareActions added onLinkedIn={handleShare} onDownload={handleDownload} />
-
-{/* Custom labels */}
-<ShareActions
-  linkedInLabel="Share on LinkedIn"
-  addedLabel="Certificate shared"
-  onLinkedIn={handleShare}
-  onDownload={handleDownload}
-/>
-```
-
-| Prop | Type | Default | Notes |
-|---|---|---|---|
-| `added` | boolean | `false` | Dims both icons to `pastel`; LinkedIn tooltip switches to `addedLabel` |
-| `linkedInLabel` | string | `"Add to LinkedIn"` | Tooltip shown on LinkedIn hover when not yet added |
-| `addedLabel` | string | `"Achievement added"` | Tooltip shown on LinkedIn hover when already added |
-| `onLinkedIn` | function | — | LinkedIn button click handler |
-| `onDownload` | function | — | Download button click handler |
-| `className` | string | `""` | |
-
-**Appearance:** `flex items-center gap-[14px]`. Icons: `LinkedinIcon` + `DownloadIcon` at 24px. Normal: `text-emerald`; added: `text-moss`. Tooltips: `bg-forest rounded-[2px] px-[6px] py-[2px]`, `text-xxs-strong font-demibold text-white`, 6px gap above the icon (`bottom-[calc(100%+6px)]`), fade in with `group-hover:opacity-100 transition-opacity`. Each button is wrapped in a `relative group` div so the tooltip positions above the correct icon.
-
----
-
 ### BrowserDownloadButton
 
 Icon row button with a flexible left icon and right-side action icon. Primarily used on browser-compatibility screens to prompt users to download a supported browser, but the `icon` prop accepts any 24px icon/logo so it can be repurposed for other row-button patterns — for example **"Sign in with Google"** or **"Continue with Microsoft"** on a login page (swap `icon` for `<GoogleLogo size={24} />` or `<MicrosoftLogo size={24} />` and adjust the label accordingly). Lives in the **Buttons** tab.
@@ -937,7 +903,6 @@ Custom font: **TT Hoves Pro** — loaded via `@font-face` in `src/index.css` fro
 | `src/components/SurveyOption.jsx` | Survey / Likert-scale selection card |
 | `src/components/LoadSpinner.jsx` | Animated circular loading indicator |
 | `src/components/CarouselDots.jsx` | Slide/carousel position indicator dots |
-| `src/components/ShareActions.jsx` | LinkedIn share + Download button pair for achievements |
 | `src/index.css` | Font loading + Tailwind directives |
 | `src/App.jsx` | Root component / component showcase |
 | `vite.config.js` | Build configuration (includes vite-plugin-svgr) |
