@@ -57,7 +57,8 @@ src/
 │   ├── ItemsPerPage.jsx      # Items-per-page selector with dropdown
 │   ├── Scrollbar.jsx         # Vertical custom scrollbar
 │   ├── Tooltip.jsx           # Dark tooltip bubble with downward caret
-│   └── Toggle.jsx            # On/Off and Yes/No toggle switch
+│   ├── Toggle.jsx            # On/Off and Yes/No toggle switch
+│   └── ContentFilter.jsx     # Labelled row of pill filter buttons
 ├── Icons/
 │   ├── index.jsx         # Icon library — all icons exported here
 │   └── svg/              # Raw SVG files (import via ?react, not directly)
@@ -192,7 +193,7 @@ All components live in `src/components/` and are exported from `src/components/i
 
 ```jsx
 import { Button, RoundFilledButton, NpsSmileyButton, MoveButton, TabButton, FilterButton,
-  Checkbox, RadioButton, CheckItem, SearchTag, AlertBadge, ProgressCircle, ItemsPerPage, Scrollbar, Tooltip, Toggle } from './components'
+  Checkbox, RadioButton, CheckItem, SearchTag, AlertBadge, ProgressCircle, ItemsPerPage, Scrollbar, Tooltip, Toggle, ContentFilter } from './components'
 ```
 
 ---
@@ -556,6 +557,32 @@ Dark tooltip bubble with a downward-pointing caret. Two sizes, three caret align
 
 ---
 
+### ContentFilter
+
+Labelled row of pill filter buttons — one active (filled black) at a time.
+
+```jsx
+<ContentFilter value="Learning paths" onChange={setFilter} />
+<ContentFilter
+  label="Type of content"
+  options={['Learning paths', 'Missions', 'Courses']}
+  value={filter}
+  onChange={setFilter}
+/>
+```
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `label` | string | `"Type of content"` | Text shown before the buttons |
+| `options` | string[] | `['Learning paths','Missions','Courses']` | Button labels |
+| `value` | string | — | Currently active option |
+| `onChange` | function | — | `(value: string) => void` |
+| `className` | string | `""` | |
+
+**Appearance:** Active pill — `bg-black border-black text-white font-demibold`. Inactive pill — transparent bg, `border-black text-black font-regular`, hover → `bg-pistache border-pistache`. All pills: `rounded-[12.5px] px-4 py-1 text-sm`. Label: `text-sm font-demibold text-black`.
+
+---
+
 ### Toggle
 
 On/Off or Yes/No toggle switch. Controlled component.
@@ -632,6 +659,7 @@ Custom font: **TT Hoves Pro** — loaded via `@font-face` in `src/index.css` fro
 | `src/components/Scrollbar.jsx` | Vertical custom scrollbar |
 | `src/components/Tooltip.jsx` | Dark tooltip bubble with downward caret |
 | `src/components/Toggle.jsx` | On/Off and Yes/No toggle switch |
+| `src/components/ContentFilter.jsx` | Labelled row of pill filter buttons |
 | `src/index.css` | Font loading + Tailwind directives |
 | `src/App.jsx` | Root component / component showcase |
 | `vite.config.js` | Build configuration (includes vite-plugin-svgr) |

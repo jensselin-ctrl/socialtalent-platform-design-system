@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import './index.css'
 import {
-  Button, RoundFilledButton, NpsSmileyButton, MoveButton, TabButton, FilterButton, Checkbox, RadioButton, CheckItem, SearchTag, AlertBadge, ProgressCircle, ItemsPerPage, Scrollbar, Tooltip, Toggle
+  Button, RoundFilledButton, NpsSmileyButton, MoveButton, TabButton, FilterButton, Checkbox, RadioButton, CheckItem, SearchTag, AlertBadge, ProgressCircle, ItemsPerPage, Scrollbar, Tooltip, Toggle, ContentFilter
 } from './components'
 import {
   StIcon, LogoHorizontal, LogoTextUnder, BetaIcon,
@@ -612,6 +612,7 @@ function SmallComponentsTab() {
   const [itemsPerPage, setItemsPerPage] = useState(10)
   const [toggleOnOff, setToggleOnOff] = useState(false)
   const [toggleYesNo, setToggleYesNo] = useState(false)
+  const [contentFilter, setContentFilter] = useState('Learning paths')
   return (
     <div className="flex flex-col gap-10">
       <h2 className="text-h3 font-demibold text-black">Select options</h2>
@@ -726,6 +727,16 @@ function SmallComponentsTab() {
           </div>
         </div>
       </Section>
+      <Section title="Content filter">
+        <div className="flex flex-col gap-4">
+          <ContentFilter value="Learning paths" onChange={() => {}} />
+          <ContentFilter value="Missions" onChange={() => {}} />
+          <ContentFilter value="Courses" onChange={() => {}} />
+          <ContentFilter value={contentFilter} onChange={setContentFilter} />
+          <span className="text-xs text-black-50">Interactive</span>
+        </div>
+      </Section>
+
       <Section title="Toggle">
         <div className="flex flex-col gap-6">
           <div>
