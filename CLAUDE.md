@@ -204,7 +204,7 @@ All components live in `src/components/` and are exported from `src/components/i
 
 ```jsx
 import { Button, RoundFilledButton, NpsSmileyButton, MoveButton, TabButton, FilterButton,
-  Checkbox, RadioButton, CheckItem, SearchTag, AlertBadge, ProgressCircle, ItemsPerPage, Scrollbar, Tooltip, Toggle, ContentFilter, ProgressBadge, Pagination, ProgressBar, InfoBar, BrowserDownloadButton, SurveyOption, LoadSpinner, CarouselDots, IconActionButton, AccessIndicator, PerformanceCard } from './components'
+  Checkbox, RadioButton, CheckItem, SearchTag, AlertBadge, ProgressCircle, ItemsPerPage, Scrollbar, Tooltip, Toggle, ContentFilter, ProgressBadge, Pagination, ProgressBar, InfoBar, BrowserDownloadButton, SurveyOption, LoadSpinner, CarouselDots, IconActionButton, AccessIndicator, PerformanceCard, PresentedByBadge, OnboardingChoice } from './components'
 ```
 
 ---
@@ -919,6 +919,92 @@ Inline Yes/No access state indicator — 56×20px row with label and coloured ic
 
 ---
 
+### PresentedByBadge
+
+Light grey pill badge showing "Presented by:" above a partner company logo SVG.
+
+```jsx
+<PresentedByBadge logo="ericsson" />
+<PresentedByBadge logo="accenture" />
+<PresentedByBadge logo="avanade" />
+<PresentedByBadge logo="cloudnova" />
+<PresentedByBadge logo="equinix" />
+```
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `logo` | `"ericsson"` \| `"accenture"` \| `"avanade"` \| `"cloudnova"` \| `"equinix"` | `"ericsson"` | Partner logo to display |
+| `className` | string | `""` | |
+
+**Appearance:** `inline-flex flex-col items-start bg-black-5 rounded-[5px] px-[12px] py-[6px]`. Label: `text-xxs-strong font-demibold text-black whitespace-nowrap`. Logo SVG rendered at `height={24} width="auto"` (proportionally scaled from native 40px tall viewBox).
+
+**SVG logos** live in `src/Icons/svg/other-company-logos/` — imported via `?react`. All logos are natively 40px tall; rendering at height 24 scales them proportionally.
+
+---
+
+### OnboardingChoice
+
+Selectable choice card for onboarding and survey flows. Controlled component — manage `checked` and `selectedOption` in parent state.
+
+```jsx
+{/* Basic unchecked / checked */}
+const [c1, setC1] = useState(false)
+<OnboardingChoice label="My choice" checked={c1} onChange={() => setC1(true)} />
+
+{/* With description */}
+<OnboardingChoice label="My choice" description="More detail here." checked={c1} onChange={() => setC1(true)} />
+
+{/* With sub-options (expand when checked) */}
+const [c2, setC2] = useState(false)
+const [opt, setOpt] = useState(null)
+<OnboardingChoice
+  label="My choice"
+  checked={c2}
+  onChange={() => setC2(true)}
+  options={[
+    { label: 'Sub-option A' },
+    { label: 'Sub-option B', description: 'Extra detail' },
+  ]}
+  optionsLabel="Please select your choice"
+  selectedOption={opt}
+  onOptionChange={setOpt}
+/>
+
+{/* Small variant */}
+<OnboardingChoice size="small" label="Compact choice" checked={c1} onChange={() => setC1(true)} />
+```
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `label` | string | `""` | Main choice label |
+| `description` | string | `""` | Optional description below the label |
+| `checked` | boolean | `false` | Controlled selected state |
+| `onChange` | function | — | Called when card or radio is clicked |
+| `size` | `"normal"` \| `"small"` | `"normal"` | See sizes below |
+| `options` | `{ label, description? }[]` | `[]` | Sub-option items — only shown when checked |
+| `optionsLabel` | string | `"Please select your choice"` | Heading above sub-options |
+| `selectedOption` | number \| null | `null` | Index of selected sub-option |
+| `onOptionChange` | function(index) | — | Called when a sub-option is clicked |
+| `className` | string | `""` | |
+
+**Sizes:**
+
+| | Vertical padding | Label weight | Row gap |
+|---|---|---|---|
+| `normal` | `py-[24px]` | `font-demibold` | `gap-[10px]` |
+| `small` | `py-[16px]` | `font-medium` | `gap-[8px]` |
+
+**Border logic:**
+- `checked` → `border-emerald`
+- Unchecked + description → `border-black`
+- Unchecked, no description → `border-black-75`
+
+**Hover:** `hover:bg-pear` via CSS, only when unchecked. No JS prop needed.
+
+**Sub-options:** rendered as a `RadioButton` + label row, with optional indented description (`pl-[26px]`). Click propagation is stopped so clicking a sub-option doesn't re-fire `onChange` on the card.
+
+---
+
 ## Fonts
 
 Custom font: **TT Hoves Pro** — loaded via `@font-face` in `src/index.css` from `src/Fonts/`.
@@ -984,6 +1070,9 @@ Custom font: **TT Hoves Pro** — loaded via `@font-face` in `src/index.css` fro
 | `src/components/IconActionButton.jsx` | Small icon button with lime hover + tooltip |
 | `src/components/AccessIndicator.jsx` | Yes/No access state indicator with coloured icon |
 | `src/components/PerformanceCard.jsx` | Stat card with percentage progress ring + description |
+| `src/components/PresentedByBadge.jsx` | "Presented by:" badge with partner company logo |
+| `src/components/OnboardingChoice.jsx` | Selectable choice card for onboarding/survey flows |
+| `src/Icons/svg/other-company-logos/` | Partner logo SVGs (accenture, avanade, cloudnova, equinix, ericsson) |
 | `src/index.css` | Font loading + Tailwind directives |
 | `src/App.jsx` | Root component / component showcase |
 | `vite.config.js` | Build configuration (includes vite-plugin-svgr) |
