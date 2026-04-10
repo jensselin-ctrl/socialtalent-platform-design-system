@@ -991,9 +991,9 @@ function SmallComponentsTab() {
 
       <Section title="Percentage">
         <div className="flex items-start gap-6">
-          <PerformanceCard progress={84} label="Of all interviewers assessed the full hiring criteria." />
-          <PerformanceCard progress={42} label="Of candidates passed the technical screening round." />
-          <PerformanceCard progress={100} label="Completion rate across all assigned learning paths." />
+          <PerformanceCard progress={84} label="Of all interviewers assessed the full hiring criteria." tooltip="Based on last 30 days of activity" />
+          <PerformanceCard progress={42} label="Of candidates passed the technical screening round." tooltip="Updated weekly" />
+          <PerformanceCard progress={100} label="Completion rate across all assigned learning paths." tooltip="All active learning paths included" />
         </div>
       </Section>
     </div>
