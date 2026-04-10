@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import './index.css'
 import {
-  Button, RoundFilledButton, NpsSmileyButton, MoveButton, TabButton, FilterButton, Checkbox, RadioButton, CheckItem, SearchTag, AlertBadge, ProgressCircle, ItemsPerPage, Scrollbar, Tooltip, Toggle, ContentFilter, ProgressBadge, Pagination, ProgressBar, InfoBar, BrowserDownloadButton, SurveyOption, LoadSpinner, CarouselDots, IconActionButton, AccessIndicator, PerformanceCard, PresentedByBadge, OnboardingChoice
+  Button, RoundFilledButton, NpsSmileyButton, MoveButton, TabButton, FilterButton, Checkbox, RadioButton, CheckItem, SearchTag, AlertBadge, ProgressCircle, ItemsPerPage, Scrollbar, Tooltip, Toggle, ContentFilter, ProgressBadge, Pagination, ProgressBar, InfoBar, BrowserDownloadButton, SurveyOption, LoadSpinner, CarouselDots, IconActionButton, AccessIndicator, PerformanceCard, PresentedByBadge, OnboardingChoice, ContentMetaRow
 } from './components'
 import {
   StIcon, LogoHorizontal, LogoTextUnder, BetaIcon,
@@ -1074,6 +1074,32 @@ function SmallComponentsTab() {
       <h2 className="text-h3 font-demibold text-black pt-4">Onboarding Choice</h2>
 
       <OnboardingChoiceDemo />
+
+      <h2 className="text-h3 font-demibold text-black pt-4">Content Meta Row</h2>
+
+      <Section title="Learning path / Mission / Course — default">
+        <div className="flex flex-col gap-4">
+          <ContentMetaRow type="learning-path" duration="6 hr 35 mins" count={7} />
+          <ContentMetaRow type="mission" duration="1 hr 45 mins" count={5} points={660} />
+          <ContentMetaRow type="course" duration="30 mins" points={90} />
+        </div>
+      </Section>
+
+      <Section title="BETA badge">
+        <div className="flex flex-col gap-4">
+          <ContentMetaRow type="learning-path" duration="6 hr 35 mins" count={7} badge="beta" />
+          <ContentMetaRow type="mission" duration="1 hr 45 mins" count={5} points={660} badge="beta" />
+          <ContentMetaRow type="course" duration="30 mins" points={90} badge="beta" />
+        </div>
+      </Section>
+
+      <Section title="AI badge">
+        <div className="flex flex-col gap-4">
+          <ContentMetaRow type="learning-path" duration="6 hr 35 mins" count={7} badge="ai" activities={6} />
+          <ContentMetaRow type="mission" duration="1 hr 45 mins" count={5} points={660} badge="ai" activities={4} />
+          <ContentMetaRow type="course" duration="30 mins" points={90} badge="ai" activities={2} />
+        </div>
+      </Section>
 
       <h2 className="text-h3 font-demibold text-black pt-4">Presented By Badge</h2>
 

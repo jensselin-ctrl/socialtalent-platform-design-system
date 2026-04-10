@@ -204,7 +204,7 @@ All components live in `src/components/` and are exported from `src/components/i
 
 ```jsx
 import { Button, RoundFilledButton, NpsSmileyButton, MoveButton, TabButton, FilterButton,
-  Checkbox, RadioButton, CheckItem, SearchTag, AlertBadge, ProgressCircle, ItemsPerPage, Scrollbar, Tooltip, Toggle, ContentFilter, ProgressBadge, Pagination, ProgressBar, InfoBar, BrowserDownloadButton, SurveyOption, LoadSpinner, CarouselDots, IconActionButton, AccessIndicator, PerformanceCard, PresentedByBadge, OnboardingChoice } from './components'
+  Checkbox, RadioButton, CheckItem, SearchTag, AlertBadge, ProgressCircle, ItemsPerPage, Scrollbar, Tooltip, Toggle, ContentFilter, ProgressBadge, Pagination, ProgressBar, InfoBar, BrowserDownloadButton, SurveyOption, LoadSpinner, CarouselDots, IconActionButton, AccessIndicator, PerformanceCard, PresentedByBadge, OnboardingChoice, ContentMetaRow } from './components'
 ```
 
 ---
@@ -1002,6 +1002,42 @@ const [opt, setOpt] = useState(null)
 **Hover:** `hover:bg-pear` via CSS, only when unchecked. No JS prop needed.
 
 **Sub-options:** rendered as a `RadioButton` + label row, with optional description below (flush with the radio button's left edge, not indented to label). Click propagation is stopped so clicking a sub-option doesn't re-fire `onChange` on the card.
+
+---
+
+### ContentMetaRow
+
+Horizontal metadata row for content type cards. Displays content type icon + label, duration, sub-content count, points, and an optional BETA or AI badge in a single row with pipe separators.
+
+```jsx
+{/* Default — no badge */}
+<ContentMetaRow type="learning-path" duration="6 hr 35 mins" count={7} />
+<ContentMetaRow type="mission" duration="1 hr 45 mins" count={5} points={660} />
+<ContentMetaRow type="course" duration="30 mins" points={90} />
+
+{/* BETA badge */}
+<ContentMetaRow type="learning-path" duration="6 hr 35 mins" count={7} badge="beta" />
+
+{/* AI badge */}
+<ContentMetaRow type="mission" duration="1 hr 45 mins" count={5} points={660} badge="ai" activities={4} />
+```
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `type` | `"learning-path"` \| `"mission"` \| `"course"` | `"learning-path"` | Determines icon, label, and sub-count label |
+| `duration` | string | `""` | e.g. `'6 hr 35 mins'` or `'30 mins'` |
+| `count` | number | — | Mission count (learning-path) or course count (mission); omit for course |
+| `points` | number | — | XP points shown for mission and course types |
+| `badge` | `"none"` \| `"beta"` \| `"ai"` | `"none"` | Trailing indicator |
+| `activities` | number | — | Activity count shown when `badge="ai"` |
+| `className` | string | `""` | |
+
+**Layout per type:**
+- `learning-path`: `[LP icon] Learning path | [clock] duration | [mission icon] N missions | [badge?]`
+- `mission`: `[mission icon] Mission | [clock] duration | [course icon] N courses | N points | [badge?]`
+- `course`: `[course icon] Course | [clock] duration | N points | [badge?]`
+
+**Appearance:** `flex items-center gap-[9px]`. Pipes are `w-px h-[15px] bg-black`. Type label: `text-sm font-demibold text-black-75 leading-[18px]`. Metadata: `text-xs font-medium text-black leading-[16px]`. Icons: type icon at 16px, sub-count icon and clock at 12px. BETA uses `BetaIcon`. AI uses `AiPoweredIcon` at 12px + activities text.
 
 ---
 
