@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import './index.css'
 import {
-  Button, RoundFilledButton, NpsSmileyButton, MoveButton, TabButton, FilterButton, Checkbox, RadioButton, CheckItem, SearchTag, AlertBadge, ProgressCircle, ItemsPerPage, Scrollbar, Tooltip, Toggle, ContentFilter, ProgressBadge, Pagination, ProgressBar, InfoBar, BrowserDownloadButton, SurveyOption, LoadSpinner, CarouselDots, IconActionButton, AccessIndicator, PerformanceCard, PresentedByBadge
+  Button, RoundFilledButton, NpsSmileyButton, MoveButton, TabButton, FilterButton, Checkbox, RadioButton, CheckItem, SearchTag, AlertBadge, ProgressCircle, ItemsPerPage, Scrollbar, Tooltip, Toggle, ContentFilter, ProgressBadge, Pagination, ProgressBar, InfoBar, BrowserDownloadButton, SurveyOption, LoadSpinner, CarouselDots, IconActionButton, AccessIndicator, PerformanceCard, PresentedByBadge, OnboardingChoice
 } from './components'
 import {
   StIcon, LogoHorizontal, LogoTextUnder, BetaIcon,
@@ -695,6 +695,80 @@ function SurveyOptionDemo() {
   )
 }
 
+function OnboardingChoiceDemo() {
+  const SUB_OPTIONS_PLAIN = [
+    { label: 'Sales Team Expansion' },
+    { label: 'Research and Development Investment' },
+    { label: 'Talent Acquisition and Development' },
+    { label: 'Sustainability Initiatives Implementation' },
+  ]
+  const SUB_OPTIONS_DESC = [
+    { label: 'Sales Team Expansion', description: 'Expand your sales team to penetrate new markets and drive revenue growth in key regions.' },
+    { label: 'Research and Development Investment', description: 'Invest in R&D to innovate products and stay ahead of competitors in the global market.' },
+    { label: 'Talent Acquisition and Development', description: 'Strengthen your workforce by recruiting top talent and providing ongoing training and development programs.' },
+    { label: 'Sustainability Initiatives Implementation', description: 'Implement sustainability initiatives across operations to enhance corporate responsibility and environmental stewardship.' },
+  ]
+
+  const [simple, setSimple] = useState(false)
+  const [withDesc, setWithDesc] = useState(false)
+  const [withOpts, setWithOpts] = useState(false)
+  const [selectedOpt, setSelectedOpt] = useState(null)
+  const [withOptsDesc, setWithOptsDesc] = useState(false)
+  const [selectedOptDesc, setSelectedOptDesc] = useState(null)
+  const [smallUnchecked] = useState(false)
+  const [smallChecked] = useState(true)
+
+  return (
+    <div className="flex flex-col gap-10">
+      <Section title="Unchecked / Checked — no description">
+        <div className="flex flex-col gap-4 w-[602px]">
+          <OnboardingChoice label="Custom Choice" checked={simple} onChange={() => setSimple(v => !v)} />
+        </div>
+      </Section>
+
+      <Section title="Unchecked / Checked — with description">
+        <div className="flex flex-col gap-4 w-[602px]">
+          <OnboardingChoice label="Custom Choice" description="Custom Description" checked={withDesc} onChange={() => setWithDesc(v => !v)} />
+        </div>
+      </Section>
+
+      <Section title="Checked options 1 — sub-options (no descriptions)">
+        <div className="flex flex-col gap-4 w-[602px]">
+          <OnboardingChoice
+            label="Custom Choice"
+            checked={withOpts}
+            onChange={() => { setWithOpts(v => !v); setSelectedOpt(null) }}
+            options={SUB_OPTIONS_PLAIN}
+            selectedOption={selectedOpt}
+            onOptionChange={setSelectedOpt}
+          />
+        </div>
+      </Section>
+
+      <Section title="Checked options 2 — sub-options with descriptions">
+        <div className="flex flex-col gap-4 w-[602px]">
+          <OnboardingChoice
+            label="Custom Choice"
+            description="Custom Description"
+            checked={withOptsDesc}
+            onChange={() => { setWithOptsDesc(v => !v); setSelectedOptDesc(null) }}
+            options={SUB_OPTIONS_DESC}
+            selectedOption={selectedOptDesc}
+            onOptionChange={setSelectedOptDesc}
+          />
+        </div>
+      </Section>
+
+      <Section title="Small variant">
+        <div className="flex flex-col gap-4 w-[300px]">
+          <OnboardingChoice label="Social Talent" size="small" checked={smallUnchecked} onChange={() => {}} />
+          <OnboardingChoice label="Social Talent" size="small" checked={smallChecked} onChange={() => {}} />
+        </div>
+      </Section>
+    </div>
+  )
+}
+
 function SmallComponentsTab() {
   const [itemsPerPage, setItemsPerPage] = useState(10)
   const [toggleOnOff, setToggleOnOff] = useState(false)
@@ -996,6 +1070,10 @@ function SmallComponentsTab() {
           <PerformanceCard progress={100} label="Completion rate across all assigned learning paths." tooltip="All active learning paths included" />
         </div>
       </Section>
+
+      <h2 className="text-h3 font-demibold text-black pt-4">Onboarding Choice</h2>
+
+      <OnboardingChoiceDemo />
 
       <h2 className="text-h3 font-demibold text-black pt-4">Presented By Badge</h2>
 
