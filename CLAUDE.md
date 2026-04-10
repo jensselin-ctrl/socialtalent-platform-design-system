@@ -67,7 +67,8 @@ src/
 │   ├── SurveyOption.jsx      # Survey / Likert-scale selection card
 │   ├── LoadSpinner.jsx       # Animated circular loading indicator
 │   ├── CarouselDots.jsx      # Slide/carousel position indicator dots
-│   └── IconActionButton.jsx  # Small icon button with lime hover + tooltip
+│   ├── IconActionButton.jsx  # Small icon button with lime hover + tooltip
+│   └── AccessIndicator.jsx   # Yes/No access state indicator with coloured icon
 ├── Icons/
 │   ├── index.jsx         # Icon library — all icons exported here
 │   └── svg/              # Raw SVG files (import via ?react, not directly)
@@ -202,7 +203,7 @@ All components live in `src/components/` and are exported from `src/components/i
 
 ```jsx
 import { Button, RoundFilledButton, NpsSmileyButton, MoveButton, TabButton, FilterButton,
-  Checkbox, RadioButton, CheckItem, SearchTag, AlertBadge, ProgressCircle, ItemsPerPage, Scrollbar, Tooltip, Toggle, ContentFilter, ProgressBadge, Pagination, ProgressBar, InfoBar, BrowserDownloadButton, SurveyOption, LoadSpinner, CarouselDots, IconActionButton } from './components'
+  Checkbox, RadioButton, CheckItem, SearchTag, AlertBadge, ProgressCircle, ItemsPerPage, Scrollbar, Tooltip, Toggle, ContentFilter, ProgressBadge, Pagination, ProgressBar, InfoBar, BrowserDownloadButton, SurveyOption, LoadSpinner, CarouselDots, IconActionButton, AccessIndicator } from './components'
 ```
 
 ---
@@ -877,6 +878,24 @@ const [enabled, setEnabled] = useState(false)
 
 ---
 
+### AccessIndicator
+
+Inline Yes/No access state indicator — 56×20px row with label and coloured icon.
+
+```jsx
+<AccessIndicator access={true} />   {/* "Yes" + emerald checkmark */}
+<AccessIndicator access={false} />  {/* "No"  + red ✕            */}
+```
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `access` | boolean | `true` | `true` = Yes + emerald checkmark, `false` = No + red ✕ |
+| `className` | string | `""` | |
+
+**Appearance:** `w-[56px]`, `inline-flex items-center justify-between`. Label: `text-xs-strong font-demibold text-black` ("Yes" or "No"). Icon: 20px `ChecklistCircleIcon` with `[&_circle]:fill-emerald` (access) or `FailFilledIcon` with `[&_circle]:fill-stop` (no access). Both icons use `wrapFixed` — colour override is applied via Tailwind arbitrary variant on the `<circle>` element.
+
+---
+
 ## Fonts
 
 Custom font: **TT Hoves Pro** — loaded via `@font-face` in `src/index.css` from `src/Fonts/`.
@@ -940,6 +959,7 @@ Custom font: **TT Hoves Pro** — loaded via `@font-face` in `src/index.css` fro
 | `src/components/LoadSpinner.jsx` | Animated circular loading indicator |
 | `src/components/CarouselDots.jsx` | Slide/carousel position indicator dots |
 | `src/components/IconActionButton.jsx` | Small icon button with lime hover + tooltip |
+| `src/components/AccessIndicator.jsx` | Yes/No access state indicator with coloured icon |
 | `src/index.css` | Font loading + Tailwind directives |
 | `src/App.jsx` | Root component / component showcase |
 | `vite.config.js` | Build configuration (includes vite-plugin-svgr) |
