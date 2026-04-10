@@ -86,7 +86,7 @@ export default function OnboardingChoice({
       {/* ── Sub-options (visible when checked + options provided) ────── */}
       {hasSubOptions && (
         <div className="flex flex-col gap-[16px]">
-          <p className="text-sm font-demibold text-black leading-[18px]">
+          <p className="text-sm font-demibold text-black leading-[18px] pl-[26px]">
             {optionsLabel}
           </p>
 
