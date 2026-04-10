@@ -1001,7 +1001,7 @@ const [opt, setOpt] = useState(null)
 
 **Hover:** `hover:bg-pear` via CSS, only when unchecked. No JS prop needed.
 
-**Sub-options:** rendered as a `RadioButton` + label row, with optional indented description (`pl-[26px]`). Click propagation is stopped so clicking a sub-option doesn't re-fire `onChange` on the card.
+**Sub-options:** rendered as a `RadioButton` + label row, with optional description below (flush with the radio button's left edge, not indented to label). Click propagation is stopped so clicking a sub-option doesn't re-fire `onChange` on the card.
 
 ---
 

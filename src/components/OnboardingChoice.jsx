@@ -109,7 +109,7 @@ export default function OnboardingChoice({
               </div>
 
               {opt.description && (
-                <p className="text-xs font-regular text-black-75 leading-[14px] pl-[26px]">
+                <p className="text-xs font-regular text-black-75 leading-[14px]">
                   {opt.description}
                 </p>
               )}
