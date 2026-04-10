@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import './index.css'
 import {
-  Button, RoundFilledButton, NpsSmileyButton, MoveButton, TabButton, FilterButton, Checkbox, RadioButton, CheckItem, SearchTag, AlertBadge, ProgressCircle, ItemsPerPage, Scrollbar, Tooltip, Toggle, ContentFilter, ProgressBadge, Pagination, ProgressBar, InfoBar, BrowserDownloadButton, SurveyOption, LoadSpinner, CarouselDots, IconActionButton, AccessIndicator
+  Button, RoundFilledButton, NpsSmileyButton, MoveButton, TabButton, FilterButton, Checkbox, RadioButton, CheckItem, SearchTag, AlertBadge, ProgressCircle, ItemsPerPage, Scrollbar, Tooltip, Toggle, ContentFilter, ProgressBadge, Pagination, ProgressBar, InfoBar, BrowserDownloadButton, SurveyOption, LoadSpinner, CarouselDots, IconActionButton, AccessIndicator, PerformanceCard
 } from './components'
 import {
   StIcon, LogoHorizontal, LogoTextUnder, BetaIcon,
@@ -984,6 +984,16 @@ function SmallComponentsTab() {
         <div className="flex items-center gap-8">
           <AccessIndicator access={true} />
           <AccessIndicator access={false} />
+        </div>
+      </Section>
+
+      <h2 className="text-h3 font-demibold text-black pt-4">Performance Card</h2>
+
+      <Section title="Percentage">
+        <div className="flex items-start gap-6">
+          <PerformanceCard progress={84} label="Of all interviewers assessed the full hiring criteria." />
+          <PerformanceCard progress={42} label="Of candidates passed the technical screening round." />
+          <PerformanceCard progress={100} label="Completion rate across all assigned learning paths." />
         </div>
       </Section>
     </div>

@@ -68,7 +68,8 @@ src/
 │   ├── LoadSpinner.jsx       # Animated circular loading indicator
 │   ├── CarouselDots.jsx      # Slide/carousel position indicator dots
 │   ├── IconActionButton.jsx  # Small icon button with lime hover + tooltip
-│   └── AccessIndicator.jsx   # Yes/No access state indicator with coloured icon
+│   ├── AccessIndicator.jsx   # Yes/No access state indicator with coloured icon
+│   └── PerformanceCard.jsx   # Stat card with percentage progress ring + description
 ├── Icons/
 │   ├── index.jsx         # Icon library — all icons exported here
 │   └── svg/              # Raw SVG files (import via ?react, not directly)
@@ -203,7 +204,7 @@ All components live in `src/components/` and are exported from `src/components/i
 
 ```jsx
 import { Button, RoundFilledButton, NpsSmileyButton, MoveButton, TabButton, FilterButton,
-  Checkbox, RadioButton, CheckItem, SearchTag, AlertBadge, ProgressCircle, ItemsPerPage, Scrollbar, Tooltip, Toggle, ContentFilter, ProgressBadge, Pagination, ProgressBar, InfoBar, BrowserDownloadButton, SurveyOption, LoadSpinner, CarouselDots, IconActionButton, AccessIndicator } from './components'
+  Checkbox, RadioButton, CheckItem, SearchTag, AlertBadge, ProgressCircle, ItemsPerPage, Scrollbar, Tooltip, Toggle, ContentFilter, ProgressBadge, Pagination, ProgressBar, InfoBar, BrowserDownloadButton, SurveyOption, LoadSpinner, CarouselDots, IconActionButton, AccessIndicator, PerformanceCard } from './components'
 ```
 
 ---
@@ -896,6 +897,25 @@ Inline Yes/No access state indicator — 56×20px row with label and coloured ic
 
 ---
 
+### PerformanceCard
+
+240px wide stat card showing a percentage progress ring, an info icon, and a text description.
+
+```jsx
+<PerformanceCard progress={84} label="Of all interviewers assessed the full hiring criteria." />
+<PerformanceCard progress={42} label="Of candidates passed the technical screening round." />
+```
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `progress` | number | `0` | 0–100 percentage shown in the ring and as `${progress}%` label |
+| `label` | string | `""` | Description text below the circle |
+| `className` | string | `""` | |
+
+**Appearance:** `w-[240px] bg-pear border border-pistache rounded-[10px] p-[12px] flex flex-col gap-[16px]`. Top row: `ProgressBadge type="percentage" size={68}` on the left, `InfoIcon` at 20px on the right (`justify-between`). Description: `text-sm font-regular text-black leading-[18px]`. Reuses `ProgressBadge` internally (pastel track + emerald arc, centred `${progress}%` in `text-accent font-demibold`).
+
+---
+
 ## Fonts
 
 Custom font: **TT Hoves Pro** — loaded via `@font-face` in `src/index.css` from `src/Fonts/`.
@@ -960,6 +980,7 @@ Custom font: **TT Hoves Pro** — loaded via `@font-face` in `src/index.css` fro
 | `src/components/CarouselDots.jsx` | Slide/carousel position indicator dots |
 | `src/components/IconActionButton.jsx` | Small icon button with lime hover + tooltip |
 | `src/components/AccessIndicator.jsx` | Yes/No access state indicator with coloured icon |
+| `src/components/PerformanceCard.jsx` | Stat card with percentage progress ring + description |
 | `src/index.css` | Font loading + Tailwind directives |
 | `src/App.jsx` | Root component / component showcase |
 | `vite.config.js` | Build configuration (includes vite-plugin-svgr) |
