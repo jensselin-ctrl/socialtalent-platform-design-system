@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import './index.css'
 import {
-  Button, RoundFilledButton, NpsSmileyButton, MoveButton, TabButton, FilterButton, Checkbox, RadioButton, CheckItem, SearchTag, AlertBadge, ProgressCircle, ItemsPerPage, Scrollbar, Tooltip, Toggle, ContentFilter, ProgressBadge, Pagination, ProgressBar, InfoBar, BrowserDownloadButton, SurveyOption, LoadSpinner, CarouselDots, IconActionButton, AccessIndicator, PerformanceCard
+  Button, RoundFilledButton, NpsSmileyButton, MoveButton, TabButton, FilterButton, Checkbox, RadioButton, CheckItem, SearchTag, AlertBadge, ProgressCircle, ItemsPerPage, Scrollbar, Tooltip, Toggle, ContentFilter, ProgressBadge, Pagination, ProgressBar, InfoBar, BrowserDownloadButton, SurveyOption, LoadSpinner, CarouselDots, IconActionButton, AccessIndicator, PerformanceCard, PresentedByBadge
 } from './components'
 import {
   StIcon, LogoHorizontal, LogoTextUnder, BetaIcon,
@@ -994,6 +994,18 @@ function SmallComponentsTab() {
           <PerformanceCard progress={84} label="Of all interviewers assessed the full hiring criteria." tooltip="Based on last 30 days of activity" />
           <PerformanceCard progress={42} label="Of candidates passed the technical screening round." tooltip="Updated weekly" />
           <PerformanceCard progress={100} label="Completion rate across all assigned learning paths." tooltip="All active learning paths included" />
+        </div>
+      </Section>
+
+      <h2 className="text-h3 font-demibold text-black pt-4">Presented By Badge</h2>
+
+      <Section title="Partner logos">
+        <div className="flex flex-wrap items-start gap-4">
+          <PresentedByBadge logo="ericsson" />
+          <PresentedByBadge logo="accenture" />
+          <PresentedByBadge logo="avanade" />
+          <PresentedByBadge logo="cloudnova" />
+          <PresentedByBadge logo="equinix" />
         </div>
       </Section>
     </div>
