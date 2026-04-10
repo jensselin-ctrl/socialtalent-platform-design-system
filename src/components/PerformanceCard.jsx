@@ -5,7 +5,7 @@
  * percentage progress badge on the left and an info icon on the right.
  * Below is a short description label.
  *
- * The info icon shows a tooltip on hover (4px caret-to-icon gap).
+ * The info icon shows a Big tooltip on hover (4px caret-to-icon gap).
  * Tooltip offset: Tooltip has pb-[10px] below its caret tip, so
  * 4px gap → bottom-[calc(100%-6px)] (4 - 10 = -6).
  *
@@ -36,7 +36,7 @@ export default function PerformanceCard({ progress = 0, label = '', tooltip = ''
               opacity-0 group-hover:opacity-100 transition-opacity
               pointer-events-none z-10 whitespace-nowrap
             ">
-              <Tooltip text={tooltip} size="Small" align="Center" />
+              <Tooltip text={tooltip} size="Big" align="Center" />
             </div>
           )}
         </div>

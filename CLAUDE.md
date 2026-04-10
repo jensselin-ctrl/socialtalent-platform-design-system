@@ -915,7 +915,7 @@ Inline Yes/No access state indicator — 56×20px row with label and coloured ic
 
 **Appearance:** `w-[240px] bg-pear border border-pistache rounded-[10px] p-[12px] flex flex-col gap-[16px]`. Top row: `ProgressBadge type="percentage" size={68}` on the left, `InfoIcon` at 20px on the right (`justify-between`). Description: `text-sm font-regular text-black leading-[18px]`. Reuses `ProgressBadge` internally (pastel track + emerald arc, centred `${progress}%` in `text-accent font-demibold`).
 
-**Tooltip:** `InfoIcon` is wrapped in `relative group`. The `Tooltip` component (`size="Small"`, `align="Center"`) fades in on hover using `opacity-0 group-hover:opacity-100`. Gap: 4px caret-to-icon → `bottom-[calc(100%-6px)]` (same `pb-[10px]` offset math as `IconActionButton`).
+**Tooltip:** `InfoIcon` is wrapped in `relative group`. The `Tooltip` component (`size="Big"`, `align="Center"`) fades in on hover using `opacity-0 group-hover:opacity-100`. Gap: 4px caret-to-icon → `bottom-[calc(100%-6px)]` (same `pb-[10px]` offset math as `IconActionButton`).
 
 ---
 
