@@ -27,6 +27,13 @@ export default function ProgressCircle({ progress = 0, size = 24, className = ''
       aria-label={`${progress}% complete`}
       className={className}
     >
+      {/* White interior fill */}
+      <circle
+        cx={size / 2}
+        cy={size / 2}
+        r={radius}
+        fill="white"
+      />
       {/* Background ring */}
       <circle
         cx={size / 2}
