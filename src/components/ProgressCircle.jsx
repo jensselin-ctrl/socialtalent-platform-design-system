@@ -7,9 +7,9 @@
  *   className   string
  *
  * States:
- *   0%    → pastel ring only (start)
- *   >0%   → emerald arc over pastel ring (in progress)
- *   100%  → full emerald ring (complete)
+ *   0%    → emerald ring only (start)
+ *   >0%   → lime arc over emerald ring (in progress)
+ *   100%  → full lime ring (complete)
  */
 
 export default function ProgressCircle({ progress = 0, size = 24, className = '' }) {
@@ -32,7 +32,7 @@ export default function ProgressCircle({ progress = 0, size = 24, className = ''
         cx={size / 2}
         cy={size / 2}
         r={radius}
-        className="stroke-pastel"
+        className="stroke-emerald"
         strokeWidth={strokeWidth}
       />
       {/* Progress arc */}
@@ -41,7 +41,7 @@ export default function ProgressCircle({ progress = 0, size = 24, className = ''
           cx={size / 2}
           cy={size / 2}
           r={radius}
-          className="stroke-emerald"
+          className="stroke-lime"
           strokeWidth={strokeWidth}
           strokeDasharray={circumference}
           strokeDashoffset={dashOffset}
