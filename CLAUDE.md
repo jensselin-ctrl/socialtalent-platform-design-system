@@ -207,7 +207,7 @@ All components live in `src/components/` and are exported from `src/components/i
 
 ```jsx
 import { Button, RoundFilledButton, NpsSmileyButton, MoveButton, TabButton, FilterButton,
-  Checkbox, RadioButton, CheckItem, SearchTag, AlertBadge, ProgressCircle, ItemsPerPage, Scrollbar, Tooltip, Toggle, ContentFilter, ProgressBadge, Pagination, ProgressBar, InfoBar, BrowserDownloadButton, SurveyOption, LoadSpinner, CarouselDots, IconActionButton, AccessIndicator, PerformanceCard, PresentedByBadge, OnboardingChoice, ContentMetaRow } from './components'
+  Checkbox, RadioButton, CheckItem, SearchTag, AlertBadge, ProgressCircle, ItemsPerPage, Scrollbar, Tooltip, Toggle, ContentFilter, ProgressBadge, Pagination, ProgressBar, InfoBar, BrowserDownloadButton, SurveyOption, LoadSpinner, CarouselDots, IconActionButton, AccessIndicator, PerformanceCard, PresentedByBadge, OnboardingChoice, ContentMetaRow, Avatar, StepIndicator } from './components'
 ```
 
 ---
@@ -494,8 +494,8 @@ Notification count badge. Displays a number up to 9, then shows `9+`.
 SVG-based circular progress indicator.
 
 ```jsx
-<ProgressCircle progress={0} />    {/* empty pastel ring */}
-<ProgressCircle progress={50} />   {/* half emerald arc */}
+<ProgressCircle progress={0} />    {/* empty lime ring */}
+<ProgressCircle progress={50} />   {/* half emerald arc over lime ring */}
 <ProgressCircle progress={100} />  {/* full emerald ring */}
 <ProgressCircle progress={25} size={32} />
 ```
@@ -506,7 +506,7 @@ SVG-based circular progress indicator.
 | `size` | number | `24` | Diameter in px |
 | `className` | string | `""` | |
 
-**Appearance:** 1px stroke, `pastel` background ring + `emerald` progress arc, `strokeLinecap="round"`, starts from top (`rotate -90deg`).
+**Appearance:** 1px stroke, white interior fill, `lime` background ring + `emerald` progress arc, `strokeLinecap="round"`, starts from top (`rotate -90deg`).
 
 ---
 
@@ -600,7 +600,7 @@ Progress ring with an icon + label overlaid in the center. Extends `ProgressCirc
 - `score` — centred `value` in `text-accent font-demibold` (16px), no icon
 - `percentage` — centred `${progress}%` in `text-accent font-demibold` (16px), no icon
 
-**Ring:** reuses `ProgressCircle` (1px stroke, `pastel` background + `emerald` arc).
+**Ring:** reuses `ProgressCircle` (1px stroke, white fill, `lime` background ring + `emerald` arc).
 
 ---
 
@@ -1111,6 +1111,9 @@ Custom font: **TT Hoves Pro** — loaded via `@font-face` in `src/index.css` fro
 | `src/components/PerformanceCard.jsx` | Stat card with percentage progress ring + description |
 | `src/components/PresentedByBadge.jsx` | "Presented by:" badge with partner company logo |
 | `src/components/OnboardingChoice.jsx` | Selectable choice card for onboarding/survey flows |
+| `src/components/ContentMetaRow.jsx` | Horizontal metadata row for content type cards (LP/mission/course) |
+| `src/components/Avatar.jsx` | Circular avatar: initials or photo, 7 size/type variants |
+| `src/components/StepIndicator.jsx` | Step/choice dot: 5 variants for multi-step flows and Likert surveys |
 | `src/Icons/svg/other-company-logos/` | Partner logo SVGs (accenture, avanade, cloudnova, equinix, ericsson) |
 | `src/index.css` | Font loading + Tailwind directives |
 | `src/App.jsx` | Root component / component showcase |
