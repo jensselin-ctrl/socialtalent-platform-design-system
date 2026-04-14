@@ -71,7 +71,8 @@ src/
 │   ├── AccessIndicator.jsx   # Yes/No access state indicator with coloured icon
 │   ├── PerformanceCard.jsx   # Stat card with percentage progress ring + description
 │   ├── ContentMetaRow.jsx    # Horizontal metadata row for content type cards (LP/mission/course)
-│   └── Avatar.jsx            # Circular avatar: initials (nav-bar/big/tag/my-progress) or photo (photo-small/chat/feedback)
+│   ├── Avatar.jsx            # Circular avatar: initials (nav-bar/big/tag/my-progress) or photo (photo-small/chat/feedback)
+│   └── StepIndicator.jsx     # Step/choice dot: choice-default, choice-selected, step-default, step-current, step-completed
 ├── Icons/
 │   ├── index.jsx         # Icon library — all icons exported here
 │   └── svg/              # Raw SVG files (import via ?react, not directly)

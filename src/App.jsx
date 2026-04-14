@@ -2,7 +2,7 @@ import { useState } from 'react'
 import './index.css'
 import caraImg from './assets/cara.png'
 import {
-  Button, RoundFilledButton, NpsSmileyButton, MoveButton, TabButton, FilterButton, Checkbox, RadioButton, CheckItem, SearchTag, AlertBadge, ProgressCircle, ItemsPerPage, Scrollbar, Tooltip, Toggle, ContentFilter, ProgressBadge, Pagination, ProgressBar, InfoBar, BrowserDownloadButton, SurveyOption, LoadSpinner, CarouselDots, IconActionButton, AccessIndicator, PerformanceCard, PresentedByBadge, OnboardingChoice, ContentMetaRow, Avatar
+  Button, RoundFilledButton, NpsSmileyButton, MoveButton, TabButton, FilterButton, Checkbox, RadioButton, CheckItem, SearchTag, AlertBadge, ProgressCircle, ItemsPerPage, Scrollbar, Tooltip, Toggle, ContentFilter, ProgressBadge, Pagination, ProgressBar, InfoBar, BrowserDownloadButton, SurveyOption, LoadSpinner, CarouselDots, IconActionButton, AccessIndicator, PerformanceCard, PresentedByBadge, OnboardingChoice, ContentMetaRow, Avatar, StepIndicator
 } from './components'
 import {
   StIcon, LogoHorizontal, LogoTextUnder, BetaIcon,
@@ -1099,6 +1099,23 @@ function SmallComponentsTab() {
           <ContentMetaRow type="learning-path" duration="6 hr 35 mins" count={7} badge="ai" activities={6} />
           <ContentMetaRow type="mission" duration="1 hr 45 mins" count={5} points={660} badge="ai" activities={4} />
           <ContentMetaRow type="course" duration="30 mins" points={90} badge="ai" activities={2} />
+        </div>
+      </Section>
+
+      <h2 className="text-h3 font-demibold text-black pt-4">Step Indicator</h2>
+
+      <Section title="Choice variants">
+        <div className="flex items-start gap-4">
+          <StepIndicator variant="choice-default" label="Strongly disagree" />
+          <StepIndicator variant="choice-selected" label="Strongly disagree" />
+        </div>
+      </Section>
+
+      <Section title="Step variants">
+        <div className="flex items-start gap-4">
+          <StepIndicator variant="step-default"   label="Step 1" step={1} />
+          <StepIndicator variant="step-current"   label="Step 2" step={2} />
+          <StepIndicator variant="step-completed" label="Step 3" step={3} />
         </div>
       </Section>
 
