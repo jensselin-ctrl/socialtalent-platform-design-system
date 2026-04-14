@@ -69,7 +69,9 @@ src/
 │   ├── CarouselDots.jsx      # Slide/carousel position indicator dots
 │   ├── IconActionButton.jsx  # Small icon button with lime hover + tooltip
 │   ├── AccessIndicator.jsx   # Yes/No access state indicator with coloured icon
-│   └── PerformanceCard.jsx   # Stat card with percentage progress ring + description
+│   ├── PerformanceCard.jsx   # Stat card with percentage progress ring + description
+│   ├── ContentMetaRow.jsx    # Horizontal metadata row for content type cards (LP/mission/course)
+│   └── Avatar.jsx            # Circular avatar: initials (nav-bar/big/tag/my-progress) or photo (photo-small/chat/feedback)
 ├── Icons/
 │   ├── index.jsx         # Icon library — all icons exported here
 │   └── svg/              # Raw SVG files (import via ?react, not directly)

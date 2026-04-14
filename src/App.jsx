@@ -1,7 +1,8 @@
 import { useState } from 'react'
 import './index.css'
+import caraImg from './assets/cara.png'
 import {
-  Button, RoundFilledButton, NpsSmileyButton, MoveButton, TabButton, FilterButton, Checkbox, RadioButton, CheckItem, SearchTag, AlertBadge, ProgressCircle, ItemsPerPage, Scrollbar, Tooltip, Toggle, ContentFilter, ProgressBadge, Pagination, ProgressBar, InfoBar, BrowserDownloadButton, SurveyOption, LoadSpinner, CarouselDots, IconActionButton, AccessIndicator, PerformanceCard, PresentedByBadge, OnboardingChoice, ContentMetaRow
+  Button, RoundFilledButton, NpsSmileyButton, MoveButton, TabButton, FilterButton, Checkbox, RadioButton, CheckItem, SearchTag, AlertBadge, ProgressCircle, ItemsPerPage, Scrollbar, Tooltip, Toggle, ContentFilter, ProgressBadge, Pagination, ProgressBar, InfoBar, BrowserDownloadButton, SurveyOption, LoadSpinner, CarouselDots, IconActionButton, AccessIndicator, PerformanceCard, PresentedByBadge, OnboardingChoice, ContentMetaRow, Avatar
 } from './components'
 import {
   StIcon, LogoHorizontal, LogoTextUnder, BetaIcon,
@@ -1098,6 +1099,25 @@ function SmallComponentsTab() {
           <ContentMetaRow type="learning-path" duration="6 hr 35 mins" count={7} badge="ai" activities={6} />
           <ContentMetaRow type="mission" duration="1 hr 45 mins" count={5} points={660} badge="ai" activities={4} />
           <ContentMetaRow type="course" duration="30 mins" points={90} badge="ai" activities={2} />
+        </div>
+      </Section>
+
+      <h2 className="text-h3 font-demibold text-black pt-4">Avatar</h2>
+
+      <Section title="Initials variants">
+        <div className="flex items-center gap-6">
+          <Avatar variant="nav-bar" initials="SD" />
+          <Avatar variant="big" initials="SD" />
+          <Avatar variant="tag" />
+          <Avatar variant="my-progress" initials="SD" />
+        </div>
+      </Section>
+
+      <Section title="Photo variants">
+        <div className="flex items-center gap-6">
+          <Avatar variant="photo-small" src={caraImg} alt="Cara" />
+          <Avatar variant="photo-chat" src={caraImg} alt="Cara" />
+          <Avatar variant="photo-feedback" src={caraImg} alt="Cara" />
         </div>
       </Section>
 
