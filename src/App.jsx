@@ -1,8 +1,9 @@
 import { useState } from 'react'
 import './index.css'
 import caraImg from './assets/cara.png'
+import debbieImg from './assets/debbie.png'
 import {
-  Button, RoundFilledButton, NpsSmileyButton, MoveButton, TabButton, FilterButton, Checkbox, RadioButton, CheckItem, SearchTag, AlertBadge, ProgressCircle, ItemsPerPage, Scrollbar, Tooltip, Toggle, ContentFilter, ProgressBadge, Pagination, ProgressBar, InfoBar, BrowserDownloadButton, SurveyOption, LoadSpinner, CarouselDots, IconActionButton, AccessIndicator, PerformanceCard, PresentedByBadge, OnboardingChoice, ContentMetaRow, Avatar, StepIndicator
+  Button, RoundFilledButton, NpsSmileyButton, MoveButton, TabButton, FilterButton, Checkbox, RadioButton, CheckItem, SearchTag, AlertBadge, ProgressCircle, ItemsPerPage, Scrollbar, Tooltip, Toggle, ContentFilter, ProgressBadge, Pagination, ProgressBar, InfoBar, BrowserDownloadButton, SurveyOption, LoadSpinner, CarouselDots, IconActionButton, AccessIndicator, PerformanceCard, PresentedByBadge, OnboardingChoice, ContentMetaRow, Avatar, StepIndicator, PresenterImageCircle, FilterApply
 } from './components'
 import {
   StIcon, LogoHorizontal, LogoTextUnder, BetaIcon,
@@ -1147,6 +1148,44 @@ function SmallComponentsTab() {
           <PresentedByBadge logo="avanade" />
           <PresentedByBadge logo="cloudnova" />
           <PresentedByBadge logo="equinix" />
+        </div>
+      </Section>
+
+      <h2 className="text-h3 font-demibold text-black pt-4">Presenter Image Circle</h2>
+
+      <Section title="Sizes">
+        <div className="flex items-center gap-6">
+          <div className="flex flex-col items-center gap-2">
+            <PresenterImageCircle size="big" src={debbieImg} alt="Debbie Danon" />
+            <span className="text-xs text-black-50">Big (60px)</span>
+          </div>
+          <div className="flex flex-col items-center gap-2">
+            <PresenterImageCircle size="small" src={debbieImg} alt="Debbie Danon" />
+            <span className="text-xs text-black-50">Small (32px)</span>
+          </div>
+        </div>
+      </Section>
+
+      <h2 className="text-h3 font-demibold text-black pt-4">Filter Apply</h2>
+
+      <Section title="States">
+        <div className="flex flex-col gap-6">
+          <div className="flex flex-col gap-2">
+            <FilterApply state="apply" />
+            <span className="text-xs text-black-50">Apply</span>
+          </div>
+          <div className="flex flex-col gap-2">
+            <FilterApply state="loading" />
+            <span className="text-xs text-black-50">Loading</span>
+          </div>
+          <div className="flex flex-col gap-2">
+            <FilterApply state="clear" />
+            <span className="text-xs text-black-50">Clear (applied)</span>
+          </div>
+          <div className="flex flex-col gap-2">
+            <FilterApply state="apply-and-clear" />
+            <span className="text-xs text-black-50">Apply and clear</span>
+          </div>
         </div>
       </Section>
     </div>

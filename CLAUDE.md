@@ -72,7 +72,9 @@ src/
 │   ├── PerformanceCard.jsx   # Stat card with percentage progress ring + description
 │   ├── ContentMetaRow.jsx    # Horizontal metadata row for content type cards (LP/mission/course)
 │   ├── Avatar.jsx            # Circular avatar: initials (nav-bar/big/tag/my-progress) or photo (photo-small/chat/feedback)
-│   └── StepIndicator.jsx     # Step/choice dot: choice-default, choice-selected, step-default, step-current, step-completed
+│   ├── StepIndicator.jsx     # Step/choice dot: choice-default, choice-selected, step-default, step-current, step-completed
+│   ├── PresenterImageCircle.jsx # Circular presenter photo with face zoom (big/small)
+│   └── FilterApply.jsx       # Apply/Clear filter action flow (4 states)
 ├── Icons/
 │   ├── index.jsx         # Icon library — all icons exported here
 │   └── svg/              # Raw SVG files (import via ?react, not directly)
@@ -207,7 +209,7 @@ All components live in `src/components/` and are exported from `src/components/i
 
 ```jsx
 import { Button, RoundFilledButton, NpsSmileyButton, MoveButton, TabButton, FilterButton,
-  Checkbox, RadioButton, CheckItem, SearchTag, AlertBadge, ProgressCircle, ItemsPerPage, Scrollbar, Tooltip, Toggle, ContentFilter, ProgressBadge, Pagination, ProgressBar, InfoBar, BrowserDownloadButton, SurveyOption, LoadSpinner, CarouselDots, IconActionButton, AccessIndicator, PerformanceCard, PresentedByBadge, OnboardingChoice, ContentMetaRow, Avatar, StepIndicator } from './components'
+  Checkbox, RadioButton, CheckItem, SearchTag, AlertBadge, ProgressCircle, ItemsPerPage, Scrollbar, Tooltip, Toggle, ContentFilter, ProgressBadge, Pagination, ProgressBar, InfoBar, BrowserDownloadButton, SurveyOption, LoadSpinner, CarouselDots, IconActionButton, AccessIndicator, PerformanceCard, PresentedByBadge, OnboardingChoice, ContentMetaRow, Avatar, StepIndicator, PresenterImageCircle, FilterApply } from './components'
 ```
 
 ---
@@ -1044,6 +1046,56 @@ Horizontal metadata row for content type cards. Displays content type icon + lab
 
 ---
 
+### PresenterImageCircle
+
+Circular presenter/speaker photo that zooms into the face from a wide 16:9 landscape source image, matching the Figma crop behaviour.
+
+```jsx
+<PresenterImageCircle size="big" src={presenterImg} alt="Debbie Danon" />
+<PresenterImageCircle size="small" src={presenterImg} alt="Debbie Danon" />
+```
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `size` | `"big"` \| `"small"` | `"small"` | Big: 60px, no border. Small: 32px with white ring + shadow |
+| `src` | string | — | Image URL (typically a wide landscape video frame) |
+| `alt` | string | `""` | Alt text for accessibility |
+| `className` | string | `""` | |
+
+**Sizes:**
+- `big` — 60px circle, no border
+- `small` — 32px circle with `ring-2 ring-white` border + `shadow-[0_0_4px_rgba(0,0,0,0.15)]`
+
+**Image cropping:** The source image is rendered ~3× wider than the circle with `max-w-none` (overrides Tailwind's `img { max-width: 100% }` reset) and positioned absolutely so the presenter's face is centred inside the clipped area. The image uses `translate(-50%, -62%)` from centre to aim at the upper-third face region typical of landscape video frames.
+
+---
+
+### FilterApply
+
+Apply / Clear filter action flow. Represents the lifecycle of a filter action: apply → loading → clear, or apply-and-clear for combined actions. Reuses `Button` and `LoadSpinner` components internally.
+
+```jsx
+<FilterApply state="apply" onApply={handleApply} />
+<FilterApply state="loading" />
+<FilterApply state="clear" onClear={handleClear} />
+<FilterApply state="apply-and-clear" onApply={handleApply} onClear={handleClear} />
+```
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `state` | `"apply"` \| `"loading"` \| `"clear"` \| `"apply-and-clear"` | `"apply"` | Current filter lifecycle state |
+| `onApply` | function | — | Called when Apply button is clicked |
+| `onClear` | function | — | Called when Clear button is clicked |
+| `className` | string | `""` | |
+
+**States:**
+- `apply` — single emerald primary "Apply" button (`Button variant="primary"`)
+- `loading` — 14px `LoadSpinner` centred in a 42×83px container (matches Figma's 42px spinner frame with 33.33% inset)
+- `clear` — single ocean-bordered "Clear" button (`Button variant="secondary" alt`)
+- `apply-and-clear` — "Apply" + "Clear" buttons side by side with `gap-[24px]`
+
+---
+
 ## Fonts
 
 Custom font: **TT Hoves Pro** — loaded via `@font-face` in `src/index.css` from `src/Fonts/`.
@@ -1114,6 +1166,8 @@ Custom font: **TT Hoves Pro** — loaded via `@font-face` in `src/index.css` fro
 | `src/components/ContentMetaRow.jsx` | Horizontal metadata row for content type cards (LP/mission/course) |
 | `src/components/Avatar.jsx` | Circular avatar: initials or photo, 7 size/type variants |
 | `src/components/StepIndicator.jsx` | Step/choice dot: 5 variants for multi-step flows and Likert surveys |
+| `src/components/PresenterImageCircle.jsx` | Circular presenter photo with face zoom (big 60px / small 32px) |
+| `src/components/FilterApply.jsx` | Apply/Clear filter action flow (4 lifecycle states) |
 | `src/Icons/svg/other-company-logos/` | Partner logo SVGs (accenture, avanade, cloudnova, equinix, ericsson) |
 | `src/index.css` | Font loading + Tailwind directives |
 | `src/App.jsx` | Root component / component showcase |
