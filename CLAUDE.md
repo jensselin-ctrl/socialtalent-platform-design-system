@@ -83,7 +83,7 @@ src/
 │   ├── TT_Hoves_Pro_Medium.woff2
 │   └── TT_Hoves_Pro_DemiBold.woff2
 ├── assets/               # Small in-app image assets referenced from components (e.g. cara.png, debbie.png)
-└── Prototype images/     # Design reference photos — presenter headshots, partner logos, and hiring mockups used in Figma prototypes
+└── prototype-images/     # Design reference photos — presenter headshots, partner logos, and hiring mockups used in Figma prototypes
 ```
 
 ---
@@ -1170,7 +1170,7 @@ Custom font: **TT Hoves Pro** — loaded via `@font-face` in `src/index.css` fro
 | `src/components/PresenterImageCircle.jsx` | Circular presenter photo with face zoom (big 60px / small 32px) |
 | `src/components/FilterApply.jsx` | Apply/Clear filter action flow (4 lifecycle states) |
 | `src/Icons/svg/other-company-logos/` | Partner logo SVGs (accenture, avanade, cloudnova, equinix, ericsson) |
-| `src/Prototype images/` | Presenter headshots and reference photos used in Figma prototypes (not imported by components — for visual reference and ad-hoc use) |
+| `src/prototype-images/` | Presenter headshots and reference photos used in Figma prototypes (not imported by components — for visual reference and ad-hoc use) |
 | `src/index.css` | Font loading + Tailwind directives |
 | `src/App.jsx` | Root component / component showcase |
 | `vite.config.js` | Build configuration (includes vite-plugin-svgr) |
