@@ -74,7 +74,9 @@ src/
 │   ├── Avatar.jsx            # Circular avatar: initials (nav-bar/big/tag/my-progress) or photo (photo-small/chat/feedback)
 │   ├── StepIndicator.jsx     # Step/choice dot: choice-default, choice-selected, step-default, step-current, step-completed
 │   ├── PresenterImageCircle.jsx # Circular presenter photo with face zoom (big/small)
-│   └── FilterApply.jsx       # Apply/Clear filter action flow (4 states)
+│   ├── FilterApply.jsx       # Apply/Clear filter action flow (4 states)
+│   ├── Dropdown.jsx          # Filter dropdown trigger (open/closed × count)
+│   └── DropdownList.jsx      # Dropdown panel with titled columns of checklist items
 ├── Icons/
 │   ├── index.jsx         # Icon library — all icons exported here
 │   └── svg/              # Raw SVG files (import via ?react, not directly)
@@ -210,7 +212,7 @@ All components live in `src/components/` and are exported from `src/components/i
 
 ```jsx
 import { Button, RoundFilledButton, NpsSmileyButton, MoveButton, TabButton, FilterButton,
-  Checkbox, RadioButton, CheckItem, SearchTag, AlertBadge, ProgressCircle, ItemsPerPage, Scrollbar, Tooltip, Toggle, ContentFilter, ProgressBadge, Pagination, ProgressBar, InfoBar, BrowserDownloadButton, SurveyOption, LoadSpinner, CarouselDots, IconActionButton, AccessIndicator, PerformanceCard, PresentedByBadge, OnboardingChoice, ContentMetaRow, Avatar, StepIndicator, PresenterImageCircle, FilterApply } from './components'
+  Checkbox, RadioButton, CheckItem, SearchTag, AlertBadge, ProgressCircle, ItemsPerPage, Scrollbar, Tooltip, Toggle, ContentFilter, ProgressBadge, Pagination, ProgressBar, InfoBar, BrowserDownloadButton, SurveyOption, LoadSpinner, CarouselDots, IconActionButton, AccessIndicator, PerformanceCard, PresentedByBadge, OnboardingChoice, ContentMetaRow, Avatar, StepIndicator, PresenterImageCircle, FilterApply, Dropdown, DropdownList } from './components'
 ```
 
 ---
@@ -1097,6 +1099,80 @@ Apply / Clear filter action flow. Represents the lifecycle of a filter action: a
 
 ---
 
+### Dropdown
+
+Filter dropdown trigger (the pill button that opens a filter list). Four visual states driven by `open` and `count`. Reuses `AlertBadge` for the count pill and `DropdownArrowDownIcon`/`DropdownArrowUpIcon` for the chevron.
+
+```jsx
+<Dropdown label="Skills" open={false} onClick={toggle} />
+<Dropdown label="Skills" open={true}  count={4} onClick={toggle} />  {/* emerald bg */}
+<Dropdown label="Skills" open={false} count={4} onClick={toggle} />  {/* lime badge */}
+<Dropdown label="Skills" open={true}  onClick={toggle} />
+```
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `label` | string | `"Skills"` | Trigger label |
+| `open` | boolean | `false` | Controlled open state |
+| `count` | number | `0` | Number of filters applied — `>0` triggers the selected visuals |
+| `onClick` | function | — | Toggle handler |
+| `className` | string | `""` | |
+
+**States:**
+- `open=false` + `count=0` — white bg + black border, chevron down
+- `open=false` + `count>0` — white bg + black border, lime count badge (`AlertBadge`), chevron down
+- `open=true`  + `count=0` — white bg + black border, chevron up
+- `open=true`  + `count>0` — `bg-emerald` + white text, chevron up (no badge — emerald bg itself communicates selection)
+
+Fixed 131px width, `rounded-[4px]`, `px-4 py-3`, `text-sm-strong font-demibold`. 18px chevron icon.
+
+---
+
+### DropdownList
+
+Dropdown panel containing titled columns of checklist items. Typically rendered below a `Dropdown` trigger. Works as checkbox (multi-select) or radio (single-select) variant. Reuses `CheckItem` for each row.
+
+```jsx
+{/* Checkbox — multi-select */}
+const [values, setValues] = useState([])
+<DropdownList
+  columns={[{ title: 'Skills', options: ['Coaching', 'Collaboration', 'Communication'] }]}
+  value={values}
+  onChange={setValues}
+/>
+
+{/* Radio — single-select */}
+const [value, setValue] = useState('Coaching')
+<DropdownList type="radio" columns={[{ title: 'Skills', options: [...] }]} value={value} onChange={setValue} />
+
+{/* Multi-column */}
+<DropdownList
+  columns={[
+    { title: 'Skills',  options: [...] },
+    { title: 'Roles',   options: [...] },
+    { title: 'Regions', options: [...] },
+  ]}
+  value={values}
+  onChange={setValues}
+/>
+```
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `columns` | `{ title: string, options: string[] }[]` | `[]` | Columns to render — 1 to 4 |
+| `type` | `"checkbox"` \| `"radio"` | `"checkbox"` | Control type |
+| `value` | `string[]` \| `string` | — | Checkbox: array of selected options; radio: single selected option |
+| `onChange` | function | — | Checkbox: `(next: string[]) => void`; radio: `(next: string) => void` |
+| `className` | string | `""` | |
+
+**Appearance:** white bg, `border border-black rounded-[4px]`, `p-6` (24px), soft drop shadow `shadow-[0_0_10px_0_rgba(29,29,27,0.13)]`. Each column is a `flex-col gap-4` with a 14px DemiBold "Title" header above fixed 254px-wide checklist item rows. Columns are separated by `gap-6` (24px).
+
+**Width hugs content** (`flex w-fit`) so the panel matches its column count exactly — 302px for 1 col, 580px for 2 cols, 858px for 3 cols, 1136px for 4 cols — rather than stretching to fill a parent flex container.
+
+**Option identity:** the `value` / `onChange` API uses the option string itself as the identifier. If the same option label appears in multiple columns (e.g. duplicated placeholder data in a showcase), selecting it in one column will visually select it in every column. In production, keep option labels unique across columns.
+
+---
+
 ## Fonts
 
 Custom font: **TT Hoves Pro** — loaded via `@font-face` in `src/index.css` from `src/Fonts/`.
@@ -1169,6 +1245,8 @@ Custom font: **TT Hoves Pro** — loaded via `@font-face` in `src/index.css` fro
 | `src/components/StepIndicator.jsx` | Step/choice dot: 5 variants for multi-step flows and Likert surveys |
 | `src/components/PresenterImageCircle.jsx` | Circular presenter photo with face zoom (big 60px / small 32px) |
 | `src/components/FilterApply.jsx` | Apply/Clear filter action flow (4 lifecycle states) |
+| `src/components/Dropdown.jsx` | Filter dropdown trigger (4 states — open/closed × empty/with-count) |
+| `src/components/DropdownList.jsx` | Dropdown panel with titled columns of checklist items (1–4 cols, checkbox or radio) |
 | `src/Icons/svg/other-company-logos/` | Partner logo SVGs (accenture, avanade, cloudnova, equinix, ericsson) |
 | `src/prototype-images/` | Presenter headshots and reference photos used in Figma prototypes (not imported by components — for visual reference and ad-hoc use) |
 | `src/index.css` | Font loading + Tailwind directives |

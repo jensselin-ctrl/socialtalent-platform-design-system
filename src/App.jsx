@@ -3,7 +3,7 @@ import './index.css'
 import caraImg from './assets/cara.png'
 import debbieImg from './assets/debbie.png'
 import {
-  Button, RoundFilledButton, NpsSmileyButton, MoveButton, TabButton, FilterButton, Checkbox, RadioButton, CheckItem, SearchTag, AlertBadge, ProgressCircle, ItemsPerPage, Scrollbar, Tooltip, Toggle, ContentFilter, ProgressBadge, Pagination, ProgressBar, InfoBar, BrowserDownloadButton, SurveyOption, LoadSpinner, CarouselDots, IconActionButton, AccessIndicator, PerformanceCard, PresentedByBadge, OnboardingChoice, ContentMetaRow, Avatar, StepIndicator, PresenterImageCircle, FilterApply
+  Button, RoundFilledButton, NpsSmileyButton, MoveButton, TabButton, FilterButton, Checkbox, RadioButton, CheckItem, SearchTag, AlertBadge, ProgressCircle, ItemsPerPage, Scrollbar, Tooltip, Toggle, ContentFilter, ProgressBadge, Pagination, ProgressBar, InfoBar, BrowserDownloadButton, SurveyOption, LoadSpinner, CarouselDots, IconActionButton, AccessIndicator, PerformanceCard, PresentedByBadge, OnboardingChoice, ContentMetaRow, Avatar, StepIndicator, PresenterImageCircle, FilterApply, Dropdown, DropdownList
 } from './components'
 import {
   StIcon, LogoHorizontal, LogoTextUnder, BetaIcon,
@@ -1192,6 +1192,111 @@ function SmallComponentsTab() {
   )
 }
 
+// ── Dropdown tab ───────────────────────────────────────────────────────────────
+
+function DropdownTab() {
+  const [a, setA] = useState(false)
+  const [b, setB] = useState(true)
+  const [c, setC] = useState(false)
+  const [d, setD] = useState(true)
+
+  const skillOptions = [
+    'Career Coaching',
+    'Coaching',
+    'Collaboration',
+    'Communication',
+    'Decision Making',
+    'Empowering Teams',
+    'Inclusive Leadership',
+    'Hiring Manager',
+    'Results Orientation',
+    'Team Strategy',
+  ]
+  const [checkboxValues, setCheckboxValues] = useState(['Collaboration', 'Communication'])
+  const [radioValue, setRadioValue] = useState('Coaching')
+  const [twoColValues, setTwoColValues] = useState(['Career Coaching'])
+
+  return (
+    <div className="flex flex-col gap-10">
+      <h2 className="text-h3 font-demibold text-black">Dropdown</h2>
+
+      <Section title="Filter dropdown">
+        <div className="flex flex-wrap items-start gap-6">
+          <div className="flex flex-col gap-2">
+            <Dropdown label="Skills" open={a} onClick={() => setA(o => !o)} />
+            <span className="text-xs text-black-50">No filter selected</span>
+          </div>
+          <div className="flex flex-col gap-2">
+            <Dropdown label="Skills" open={b} count={4} onClick={() => setB(o => !o)} />
+            <span className="text-xs text-black-50">Open + filter applied</span>
+          </div>
+          <div className="flex flex-col gap-2">
+            <Dropdown label="Skills" open={c} count={4} onClick={() => setC(o => !o)} />
+            <span className="text-xs text-black-50">Closed + filter applied</span>
+          </div>
+          <div className="flex flex-col gap-2">
+            <Dropdown label="Skills" open={d} onClick={() => setD(o => !o)} />
+            <span className="text-xs text-black-50">Open, no filter</span>
+          </div>
+        </div>
+      </Section>
+
+      <Section title="Dropdown list — 1 column (checkbox)">
+        <DropdownList
+          columns={[{ title: 'Title', options: skillOptions }]}
+          value={checkboxValues}
+          onChange={setCheckboxValues}
+        />
+      </Section>
+
+      <Section title="Dropdown list — 1 column (radio)">
+        <DropdownList
+          type="radio"
+          columns={[{ title: 'Title', options: skillOptions }]}
+          value={radioValue}
+          onChange={setRadioValue}
+        />
+      </Section>
+
+      <Section title="Dropdown list — 2 columns">
+        <DropdownList
+          columns={[
+            { title: 'Title', options: skillOptions },
+            { title: 'Title', options: skillOptions },
+          ]}
+          value={twoColValues}
+          onChange={setTwoColValues}
+        />
+      </Section>
+
+      <Section title="Dropdown list — 3 columns">
+        <DropdownList
+          columns={[
+            { title: 'Title', options: skillOptions },
+            { title: 'Title', options: skillOptions },
+            { title: 'Title', options: skillOptions },
+          ]}
+          value={twoColValues}
+          onChange={setTwoColValues}
+        />
+      </Section>
+
+      <Section title="Dropdown list — 4 columns">
+        <DropdownList
+          columns={[
+            { title: 'Title', options: skillOptions },
+            { title: 'Title', options: skillOptions },
+            { title: 'Title', options: skillOptions },
+            { title: 'Title', options: skillOptions },
+          ]}
+          value={twoColValues}
+          onChange={setTwoColValues}
+        />
+      </Section>
+    </div>
+  )
+}
+
 // ── App ────────────────────────────────────────────────────────────────────────
 
 const TABS = [
@@ -1200,6 +1305,7 @@ const TABS = [
   { id: 'icons',      label: 'Icons' },
   { id: 'buttons',    label: 'Buttons' },
   { id: 'components', label: 'Small Components' },
+  { id: 'dropdown',   label: 'Dropdown' },
 ]
 
 export default function App() {
@@ -1225,6 +1331,7 @@ export default function App() {
         {tab === 'icons'      && <IconsTab />}
         {tab === 'buttons'    && <ButtonsTab />}
         {tab === 'components' && <SmallComponentsTab />}
+        {tab === 'dropdown'   && <DropdownTab />}
       </main>
     </div>
   )
