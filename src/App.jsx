@@ -1,9 +1,9 @@
-import { useState } from 'react'
+import { useState, useRef, useCallback, useEffect } from 'react'
 import './index.css'
 import caraImg from './assets/cara.png'
 import debbieImg from './assets/debbie.png'
 import {
-  Button, RoundFilledButton, NpsSmileyButton, MoveButton, TabButton, FilterButton, Checkbox, RadioButton, CheckItem, SearchTag, AlertBadge, ProgressCircle, ItemsPerPage, Scrollbar, Tooltip, Toggle, ContentFilter, ProgressBadge, Pagination, ProgressBar, InfoBar, BrowserDownloadButton, SurveyOption, LoadSpinner, CarouselDots, IconActionButton, AccessIndicator, PerformanceCard, PresentedByBadge, OnboardingChoice, ContentMetaRow, Avatar, StepIndicator, PresenterImageCircle, FilterApply, Dropdown, DropdownList
+  Button, RoundFilledButton, NpsSmileyButton, MoveButton, TabButton, FilterButton, Checkbox, RadioButton, CheckItem, SearchTag, AlertBadge, ProgressCircle, ItemsPerPage, Scrollbar, Tooltip, Toggle, ContentFilter, ProgressBadge, Pagination, ProgressBar, InfoBar, BrowserDownloadButton, SurveyOption, LoadSpinner, CarouselDots, IconActionButton, AccessIndicator, PerformanceCard, PresentedByBadge, OnboardingChoice, ContentMetaRow, Avatar, StepIndicator, PresenterImageCircle, FilterApply, Dropdown, DropdownList, UserRow, DropdownMenuItem, DropdownMenu
 } from './components'
 import {
   StIcon, LogoHorizontal, LogoTextUnder, BetaIcon,
@@ -1209,12 +1209,18 @@ function DropdownTab() {
     'Empowering Teams',
     'Inclusive Leadership',
     'Hiring Manager',
-    'Results Orientation',
-    'Team Strategy',
+  ]
+  const longSkillOptions = [
+    'Career Coaching', 'Coaching', 'Collaboration', 'Communication',
+    'Decision Making', 'Empowering Teams', 'Inclusive Leadership',
+    'Hiring Manager', 'Results Orientation', 'Team Strategy',
+    'Conflict Resolution', 'Project Management', 'Strategic Thinking',
+    'Change Management', 'Emotional Intelligence',
   ]
   const [checkboxValues, setCheckboxValues] = useState(['Collaboration', 'Communication'])
   const [radioValue, setRadioValue] = useState('Coaching')
   const [twoColValues, setTwoColValues] = useState(['Career Coaching'])
+  const [fourColValues, setFourColValues] = useState(['Coaching'])
 
   return (
     <div className="flex flex-col gap-10">
@@ -1293,6 +1299,319 @@ function DropdownTab() {
           onChange={setTwoColValues}
         />
       </Section>
+
+      <Section title="Dropdown list — 4 columns (with scrollbar)">
+        <DropdownList
+          columns={[
+            { title: 'Title', options: longSkillOptions },
+            { title: 'Title', options: longSkillOptions },
+            { title: 'Title', options: longSkillOptions },
+            { title: 'Title', options: longSkillOptions },
+          ]}
+          value={fourColValues}
+          onChange={setFourColValues}
+        />
+      </Section>
+
+      <Section title="User row">
+        <div className="flex flex-col gap-2 w-fit">
+          <UserRow name="Stella Davids" email="stella.davids@socialtalent.com" />
+          <UserRow name="Stella Davids" email="stella.davids@socialtalent.com" certified />
+        </div>
+        <p className="text-xs text-black-50">Hover a row to see the frost background state.</p>
+      </Section>
+
+      <Section title="Dropdown menu item">
+        <div className="flex flex-wrap items-start gap-4">
+          <div className="flex flex-col gap-2">
+            <DropdownMenuItem label="Text goes here" />
+            <span className="text-xs text-black-50">Default</span>
+          </div>
+          <div className="flex flex-col gap-2">
+            <DropdownMenuItem label="Text goes here" selected />
+            <span className="text-xs text-black-50">Selected</span>
+          </div>
+        </div>
+        <p className="text-xs text-black-50 mt-2">Hover the default item to see the emerald hover state.</p>
+      </Section>
+
+      <Section title="Dropdown menu">
+        <div className="flex flex-wrap items-start gap-6">
+          <div className="flex flex-col gap-2">
+            <DropdownMenu
+              options={['The longest text marks the width', 'Shorter text have same width', 'Another option here']}
+              onSelect={() => {}}
+            />
+            <span className="text-xs text-black-50">Default (no selection)</span>
+          </div>
+          <div className="flex flex-col gap-2">
+            <DropdownMenu
+              options={['The longest text marks the width', 'Shorter text have same width', 'Another option here']}
+              selected="Shorter text have same width"
+              onSelect={() => {}}
+            />
+            <span className="text-xs text-black-50">With selection</span>
+          </div>
+          <div className="flex flex-col gap-2">
+            <DropdownMenu
+              options={[
+                'Career Coaching', 'Coaching', 'Collaboration', 'Communication',
+                'Decision Making', 'Empowering Teams', 'Inclusive Leadership',
+                'Hiring Manager', 'Results Orientation', 'Team Strategy',
+                'Conflict Resolution', 'Project Management',
+              ]}
+              selected="Collaboration"
+              onSelect={() => {}}
+            />
+            <span className="text-xs text-black-50">With scrollbar (many options)</span>
+          </div>
+        </div>
+      </Section>
+
+      <Section title="Combined — dropdown menu with filter trigger">
+        <div className="pb-[250px]">
+          <DropdownMenuFilterExample />
+        </div>
+      </Section>
+
+      <Section title="Combined — dropdown menu with dots icon (right-aligned)">
+        <div className="pb-[200px] flex justify-end w-[300px]">
+          <DropdownMenuDotsExample />
+        </div>
+      </Section>
+
+      <Section title="Combined — user picker dropdown">
+        <div className="pb-[300px]">
+          <UserPickerExample />
+        </div>
+      </Section>
+
+      <Section title="Combined — user picker dropdown with scrollbar (many users)">
+        <div className="pb-[400px]">
+          <UserPickerScrollExample />
+        </div>
+      </Section>
+    </div>
+  )
+}
+
+function DropdownMenuFilterExample() {
+  const menuOptions = ['Career Coaching', 'Coaching', 'Collaboration', 'Communication', 'Decision Making']
+  const [open, setOpen] = useState(true)
+  const [selected, setSelected] = useState('Collaboration')
+
+  return (
+    <div className="relative w-fit">
+      <Dropdown
+        label="Skills"
+        open={open}
+        count={open && selected ? 1 : 0}
+        onClick={() => setOpen(o => !o)}
+      />
+      {open && (
+        <div className="absolute top-full mt-1 left-0 right-0 z-10">
+          <DropdownMenu
+            options={menuOptions}
+            selected={selected}
+            className="w-full"
+            onSelect={setSelected}
+          />
+        </div>
+      )}
+    </div>
+  )
+}
+
+function DropdownMenuDotsExample() {
+  const menuOptions = ['Edit', 'Duplicate', 'Move to folder', 'Delete']
+  const [open, setOpen] = useState(true)
+  const [selected, setSelected] = useState(null)
+
+  return (
+    <div className="relative w-fit">
+      <button
+        type="button"
+        onClick={() => setOpen(o => !o)}
+        className="p-2"
+      >
+        <DotsVerticalIcon size={20} />
+      </button>
+      {open && (
+        <div className="absolute top-full mt-1 right-0 z-10">
+          <DropdownMenu
+            options={menuOptions}
+            selected={selected}
+            onSelect={setSelected}
+          />
+        </div>
+      )}
+    </div>
+  )
+}
+
+function UserPickerExample() {
+  const users = [
+    { name: 'Stella Davids',   email: 'stella.davids@socialtalent.com',   certified: true  },
+    { name: 'Marcus Lee',      email: 'marcus.lee@socialtalent.com',      certified: false },
+    { name: 'Priya Patel',     email: 'priya.patel@socialtalent.com',     certified: true  },
+    { name: 'Jonah Fischer',   email: 'jonah.fischer@socialtalent.com',   certified: false },
+    { name: 'Amelia Okafor',   email: 'amelia.okafor@socialtalent.com',   certified: false },
+  ]
+  const [open, setOpen] = useState(true)
+  const [picked, setPicked] = useState(new Set(['stella.davids@socialtalent.com']))
+  const scrollRef = useRef(null)
+  const [scrollState, setScrollState] = useState({ progress: 0, thumbRatio: 1 })
+  const [overflows, setOverflows] = useState(false)
+
+  const updateScroll = useCallback(() => {
+    const el = scrollRef.current
+    if (!el) return
+    const hasOverflow = el.scrollHeight > el.clientHeight
+    setOverflows(hasOverflow)
+    if (hasOverflow) {
+      const progress = el.scrollTop / (el.scrollHeight - el.clientHeight)
+      const thumbRatio = el.clientHeight / el.scrollHeight
+      setScrollState({ progress, thumbRatio })
+    }
+  }, [])
+
+  useEffect(() => {
+    updateScroll()
+  }, [open, updateScroll])
+
+  function toggle(email) {
+    setPicked(prev => {
+      const next = new Set(prev)
+      if (next.has(email)) next.delete(email)
+      else next.add(email)
+      return next
+    })
+  }
+
+  return (
+    <div className="relative w-[300px]">
+      <Dropdown
+        label="Assignee"
+        open={open}
+        count={open ? picked.size : 0}
+        onClick={() => setOpen(o => !o)}
+        className="w-full"
+      />
+      {open && (
+        <div className="absolute top-full mt-1 left-0 right-0 z-10 bg-white border border-black rounded-[4px] shadow-[0_0_10px_0_rgba(29,29,27,0.13)] pl-2 pt-2 pb-2 flex items-stretch">
+          <div
+            ref={scrollRef}
+            onScroll={updateScroll}
+            className="flex flex-col gap-1 max-h-[386px] overflow-y-auto flex-1 scrollbar-hide"
+            style={{ scrollbarWidth: 'none' }}
+          >
+            {users.map(u => (
+              <UserRow
+                key={u.email}
+                name={u.name}
+                email={u.email}
+                certified={u.certified}
+                onClick={() => toggle(u.email)}
+              />
+            ))}
+          </div>
+          {overflows && (
+            <div className="px-1 py-1 flex items-stretch">
+              <Scrollbar
+                thumbRatio={scrollState.thumbRatio}
+                scrollProgress={scrollState.progress}
+                className="h-full"
+              />
+            </div>
+          )}
+        </div>
+      )}
+    </div>
+  )
+}
+
+function UserPickerScrollExample() {
+  const users = [
+    { name: 'Stella Davids',   email: 'stella.davids@socialtalent.com',   certified: true  },
+    { name: 'Marcus Lee',      email: 'marcus.lee@socialtalent.com',      certified: false },
+    { name: 'Priya Patel',     email: 'priya.patel@socialtalent.com',     certified: true  },
+    { name: 'Jonah Fischer',   email: 'jonah.fischer@socialtalent.com',   certified: false },
+    { name: 'Amelia Okafor',   email: 'amelia.okafor@socialtalent.com',   certified: false },
+    { name: 'Liam Chen',       email: 'liam.chen@socialtalent.com',       certified: true  },
+    { name: 'Sofia Novak',     email: 'sofia.novak@socialtalent.com',     certified: false },
+    { name: 'Oliver Brown',    email: 'oliver.brown@socialtalent.com',    certified: false },
+    { name: 'Emma Wilson',     email: 'emma.wilson@socialtalent.com',     certified: true  },
+    { name: 'Noah Garcia',     email: 'noah.garcia@socialtalent.com',     certified: false },
+  ]
+  const [open, setOpen] = useState(true)
+  const [picked, setPicked] = useState(new Set(['stella.davids@socialtalent.com']))
+  const scrollRef = useRef(null)
+  const [scrollState, setScrollState] = useState({ progress: 0, thumbRatio: 1 })
+  const [overflows, setOverflows] = useState(false)
+
+  const updateScroll = useCallback(() => {
+    const el = scrollRef.current
+    if (!el) return
+    const hasOverflow = el.scrollHeight > el.clientHeight
+    setOverflows(hasOverflow)
+    if (hasOverflow) {
+      const progress = el.scrollTop / (el.scrollHeight - el.clientHeight)
+      const thumbRatio = el.clientHeight / el.scrollHeight
+      setScrollState({ progress, thumbRatio })
+    }
+  }, [])
+
+  useEffect(() => {
+    updateScroll()
+  }, [open, updateScroll])
+
+  function toggle(email) {
+    setPicked(prev => {
+      const next = new Set(prev)
+      if (next.has(email)) next.delete(email)
+      else next.add(email)
+      return next
+    })
+  }
+
+  return (
+    <div className="relative w-[300px]">
+      <Dropdown
+        label="Assignee"
+        open={open}
+        count={open ? picked.size : 0}
+        onClick={() => setOpen(o => !o)}
+        className="w-full"
+      />
+      {open && (
+        <div className="absolute top-full mt-1 left-0 right-0 z-10 bg-white border border-black rounded-[4px] shadow-[0_0_10px_0_rgba(29,29,27,0.13)] pl-2 pt-2 pb-2 flex items-stretch">
+          <div
+            ref={scrollRef}
+            onScroll={updateScroll}
+            className="flex flex-col gap-1 max-h-[386px] overflow-y-auto flex-1 scrollbar-hide"
+            style={{ scrollbarWidth: 'none' }}
+          >
+            {users.map(u => (
+              <UserRow
+                key={u.email}
+                name={u.name}
+                email={u.email}
+                certified={u.certified}
+                onClick={() => toggle(u.email)}
+              />
+            ))}
+          </div>
+          {overflows && (
+            <div className="px-1 py-1 flex items-stretch">
+              <Scrollbar
+                thumbRatio={scrollState.thumbRatio}
+                scrollProgress={scrollState.progress}
+                className="h-full"
+              />
+            </div>
+          )}
+        </div>
+      )}
     </div>
   )
 }

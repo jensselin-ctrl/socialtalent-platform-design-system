@@ -76,7 +76,10 @@ src/
 │   ├── PresenterImageCircle.jsx # Circular presenter photo with face zoom (big/small)
 │   ├── FilterApply.jsx       # Apply/Clear filter action flow (4 states)
 │   ├── Dropdown.jsx          # Filter dropdown trigger (open/closed × count)
-│   └── DropdownList.jsx      # Dropdown panel with titled columns of checklist items
+│   ├── DropdownList.jsx      # Dropdown panel with titled columns of checklist items
+│   ├── DropdownMenuItem.jsx  # Single dropdown menu option (default/hover/selected)
+│   ├── DropdownMenu.jsx      # Dropdown options panel wrapping DropdownMenuItems
+│   └── UserRow.jsx           # User list item row (avatar + name + email + optional certified badge)
 ├── Icons/
 │   ├── index.jsx         # Icon library — all icons exported here
 │   └── svg/              # Raw SVG files (import via ?react, not directly)
@@ -1169,7 +1172,74 @@ const [value, setValue] = useState('Coaching')
 
 **Width hugs content** (`flex w-fit`) so the panel matches its column count exactly — 302px for 1 col, 580px for 2 cols, 858px for 3 cols, 1136px for 4 cols — rather than stretching to fill a parent flex container.
 
+**Layout rules:**
+- Max height: 386px
+- Content extends from 1 column up to 4 columns max
+- Scroll only applies after 4 columns are reached and content still overflows
+- Scrollbar (using `Scrollbar` component) appears absolutely positioned on the right, 4px from the border stroke
+
 **Option identity:** the `value` / `onChange` API uses the option string itself as the identifier. If the same option label appears in multiple columns (e.g. duplicated placeholder data in a showcase), selecting it in one column will visually select it in every column. In production, keep option labels unique across columns.
+
+### UserRow
+
+User list item row with avatar + name + email. Optional certified badge renders `CertifiedIcon` after the name. Hover state switches background to frost. Reuses `Avatar` and `CertifiedIcon`.
+
+```jsx
+<UserRow name="Stella Davids" email="stella.davids@socialtalent.com" />
+<UserRow name="Stella Davids" email="stella.davids@socialtalent.com" certified />
+<UserRow name="Stella Davids" email="stella.davids@socialtalent.com" onClick={() => {}} />
+```
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `name` | string | `""` | Full name |
+| `email` | string | `""` | Email address |
+| `initials` | string | derived from name | 1–2 character fallback initials |
+| `src` | string | — | Optional photo URL (renders photo avatar instead of initials) |
+| `certified` | boolean | `false` | Shows emerald certified badge after the name |
+| `onClick` | function | — | Row becomes a `<button>` when set |
+| `className` | string | `""` | |
+
+**Appearance:** `flex items-center gap-5 px-4 py-2 rounded-[4px]`, white bg, `hover:bg-frost`. When `onClick` is set, renders as a full-width button with `cursor-pointer`. Certified icon uses `[&_path:first-child]:fill-emerald` to override the hardcoded SVG fill.
+
+### DropdownMenuItem
+
+Single dropdown menu option item with three visual states: default (frost bg, black text), hover (emerald bg, white text via CSS hover), selected (ocean bg, white text).
+
+```jsx
+<DropdownMenuItem label="Option text" />
+<DropdownMenuItem label="Option text" selected />
+```
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `label` | string | `""` | Item text |
+| `selected` | boolean | `false` | Selected state (ocean bg, white text) |
+| `onClick` | function | — | Click handler |
+| `className` | string | `""` | |
+
+**Appearance:** `px-[9px] py-[13px] rounded-[2px]`, 12px DemiBold font, 14px line-height. Default: `bg-frost text-black`, hover: `bg-emerald text-white`, selected: `bg-ocean text-white`.
+
+### DropdownMenu
+
+Dropdown options panel wrapping `DropdownMenuItem` components in a bordered container. Width determined by longest item text unless overridden via className. Max height 386px with Scrollbar on overflow, 4px from border stroke.
+
+```jsx
+<DropdownMenu
+  options={['Edit', 'Duplicate', 'Delete']}
+  selected="Edit"
+  onSelect={setSelected}
+/>
+```
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `options` | `string[]` | `[]` | List of option labels |
+| `selected` | string | — | Currently selected option (ocean bg highlight) |
+| `onSelect` | function | — | Called with option label on click |
+| `className` | string | `""` | |
+
+**Appearance:** `bg-white border border-black rounded-[4px]`, 2px padding, 2px gap between items. Items stretch to full container width. Scrollbar appears when content exceeds 386px.
 
 ---
 
@@ -1247,6 +1317,9 @@ Custom font: **TT Hoves Pro** — loaded via `@font-face` in `src/index.css` fro
 | `src/components/FilterApply.jsx` | Apply/Clear filter action flow (4 lifecycle states) |
 | `src/components/Dropdown.jsx` | Filter dropdown trigger (4 states — open/closed × empty/with-count) |
 | `src/components/DropdownList.jsx` | Dropdown panel with titled columns of checklist items (1–4 cols, checkbox or radio) |
+| `src/components/DropdownMenuItem.jsx` | Single dropdown menu option (default/hover/selected states) |
+| `src/components/DropdownMenu.jsx` | Dropdown options panel wrapping DropdownMenuItems |
+| `src/components/UserRow.jsx` | User list item row (avatar + name + email + optional certified badge) |
 | `src/Icons/svg/other-company-logos/` | Partner logo SVGs (accenture, avanade, cloudnova, equinix, ericsson) |
 | `src/prototype-images/` | Presenter headshots and reference photos used in Figma prototypes (not imported by components — for visual reference and ad-hoc use) |
 | `src/index.css` | Font loading + Tailwind directives |

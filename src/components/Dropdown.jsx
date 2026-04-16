@@ -27,6 +27,7 @@ export default function Dropdown({
 }) {
   const hasFilter = count > 0
   const isEmerald = open && hasFilter
+  const hasWidthOverride = /(?:^|\s)w-/.test(className)
 
   return (
     <button
@@ -35,7 +36,8 @@ export default function Dropdown({
       aria-expanded={open}
       className={[
         'flex items-center justify-between gap-3',
-        'w-[131px] px-4 py-3 rounded-[4px]',
+        hasWidthOverride ? '' : 'w-[131px]',
+        'px-4 py-3 rounded-[4px]',
         'text-sm-strong font-demibold text-left',
         'transition-colors',
         isEmerald
