@@ -3,7 +3,7 @@ import './index.css'
 import caraImg from './assets/cara.png'
 import debbieImg from './assets/debbie.png'
 import {
-  Button, RoundFilledButton, NpsSmileyButton, MoveButton, TabButton, FilterButton, Checkbox, RadioButton, CheckItem, SearchTag, AlertBadge, ProgressCircle, ItemsPerPage, Scrollbar, Tooltip, Toggle, ContentFilter, ProgressBadge, Pagination, ProgressBar, InfoBar, BrowserDownloadButton, SurveyOption, LoadSpinner, CarouselDots, IconActionButton, AccessIndicator, PerformanceCard, PresentedByBadge, OnboardingChoice, ContentMetaRow, Avatar, StepIndicator, PresenterImageCircle, FilterApply, Dropdown, DropdownList, UserRow, DropdownMenuItem, DropdownMenu, SearchInput, TextInput, DateInput
+  Button, RoundFilledButton, NpsSmileyButton, MoveButton, TabButton, FilterButton, Checkbox, RadioButton, CheckItem, SearchTag, AlertBadge, ProgressCircle, ItemsPerPage, Scrollbar, Tooltip, Toggle, ContentFilter, ProgressBadge, Pagination, ProgressBar, InfoBar, BrowserDownloadButton, SurveyOption, LoadSpinner, CarouselDots, IconActionButton, AccessIndicator, PerformanceCard, PresentedByBadge, OnboardingChoice, ContentMetaRow, Avatar, StepIndicator, PresenterImageCircle, FilterApply, Dropdown, DropdownList, UserRow, DropdownMenuItem, DropdownMenu, SearchInput, TextInput, DateInput, CalendarDate, CalendarDayOfWeek, CalendarMonthButton, CalendarYearButton, CalendarDropdownItem, CalendarDropdown
 } from './components'
 import {
   StIcon, LogoHorizontal, LogoTextUnder, BetaIcon,
@@ -1751,6 +1751,164 @@ function InputFieldsTab() {
   )
 }
 
+// ─── Calendar Tab ─────────────────────────────────────────────────────────
+function CalendarTab() {
+  return (
+    <div className="flex flex-col gap-10">
+      <h2 className="text-h3 font-demibold text-black">Calendar Date Cell</h2>
+
+      <Section title="Regular">
+        <div className="flex flex-wrap items-center gap-2">
+          <CalendarDate day={1} />
+          <CalendarDate day={12} />
+          <CalendarDate day={28} />
+        </div>
+        <p className="text-xs text-black-50">Frost background, forest text. Hover for pastel bg.</p>
+      </Section>
+
+      <Section title="Today — not selected">
+        <div className="flex flex-wrap items-center gap-2">
+          <CalendarDate day={15} today />
+        </div>
+        <p className="text-xs text-black-50">White bg with emerald 2px border.</p>
+      </Section>
+
+      <Section title="Selected">
+        <div className="flex flex-wrap items-center gap-2">
+          <CalendarDate day={7} selected />
+          <CalendarDate day={15} selected today />
+        </div>
+        <p className="text-xs text-black-50">Emerald bg, white text. Second cell is today + selected.</p>
+      </Section>
+
+      <Section title="Outside month">
+        <div className="flex flex-wrap items-center gap-2">
+          <CalendarDate day={29} outside />
+          <CalendarDate day={30} outside />
+          <CalendarDate day={31} outside />
+        </div>
+        <p className="text-xs text-black-50">No background, muted text. Non-interactive.</p>
+      </Section>
+
+      <Section title="Disabled">
+        <div className="flex flex-wrap items-center gap-2">
+          <CalendarDate day={3} disabled />
+          <CalendarDate day={14} disabled />
+        </div>
+        <p className="text-xs text-black-50">Strikethrough line over the number.</p>
+      </Section>
+
+      <Section title="Interactive (click to select)">
+        <CalendarDateDemo />
+      </Section>
+
+      <h2 className="text-h3 font-demibold text-black pt-4">Day of Week Header</h2>
+
+      <Section title="Monday start (default)">
+        <CalendarDayOfWeek />
+      </Section>
+
+      <Section title="Sunday start">
+        <CalendarDayOfWeek weekStartsOn="sunday" />
+      </Section>
+
+      <h2 className="text-h3 font-demibold text-black pt-4">Month Button</h2>
+
+      <Section title="Normal (closed)">
+        <div className="flex flex-wrap items-start gap-3">
+          <CalendarMonthButton month="January" />
+          <CalendarMonthButton month="June" />
+          <CalendarMonthButton month="December" />
+        </div>
+      </Section>
+
+      <Section title="Active (open)">
+        <div className="flex flex-wrap items-start gap-3">
+          <CalendarMonthButton month="January" active />
+          <CalendarMonthButton month="September" active />
+        </div>
+      </Section>
+
+      <h2 className="text-h3 font-demibold text-black pt-4">Year Button</h2>
+
+      <Section title="Normal (closed)">
+        <div className="flex flex-wrap items-start gap-3">
+          <CalendarYearButton year="2016" />
+          <CalendarYearButton year="2020" />
+          <CalendarYearButton year="2025" />
+        </div>
+      </Section>
+
+      <Section title="Active (open)">
+        <div className="flex flex-wrap items-start gap-3">
+          <CalendarYearButton year="2016" active />
+          <CalendarYearButton year="2025" active />
+        </div>
+      </Section>
+
+      <h2 className="text-h3 font-demibold text-black pt-4">Dropdown Item</h2>
+
+      <Section title="Default / Hover / Selected">
+        <div className="flex items-start gap-4">
+          <div className="flex flex-col">
+            {['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December', '2016'].map(label => (
+              <CalendarDropdownItem key={label} label={label} />
+            ))}
+          </div>
+          <div className="flex flex-col">
+            {['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December', '2016'].map(label => (
+              <CalendarDropdownItem key={label} label={label} selected />
+            ))}
+          </div>
+        </div>
+        <span className="text-xs text-black-50">Left: default (hover to see frost bg). Right: selected (emerald text).</span>
+      </Section>
+
+      <h2 className="text-h3 font-demibold text-black pt-4">Calendar Dropdown</h2>
+
+      <Section title="Month / Year">
+        <div className="flex items-start gap-6">
+          <CalendarDropdown
+            items={['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']}
+            selected="April"
+          />
+          <CalendarDropdown
+            items={['2011', '2012', '2013', '2014', '2015', '2016', '2017', '2018', '2019', '2020', '2021', '2022', '2023', '2024']}
+            selected="2024"
+          />
+        </div>
+      </Section>
+    </div>
+  )
+}
+
+function CalendarDateDemo() {
+  const [selected, setSelected] = useState(null)
+  const days = [1, 2, 3, 4, 5, 6, 7]
+  const todayDay = 4
+
+  return (
+    <div className="flex flex-col gap-3">
+      <div className="flex items-center gap-1">
+        {days.map(d => (
+          <CalendarDate
+            key={d}
+            day={d}
+            today={d === todayDay}
+            selected={selected === d}
+            disabled={d === 6}
+            onClick={d !== 6 ? () => setSelected(selected === d ? null : d) : undefined}
+          />
+        ))}
+      </div>
+      <span className="text-xs text-black-50">
+        Day 4 is today, day 6 is disabled. Click to select/deselect.
+        {selected && ` Selected: ${selected}`}
+      </span>
+    </div>
+  )
+}
+
 const TABS = [
   { id: 'colours',    label: 'Colours' },
   { id: 'fonts',      label: 'Fonts' },
@@ -1759,6 +1917,7 @@ const TABS = [
   { id: 'components', label: 'Small Components' },
   { id: 'dropdown',   label: 'Dropdown' },
   { id: 'inputs',     label: 'Input Fields' },
+  { id: 'calendar',   label: 'Calendar' },
 ]
 
 export default function App() {
@@ -1786,6 +1945,7 @@ export default function App() {
         {tab === 'components' && <SmallComponentsTab />}
         {tab === 'dropdown'   && <DropdownTab />}
         {tab === 'inputs'     && <InputFieldsTab />}
+        {tab === 'calendar'   && <CalendarTab />}
       </main>
     </div>
   )

@@ -13,7 +13,7 @@
  *   className string
  */
 
-import ChecklistCircleSvg from '../Icons/svg/Checklist Circle.svg?react'
+import ChecklistCircleSvg from '../Icons/svg/checklist-circle.svg?react'
 
 export default function SurveyOption({ label = 'Option', selected = false, size = 'big', onChange, className = '' }) {
   const isBig    = size === 'big'

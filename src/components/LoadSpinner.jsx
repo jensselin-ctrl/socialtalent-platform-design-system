@@ -12,7 +12,7 @@
  *   className string  — additional classes (e.g. positioning helpers)
  */
 
-import LoadSpinSvg from '../Icons/svg/Loadspin.svg?react'
+import LoadSpinSvg from '../Icons/svg/load-spin.svg?react'
 
 export default function LoadSpinner({ size = 40, className = '' }) {
   return (

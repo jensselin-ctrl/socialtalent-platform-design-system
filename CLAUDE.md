@@ -82,7 +82,13 @@ src/
 │   ├── UserRow.jsx           # User list item row (avatar + name + email + optional certified badge)
 │   ├── SearchInput.jsx       # Search text input with icon and clear button
 │   ├── TextInput.jsx         # Text input field / textarea / password with label and hint
-│   └── DateInput.jsx         # Date input field with calendar icon
+│   ├── DateInput.jsx         # Date input field with calendar icon
+│   ├── CalendarDate.jsx      # Single calendar date cell (regular/today/selected/disabled/outside)
+│   ├── CalendarDayOfWeek.jsx # Day-of-week header row (Mo Tu We...)
+│   ├── CalendarMonthButton.jsx # Month selector trigger with lime triangle
+│   ├── CalendarYearButton.jsx  # Year selector trigger with lime triangle
+│   ├── CalendarDropdownItem.jsx # Selectable month/year option row
+│   └── CalendarDropdown.jsx  # Scrollable month/year picker panel
 ├── Icons/
 │   ├── index.jsx         # Icon library — all icons exported here
 │   └── svg/              # Raw SVG files (import via ?react, not directly)
@@ -218,7 +224,7 @@ All components live in `src/components/` and are exported from `src/components/i
 
 ```jsx
 import { Button, RoundFilledButton, NpsSmileyButton, MoveButton, TabButton, FilterButton,
-  Checkbox, RadioButton, CheckItem, SearchTag, AlertBadge, ProgressCircle, ItemsPerPage, Scrollbar, Tooltip, Toggle, ContentFilter, ProgressBadge, Pagination, ProgressBar, InfoBar, BrowserDownloadButton, SurveyOption, LoadSpinner, CarouselDots, IconActionButton, AccessIndicator, PerformanceCard, PresentedByBadge, OnboardingChoice, ContentMetaRow, Avatar, StepIndicator, PresenterImageCircle, FilterApply, Dropdown, DropdownList } from './components'
+  Checkbox, RadioButton, CheckItem, SearchTag, AlertBadge, ProgressCircle, ItemsPerPage, Scrollbar, Tooltip, Toggle, ContentFilter, ProgressBadge, Pagination, ProgressBar, InfoBar, BrowserDownloadButton, SurveyOption, LoadSpinner, CarouselDots, IconActionButton, AccessIndicator, PerformanceCard, PresentedByBadge, OnboardingChoice, ContentMetaRow, Avatar, StepIndicator, PresenterImageCircle, FilterApply, Dropdown, DropdownList, CalendarDate, CalendarDayOfWeek, CalendarMonthButton, CalendarYearButton, CalendarDropdownItem, CalendarDropdown } from './components'
 ```
 
 ---
@@ -1330,6 +1336,140 @@ Date input field with calendar icon for DD.MM.YYYY format dates.
 
 ---
 
+### CalendarDate
+
+Single calendar date cell with multiple visual states. 54×44px outer cell with 50×44px inner content area.
+
+```jsx
+<CalendarDate day={15} />
+<CalendarDate day={15} today />
+<CalendarDate day={7} selected />
+<CalendarDate day={29} outside />
+<CalendarDate day={3} disabled />
+<CalendarDate day={1} onClick={() => {}} />
+```
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `day` | number | `1` | Day number to display |
+| `selected` | boolean | `false` | Emerald bg, white text |
+| `today` | boolean | `false` | White bg with 2px emerald border |
+| `disabled` | boolean | `false` | No bg, muted text, 20px horizontal strikethrough |
+| `outside` | boolean | `false` | No bg, muted text (previous/next month days) |
+| `onClick` | function | — | Makes cell interactive (renders as `<button>`) |
+| `className` | string | `""` | |
+
+**States:** regular = `bg-frost text-forest`; today = `bg-white border-2 border-emerald text-black-75`; selected = `bg-emerald text-white`; outside = `bg-transparent text-black-75`; disabled = `bg-transparent text-black-75` + 20×3px `bg-black-75 rounded-full` horizontal strikethrough. Interactive cells get `hover:bg-pastel hover:text-black-75`.
+
+---
+
+### CalendarDayOfWeek
+
+Day-of-week header row for the calendar grid. Displays 7 day abbreviations matching `CalendarDate` cell dimensions.
+
+```jsx
+<CalendarDayOfWeek />
+<CalendarDayOfWeek weekStartsOn="sunday" />
+```
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `weekStartsOn` | `"monday"` \| `"sunday"` | `"monday"` | First day of week |
+| `className` | string | `""` | |
+
+**Appearance:** `flex` row of 7 cells, each `w-[54px] h-[44px]`, `text-h4 font-demibold text-emerald text-center`.
+
+---
+
+### CalendarMonthButton
+
+Month selector trigger for the calendar header. Displays month name with a small lime filled triangle indicator.
+
+```jsx
+<CalendarMonthButton month="January" />
+<CalendarMonthButton month="January" active />
+```
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `month` | string | `"January"` | Month name |
+| `active` | boolean | `false` | Open state — lime border + up triangle |
+| `onClick` | function | — | |
+| `className` | string | `""` | |
+
+**Appearance:** `bg-white px-[12px] py-[10px] rounded-[4px]`, `text-h3 font-demibold text-black`. Triangle indicator: 8×8px SVG with a rounded filled triangle (`#97F881`) — down at baseline (normal) or up at top (active). Active state adds `border-2 border-lime` + soft shadow.
+
+---
+
+### CalendarYearButton
+
+Year selector trigger for the calendar header. Same visual pattern as CalendarMonthButton but displays a year.
+
+```jsx
+<CalendarYearButton year="2024" />
+<CalendarYearButton year="2024" active />
+```
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `year` | string \| number | `"2024"` | Year value |
+| `active` | boolean | `false` | Open state — lime border + up triangle |
+| `onClick` | function | — | |
+| `className` | string | `""` | |
+
+**Appearance:** Identical to CalendarMonthButton — same sizing, typography, triangle indicator, and active border.
+
+---
+
+### CalendarDropdownItem
+
+Selectable month or year option row in a calendar dropdown. 112×32px with left-aligned DemiBold text.
+
+```jsx
+<CalendarDropdownItem label="January" />
+<CalendarDropdownItem label="April" selected />
+<CalendarDropdownItem label="2024" selected />
+```
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `label` | string | `"January"` | Display text (month name or year) |
+| `selected` | boolean | `false` | Emerald text |
+| `onClick` | function | — | |
+| `className` | string | `""` | |
+
+**States:** default = `text-black-75`, `hover:bg-frost`; selected = `text-emerald`, no hover bg. `text-accent font-demibold`, `pl-[4px]`, `rounded-[4px]`.
+
+---
+
+### CalendarDropdown
+
+Scrollable month or year picker dropdown panel. 140×200px with a vertical scrollbar. Wraps CalendarDropdownItem rows.
+
+```jsx
+<CalendarDropdown
+  items={['January', 'February', ..., 'December']}
+  selected="April"
+  onSelect={setMonth}
+/>
+<CalendarDropdown
+  items={['2011', '2012', ..., '2024']}
+  selected="2024"
+  onSelect={setYear}
+/>
+```
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `items` | string[] | `[]` | List of labels (months or years) |
+| `selected` | string | `""` | Currently selected label (emerald text) |
+| `onSelect` | function | — | Called with selected label |
+| `className` | string | `""` | |
+
+**Appearance:** `w-[140px] h-[200px] bg-white rounded-[6px]`, drop shadow `shadow-[0_0_10px_0_rgba(29,29,27,0.13)]`. Content area: `pl-[14px] pt-[7px]`, scrollable. Scrollbar: 4px wide, 186px tall, positioned 4px from right edge. Reuses `Scrollbar` component with dynamic `thumbRatio` and `scrollProgress`.
+
+---
+
 ## Fonts
 
 Custom font: **TT Hoves Pro** — loaded via `@font-face` in `src/index.css` from `src/Fonts/`.
@@ -1410,6 +1550,12 @@ Custom font: **TT Hoves Pro** — loaded via `@font-face` in `src/index.css` fro
 | `src/components/SearchInput.jsx` | Search text input with icon and clear button |
 | `src/components/TextInput.jsx` | Text input field / textarea / password with label and hint |
 | `src/components/DateInput.jsx` | Date input field with calendar icon |
+| `src/components/CalendarDate.jsx` | Single calendar date cell (regular/today/selected/disabled/outside) |
+| `src/components/CalendarDayOfWeek.jsx` | Day-of-week header row (Mo Tu We...) |
+| `src/components/CalendarMonthButton.jsx` | Month selector trigger with lime triangle |
+| `src/components/CalendarYearButton.jsx` | Year selector trigger with lime triangle |
+| `src/components/CalendarDropdownItem.jsx` | Selectable month/year option row |
+| `src/components/CalendarDropdown.jsx` | Scrollable month/year picker panel (140×200px) |
 | `src/Icons/svg/other-company-logos/` | Partner logo SVGs (accenture, avanade, cloudnova, equinix, ericsson) |
 | `src/prototype-images/` | Presenter headshots and reference photos used in Figma prototypes (not imported by components — for visual reference and ad-hoc use) |
 | `src/index.css` | Font loading + Tailwind directives |
