@@ -79,7 +79,10 @@ src/
 │   ├── DropdownList.jsx      # Dropdown panel with titled columns of checklist items
 │   ├── DropdownMenuItem.jsx  # Single dropdown menu option (default/hover/selected)
 │   ├── DropdownMenu.jsx      # Dropdown options panel wrapping DropdownMenuItems
-│   └── UserRow.jsx           # User list item row (avatar + name + email + optional certified badge)
+│   ├── UserRow.jsx           # User list item row (avatar + name + email + optional certified badge)
+│   ├── SearchInput.jsx       # Search text input with icon and clear button
+│   ├── TextInput.jsx         # Text input field / textarea / password with label and hint
+│   └── DateInput.jsx         # Date input field with calendar icon
 ├── Icons/
 │   ├── index.jsx         # Icon library — all icons exported here
 │   └── svg/              # Raw SVG files (import via ?react, not directly)
@@ -1243,6 +1246,90 @@ Dropdown options panel wrapping `DropdownMenuItem` components in a bordered cont
 
 ---
 
+### SearchInput
+
+Search text input with icon prefix and clear button. Width stays fixed whether or not the X button is visible.
+
+```jsx
+const [query, setQuery] = useState('')
+<SearchInput value={query} onChange={setQuery} />
+<SearchInput value={query} onChange={setQuery} placeholder="Search users" onClear={() => {}} />
+```
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `value` | string | `""` | Controlled input value |
+| `onChange` | function | — | `(nextValue: string) => void` |
+| `onClear` | function | — | Called when clear button is clicked |
+| `placeholder` | string | `"Search"` | Placeholder text |
+| `className` | string | `""` | |
+
+**Appearance:** `border border-black rounded-[5px]`, `px-4 py-2`, `SearchIcon` 16px prefix, `XIcon` 16px clear button (absolutely positioned, appears when value is non-empty). Placeholder: `text-black-75 font-demibold`. Input text: `text-sm-strong font-demibold text-black`. Right padding is always `pr-[42px]` to reserve space for the X and prevent width shift.
+
+---
+
+### TextInput
+
+Text input field with optional label and hint text. Supports single-line input, multi-line textarea, and password modes.
+
+```jsx
+<TextInput value={text} onChange={setText} label="Label" hint="Hint text" />
+<TextInput type="textarea" value={text} onChange={setText} maxHeight={300} />
+<TextInput type="password" value={pw} onChange={setPw} label="Password" />
+<TextInput value="" onChange={() => {}} disabled />
+<TextInput value="" onChange={() => {}} error hint="This field is required" />
+```
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `type` | `'text'` \| `'textarea'` \| `'password'` | `'text'` | Input variant |
+| `value` | string | `""` | Controlled value |
+| `onChange` | function | — | `(nextValue: string) => void` |
+| `placeholder` | string | `"Enter Text Here"` | Placeholder text |
+| `label` | string | `""` | Label above field (16px medium) |
+| `hint` | string | `""` | Hint text below field (12px regular); turns red when `error` is true |
+| `error` | boolean | `false` | Error state — hint text turns `text-stop` (red) for validation errors |
+| `disabled` | boolean | `false` | Grey bg (`black-5`) + muted border (`black-75`) |
+| `minHeight` | number | `120` | Textarea minimum height in px |
+| `maxHeight` | number | — | Textarea max height — enables scroll with `Scrollbar` component |
+| `className` | string | `""` | |
+
+**Appearance:** `w-[628px]`, `border border-black`, subtle shadow `shadow-[0_1px_2px_0_rgba(16,24,40,0.05)]`. Single-line: `h-[42px] rounded-[4px]`. Textarea: `min-h-[120px] rounded-[8px]`. Placeholder: `text-black-50 font-demibold`. Input text: `text-sm font-regular text-black`.
+
+**Password:** When hidden, renders custom `●` characters (10px, 4px letter-spacing, `text-black-75`) instead of browser default dots, matching Figma spec. `HideIcon`/`ShowIcon` toggle at 16px.
+
+**Textarea with scroll:** When `maxHeight` is set and content overflows, the `Scrollbar` component appears on the right side inside the border.
+
+---
+
+### DateInput
+
+Date input field with calendar icon for DD.MM.YYYY format dates.
+
+```jsx
+<DateInput value="" onChange={setDate} />
+<DateInput value="12.12.2022" onChange={setDate} />
+<DateInput value="" onChange={setDate} disabled />
+<DateInput value="" onChange={setDate} error hint="Please enter a date" />
+<DateInput value="" onChange={setDate} label="Label" hint="Hint text" />
+```
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `value` | string | `""` | Controlled date string |
+| `onChange` | function | — | `(nextValue: string) => void` |
+| `placeholder` | string | `"__.__.____"` | Placeholder text |
+| `label` | string | `""` | Label above field |
+| `hint` | string | `""` | Hint text below; turns red when `error` is true |
+| `error` | boolean | `false` | Red border + red hint text |
+| `disabled` | boolean | `false` | Grey bg, no calendar icon |
+| `onCalendarClick` | function | — | Called when calendar icon is clicked |
+| `className` | string | `""` | |
+
+**Appearance:** `w-[320px] h-[40px]`, `border border-black rounded-[4px]`, subtle shadow. `CalenderIcon` 20px on right side. Disabled: `bg-black-5 border-black-5`, no icon. Error: `border-stop` (red), hint turns red.
+
+---
+
 ## Fonts
 
 Custom font: **TT Hoves Pro** — loaded via `@font-face` in `src/index.css` from `src/Fonts/`.
@@ -1320,6 +1407,9 @@ Custom font: **TT Hoves Pro** — loaded via `@font-face` in `src/index.css` fro
 | `src/components/DropdownMenuItem.jsx` | Single dropdown menu option (default/hover/selected states) |
 | `src/components/DropdownMenu.jsx` | Dropdown options panel wrapping DropdownMenuItems |
 | `src/components/UserRow.jsx` | User list item row (avatar + name + email + optional certified badge) |
+| `src/components/SearchInput.jsx` | Search text input with icon and clear button |
+| `src/components/TextInput.jsx` | Text input field / textarea / password with label and hint |
+| `src/components/DateInput.jsx` | Date input field with calendar icon |
 | `src/Icons/svg/other-company-logos/` | Partner logo SVGs (accenture, avanade, cloudnova, equinix, ericsson) |
 | `src/prototype-images/` | Presenter headshots and reference photos used in Figma prototypes (not imported by components — for visual reference and ad-hoc use) |
 | `src/index.css` | Font loading + Tailwind directives |

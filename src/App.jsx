@@ -3,7 +3,7 @@ import './index.css'
 import caraImg from './assets/cara.png'
 import debbieImg from './assets/debbie.png'
 import {
-  Button, RoundFilledButton, NpsSmileyButton, MoveButton, TabButton, FilterButton, Checkbox, RadioButton, CheckItem, SearchTag, AlertBadge, ProgressCircle, ItemsPerPage, Scrollbar, Tooltip, Toggle, ContentFilter, ProgressBadge, Pagination, ProgressBar, InfoBar, BrowserDownloadButton, SurveyOption, LoadSpinner, CarouselDots, IconActionButton, AccessIndicator, PerformanceCard, PresentedByBadge, OnboardingChoice, ContentMetaRow, Avatar, StepIndicator, PresenterImageCircle, FilterApply, Dropdown, DropdownList, UserRow, DropdownMenuItem, DropdownMenu
+  Button, RoundFilledButton, NpsSmileyButton, MoveButton, TabButton, FilterButton, Checkbox, RadioButton, CheckItem, SearchTag, AlertBadge, ProgressCircle, ItemsPerPage, Scrollbar, Tooltip, Toggle, ContentFilter, ProgressBadge, Pagination, ProgressBar, InfoBar, BrowserDownloadButton, SurveyOption, LoadSpinner, CarouselDots, IconActionButton, AccessIndicator, PerformanceCard, PresentedByBadge, OnboardingChoice, ContentMetaRow, Avatar, StepIndicator, PresenterImageCircle, FilterApply, Dropdown, DropdownList, UserRow, DropdownMenuItem, DropdownMenu, SearchInput, TextInput, DateInput
 } from './components'
 import {
   StIcon, LogoHorizontal, LogoTextUnder, BetaIcon,
@@ -1618,6 +1618,139 @@ function UserPickerScrollExample() {
 
 // ── App ────────────────────────────────────────────────────────────────────────
 
+// ─── Input Fields Tab ──────────────────────────────────────────────────────
+function InputFieldsTab() {
+  const [search1, setSearch1] = useState('')
+  const [search2, setSearch2] = useState('Typing')
+
+  const [text1, setText1] = useState('')
+  const [text2, setText2] = useState('Text has been entered')
+  const [text3, setText3] = useState('')
+  const [text4, setText4] = useState('')
+  const [text5, setText5] = useState('Text has been entered')
+  const [textarea1, setTextarea1] = useState('')
+  const [textarea2, setTextarea2] = useState('Text has been entered')
+  const [textareaScroll, setTextareaScroll] = useState("Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum.\n\nIt is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout. The point of using Lorem Ipsum is that it has a more-or-less normal distribution of letters, as opposed to using 'Content here, content here', making it look like readable English. Many desktop publishing packages and web page editors now use Lorem Ipsum as their default model text, and a search for 'lorem ipsum' will uncover many web sites still in their infancy. Various versions have evolved over the years, sometimes by accident, sometimes on purpose (injected humour and the like).\n\nContrary to popular belief, Lorem Ipsum is not simply random text. It has roots in a piece of classical Latin literature from 45 BC, making it over 2000 years old. Richard McClintock, a Latin professor at Hampden-Sydney College in Virginia, looked up one of the more obscure Latin words, consectetur, from a Lorem Ipsum passage, and going through the cites of the word in classical literature, discovered the undoubtable source.")
+  const [password1, setPassword1] = useState('Passwo1!')
+  const [password2, setPassword2] = useState('Passwo1!')
+
+  return (
+    <div className="flex flex-col gap-10">
+      <section>
+        <h2 className="text-h3 font-demibold text-black mb-6">Search Input</h2>
+        <div className="flex flex-col gap-6">
+          <div>
+            <p className="text-xs font-medium text-black-75 mb-2">Default (empty)</p>
+            <SearchInput value={search1} onChange={setSearch1} />
+          </div>
+          <div>
+            <p className="text-xs font-medium text-black-75 mb-2">With value (shows clear button)</p>
+            <SearchInput value={search2} onChange={setSearch2} />
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2 className="text-h3 font-demibold text-black mb-6">Text Input — Single line</h2>
+        <div className="flex flex-col gap-6">
+          <div>
+            <p className="text-xs font-medium text-black-75 mb-2">Empty (with label and hint)</p>
+            <TextInput value={text1} onChange={setText1} label="Label" hint="Hint text" />
+          </div>
+          <div>
+            <p className="text-xs font-medium text-black-75 mb-2">Filled</p>
+            <TextInput value={text2} onChange={setText2} />
+          </div>
+          <div>
+            <p className="text-xs font-medium text-black-75 mb-2">Disabled</p>
+            <TextInput value={text5} onChange={setText5} disabled />
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2 className="text-h3 font-demibold text-black mb-6">Text Input — Password</h2>
+        <div className="flex flex-col gap-6">
+          <div>
+            <p className="text-xs font-medium text-black-75 mb-2">Password hidden</p>
+            <TextInput type="password" value={password1} onChange={setPassword1} label="Label" hint="Hint text" />
+          </div>
+          <div>
+            <p className="text-xs font-medium text-black-75 mb-2">Password (click eye to toggle)</p>
+            <TextInput type="password" value={password2} onChange={setPassword2} />
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2 className="text-h3 font-demibold text-black mb-6">Text Area — Large</h2>
+        <div className="flex flex-col gap-6">
+          <div>
+            <p className="text-xs font-medium text-black-75 mb-2">Empty (with label and hint)</p>
+            <TextInput type="textarea" value={textarea1} onChange={setTextarea1} label="Label" hint="Hint text" />
+          </div>
+          <div>
+            <p className="text-xs font-medium text-black-75 mb-2">Filled</p>
+            <TextInput type="textarea" value={textarea2} onChange={setTextarea2} />
+          </div>
+          <div>
+            <p className="text-xs font-medium text-black-75 mb-2">Disabled</p>
+            <TextInput type="textarea" value="Text has been entered" onChange={() => {}} disabled />
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2 className="text-h3 font-demibold text-black mb-6">Text Area — With scroll (max-height 300px)</h2>
+        <div className="flex flex-col gap-6">
+          <div>
+            <p className="text-xs font-medium text-black-75 mb-2">Long content with scrollbar</p>
+            <TextInput type="textarea" value={textareaScroll} onChange={setTextareaScroll} maxHeight={300} />
+          </div>
+          <div>
+            <p className="text-xs font-medium text-black-75 mb-2">Small textarea (min-height 60px)</p>
+            <TextInput type="textarea" value={text3} onChange={setText3} minHeight={60} />
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2 className="text-h3 font-demibold text-black mb-6">Date Input</h2>
+        <div className="flex flex-wrap gap-6">
+          <div>
+            <p className="text-xs font-medium text-black-75 mb-2">Empty</p>
+            <DateInput value="" onChange={() => {}} />
+          </div>
+          <div>
+            <p className="text-xs font-medium text-black-75 mb-2">Filled</p>
+            <DateInput value="12.12.2022" onChange={() => {}} />
+          </div>
+          <div>
+            <p className="text-xs font-medium text-black-75 mb-2">Disabled (empty)</p>
+            <DateInput value="" onChange={() => {}} disabled />
+          </div>
+          <div>
+            <p className="text-xs font-medium text-black-75 mb-2">Disabled (filled)</p>
+            <DateInput value="12.12.2022" onChange={() => {}} disabled />
+          </div>
+          <div>
+            <p className="text-xs font-medium text-black-75 mb-2">Error (empty)</p>
+            <DateInput value="" onChange={() => {}} error hint="Please enter a date" />
+          </div>
+          <div>
+            <p className="text-xs font-medium text-black-75 mb-2">Error (filled)</p>
+            <DateInput value="12.12.2022" onChange={() => {}} error hint="Invalid date" />
+          </div>
+          <div>
+            <p className="text-xs font-medium text-black-75 mb-2">With label and hint</p>
+            <DateInput value="" onChange={() => {}} label="Label" hint="Hint text" />
+          </div>
+        </div>
+      </section>
+    </div>
+  )
+}
+
 const TABS = [
   { id: 'colours',    label: 'Colours' },
   { id: 'fonts',      label: 'Fonts' },
@@ -1625,6 +1758,7 @@ const TABS = [
   { id: 'buttons',    label: 'Buttons' },
   { id: 'components', label: 'Small Components' },
   { id: 'dropdown',   label: 'Dropdown' },
+  { id: 'inputs',     label: 'Input Fields' },
 ]
 
 export default function App() {
@@ -1651,6 +1785,7 @@ export default function App() {
         {tab === 'buttons'    && <ButtonsTab />}
         {tab === 'components' && <SmallComponentsTab />}
         {tab === 'dropdown'   && <DropdownTab />}
+        {tab === 'inputs'     && <InputFieldsTab />}
       </main>
     </div>
   )
