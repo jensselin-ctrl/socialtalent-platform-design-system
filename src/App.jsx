@@ -3,7 +3,7 @@ import './index.css'
 import caraImg from './assets/cara.png'
 import debbieImg from './assets/debbie.png'
 import {
-  Button, RoundFilledButton, NpsSmileyButton, MoveButton, TabButton, FilterButton, Checkbox, RadioButton, CheckItem, SearchTag, AlertBadge, ProgressCircle, ItemsPerPage, Scrollbar, Tooltip, Toggle, ContentFilter, ProgressBadge, Pagination, ProgressBar, InfoBar, BrowserDownloadButton, SurveyOption, LoadSpinner, CarouselDots, IconActionButton, AccessIndicator, PerformanceCard, PresentedByBadge, OnboardingChoice, ContentMetaRow, Avatar, StepIndicator, PresenterImageCircle, FilterApply, Dropdown, DropdownList, UserRow, DropdownMenuItem, DropdownMenu, SearchInput, TextInput, DateInput, CalendarDate, CalendarDayOfWeek, CalendarMonthButton, CalendarYearButton, CalendarDropdownItem, CalendarDropdown, CalendarHeader, Calendar, DatePicker
+  Button, RoundFilledButton, NpsSmileyButton, MoveButton, TabButton, FilterButton, Checkbox, RadioButton, CheckItem, SearchTag, AlertBadge, ProgressCircle, ItemsPerPage, Scrollbar, Tooltip, Toggle, ContentFilter, ProgressBadge, Pagination, ProgressBar, InfoBar, BrowserDownloadButton, SurveyOption, LoadSpinner, CarouselDots, IconActionButton, AccessIndicator, PerformanceCard, PresentedByBadge, OnboardingChoice, ContentMetaRow, Avatar, StepIndicator, PresenterImageCircle, FilterApply, Dropdown, DropdownList, UserRow, DropdownMenuItem, DropdownMenu, SearchInput, TextInput, DateInput, CalendarDate, CalendarDayOfWeek, CalendarMonthButton, CalendarYearButton, CalendarDropdownItem, CalendarDropdown, CalendarHeader, Calendar, DatePicker, LoginInput
 } from './components'
 import {
   StIcon, LogoHorizontal, LogoTextUnder, BetaIcon,
@@ -1747,7 +1747,92 @@ function InputFieldsTab() {
           </div>
         </div>
       </section>
+
+      <h2 className="text-h3 font-demibold text-black">LoginInput (login / sign-up)</h2>
+      <p className="text-xs text-black-75 -mt-8">
+        Floating-label input used on login and sign-up pages. Label sits as a placeholder inside when empty,
+        floats onto the top border when focused or filled.
+      </p>
+
+      <LoginInputDemo />
     </div>
+  )
+}
+
+function LoginInputDemo() {
+  const [first, setFirst] = useState('')
+  const [last, setLast] = useState('Conner')
+  const [email, setEmail] = useState('')
+  const [email2] = useState('deanna.conner@socialtalent.com')
+  const [pw, setPw] = useState('')
+  const [pw2, setPw2] = useState('Passwo1!')
+  const [pwErr, setPwErr] = useState('WrongPw123')
+  const [confirm, setConfirm] = useState('Mismatch!')
+
+  return (
+    <section className="flex flex-col gap-6">
+      <div className="grid grid-cols-2 gap-x-8 gap-y-6">
+        <div>
+          <p className="text-xs font-medium text-black-75 mb-2">Empty (label as placeholder)</p>
+          <LoginInput label="First Name" value={first} onChange={setFirst} />
+        </div>
+        <div>
+          <p className="text-xs font-medium text-black-75 mb-2">Filled (label floats)</p>
+          <LoginInput label="Last Name" value={last} onChange={setLast} />
+        </div>
+
+        <div>
+          <p className="text-xs font-medium text-black-75 mb-2">Email — empty</p>
+          <LoginInput label="Email" type="email" value={email} onChange={setEmail} />
+        </div>
+        <div>
+          <p className="text-xs font-medium text-black-75 mb-2">Email — filled (valid)</p>
+          <LoginInput label="Email" type="email" value={email2} onChange={() => {}} />
+        </div>
+
+        <div>
+          <p className="text-xs font-medium text-black-75 mb-2">Password — empty (eye icon)</p>
+          <LoginInput label="Password" type="password" value={pw} onChange={setPw} />
+        </div>
+        <div>
+          <p className="text-xs font-medium text-black-75 mb-2">Password — filled (click eye to toggle)</p>
+          <LoginInput label="Password" type="password" value={pw2} onChange={setPw2} />
+        </div>
+
+        <div>
+          <p className="text-xs font-medium text-black-75 mb-2">Error — incorrect first name</p>
+          <LoginInput label="First Name" value="Deanna" onChange={() => {}} error hint="Incorrect First Name" />
+        </div>
+        <div>
+          <p className="text-xs font-medium text-black-75 mb-2">Error — incorrect password</p>
+          <LoginInput label="Password" type="password" value={pwErr} onChange={setPwErr} error hint="Incorrect Password" />
+        </div>
+
+        <div className="col-span-2">
+          <p className="text-xs font-medium text-black-75 mb-2">Error — account exists (hint with link)</p>
+          <LoginInput
+            label="Email"
+            type="email"
+            value="deanna.conner@socialtalent.com"
+            onChange={() => {}}
+            error
+            hint={
+              <>
+                <span className="text-stop">This email is already linked to an account. </span>
+                <span className="text-black">Click </span>
+                <a href="#" className="text-link underline font-medium">here</a>
+                <span className="text-black"> to log in.</span>
+              </>
+            }
+          />
+        </div>
+
+        <div>
+          <p className="text-xs font-medium text-black-75 mb-2">Confirm Password — mismatch</p>
+          <LoginInput label="Confirm Password" type="password" value={confirm} onChange={setConfirm} error hint="Password doesn’t match" />
+        </div>
+      </div>
+    </section>
   )
 }
 

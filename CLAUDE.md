@@ -91,7 +91,8 @@ src/
 │   ├── CalendarDropdown.jsx  # Scrollable month/year picker panel
 │   ├── CalendarHeader.jsx    # Calendar top bar: arrows + month/year triggers
 │   ├── Calendar.jsx          # Fully functional month/year date picker
-│   └── DatePicker.jsx        # DateInput + Calendar popup combo
+│   ├── DatePicker.jsx        # DateInput + Calendar popup combo
+│   └── LoginInput.jsx        # Floating-label input for login / sign-up pages
 ├── Icons/
 │   ├── index.jsx         # Icon library — all icons exported here
 │   └── svg/              # Raw SVG files (import via ?react, not directly)
@@ -227,7 +228,7 @@ All components live in `src/components/` and are exported from `src/components/i
 
 ```jsx
 import { Button, RoundFilledButton, NpsSmileyButton, MoveButton, TabButton, FilterButton,
-  Checkbox, RadioButton, CheckItem, SearchTag, AlertBadge, ProgressCircle, ItemsPerPage, Scrollbar, Tooltip, Toggle, ContentFilter, ProgressBadge, Pagination, ProgressBar, InfoBar, BrowserDownloadButton, SurveyOption, LoadSpinner, CarouselDots, IconActionButton, AccessIndicator, PerformanceCard, PresentedByBadge, OnboardingChoice, ContentMetaRow, Avatar, StepIndicator, PresenterImageCircle, FilterApply, Dropdown, DropdownList, CalendarDate, CalendarDayOfWeek, CalendarMonthButton, CalendarYearButton, CalendarDropdownItem, CalendarDropdown, CalendarHeader, Calendar, DatePicker } from './components'
+  Checkbox, RadioButton, CheckItem, SearchTag, AlertBadge, ProgressCircle, ItemsPerPage, Scrollbar, Tooltip, Toggle, ContentFilter, ProgressBadge, Pagination, ProgressBar, InfoBar, BrowserDownloadButton, SurveyOption, LoadSpinner, CarouselDots, IconActionButton, AccessIndicator, PerformanceCard, PresentedByBadge, OnboardingChoice, ContentMetaRow, Avatar, StepIndicator, PresenterImageCircle, FilterApply, Dropdown, DropdownList, CalendarDate, CalendarDayOfWeek, CalendarMonthButton, CalendarYearButton, CalendarDropdownItem, CalendarDropdown, CalendarHeader, Calendar, DatePicker, LoginInput } from './components'
 ```
 
 ---
@@ -1573,6 +1574,62 @@ const [value, setValue] = useState('')
 
 ---
 
+### LoginInput
+
+Floating-label input used on login and sign-up pages. 350×40px bordered box (47px tall including the floating-label overhang). The `label` prop doubles as the placeholder: it sits inside the field at 16px Medium (`black-75`) when empty/unfocused, and animates up to sit on the top border at 10px Medium (`black`) with a white background "cutting" the border line when focused or filled.
+
+```jsx
+{/* Text field (First/Last name) */}
+<LoginInput label="First Name" value={first} onChange={setFirst} />
+
+{/* Email */}
+<LoginInput label="Email" type="email" value={email} onChange={setEmail} />
+
+{/* Password with hide/show eye toggle */}
+<LoginInput label="Password" type="password" value={pw} onChange={setPw} />
+
+{/* Error state — hint renders below in red */}
+<LoginInput label="First Name" value="Deanna" onChange={...} error hint="Incorrect First Name" />
+
+{/* Rich hint (e.g. account-exists flow) — hint accepts ReactNode */}
+<LoginInput
+  label="Email" type="email" value={email} onChange={setEmail} error
+  hint={<><span className="text-stop">This email is already linked to an account. </span><span>Click </span><a href="#" className="text-link underline">here</a><span> to log in.</span></>}
+/>
+```
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `label` | string | — | **Required.** Floats when focused/filled, else shown as placeholder |
+| `type` | `"text"` \| `"email"` \| `"password"` | `"text"` | `password` adds a hide/show eye toggle and native masking |
+| `value` | string | — | Controlled value |
+| `defaultValue` | string | `""` | Initial value when uncontrolled |
+| `onChange` | function | — | `(nextValue: string) => void` |
+| `error` | boolean | `false` | Renders `hint` in red (`text-stop`) |
+| `hint` | ReactNode | `""` | Message below the field — string or JSX for inline links |
+| `name` | string | — | HTML input name |
+| `autoComplete` | string | — | Forwarded to input |
+| `id` | string | auto | Auto-generated when omitted; ties `<label htmlFor>` and `aria-describedby` to the input |
+| `className` | string | `""` | |
+
+**Appearance:**
+- Field box: `w-[350px] h-[40px]` at `top-[7px]`, `border border-black rounded-[4px] bg-white`, 18px horizontal inset for text and floating label anchor
+- Placeholder label: `top-[17px] left-[18px] text-[16px] leading-[20px] font-medium text-black-75`
+- Floating label: `top-0 left-[18px] px-[4px] bg-white text-[10px] leading-[14px] font-medium text-black` — the `px-[4px]` + white bg creates the border-notch effect
+- Value text: `text-[16px] leading-[20px] font-medium text-black`
+- Password type pads right by `pr-[28px]` to clear the 16px eye toggle (positioned `right-[20px]` centred vertically)
+- Hint: `mt-[2px] ml-[18px] text-[10px] leading-[14px] font-medium`, black or `text-stop` when `error`
+
+**Password toggle:** Uses `HideIcon` (when visible state = masked) and `ShowIcon` (when revealed). `tabIndex={-1}` keeps Tab focus on the input. Internally toggles the input's `type` between `password` and `text`.
+
+**No disabled state** — login/sign-up flows don't use disabled inputs.
+
+**Controlled or uncontrolled** — pass `value`/`onChange` for controlled mode, or let it manage state via `defaultValue`. Uses `useState` internally when uncontrolled.
+
+**Accessibility:** auto-generated `id`, `aria-invalid` on error, `aria-describedby` ties hint to input, native `<label htmlFor>` for click-to-focus.
+
+---
+
 ## Fonts
 
 Custom font: **TT Hoves Pro** — loaded via `@font-face` in `src/index.css` from `src/Fonts/`.
@@ -1662,6 +1719,7 @@ Custom font: **TT Hoves Pro** — loaded via `@font-face` in `src/index.css` fro
 | `src/components/CalendarHeader.jsx` | Calendar header: prev/next arrows + month/year triggers (default/beginning/end states) |
 | `src/components/Calendar.jsx` | Fully functional month/year date picker (controlled or uncontrolled) |
 | `src/components/DatePicker.jsx` | DateInput + Calendar popup combo — popup anchors 24px right of field row, bottom-aligned |
+| `src/components/LoginInput.jsx` | Floating-label input for login / sign-up (text/email/password + error with link support) |
 | `src/Icons/svg/other-company-logos/` | Partner logo SVGs (accenture, avanade, cloudnova, equinix, ericsson) |
 | `src/prototype-images/` | Presenter headshots and reference photos used in Figma prototypes (not imported by components — for visual reference and ad-hoc use) |
 | `src/index.css` | Font loading + Tailwind directives |
