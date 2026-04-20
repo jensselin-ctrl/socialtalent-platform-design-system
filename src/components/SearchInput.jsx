@@ -41,7 +41,10 @@ export default function SearchInput({
   return (
     <div
       className={[
-        'relative inline-flex items-center gap-[10px]',
+        // Figma node 5706-6628: fixed 42px tall row (26px inner row + 8px
+        // vertical padding top & bottom = 42), matching TextInput single-
+        // line height so Search and Text fields line up.
+        'relative inline-flex items-center gap-[10px] h-[42px]',
         'bg-white border border-black rounded-[5px]',
         'pl-4 pr-[42px] py-2',
         className,

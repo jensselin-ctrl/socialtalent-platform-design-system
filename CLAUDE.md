@@ -1278,7 +1278,7 @@ const [query, setQuery] = useState('')
 | `placeholder` | string | `"Search"` | Placeholder text |
 | `className` | string | `""` | |
 
-**Appearance:** `border border-black rounded-[5px]`, `px-4 py-2`, `SearchIcon` 16px prefix, `XIcon` 16px clear button (absolutely positioned, appears when value is non-empty). Placeholder: `text-black-75 font-demibold`. Input text: `text-sm-strong font-demibold text-black`. Right padding is always `pr-[42px]` to reserve space for the X and prevent width shift.
+**Appearance:** `h-[42px] border border-black rounded-[5px]`, `pl-4 pr-[42px] py-2`, `SearchIcon` 16px prefix, `XIcon` 16px clear button (absolutely positioned, appears when value is non-empty). Placeholder: `text-black-75 font-demibold`. Input text: `text-sm-strong font-demibold text-black`. Right padding is always `pr-[42px]` to reserve space for the X and prevent width shift. Fixed 42px height matches `TextInput` single-line fields so search and text inputs align on the same baseline.
 
 ---
 
