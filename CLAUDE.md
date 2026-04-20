@@ -1765,7 +1765,7 @@ Custom font: **TT Hoves Pro** — loaded via `@font-face` in `src/index.css` fro
 
 - **Main branch:** `main`
 - **Remote name:** `Socialtalent-platform-design-system`
-- **Remote URL:** `https://github.com/jensselin-ctrl/Socialtalent-platform-design-system.git`
+- **Remote URL:** `https://github.com/jensselin-ctrl/socialtalent-platform-design-system.git`
 - Claude worktrees are created under `.claude/worktrees/`
 
 ---
