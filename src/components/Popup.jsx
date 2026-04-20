@@ -90,7 +90,12 @@ export default function Popup({
       className={[
         'relative w-[732px] bg-white rounded-[10px]',
         'shadow-[0px_0px_20px_0px_rgba(0,0,0,0.24)]',
-        'pt-[33px] pr-[29px] pb-[56px] pl-[108px]',
+        // Symmetric horizontal padding so the 519px title/body block sits
+        // truly centred in the 732px card. (The Figma file uses asymmetric
+        // pl-[108px]/pr-[29px] because its X-button lives inside the same
+        // flow — we render the X absolutely-positioned, so equal padding
+        // is the visually-correct port.)
+        'pt-[33px] px-[56px] pb-[56px]',
         className,
       ].filter(Boolean).join(' ')}
     >

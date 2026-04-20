@@ -66,13 +66,22 @@ export default function TextInput({
     updateScroll()
   }, [value, updateScroll])
 
+  // Per Figma (node 4799-1300):
+  //   • Single-line (Small area)  → DemiBold 14/18 for both value and placeholder
+  //   • Multi-line (Large area)   → Regular 14/18 for both value and placeholder
+  // Weight is applied per-variant below so the two kinds don't cross-wire.
   const fieldClasses = [
     'w-full bg-transparent outline-none border-none p-0 resize-none',
-    'text-sm font-regular text-black leading-[18px]',
-    'placeholder:text-black-50 placeholder:font-demibold',
+    'text-sm text-black leading-[18px]',
+    'placeholder:text-black-50',
     'caret-black',
     disabled ? 'text-black-75 cursor-not-allowed' : '',
   ].filter(Boolean).join(' ')
+
+  // Single-line fields (and visible password) — DemiBold value + placeholder.
+  const singleLineFontClasses = 'font-demibold placeholder:font-demibold'
+  // Multi-line textarea — Regular value + placeholder.
+  const textareaFontClasses = 'font-regular placeholder:font-regular'
 
   const borderClasses = [
     'flex w-full',
@@ -106,6 +115,7 @@ export default function TextInput({
             disabled={disabled}
             className={[
               fieldClasses,
+              textareaFontClasses,
               'flex-1 h-full overflow-y-auto scrollbar-hide',
               overflows ? 'pl-3 pr-1 py-2' : 'px-3 py-2',
             ].join(' ')}
@@ -132,7 +142,7 @@ export default function TextInput({
             onChange={e => onChange?.(e.target.value)}
             placeholder={placeholder}
             disabled={disabled}
-            className={[fieldClasses, 'px-3 py-2 flex-1'].join(' ')}
+            className={[fieldClasses, textareaFontClasses, 'px-3 py-2 flex-1'].join(' ')}
             style={{ minHeight: `${minHeight - 18}px` }}
           />
         </div>
@@ -171,7 +181,8 @@ export default function TextInput({
               disabled={disabled}
               className={[
                 fieldClasses,
-                'px-3 font-demibold',
+                singleLineFontClasses,
+                'px-3',
               ].join(' ')}
             />
           )}

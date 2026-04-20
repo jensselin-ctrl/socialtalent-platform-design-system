@@ -1308,7 +1308,16 @@ Text input field with optional label and hint text. Supports single-line input, 
 | `maxHeight` | number | — | Textarea max height — enables scroll with `Scrollbar` component |
 | `className` | string | `""` | |
 
-**Appearance:** `w-[628px]`, `border border-black`, subtle shadow `shadow-[0_1px_2px_0_rgba(16,24,40,0.05)]`. Single-line: `h-[42px] rounded-[4px]`. Textarea: `min-h-[120px] rounded-[8px]`. Placeholder: `text-black-50 font-demibold`. Input text: `text-sm font-regular text-black`.
+**Appearance:** `w-[628px]`, `border border-black`, subtle shadow `shadow-[0_1px_2px_0_rgba(16,24,40,0.05)]`. Single-line: `h-[42px] rounded-[4px]`. Textarea: `min-h-[120px] rounded-[8px]`.
+
+**Font weights (per Figma node 4799-1300):**
+
+| Field type | Value text | Placeholder |
+|---|---|---|
+| Single-line (`text` / `password`) | `font-demibold` 14/18 | `font-demibold` 14/18 |
+| Multi-line (`textarea`) | `font-regular` 14/18 | `font-regular` 14/18 |
+
+Both variants use `text-black` for entered value, `text-black-50` for placeholder, and `text-black-75` when `disabled`.
 
 **Password:** When hidden, renders custom `●` characters (10px, 4px letter-spacing, `text-black-75`) instead of browser default dots, matching Figma spec. `HideIcon`/`ShowIcon` toggle at 16px.
 
