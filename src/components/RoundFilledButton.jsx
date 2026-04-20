@@ -22,10 +22,11 @@ const ICON_MAP = {
 }
 
 /**
- * RoundFilledButton — 60×60 circular media-control button.
+ * RoundFilledButton — Circular filled media-control button.
  *
  * Props:
  *   type        "pause" | "play" | "rec" | "moveLeft" | "moveRight"   default: "pause"
+ *   size        number — diameter in px (default 60; calendar header uses 44)
  *   ariaLabel   string — overrides the default accessible label (WCAG 4.1.2)
  *   disabled    boolean
  *   onClick     function
@@ -34,6 +35,7 @@ const ICON_MAP = {
  */
 export default function RoundFilledButton({
   type = 'pause',
+  size = 60,
   ariaLabel,
   disabled = false,
   onClick,
@@ -48,14 +50,18 @@ export default function RoundFilledButton({
       disabled={disabled}
       onClick={onClick}
       aria-label={ariaLabel ?? defaultLabel}
+      style={{ width: size, height: size }}
       className={[
-        'group inline-flex items-center justify-center rounded-full w-[60px] h-[60px] overflow-hidden',
+        'group inline-flex items-center justify-center rounded-full overflow-hidden',
         'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-black',
         disabled ? 'opacity-40 pointer-events-none' : 'cursor-pointer',
         className,
       ].filter(Boolean).join(' ')}
     >
-      <Svg className={`w-[60px] h-[60px] transition-colors ${svgClasses}`} />
+      <Svg
+        style={{ width: size, height: size }}
+        className={`transition-colors ${svgClasses}`}
+      />
     </button>
   )
 }

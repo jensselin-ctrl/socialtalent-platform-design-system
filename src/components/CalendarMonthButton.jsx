@@ -1,16 +1,26 @@
 /**
  * CalendarMonthButton — Month selector trigger for calendar header
  *
- * Displays month name with a small lime dropdown chevron. Normal state
- * shows down chevron at baseline; active (open) state shows lime border
- * + up chevron at top (superscript position).
+ * Displays month name with a small lime dropdown triangle. Normal state
+ * shows down triangle at baseline; active (open) state shows lime border
+ * + up triangle at top (superscript position).
+ *
+ * The `month` prop accepts the full English month name. The button
+ * renders an abbreviated label per Figma: Jan, Feb, Mar, April, May,
+ * Jun, Jul, Aug, Sep, Oct, Nov, Dec (April and May remain full).
  *
  * Props:
- *   month         string    — month name (e.g. 'January')
+ *   month         string    — full month name (e.g. 'January')
  *   active        boolean   — open/active state (lime border, up arrow)
  *   onClick       function  — click handler
  *   className     string
  */
+
+const MONTH_LABELS = {
+  January: 'Jan', February: 'Feb', March: 'Mar', April: 'April',
+  May: 'May', June: 'Jun', July: 'Jul', August: 'Aug',
+  September: 'Sep', October: 'Oct', November: 'Nov', December: 'Dec',
+}
 
 function TriangleDown() {
   return (
@@ -40,14 +50,17 @@ export default function CalendarMonthButton({
       onClick={onClick}
       className={[
         'flex items-start gap-[2px] bg-white px-[12px] py-[10px] rounded-[4px]',
+        // Always render a 2px border so width/height stay constant between
+        // open (lime) and closed (transparent) states — prevents layout shift.
+        'border-2',
         active
-          ? 'border-2 border-lime shadow-[0_1px_1px_0_rgba(0,14,51,0.05)]'
-          : '',
+          ? 'border-lime shadow-[0_1px_1px_0_rgba(0,14,51,0.05)]'
+          : 'border-transparent',
         className,
       ].filter(Boolean).join(' ')}
     >
       <span className="text-h3 font-demibold text-black whitespace-nowrap leading-[29.3px]">
-        {month}
+        {MONTH_LABELS[month] ?? month}
       </span>
       {/* 8×24px container matching Figma, chevron positioned at bottom (normal) or top (active) */}
       <div className="relative w-[8px] h-[24px] shrink-0">

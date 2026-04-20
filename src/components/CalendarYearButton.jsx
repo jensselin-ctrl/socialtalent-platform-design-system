@@ -40,9 +40,12 @@ export default function CalendarYearButton({
       onClick={onClick}
       className={[
         'flex items-start gap-[2px] bg-white px-[12px] py-[10px] rounded-[4px]',
+        // Always render a 2px border so width/height stay constant between
+        // open (lime) and closed (transparent) states — prevents layout shift.
+        'border-2',
         active
-          ? 'border-2 border-lime shadow-[0_1px_1px_0_rgba(0,14,51,0.05)]'
-          : '',
+          ? 'border-lime shadow-[0_1px_1px_0_rgba(0,14,51,0.05)]'
+          : 'border-transparent',
         className,
       ].filter(Boolean).join(' ')}
     >

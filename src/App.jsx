@@ -3,7 +3,7 @@ import './index.css'
 import caraImg from './assets/cara.png'
 import debbieImg from './assets/debbie.png'
 import {
-  Button, RoundFilledButton, NpsSmileyButton, MoveButton, TabButton, FilterButton, Checkbox, RadioButton, CheckItem, SearchTag, AlertBadge, ProgressCircle, ItemsPerPage, Scrollbar, Tooltip, Toggle, ContentFilter, ProgressBadge, Pagination, ProgressBar, InfoBar, BrowserDownloadButton, SurveyOption, LoadSpinner, CarouselDots, IconActionButton, AccessIndicator, PerformanceCard, PresentedByBadge, OnboardingChoice, ContentMetaRow, Avatar, StepIndicator, PresenterImageCircle, FilterApply, Dropdown, DropdownList, UserRow, DropdownMenuItem, DropdownMenu, SearchInput, TextInput, DateInput, CalendarDate, CalendarDayOfWeek, CalendarMonthButton, CalendarYearButton, CalendarDropdownItem, CalendarDropdown
+  Button, RoundFilledButton, NpsSmileyButton, MoveButton, TabButton, FilterButton, Checkbox, RadioButton, CheckItem, SearchTag, AlertBadge, ProgressCircle, ItemsPerPage, Scrollbar, Tooltip, Toggle, ContentFilter, ProgressBadge, Pagination, ProgressBar, InfoBar, BrowserDownloadButton, SurveyOption, LoadSpinner, CarouselDots, IconActionButton, AccessIndicator, PerformanceCard, PresentedByBadge, OnboardingChoice, ContentMetaRow, Avatar, StepIndicator, PresenterImageCircle, FilterApply, Dropdown, DropdownList, UserRow, DropdownMenuItem, DropdownMenu, SearchInput, TextInput, DateInput, CalendarDate, CalendarDayOfWeek, CalendarMonthButton, CalendarYearButton, CalendarDropdownItem, CalendarDropdown, CalendarHeader, Calendar, DatePicker
 } from './components'
 import {
   StIcon, LogoHorizontal, LogoTextUnder, BetaIcon,
@@ -1878,6 +1878,57 @@ function CalendarTab() {
           />
         </div>
       </Section>
+
+      <h2 className="text-h3 font-demibold text-black pt-4">Calendar Header</h2>
+
+      <Section title="States: default / beginning / end">
+        <div className="flex flex-col gap-4">
+          <CalendarHeader month="January" year="2016" />
+          <CalendarHeader month="January" year="2016" state="beginning" />
+          <CalendarHeader month="January" year="2016" state="end" />
+        </div>
+        <span className="text-xs text-black-50">Beginning hides the left arrow; end hides the right arrow (both kept in layout).</span>
+      </Section>
+
+      <h2 className="text-h3 font-demibold text-black pt-4">Calendar (functional)</h2>
+
+      <Section title="Interactive date picker">
+        <CalendarDemo />
+        <span className="text-xs text-black-50">Click month or year to open picker. Arrows navigate months. Click a date to select.</span>
+      </Section>
+    </div>
+  )
+}
+
+function CalendarDemo() {
+  const [date, setDate] = useState(null)
+  return (
+    <div className="flex flex-col gap-8">
+      <div className="flex items-start gap-6">
+        <Calendar value={date} onChange={setDate} />
+        <div className="text-sm text-black-75">
+          Selected: <span className="font-demibold text-black">
+            {date ? date.toDateString() : 'None'}
+          </span>
+        </div>
+      </div>
+      <div>
+        <h3 className="text-sm-strong font-demibold text-black mb-2">DatePicker (DateInput + Calendar popup)</h3>
+        <DatePickerDemo />
+      </div>
+    </div>
+  )
+}
+
+function DatePickerDemo() {
+  const [value, setValue] = useState('')
+  return (
+    <div className="flex flex-col gap-3">
+      <DatePicker value={value} onChange={setValue} label="Start date" />
+      <span className="text-xs text-black-50">
+        Click the field to open the calendar (appears 24px to the right, bottom-aligned). Picking a date closes it and fills the field.
+      </span>
+      <span className="text-xs text-black-50">Current value: <span className="font-demibold text-black">{value || '(empty)'}</span></span>
     </div>
   )
 }

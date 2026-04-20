@@ -88,7 +88,10 @@ src/
 │   ├── CalendarMonthButton.jsx # Month selector trigger with lime triangle
 │   ├── CalendarYearButton.jsx  # Year selector trigger with lime triangle
 │   ├── CalendarDropdownItem.jsx # Selectable month/year option row
-│   └── CalendarDropdown.jsx  # Scrollable month/year picker panel
+│   ├── CalendarDropdown.jsx  # Scrollable month/year picker panel
+│   ├── CalendarHeader.jsx    # Calendar top bar: arrows + month/year triggers
+│   ├── Calendar.jsx          # Fully functional month/year date picker
+│   └── DatePicker.jsx        # DateInput + Calendar popup combo
 ├── Icons/
 │   ├── index.jsx         # Icon library — all icons exported here
 │   └── svg/              # Raw SVG files (import via ?react, not directly)
@@ -224,7 +227,7 @@ All components live in `src/components/` and are exported from `src/components/i
 
 ```jsx
 import { Button, RoundFilledButton, NpsSmileyButton, MoveButton, TabButton, FilterButton,
-  Checkbox, RadioButton, CheckItem, SearchTag, AlertBadge, ProgressCircle, ItemsPerPage, Scrollbar, Tooltip, Toggle, ContentFilter, ProgressBadge, Pagination, ProgressBar, InfoBar, BrowserDownloadButton, SurveyOption, LoadSpinner, CarouselDots, IconActionButton, AccessIndicator, PerformanceCard, PresentedByBadge, OnboardingChoice, ContentMetaRow, Avatar, StepIndicator, PresenterImageCircle, FilterApply, Dropdown, DropdownList, CalendarDate, CalendarDayOfWeek, CalendarMonthButton, CalendarYearButton, CalendarDropdownItem, CalendarDropdown } from './components'
+  Checkbox, RadioButton, CheckItem, SearchTag, AlertBadge, ProgressCircle, ItemsPerPage, Scrollbar, Tooltip, Toggle, ContentFilter, ProgressBadge, Pagination, ProgressBar, InfoBar, BrowserDownloadButton, SurveyOption, LoadSpinner, CarouselDots, IconActionButton, AccessIndicator, PerformanceCard, PresentedByBadge, OnboardingChoice, ContentMetaRow, Avatar, StepIndicator, PresenterImageCircle, FilterApply, Dropdown, DropdownList, CalendarDate, CalendarDayOfWeek, CalendarMonthButton, CalendarYearButton, CalendarDropdownItem, CalendarDropdown, CalendarHeader, Calendar, DatePicker } from './components'
 ```
 
 ---
@@ -267,7 +270,7 @@ General-purpose button used throughout the platform.
 
 ### RoundFilledButton
 
-60×60 circular media-control button. The SVG provides its own circle — the button has no background of its own.
+Circular filled media-control button. The SVG provides its own circle — the button has no background of its own. Default diameter is 60px; pass `size` to resize (calendar header uses 44px).
 
 ```jsx
 <RoundFilledButton type="pause" />
@@ -275,11 +278,13 @@ General-purpose button used throughout the platform.
 <RoundFilledButton type="rec" />
 <RoundFilledButton type="moveLeft" />
 <RoundFilledButton type="moveRight" />
+<RoundFilledButton type="moveLeft" size={44} />  {/* calendar header */}
 ```
 
 | Prop | Type | Default | Notes |
 |---|---|---|---|
 | `type` | `"pause"` \| `"play"` \| `"rec"` \| `"moveLeft"` \| `"moveRight"` | `"pause"` | |
+| `size` | number | `60` | Diameter in px — scales both button and SVG |
 | `ariaLabel` | string | — | Overrides default label (Pause/Play/Record/Previous/Next) |
 | `disabled` | boolean | `false` | Applies `opacity-40 pointer-events-none` |
 | `onClick` | function | — | |
@@ -1383,21 +1388,23 @@ Day-of-week header row for the calendar grid. Displays 7 day abbreviations match
 
 ### CalendarMonthButton
 
-Month selector trigger for the calendar header. Displays month name with a small lime filled triangle indicator.
+Month selector trigger for the calendar header. Displays month name (abbreviated per Figma spec) with a small lime filled triangle indicator.
 
 ```jsx
-<CalendarMonthButton month="January" />
-<CalendarMonthButton month="January" active />
+<CalendarMonthButton month="January" />         {/* renders "Jan" */}
+<CalendarMonthButton month="April" active />    {/* renders "April" */}
 ```
 
 | Prop | Type | Default | Notes |
 |---|---|---|---|
-| `month` | string | `"January"` | Month name |
+| `month` | string | `"January"` | Full month name — rendered as abbreviation (see below) |
 | `active` | boolean | `false` | Open state — lime border + up triangle |
 | `onClick` | function | — | |
 | `className` | string | `""` | |
 
-**Appearance:** `bg-white px-[12px] py-[10px] rounded-[4px]`, `text-h3 font-demibold text-black`. Triangle indicator: 8×8px SVG with a rounded filled triangle (`#97F881`) — down at baseline (normal) or up at top (active). Active state adds `border-2 border-lime` + soft shadow.
+**Label abbreviations:** `January → Jan`, `February → Feb`, `March → Mar`, `April → April`, `May → May`, `June → Jun`, `July → Jul`, `August → Aug`, `September → Sep`, `October → Oct`, `November → Nov`, `December → Dec`. Unknown strings pass through unchanged.
+
+**Appearance:** `bg-white px-[12px] py-[10px] rounded-[4px]`, `text-h3 font-demibold text-black`. Always renders a 2px border (`border-transparent` when closed, `border-lime` when active) so dimensions stay identical between states and no layout shift occurs on open. Triangle indicator: 8×8px SVG with a rounded filled triangle (`#97F881`) — down at baseline (normal) or up at top (active). Active state also adds a soft shadow.
 
 ---
 
@@ -1417,7 +1424,7 @@ Year selector trigger for the calendar header. Same visual pattern as CalendarMo
 | `onClick` | function | — | |
 | `className` | string | `""` | |
 
-**Appearance:** Identical to CalendarMonthButton — same sizing, typography, triangle indicator, and active border.
+**Appearance:** Identical to CalendarMonthButton — same sizing, typography, triangle indicator, and active border. Also uses a permanent 2px border (transparent → lime on active) to prevent layout shift when opened.
 
 ---
 
@@ -1467,6 +1474,102 @@ Scrollable month or year picker dropdown panel. 140×200px with a vertical scrol
 | `className` | string | `""` | |
 
 **Appearance:** `w-[140px] h-[200px] bg-white rounded-[6px]`, drop shadow `shadow-[0_0_10px_0_rgba(29,29,27,0.13)]`. Content area: `pl-[14px] pt-[7px]`, scrollable. Scrollbar: 4px wide, 186px tall, positioned 4px from right edge. Reuses `Scrollbar` component with dynamic `thumbRatio` and `scrollProgress`.
+
+---
+
+### CalendarHeader
+
+Calendar top bar: prev arrow + Month/Year triggers + next arrow. Assembles `CalendarMonthButton` + `CalendarYearButton` between two 44px `RoundFilledButton` (moveLeft/moveRight). Three states mirror the Figma variants.
+
+```jsx
+<CalendarHeader month="January" year="2024" onPrev={...} onNext={...} />
+<CalendarHeader month="January" year="2024" state="beginning" />  {/* left arrow hidden */}
+<CalendarHeader month="January" year="2024" state="end" />        {/* right arrow hidden */}
+```
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `month` | string | `"January"` | Full month name — rendered abbreviated via `CalendarMonthButton` |
+| `year` | string \| number | `"2024"` | Year value |
+| `monthActive` | boolean | `false` | Lime border on month trigger (picker open) |
+| `yearActive` | boolean | `false` | Lime border on year trigger (picker open) |
+| `onMonthClick` | function | — | Month trigger click |
+| `onYearClick` | function | — | Year trigger click |
+| `onPrev` | function | — | Previous arrow click |
+| `onNext` | function | — | Next arrow click |
+| `state` | `"default"` \| `"beginning"` \| `"end"` | `"default"` | `beginning` hides left arrow; `end` hides right arrow (both kept in layout via `opacity-0 pointer-events-none` so width stays stable) |
+| `children` | ReactNode | — | Optional slot rendered inside the `relative` Month/Year wrapper — use to anchor absolute-positioned dropdown panels |
+| `className` | string | `""` | |
+
+**Appearance:** `flex items-center justify-between w-[378px]` — arrows anchored to the edges, Month/Year group centred. Width matches the 378px dates grid below for visual alignment.
+
+---
+
+### Calendar
+
+Fully functional month/year date picker that assembles all calendar sub-components. Controlled or uncontrolled.
+
+```jsx
+const [date, setDate] = useState(null)
+<Calendar value={date} onChange={setDate} />
+<Calendar defaultValue={new Date()} onChange={handleChange} weekStartsOn="sunday" />
+<Calendar minYear={2000} maxYear={2030} />
+```
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `value` | Date \| null | — | Controlled selected date |
+| `defaultValue` | Date \| null | `null` | Initial date when uncontrolled |
+| `onChange` | function | — | `(date: Date) => void` |
+| `weekStartsOn` | `"monday"` \| `"sunday"` | `"monday"` | First day of week |
+| `minYear` | number | `currentYear - 10` | Lower bound for year dropdown |
+| `maxYear` | number | `currentYear + 10` | Upper bound for year dropdown |
+| `className` | string | `""` | |
+
+**Features:**
+- Prev/Next arrow navigation (wraps across year boundaries)
+- Month dropdown (opens `CalendarDropdown` anchored under the month button)
+- Year dropdown (opens `CalendarDropdown` anchored under the year button, spanning `minYear..maxYear`)
+- Click-outside closes any open dropdown
+- 6-row (42-cell) grid — leading days from prev month + trailing days from next month rendered as `outside`
+- "Today" highlighted with emerald border (current month only)
+- Selected date filled emerald + white text
+
+**Appearance:** `bg-white rounded-[20px] p-[24px]`, Figma "Drop 1" shadow `shadow-[0_0_10px_0_rgba(29,29,27,0.13)]`. Content: `flex flex-col gap-[12px]` with `CalendarHeader`, `CalendarDayOfWeek`, and a 378px (7×54px) flex-wrap dates grid with `gap-y-[4px]`.
+
+---
+
+### DatePicker
+
+`DateInput` + `Calendar` popover combo. Clicking the field opens a Calendar popup positioned exactly 24px to the right of the field row, with its bottom edge aligned to the field's bottom edge. Selecting a date closes the popup and populates the field with `DD.MM.YYYY`.
+
+```jsx
+const [value, setValue] = useState('')
+<DatePicker value={value} onChange={setValue} label="Start date" />
+<DatePicker defaultValue="12.12.2022" onChange={(str, date) => ...} />
+```
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `value` | string | — | Controlled `DD.MM.YYYY` string |
+| `defaultValue` | string | `""` | Initial value when uncontrolled |
+| `onChange` | function | — | `(nextValue: string, date: Date \| null) => void` — `date` is the parsed Date when valid, else `null` |
+| `label` | string | `""` | Forwarded to `DateInput` |
+| `hint` | string | `""` | Forwarded to `DateInput` |
+| `error` | boolean | `false` | Forwarded to `DateInput` |
+| `disabled` | boolean | `false` | Forwarded to `DateInput` and disables popup |
+| `placeholder` | string | `"__.__.____"` | Forwarded to `DateInput` |
+| `className` | string | `""` | Applied to the outer wrapper |
+
+**Behaviour:**
+- Click the field (or its calendar icon) → popup opens
+- Click a date → popup closes, field populates with `DD.MM.YYYY`
+- Click outside or press Escape → popup closes without change
+- Manual typing still works; if the typed string parses as a valid `DD.MM.YYYY` date, the Calendar pre-highlights it on next open
+
+**Positioning:** Uses `useLayoutEffect` to measure the field row (the `<input>`'s parent `<div>`, not the outer wrapper which includes label/hint) via `getBoundingClientRect` — then positions the Calendar with inline `left` and `top` styles so the popup sits exactly 24px to the right of the field's right edge and its bottom aligns with the field's bottom edge regardless of label/hint presence.
+
+**Date parsing:** Strict `DD.MM.YYYY` regex with validity check (rejects e.g. `31.02.2024`). Uncontrolled state is maintained internally when `value` is not supplied.
 
 ---
 
@@ -1556,6 +1659,9 @@ Custom font: **TT Hoves Pro** — loaded via `@font-face` in `src/index.css` fro
 | `src/components/CalendarYearButton.jsx` | Year selector trigger with lime triangle |
 | `src/components/CalendarDropdownItem.jsx` | Selectable month/year option row |
 | `src/components/CalendarDropdown.jsx` | Scrollable month/year picker panel (140×200px) |
+| `src/components/CalendarHeader.jsx` | Calendar header: prev/next arrows + month/year triggers (default/beginning/end states) |
+| `src/components/Calendar.jsx` | Fully functional month/year date picker (controlled or uncontrolled) |
+| `src/components/DatePicker.jsx` | DateInput + Calendar popup combo — popup anchors 24px right of field row, bottom-aligned |
 | `src/Icons/svg/other-company-logos/` | Partner logo SVGs (accenture, avanade, cloudnova, equinix, ericsson) |
 | `src/prototype-images/` | Presenter headshots and reference photos used in Figma prototypes (not imported by components — for visual reference and ad-hoc use) |
 | `src/index.css` | Font loading + Tailwind directives |
