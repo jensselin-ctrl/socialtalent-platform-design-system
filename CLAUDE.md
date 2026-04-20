@@ -92,7 +92,9 @@ src/
 │   ├── CalendarHeader.jsx    # Calendar top bar: arrows + month/year triggers
 │   ├── Calendar.jsx          # Fully functional month/year date picker
 │   ├── DatePicker.jsx        # DateInput + Calendar popup combo
-│   └── LoginInput.jsx        # Floating-label input for login / sign-up pages
+│   ├── LoginInput.jsx        # Floating-label input for login / sign-up pages
+│   ├── Popup.jsx             # Modal confirmation / informational popup window
+│   └── Message.jsx           # Status / notification banner card (success/info/warning/error)
 ├── Icons/
 │   ├── index.jsx         # Icon library — all icons exported here
 │   └── svg/              # Raw SVG files (import via ?react, not directly)
@@ -228,7 +230,7 @@ All components live in `src/components/` and are exported from `src/components/i
 
 ```jsx
 import { Button, RoundFilledButton, NpsSmileyButton, MoveButton, TabButton, FilterButton,
-  Checkbox, RadioButton, CheckItem, SearchTag, AlertBadge, ProgressCircle, ItemsPerPage, Scrollbar, Tooltip, Toggle, ContentFilter, ProgressBadge, Pagination, ProgressBar, InfoBar, BrowserDownloadButton, SurveyOption, LoadSpinner, CarouselDots, IconActionButton, AccessIndicator, PerformanceCard, PresentedByBadge, OnboardingChoice, ContentMetaRow, Avatar, StepIndicator, PresenterImageCircle, FilterApply, Dropdown, DropdownList, CalendarDate, CalendarDayOfWeek, CalendarMonthButton, CalendarYearButton, CalendarDropdownItem, CalendarDropdown, CalendarHeader, Calendar, DatePicker, LoginInput } from './components'
+  Checkbox, RadioButton, CheckItem, SearchTag, AlertBadge, ProgressCircle, ItemsPerPage, Scrollbar, Tooltip, Toggle, ContentFilter, ProgressBadge, Pagination, ProgressBar, InfoBar, BrowserDownloadButton, SurveyOption, LoadSpinner, CarouselDots, IconActionButton, AccessIndicator, PerformanceCard, PresentedByBadge, OnboardingChoice, ContentMetaRow, Avatar, StepIndicator, PresenterImageCircle, FilterApply, Dropdown, DropdownList, CalendarDate, CalendarDayOfWeek, CalendarMonthButton, CalendarYearButton, CalendarDropdownItem, CalendarDropdown, CalendarHeader, Calendar, DatePicker, LoginInput, Popup, Message } from './components'
 ```
 
 ---
@@ -1630,6 +1632,115 @@ Floating-label input used on login and sign-up pages. 350×40px bordered box (47
 
 ---
 
+### Popup
+
+Modal confirmation / informational popup window. 732px wide white card with optional icon, CTA row, and "don't show again" checkbox. Lives in the **Pop-ups** tab.
+
+```jsx
+{/* Minimal */}
+<Popup title="Are you sure?" onClose={close}>Body text</Popup>
+
+{/* Full — icon + Cancel/CTA + don't-show checkbox */}
+<Popup
+  title="Delete this item?"
+  icon={<LearningPathIcon size={56} />}
+  showCancel
+  cancelLabel="Cancel"
+  ctaLabel="Delete"
+  onCancel={close}
+  onConfirm={handleDelete}
+  showDontShowAgain
+  dontShowChecked={dontShow}
+  onDontShowChange={setDontShow}
+  onClose={close}
+>
+  Lorem ipsum dolor sit amet…
+</Popup>
+```
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `title` | string | `"Title goes here"` | DemiBold 18px, centred, 519px wide |
+| `children` | ReactNode | — | Body copy under the title (Regular 14px, left-aligned, 519px wide, `whitespace-pre-wrap`) |
+| `icon` | ReactNode | — | Optional 56px icon — pass any icon element (e.g. `<LearningPathIcon size={56} />`) |
+| `showCancel` | boolean | `false` | Render Cancel + primary CTA row |
+| `cancelLabel` | string | `"Cancel"` | Cancel button label |
+| `ctaLabel` | string | `"CTA goes here"` | Primary CTA label (auto-paired with `ArrowRightIcon`) |
+| `onCancel` | function | — | Cancel button handler |
+| `onConfirm` | function | — | Primary CTA handler |
+| `showDontShowAgain` | boolean | `false` | Render the "Don't display this message again" checkbox |
+| `dontShowChecked` | boolean | — | Controlled checkbox state (omit for uncontrolled) |
+| `onDontShowChange` | function | — | `(checked: boolean) => void` |
+| `dontShowLabel` | string | `"Don't display this message again"` | Override checkbox label |
+| `onClose` | function | — | × button handler |
+| `className` | string | `""` | |
+
+**Appearance:** `w-[732px] bg-white rounded-[10px]`, soft 20px diffuse shadow `shadow-[0px_0px_20px_0px_rgba(0,0,0,0.24)]`, asymmetric padding `pt-[33px] pl-[108px] pr-[29px] pb-[56px]` per Figma. Top-right `XIcon` (24px) is always rendered. Cancel button: `bg-white border border-ocean text-ocean → hover:bg-pear`. CTA button: `bg-emerald text-white → hover:bg-leaf` with built-in `ArrowRightIcon` (16px). Reuses `Checkbox`, `XIcon`, `ArrowRightIcon`.
+
+**Spacing rules:** Gap between text block and CTAs row: 16px when icon present, 60px otherwise. Gap above the don't-show checkbox: 16px when icon present, 40px otherwise.
+
+**Accessibility:** `role="dialog"` + `aria-modal="true"` + `aria-label={title}` on the card; `aria-label="Close"` on the X button.
+
+---
+
+### Message
+
+Toast-style status / notification banner card. Four colour types × three trailing-action variants. Lives in the **Pop-ups** tab.
+
+```jsx
+{/* Default — no trailing action */}
+<Message type="success" onClose={dismiss}>Your changes have been saved.</Message>
+<Message type="info"    onClose={dismiss}>New release notes are available.</Message>
+<Message type="warning" onClose={dismiss}>Your session expires in 5 minutes.</Message>
+<Message type="error"   onClose={dismiss}>Something went wrong.</Message>
+
+{/* With "More info" link */}
+<Message type="error" action="moreInfo" href="/help" onClose={dismiss}>
+  Upload failed.
+</Message>
+
+{/* With undo / retry CTA */}
+<Message type="success" action="undo" actionLabel="Undo changes" onAction={undo} onClose={dismiss}>
+  Item deleted.
+</Message>
+<Message type="error" action="undo" actionLabel="Retry again" onAction={retry} onClose={dismiss}>
+  Network error.
+</Message>
+```
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `type` | `"success"` \| `"info"` \| `"warning"` \| `"error"` | `"success"` | Drives border colour + icon shape/colour |
+| `title` | string | derived from `type` | Defaults: "Success!" / "Information!" / "Information!" / "Notification!" |
+| `children` | ReactNode | — | Body message text (16px Medium) |
+| `action` | `"none"` \| `"moreInfo"` \| `"undo"` | `"none"` | Trailing action variant |
+| `href` | string | `"#"` | Destination for `"moreInfo"` link (opens in new tab when external) |
+| `actionLabel` | string | `"Undo changes"` | Label for the `"undo"` CTA button (e.g. "Undo changes", "Retry again") |
+| `onAction` | function | — | Click handler for the `"undo"` CTA |
+| `onClose` | function | — | × button handler |
+| `className` | string | `""` | |
+
+**Appearance:** Fixed `w-[748px]`, `flex items-center justify-between gap-[40px]`, `bg-white rounded-[10px]` with a 1px coloured border, "Drop 1" shadow `shadow-[0px_0px_10px_0px_rgba(29,29,27,0.13)]`, padding `px-[60px] py-[32px]`. Inner row has `gap-[32px]` between icon, text block, and trailing action. Title `text-h3` DemiBold (24/29.3), body `text-accent` Medium (16/20). Text block fixed at 388px (321px when `action="undo"`).
+
+**Border + icon mapping:**
+
+| `type` | Border | Icon |
+|---|---|---|
+| `success` | `border-emerald` | `ChecklistCircleIcon` + `[&_circle]:fill-emerald` |
+| `info` | `border-link` | `InfoFilledIcon` + `[&_circle]:fill-link` |
+| `warning` | `border-warning` | `WarningIcon` + `[&_path:first-child]:fill-warning` |
+| `error` | `border-stop` | `WarningIcon` + `[&_path:first-child]:fill-stop` |
+
+Reuses `ChecklistCircleIcon`, `InfoFilledIcon`, `WarningIcon`, `XIcon`, `ResetIcon` (mirrored via `-scale-x-100` for the undo button) — no parallel icon assets ship with this component.
+
+**Trailing actions:**
+- `moreInfo` — underlined `text-accent font-demibold` link "More info" (16/20)
+- `undo` — outlined CTA: `bg-white border border-ocean rounded-[4px] px-[16px] py-[8px] text-xs-strong font-demibold text-ocean hover:bg-pear` + 12px mirrored `ResetIcon`
+
+**Accessibility:** `role="alert"` for `warning`/`error`, `role="status"` for `success`/`info`. `aria-label="Close"` on the X button.
+
+---
+
 ## Fonts
 
 Custom font: **TT Hoves Pro** — loaded via `@font-face` in `src/index.css` from `src/Fonts/`.
@@ -1720,6 +1831,8 @@ Custom font: **TT Hoves Pro** — loaded via `@font-face` in `src/index.css` fro
 | `src/components/Calendar.jsx` | Fully functional month/year date picker (controlled or uncontrolled) |
 | `src/components/DatePicker.jsx` | DateInput + Calendar popup combo — popup anchors 24px right of field row, bottom-aligned |
 | `src/components/LoginInput.jsx` | Floating-label input for login / sign-up (text/email/password + error with link support) |
+| `src/components/Popup.jsx` | Modal confirmation / informational popup window (icon + CTAs + don't-show variants) |
+| `src/components/Message.jsx` | Status / notification banner card (success/info/warning/error × none/moreInfo/undo) |
 | `src/Icons/svg/other-company-logos/` | Partner logo SVGs (accenture, avanade, cloudnova, equinix, ericsson) |
 | `src/prototype-images/` | Presenter headshots and reference photos used in Figma prototypes (not imported by components — for visual reference and ad-hoc use) |
 | `src/index.css` | Font loading + Tailwind directives |

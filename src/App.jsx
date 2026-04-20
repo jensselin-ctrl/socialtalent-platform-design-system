@@ -3,7 +3,7 @@ import './index.css'
 import caraImg from './assets/cara.png'
 import debbieImg from './assets/debbie.png'
 import {
-  Button, RoundFilledButton, NpsSmileyButton, MoveButton, TabButton, FilterButton, Checkbox, RadioButton, CheckItem, SearchTag, AlertBadge, ProgressCircle, ItemsPerPage, Scrollbar, Tooltip, Toggle, ContentFilter, ProgressBadge, Pagination, ProgressBar, InfoBar, BrowserDownloadButton, SurveyOption, LoadSpinner, CarouselDots, IconActionButton, AccessIndicator, PerformanceCard, PresentedByBadge, OnboardingChoice, ContentMetaRow, Avatar, StepIndicator, PresenterImageCircle, FilterApply, Dropdown, DropdownList, UserRow, DropdownMenuItem, DropdownMenu, SearchInput, TextInput, DateInput, CalendarDate, CalendarDayOfWeek, CalendarMonthButton, CalendarYearButton, CalendarDropdownItem, CalendarDropdown, CalendarHeader, Calendar, DatePicker, LoginInput
+  Button, RoundFilledButton, NpsSmileyButton, MoveButton, TabButton, FilterButton, Checkbox, RadioButton, CheckItem, SearchTag, AlertBadge, ProgressCircle, ItemsPerPage, Scrollbar, Tooltip, Toggle, ContentFilter, ProgressBadge, Pagination, ProgressBar, InfoBar, BrowserDownloadButton, SurveyOption, LoadSpinner, CarouselDots, IconActionButton, AccessIndicator, PerformanceCard, PresentedByBadge, OnboardingChoice, ContentMetaRow, Avatar, StepIndicator, PresenterImageCircle, FilterApply, Dropdown, DropdownList, UserRow, DropdownMenuItem, DropdownMenu, SearchInput, TextInput, DateInput, CalendarDate, CalendarDayOfWeek, CalendarMonthButton, CalendarYearButton, CalendarDropdownItem, CalendarDropdown, CalendarHeader, Calendar, DatePicker, LoginInput, Popup, Message
 } from './components'
 import {
   StIcon, LogoHorizontal, LogoTextUnder, BetaIcon,
@@ -1759,6 +1759,150 @@ function InputFieldsTab() {
   )
 }
 
+// ─── Pop-ups Tab ─────────────────────────────────────────────────────────
+function PopupsTab() {
+  return (
+    <div className="flex flex-col gap-10">
+      <h2 className="text-h3 font-demibold text-black">Popup (modal confirmation window)</h2>
+      <p className="text-xs text-black-75 -mt-6">
+        Card-style popup with optional icon, CTAs, and "don't show again" checkbox.
+        732px wide, white card with soft 20px diffuse shadow and a top-right close button.
+      </p>
+
+      <PopupDemo />
+
+      <h2 className="text-h3 font-demibold text-black mt-8">Message (status / notification banner)</h2>
+      <p className="text-xs text-black-75 -mt-6">
+        Toast-style banner with four colour types (success / info / warning / error) and three trailing
+        actions (none / "More info" link / undo CTA). 24px DemiBold title, 16px Medium body, "Drop 1" shadow,
+        coloured 1px border, and a top-right close button.
+      </p>
+
+      <MessageDemo />
+    </div>
+  )
+}
+
+function PopupDemo() {
+  const lorem = (
+    <>
+      Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum ultrices, justo eget vehicula fringilla, sapien est fringilla est, vel congue elit quam sed lectus.{'\n\n'}
+      Proin nec elit ut felis vehicula suscipit nec eu justo. Nulla facilisi. Duis vehicula, mauris vel dapibus bibendum, dui ante elementum tellus, eu interdum ligula libero a tortor.
+    </>
+  )
+  const [dontShow, setDontShow] = useState(false)
+  return (
+    <section className="flex flex-col gap-10">
+      <div>
+        <p className="text-xs font-medium text-black-75 mb-2">Icon + CTAs + Don’t show again (full)</p>
+        <Popup
+          title="Title goes here"
+          icon={<LearningPathIcon size={56} />}
+          showCancel
+          ctaLabel="CTA goes here"
+          showDontShowAgain
+          dontShowChecked={dontShow}
+          onDontShowChange={setDontShow}
+          onClose={() => {}}
+        >
+          {lorem}
+        </Popup>
+      </div>
+
+      <div>
+        <p className="text-xs font-medium text-black-75 mb-2">Icon + CTAs (no don’t-show)</p>
+        <Popup
+          title="Title goes here"
+          icon={<LearningPathIcon size={56} />}
+          showCancel
+          onClose={() => {}}
+        >
+          {lorem}
+        </Popup>
+      </div>
+
+      <div>
+        <p className="text-xs font-medium text-black-75 mb-2">Icon only — no CTAs, no don’t-show</p>
+        <Popup
+          title="Title goes here"
+          icon={<LearningPathIcon size={56} />}
+          onClose={() => {}}
+        >
+          {lorem}
+        </Popup>
+      </div>
+
+      <div>
+        <p className="text-xs font-medium text-black-75 mb-2">CTAs + Don’t show again (no icon)</p>
+        <Popup
+          title="Title goes here"
+          showCancel
+          showDontShowAgain
+          onClose={() => {}}
+        >
+          {lorem}
+        </Popup>
+      </div>
+
+      <div>
+        <p className="text-xs font-medium text-black-75 mb-2">CTAs only (no icon, no don’t-show)</p>
+        <Popup title="Title goes here" showCancel onClose={() => {}}>
+          {lorem}
+        </Popup>
+      </div>
+
+      <div>
+        <p className="text-xs font-medium text-black-75 mb-2">Don’t show again only (no icon, no CTAs)</p>
+        <Popup title="Title goes here" showDontShowAgain onClose={() => {}}>
+          {lorem}
+        </Popup>
+      </div>
+
+      <div>
+        <p className="text-xs font-medium text-black-75 mb-2">Title + body only (minimal)</p>
+        <Popup title="Title goes here" onClose={() => {}}>
+          {lorem}
+        </Popup>
+      </div>
+    </section>
+  )
+}
+
+function MessageDemo() {
+  return (
+    <section className="flex flex-col gap-10">
+      <Section title="Default — no trailing action">
+        <div className="flex flex-col gap-4">
+          <Message type="success" onClose={() => {}}>Write message here</Message>
+          <Message type="warning" onClose={() => {}}>Write message here</Message>
+          <Message type="error"   onClose={() => {}}>Write message here</Message>
+          <Message type="info"    onClose={() => {}}>Write message here</Message>
+        </div>
+      </Section>
+
+      <Section title="With “More info” link">
+        <div className="flex flex-col gap-4">
+          <Message type="success" action="moreInfo" href="#" onClose={() => {}}>Write message here</Message>
+          <Message type="warning" action="moreInfo" href="#" onClose={() => {}}>Write message here</Message>
+          <Message type="error"   action="moreInfo" href="#" onClose={() => {}}>Write message here</Message>
+          <Message type="info"    action="moreInfo" href="#" onClose={() => {}}>Write message here</Message>
+        </div>
+      </Section>
+
+      <Section title="With undo / retry CTA">
+        <div className="flex flex-col gap-4">
+          <Message type="success" action="undo" actionLabel="Undo changes" onAction={() => {}} onClose={() => {}}>
+            Write message here
+          </Message>
+          <Message type="error" action="undo" actionLabel="Retry again" onAction={() => {}} onClose={() => {}}>
+            Write message here
+          </Message>
+        </div>
+      </Section>
+    </section>
+  )
+}
+
 function LoginInputDemo() {
   const [first, setFirst] = useState('')
   const [last, setLast] = useState('Conner')
@@ -2054,6 +2198,7 @@ const TABS = [
   { id: 'dropdown',   label: 'Dropdown' },
   { id: 'inputs',     label: 'Input Fields' },
   { id: 'calendar',   label: 'Calendar' },
+  { id: 'popups',     label: 'Pop-ups' },
 ]
 
 export default function App() {
@@ -2082,6 +2227,7 @@ export default function App() {
         {tab === 'dropdown'   && <DropdownTab />}
         {tab === 'inputs'     && <InputFieldsTab />}
         {tab === 'calendar'   && <CalendarTab />}
+        {tab === 'popups'     && <PopupsTab />}
       </main>
     </div>
   )
