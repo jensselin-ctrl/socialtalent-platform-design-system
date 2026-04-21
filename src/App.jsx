@@ -3,7 +3,7 @@ import './index.css'
 import caraImg from './assets/cara.png'
 import debbieImg from './assets/debbie.png'
 import {
-  Button, RoundFilledButton, NpsSmileyButton, MoveButton, TabButton, FilterButton, Checkbox, RadioButton, CheckItem, SearchTag, AlertBadge, ProgressCircle, ItemsPerPage, Scrollbar, Tooltip, Toggle, ContentFilter, ProgressBadge, Pagination, ProgressBar, InfoBar, BrowserDownloadButton, SurveyOption, LoadSpinner, CarouselDots, IconActionButton, AccessIndicator, PerformanceCard, PresentedByBadge, OnboardingChoice, ContentMetaRow, Avatar, StepIndicator, PresenterImageCircle, FilterApply, Dropdown, DropdownList, UserRow, DropdownMenuItem, DropdownMenu, SearchInput, TextInput, DateInput, CalendarDate, CalendarDayOfWeek, CalendarMonthButton, CalendarYearButton, CalendarDropdownItem, CalendarDropdown, CalendarHeader, Calendar, DatePicker, LoginInput, Popup, Message, DateRangePopup, InterviewMethodBlock, InterviewRoundBlock, InterviewAddCandidateBlock, InterviewCandidateBlock, LaunchInterviewPopup, SidebarOption, SidebarSubOption, SidebarSection, Sidebar
+  Button, RoundFilledButton, NpsSmileyButton, MoveButton, TabButton, FilterButton, Checkbox, RadioButton, CheckItem, SearchTag, AlertBadge, ProgressCircle, ItemsPerPage, Scrollbar, Tooltip, Toggle, ContentFilter, ProgressBadge, Pagination, ProgressBar, InfoBar, BrowserDownloadButton, SurveyOption, LoadSpinner, CarouselDots, IconActionButton, AccessIndicator, PerformanceCard, PresentedByBadge, OnboardingChoice, ContentMetaRow, Avatar, StepIndicator, PresenterImageCircle, FilterApply, Dropdown, DropdownList, UserRow, DropdownMenuItem, DropdownMenu, SearchInput, TextInput, DateInput, CalendarDate, CalendarDayOfWeek, CalendarMonthButton, CalendarYearButton, CalendarDropdownItem, CalendarDropdown, CalendarHeader, Calendar, DatePicker, LoginInput, Popup, Message, DateRangePopup, InterviewMethodBlock, InterviewRoundBlock, InterviewAddCandidateBlock, InterviewCandidateBlock, LaunchInterviewPopup, SidebarOption, SidebarSubOption, SidebarSection, Sidebar, AiChatSidebar
 } from './components'
 import {
   StIcon, LogoHorizontal, LogoTextUnder, BetaIcon,
@@ -2410,6 +2410,38 @@ function SidebarsTab() {
 
       <MySettingsSidebarDemo />
 
+      <h2 className="text-h3 font-demibold text-black mt-8">Bulk actions sidebar</h2>
+      <p className="text-xs text-black-75 -mt-6">
+        Action-flow sidebar (Figma node 8977-2286). Same 302px shell as "My Settings"
+        but with no heading — a small back button sits at the top, followed by a
+        stack of bulk-action rows (Add / Update / Deactivate / Reactivate / Delete
+        users). Uses the generic `Sidebar` shell via its `header` + `gap` slots.
+      </p>
+
+      <BulkActionsSidebarDemo />
+
+      <h2 className="text-h3 font-demibold text-black mt-8">Organisation sidebar</h2>
+      <p className="text-xs text-black-75 -mt-6">
+        Admin settings sidebar (Figma node 9354-12799). 302px column titled
+        "Organisation" with eight nav rows — six expandable groups (Company settings,
+        Platform customisation, Team management, Email notifications, Content access,
+        Integration) and two plain links (File export, Swift signup). Only one group
+        expands at a time, revealing the section's sub-options in a pastel container.
+      </p>
+
+      <OrganisationSidebarDemo />
+
+      <h2 className="text-h3 font-demibold text-black mt-8">AI chat sidebar</h2>
+      <p className="text-xs text-black-75 -mt-6">
+        AI interaction history sidebar (Figma node 11155-2244). Narrow 273px
+        column with a top "New chat" row and dated history groups below
+        (Previous 7 Days / Previous 30 Days / January / 2024). Three variants:
+        Start (empty), First chat saved (one saved conversation), and Long list
+        with scroll (overlay scrollbar appears when content overflows).
+      </p>
+
+      <AiChatSidebarDemo />
+
       <h2 className="text-h3 font-demibold text-black mt-8">Sidebar option (menu row)</h2>
       <p className="text-xs text-black-75 -mt-6">
         Row used inside the app sidebar. Two shape variants — "menu" (276px, icon + 14px
@@ -2525,6 +2557,248 @@ function MySettingsSidebarDemo() {
               setSection('notifications')
             }}
           />
+        </Sidebar>
+      </div>
+    </section>
+  )
+}
+
+function BulkActionsSidebarDemo() {
+  const [action, setAction] = useState('add')
+
+  const actions = [
+    { id: 'add',        label: 'Add users',        icon: <AddIcon size={16} /> },
+    { id: 'update',     label: 'Update users',     icon: <ResetIcon size={16} /> },
+    { id: 'deactivate', label: 'Deactivate users', icon: <XIcon size={16} /> },
+    { id: 'reactivate', label: 'Reactivate users', icon: <CheckIcon size={16} /> },
+    { id: 'delete',     label: 'Delete users',     icon: <EraseIcon size={16} /> },
+  ]
+
+  // 30×30 back square with ocean border — same visual as InterviewRoundBlock.
+  const backButton = (
+    <button
+      type="button"
+      aria-label="Back"
+      className="flex items-center justify-center size-[30px] bg-white border border-ocean rounded-[4px] hover:bg-frost transition-colors"
+    >
+      <ArrowLeftIcon size={12} className="text-black" />
+    </button>
+  )
+
+  return (
+    <section className="flex gap-12">
+      <div className="flex flex-col gap-2">
+        <p className="text-xs font-medium text-black-75">Default — Add users selected</p>
+        <Sidebar header={backButton} gap={40} className="h-[900px]">
+          {actions.map((item) => (
+            <SidebarOption
+              key={item.id}
+              label={item.label}
+              icon={item.icon}
+              selected={action === item.id}
+              onClick={() => setAction(item.id)}
+            />
+          ))}
+        </Sidebar>
+      </div>
+    </section>
+  )
+}
+
+function AiChatSidebarDemo() {
+  const [selected, setSelected] = useState('open-roles-7d')
+
+  const firstSavedGroups = [
+    {
+      label: 'Previous 7 Days',
+      items: [
+        { id: 'open-roles-7d', label: 'Current Open Roles Overview' },
+      ],
+    },
+  ]
+
+  const longListGroups = [
+    {
+      label: 'Previous 7 Days',
+      items: [
+        { id: 'ifs',      label: 'Interview Feedback Summary' },
+        { id: 'core',     label: 'Current Open Roles Overview' },
+        { id: 'cca',      label: 'Candidate Comparison Analysis' },
+        { id: 'orsu',     label: 'Open Roles Status Update' },
+        { id: 'car',      label: 'Candidate Attendance Records' },
+      ],
+    },
+    {
+      label: 'Previous 30 Days',
+      items: [
+        { id: 'ifo',      label: 'Interview Feedback Overview' },
+        { id: 'cca-30',   label: 'Candidate Certification Achievements' },
+        { id: 'trends',   label: 'Trends in Candidate Applications' },
+        { id: 'insights', label: 'Insights on Candidate Skill Development' },
+        { id: 'progress', label: 'Progress of Candidates in the Hiring Process' },
+      ],
+    },
+    {
+      label: 'January',
+      items: [
+        { id: 'metrics',  label: 'Metrics on Candidate Performance' },
+        { id: 'eff',      label: 'Effectiveness of Interview Content' },
+        { id: 'upcoming', label: 'Upcoming Interview Sessions' },
+        { id: 'stats',    label: 'Statistics on Resource Utilization in Hiring' },
+        { id: 'engage',   label: 'Improvement in Candidate Engagement' },
+      ],
+    },
+    {
+      label: '2024',
+      items: [
+        { id: 'outcomes', label: 'Outcomes of the Hiring Process' },
+        { id: 'sat',      label: 'Candidate Satisfaction Ratings' },
+        { id: 'analytics', label: 'Analytics on Platform Usage for Recruitment' },
+        { id: 'reports',  label: 'Reports on Candidate Comparisons' },
+        { id: 'impact',   label: 'Overall Impact of the Hiring Process' },
+      ],
+    },
+  ]
+
+  return (
+    <section className="flex gap-10 flex-wrap">
+      <div className="flex flex-col gap-2">
+        <p className="text-xs font-medium text-black-75">Start — empty</p>
+        <AiChatSidebar className="h-[500px]" onNewChat={() => {}} />
+      </div>
+
+      <div className="flex flex-col gap-2">
+        <p className="text-xs font-medium text-black-75">First chat saved</p>
+        <AiChatSidebar
+          className="h-[500px]"
+          onNewChat={() => {}}
+          groups={firstSavedGroups}
+          selectedId={selected}
+          onSelect={setSelected}
+          onDelete={(id) => { /* demo: delete chat id */ void id }}
+        />
+      </div>
+
+      <div className="flex flex-col gap-2">
+        <p className="text-xs font-medium text-black-75">Long list — scrolls</p>
+        <AiChatSidebar
+          className="h-[500px]"
+          onNewChat={() => {}}
+          groups={longListGroups}
+          selectedId={selected}
+          onSelect={setSelected}
+          onDelete={(id) => { /* demo: delete chat id */ void id }}
+        />
+      </div>
+    </section>
+  )
+}
+
+function OrganisationSidebarDemo() {
+  // Single-open accordion: at most one group expanded at a time.
+  const [openSection, setOpenSection] = useState('content')
+  // Track the last selected sub-row per section so toggling preserves state.
+  const [selectedSub, setSelectedSub] = useState({
+    company:     'details',
+    platform:    'brand',
+    team:        'teams',
+    email:       'learning',
+    content:     'learning-path',
+    integration: 'ats',
+  })
+
+  const toggle = (id) => setOpenSection((prev) => (prev === id ? null : id))
+  const pick = (section, subId) => {
+    setOpenSection(section)
+    setSelectedSub((s) => ({ ...s, [section]: subId }))
+  }
+
+  const sections = {
+    company: {
+      label: 'Company settings',
+      icon:  <AdminIcon size={16} />,
+      items: [
+        { id: 'details', label: 'Company details', icon: <AdminIcon size={16} /> },
+        { id: 'reports', label: 'Reports',         icon: <ReportsIcon size={16} /> },
+      ],
+    },
+    platform: {
+      label: 'Platform customisation',
+      icon:  <FilterIcon size={16} />,
+      items: [
+        { id: 'brand',     label: 'Custom Branding',         icon: <EditPencilIcon size={16} /> },
+        { id: 'email',     label: 'Customise welcome email', icon: <EmailIcon size={16} /> },
+        { id: 'ai',        label: 'AI Assistant',            icon: <AiPoweredIcon size={16} /> },
+        { id: 'interview', label: 'Interview plan builder',  icon: <UserIcon size={16} /> },
+        { id: 'recording', label: 'Interview recording',     icon: <PodcastIcon size={16} /> },
+      ],
+    },
+    team: {
+      label: 'Team management',
+      icon:  <TeamIcon size={16} />,
+      items: [
+        { id: 'teams',       label: 'Teams',                   icon: <TeamIcon size={16} /> },
+        { id: 'leaders',     label: 'Team leaders permission', icon: <AccessKeyIcon size={16} /> },
+        { id: 'privacy',     label: 'Team privacy',            icon: <HideIcon size={16} /> },
+        { id: 'comments',    label: 'Team comments',           icon: <CommentIcon size={16} /> },
+      ],
+    },
+    email: {
+      label: 'Email notifications',
+      icon:  <EmailIcon size={16} />,
+      items: [
+        { id: 'learning', label: 'Learning notifications', icon: <AchievementIcon size={16} /> },
+        { id: 'hire',     label: 'Hire notifications',     icon: <GoalIcon size={16} /> },
+      ],
+    },
+    content: {
+      label: 'Content access',
+      icon:  <AccessKeyIcon size={16} />,
+      items: [
+        { id: 'learning-path', label: 'Learning path',    icon: <LearningPathIcon size={16} /> },
+        { id: 'all',           label: 'All content',      icon: <ContentIcon size={16} /> },
+        { id: 'new',           label: 'New content',      icon: <StarIcon size={16} /> },
+        { id: 'settings',      label: 'Content settings', icon: <MySettingsIcon size={16} /> },
+      ],
+    },
+    integration: {
+      label: 'Integration',
+      icon:  <IntegrationsIcon size={16} />,
+      items: [
+        { id: 'ats',   label: 'ATS',                icon: <LearningPathIcon size={16} /> },
+        { id: 'lms',   label: 'LMS',                icon: <ContentIcon size={16} /> },
+        { id: 'xapi',  label: 'LMS xAPI',           icon: <IntegrationsIcon size={16} /> },
+        { id: 'sso',   label: 'Single sign-on',     icon: <LockIcon size={16} /> },
+        { id: 'video', label: 'Video conferencing', icon: <VideoIcon size={16} /> },
+      ],
+    },
+  }
+
+  const renderSection = (id) => (
+    <SidebarSection
+      label={sections[id].label}
+      icon={sections[id].icon}
+      open={openSection === id}
+      onToggle={() => toggle(id)}
+      items={sections[id].items}
+      selectedId={openSection === id ? selectedSub[id] : undefined}
+      onSelect={(subId) => pick(id, subId)}
+    />
+  )
+
+  return (
+    <section className="flex gap-12">
+      <div className="flex flex-col gap-2">
+        <p className="text-xs font-medium text-black-75">Interactive — one group open at a time</p>
+        <Sidebar title="Organisation" gap={40} className="h-[900px]">
+          {renderSection('company')}
+          {renderSection('platform')}
+          {renderSection('team')}
+          {renderSection('email')}
+          {renderSection('content')}
+          <SidebarOption label="File export"  icon={<DocumentIcon size={16} />} />
+          <SidebarOption label="Swift signup" icon={<AddIcon size={16} />} />
+          {renderSection('integration')}
         </Sidebar>
       </div>
     </section>

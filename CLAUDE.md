@@ -104,7 +104,8 @@ src/
 │   ├── SidebarOption.jsx              # Sidebar menu row (menu / aiChat variants)
 │   ├── SidebarSubOption.jsx           # Child row inside an open SidebarSection
 │   ├── SidebarSection.jsx             # Expandable sidebar group (pastel container + header + children)
-│   └── Sidebar.jsx                    # Titled 302px navigation column (wraps option rows)
+│   ├── Sidebar.jsx                    # Titled 302px navigation column (wraps option rows)
+│   └── AiChatSidebar.jsx              # 273px AI chat history sidebar (New chat + dated groups + scroll overlay)
 ├── Icons/
 │   ├── index.jsx         # Icon library — all icons exported here
 │   └── svg/              # Raw SVG files (import via ?react, not directly)
@@ -240,7 +241,7 @@ All components live in `src/components/` and are exported from `src/components/i
 
 ```jsx
 import { Button, RoundFilledButton, NpsSmileyButton, MoveButton, TabButton, FilterButton,
-  Checkbox, RadioButton, CheckItem, SearchTag, AlertBadge, ProgressCircle, ItemsPerPage, Scrollbar, Tooltip, Toggle, ContentFilter, ProgressBadge, Pagination, ProgressBar, InfoBar, BrowserDownloadButton, SurveyOption, LoadSpinner, CarouselDots, IconActionButton, AccessIndicator, PerformanceCard, PresentedByBadge, OnboardingChoice, ContentMetaRow, Avatar, StepIndicator, PresenterImageCircle, FilterApply, Dropdown, DropdownList, CalendarDate, CalendarDayOfWeek, CalendarMonthButton, CalendarYearButton, CalendarDropdownItem, CalendarDropdown, CalendarHeader, Calendar, DatePicker, LoginInput, Popup, Message, DateRangePopup, InterviewMethodBlock, InterviewRoundBlock, InterviewCandidateBlock, InterviewAddCandidateBlock, LaunchInterviewPopup, SidebarOption, SidebarSubOption, SidebarSection, Sidebar } from './components'
+  Checkbox, RadioButton, CheckItem, SearchTag, AlertBadge, ProgressCircle, ItemsPerPage, Scrollbar, Tooltip, Toggle, ContentFilter, ProgressBadge, Pagination, ProgressBar, InfoBar, BrowserDownloadButton, SurveyOption, LoadSpinner, CarouselDots, IconActionButton, AccessIndicator, PerformanceCard, PresentedByBadge, OnboardingChoice, ContentMetaRow, Avatar, StepIndicator, PresenterImageCircle, FilterApply, Dropdown, DropdownList, CalendarDate, CalendarDayOfWeek, CalendarMonthButton, CalendarYearButton, CalendarDropdownItem, CalendarDropdown, CalendarHeader, Calendar, DatePicker, LoginInput, Popup, Message, DateRangePopup, InterviewMethodBlock, InterviewRoundBlock, InterviewCandidateBlock, InterviewAddCandidateBlock, LaunchInterviewPopup, SidebarOption, SidebarSubOption, SidebarSection, Sidebar, AiChatSidebar } from './components'
 ```
 
 ---
@@ -2039,7 +2040,8 @@ Menu row used inside the app sidebar. Two shape variants covering the full Figma
 | `variant` | `"menu"` \| `"aiChat"` | `"menu"` | See sizing table below |
 | `dropdown` | boolean | `false` | `"menu"` only — shows a 13px chevron on the right |
 | `open` | boolean | `false` | When `dropdown` is true, flips the chevron up (expanded) vs. down (collapsed). Used inside `SidebarSection` |
-| `action` | `"none"` \| `"delete"` \| `"add"` | `"none"` | `"aiChat"` only — trailing 16px action icon (`EraseIcon` / `AddIcon`) |
+| `action` | `"none"` \| `"delete"` \| `"add"` | `"none"` | `"aiChat"` only — trailing 16px action icon (`EraseIcon` / `AddIcon`). Hidden at rest, fades in on hover via `group-hover:opacity-100`, stays visible when `selected` |
+| `onAction` | function | — | Optional separate click handler for the trailing action icon. When supplied, the icon is promoted to its own focusable target (span with `role="button"`, `tabIndex={0}`, Enter/Space keyboard, `stopPropagation`) so the action fires independently of row selection. Leave undefined to let icon clicks bubble to the row's `onClick` |
 | `selected` | boolean | `false` | Pastel background for the current row |
 | `noHover` | boolean | `false` | Suppress the default frost hover colour. Used by `SidebarSection` so the header doesn't flash frost over the pastel group background |
 | `onClick` | function | — | |
@@ -2168,13 +2170,107 @@ const [notifyChoice, setNotifyChoice] = useState('email')
 
 | Prop | Type | Default | Notes |
 |---|---|---|---|
-| `title` | string | — | 24px DemiBold heading (`text-h3`) |
+| `title` | string | — | 24px DemiBold heading (`text-h3`). Ignored when `header` is supplied |
+| `header` | ReactNode | — | Custom top-of-column element — replaces `title`. Used by the bulk-actions sidebar (Figma 8977-2286) to put a back button at the top instead of a heading |
+| `gap` | number | `24` | Vertical gap in px between the header slot and the nav list. My Settings uses `24`; the bulk-actions sidebar uses `40` |
 | `children` | ReactNode | — | Option rows — `SidebarOption` / `SidebarSection` instances |
 | `className` | string | `""` | Forwarded to the outer `<aside>` — typically used to set height (`h-screen`, `h-[900px]`, etc.) |
 
-**Appearance:** `w-[302px] shrink-0 border-r border-black-10 pt-[40px] px-[13px] pb-[40px]`. Inner column is `flex flex-col gap-[24px]` with the title on top and a 276px-wide nav list below (`gap-[16px]`). 13px horizontal padding centres the 276px rows inside the 302px shell; the 1px right `border-black-10` provides the divider against adjacent page content.
+**Appearance:** `w-[302px] shrink-0 border-r border-black-10 pt-[40px] px-[13px] pb-[40px]`. Inner column is `flex flex-col` with inline `gap` driven by the `gap` prop (default 24px) — header slot on top, 276px-wide nav list below (`gap-[16px]`). 13px horizontal padding centres the 276px rows inside the 302px shell; the 1px right `border-black-10` provides the divider against adjacent page content.
+
+**Organisation admin sidebar (Figma 9354-12799):** titled "Organisation", `gap={40}`, composed of six `SidebarSection` accordion groups (Company settings / Platform customisation / Team management / Email notifications / Content access / Integration) interleaved with two plain `SidebarOption` links (File export, Swift signup). The demo in `App.jsx` (`OrganisationSidebarDemo`) enforces a single-open-at-a-time pattern: clicking one section's header collapses the others, and the last-selected sub-row is preserved per section so toggling between groups doesn't lose state.
+
+```jsx
+const [open, setOpen] = useState('content')
+const [sub, setSub]   = useState({ content: 'learning-path', ... })
+
+<Sidebar title="Organisation" gap={40} className="h-[900px]">
+  <SidebarSection
+    label="Content access"
+    icon={<AccessKeyIcon size={16} />}
+    open={open === 'content'}
+    onToggle={() => setOpen(o => o === 'content' ? null : 'content')}
+    items={[
+      { id: 'learning-path', label: 'Learning path',    icon: <LearningPathIcon size={16} /> },
+      { id: 'all',           label: 'All content',      icon: <ContentIcon size={16} /> },
+      { id: 'new',           label: 'New content',      icon: <StarIcon size={16} /> },
+      { id: 'settings',      label: 'Content settings', icon: <MySettingsIcon size={16} /> },
+    ]}
+    selectedId={open === 'content' ? sub.content : undefined}
+    onSelect={(id) => { setOpen('content'); setSub(s => ({ ...s, content: id })) }}
+  />
+  <SidebarOption label="File export"  icon={<DocumentIcon size={16} />} />
+  <SidebarOption label="Swift signup" icon={<AddIcon size={16} />} />
+  {/* …Integration section last… */}
+</Sidebar>
+```
+
+**Bulk-actions variant usage:**
+
+```jsx
+<Sidebar
+  header={<BackButton />}   // 30×30 ocean-border square (see InterviewRoundBlock)
+  gap={40}
+  className="h-[900px]"
+>
+  <SidebarOption label="Add users"        icon={<AddIcon size={16} />}   selected />
+  <SidebarOption label="Update users"     icon={<ResetIcon size={16} />} />
+  <SidebarOption label="Deactivate users" icon={<XIcon size={16} />}     />
+  <SidebarOption label="Reactivate users" icon={<CheckIcon size={16} />} />
+  <SidebarOption label="Delete users"     icon={<EraseIcon size={16} />} />
+</Sidebar>
+```
 
 **Accessibility:** renders as `<aside>` with the title in `<h2>`, and the nav list inside `<nav aria-label={title}>`.
+
+---
+
+### AiChatSidebar
+
+AI interaction history sidebar (Figma node 11155-2244). 273px-wide column with a right divider that lists the user's saved AI chats. A top **"New chat"** row is always rendered; saved conversations below are split into dated groups (Previous 7 Days / Previous 30 Days / January / 2024 etc.) with a 10px DemiBold header above each group. When the history overflows the sidebar's height, the platform `Scrollbar` fades in on the right (same overlay pattern as `TextInput` textarea).
+
+```jsx
+const [selected, setSelected] = useState(null)
+
+<AiChatSidebar
+  className="h-[829px]"
+  onNewChat={startNewChat}
+  groups={[
+    { label: 'Previous 7 Days',  items: [
+      { id: 'ifs',  label: 'Interview Feedback Summary' },
+      { id: 'core', label: 'Current Open Roles Overview' },
+    ]},
+    { label: 'Previous 30 Days', items: [...] },
+    { label: 'January',          items: [...] },
+    { label: '2024',             items: [...] },
+  ]}
+  selectedId={selected}
+  onSelect={setSelected}
+/>
+```
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `newChatLabel` | string | `"New chat"` | Label of the top always-present row |
+| `onNewChat` | function | — | Click handler on the "New chat" row |
+| `groups` | `Group[]` | `[]` | Dated groupings: `{ label, items: [{ id, label, onClick? }] }`. Pass `[]` for the "Start" variant |
+| `selectedId` | string | — | Highlights the matching chat row (pastel selected state) |
+| `onSelect` | function | — | `(id) => void` — fires when a chat row is clicked |
+| `onDelete` | function | — | `(id) => void` — fires when a chat row's hover-reveal trash icon is clicked. Omit to leave the trash decorative (clicks fall through to `onSelect`) |
+| `className` | string | `""` | Forwarded to the outer `<aside>`. Use to set height (`h-screen`, `h-[829px]`, etc.) |
+
+**Appearance:** `w-[273px] shrink-0 border-r border-black-10 relative`. Scrollable inner column is absolutely positioned (`inset-0 overflow-y-auto scrollbar-hide`) with `pt-[20px] pb-[8px] pl-[17px]` padding; right padding tightens from `pr-[16px]` to `pr-[8px]` when the Scrollbar appears so the 4px bar + 4px gap sit flush against the content column. Content column is `w-[240px]` with `flex-col gap-[24px]` between groups. Inside each group: `flex-col gap-[8px]` between the 10px DemiBold header and the rows; rows themselves stack without additional gap (`py-[12px]` inside each `SidebarOption` provides the rhythm).
+
+**Row rendering:** reuses `SidebarOption variant="aiChat"` (240px wide, `px-[16px] py-[12px]`, 12px Regular label truncated at 174px, `hover:bg-frost`, `selected → bg-pastel`). No leading icon — aiChat rows are text-only. The "New chat" row uses `action="add"` (+ icon revealed on hover) and each saved chat row uses `action="delete"` (trash icon revealed on hover, stays visible when selected). When the component's `onDelete` prop is wired, it's passed through as the row's `onAction` so trash clicks fire independently of row selection.
+
+**Scrollbar overlay:** mirrors the `InterviewCandidateBlock` / `TextInput` textarea pattern. Detected via a `useRef` on the scroll div + `useCallback` `updateScroll` that compares `scrollHeight` vs `clientHeight`. Overlay is wrapped in an absolutely-positioned div (`right-[4px] top-[20px] bottom-[8px]`) so the inner `Scrollbar`'s baked-in `relative w-1` doesn't collapse the positioning. `pointer-events-none` on the wrapper lets row clicks pass through.
+
+**Variants covered (Figma 11155-2244):**
+- `Start` → `groups = []`
+- `First chat saved` → `groups = [{ label: "Previous 7 Days", items: [...] }]`
+- `Long list history with scroll` → multiple groups, overflow, Scrollbar visible
+
+**Accessibility:** `<aside aria-label="Chat history">` on the outer wrapper; rows render as `<button>` elements via `SidebarOption`.
 
 ---
 
@@ -2280,6 +2376,7 @@ Custom font: **TT Hoves Pro** — loaded via `@font-face` in `src/index.css` fro
 | `src/components/SidebarSubOption.jsx` | Child row inside an open `SidebarSection` (16px icon + 12px Regular label; ocean selected) |
 | `src/components/SidebarSection.jsx` | Expandable sidebar group — pastel-filled 276px container wrapping a dropdown header + children |
 | `src/components/Sidebar.jsx` | Titled 302px navigation column — generic shell for assembled sidebars (e.g. "My Settings") |
+| `src/components/AiChatSidebar.jsx` | 273px AI chat history sidebar — "New chat" row + dated groups (Previous 7 Days / 30 Days / month / year) + overlay Scrollbar |
 | `src/Icons/svg/other-company-logos/` | Partner logo SVGs (accenture, avanade, cloudnova, equinix, ericsson) |
 | `src/prototype-images/` | Presenter headshots and reference photos used in Figma prototypes (not imported by components — for visual reference and ad-hoc use) |
 | `src/index.css` | Font loading + Tailwind directives |

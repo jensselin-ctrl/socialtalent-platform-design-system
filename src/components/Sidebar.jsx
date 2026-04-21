@@ -10,7 +10,16 @@
  * children. Selection/open state is owned by the parent.
  *
  * Props
- *   title     string    — heading text (24px DemiBold)
+ *   title     string    — heading text (24px DemiBold). Ignored when
+ *                           `header` is supplied.
+ *   header    ReactNode — custom top-of-column element (e.g. a back
+ *                           button). Takes precedence over `title`.
+ *                           Use this for action-flow sidebars (e.g. the
+ *                           bulk-actions sidebar, Figma 8977-2286) where
+ *                           the column has no textual heading.
+ *   gap       number    — vertical gap in px between the header slot
+ *                           and the nav list. Default 24 (My Settings);
+ *                           the bulk-actions sidebar uses 40.
  *   children  ReactNode — option rows (typically `SidebarOption` and
  *                           `SidebarSection` instances)
  *   className string    — forwarded to the outer column; use this to
@@ -36,9 +45,17 @@
 
 export default function Sidebar({
   title,
+  header,
+  gap = 24,
   children,
   className = '',
 }) {
+  const topSlot = header ?? (title ? (
+    <h2 className="text-h3 font-demibold text-black leading-[29.3px]">
+      {title}
+    </h2>
+  ) : null)
+
   return (
     <aside
       // Right 1px divider (Figma: "Divider line" at 100% left of card).
@@ -52,16 +69,15 @@ export default function Sidebar({
         className,
       ].filter(Boolean).join(' ')}
     >
-      <div className="flex flex-col gap-[24px] items-start">
-        {title && (
-          <h2 className="text-h3 font-demibold text-black leading-[29.3px]">
-            {title}
-          </h2>
-        )}
+      <div
+        className="flex flex-col items-start"
+        style={{ gap: `${gap}px` }}
+      >
+        {topSlot}
 
         {/* Nav rows — 276px wide, 16px gap between rows */}
         <nav
-          aria-label={title}
+          aria-label={typeof title === 'string' ? title : undefined}
           className="flex flex-col gap-[16px] items-start w-[276px]"
         >
           {children}
