@@ -94,7 +94,17 @@ src/
 │   ├── DatePicker.jsx        # DateInput + Calendar popup combo
 │   ├── LoginInput.jsx        # Floating-label input for login / sign-up pages
 │   ├── Popup.jsx             # Modal confirmation / informational popup window
-│   └── Message.jsx           # Status / notification banner card (success/info/warning/error)
+│   ├── Message.jsx           # Status / notification banner card (success/info/warning/error)
+│   ├── DateRangePopup.jsx    # Custom date range picker popup (From/To + range-aware calendar)
+│   ├── InterviewMethodBlock.jsx       # Launch-interview stage: pick Teams / Zoom / in-person
+│   ├── InterviewRoundBlock.jsx        # Launch-interview stage: pick Round 1 / 2 / 3
+│   ├── InterviewCandidateBlock.jsx    # Launch-interview stage: candidate list/search/selected/empty
+│   ├── InterviewAddCandidateBlock.jsx # Launch-interview stage: add candidate form
+│   ├── LaunchInterviewPopup.jsx       # Modal shell wrapping the launch-interview stages
+│   ├── SidebarOption.jsx              # Sidebar menu row (menu / aiChat variants)
+│   ├── SidebarSubOption.jsx           # Child row inside an open SidebarSection
+│   ├── SidebarSection.jsx             # Expandable sidebar group (pastel container + header + children)
+│   └── Sidebar.jsx                    # Titled 302px navigation column (wraps option rows)
 ├── Icons/
 │   ├── index.jsx         # Icon library — all icons exported here
 │   └── svg/              # Raw SVG files (import via ?react, not directly)
@@ -230,7 +240,7 @@ All components live in `src/components/` and are exported from `src/components/i
 
 ```jsx
 import { Button, RoundFilledButton, NpsSmileyButton, MoveButton, TabButton, FilterButton,
-  Checkbox, RadioButton, CheckItem, SearchTag, AlertBadge, ProgressCircle, ItemsPerPage, Scrollbar, Tooltip, Toggle, ContentFilter, ProgressBadge, Pagination, ProgressBar, InfoBar, BrowserDownloadButton, SurveyOption, LoadSpinner, CarouselDots, IconActionButton, AccessIndicator, PerformanceCard, PresentedByBadge, OnboardingChoice, ContentMetaRow, Avatar, StepIndicator, PresenterImageCircle, FilterApply, Dropdown, DropdownList, CalendarDate, CalendarDayOfWeek, CalendarMonthButton, CalendarYearButton, CalendarDropdownItem, CalendarDropdown, CalendarHeader, Calendar, DatePicker, LoginInput, Popup, Message } from './components'
+  Checkbox, RadioButton, CheckItem, SearchTag, AlertBadge, ProgressCircle, ItemsPerPage, Scrollbar, Tooltip, Toggle, ContentFilter, ProgressBadge, Pagination, ProgressBar, InfoBar, BrowserDownloadButton, SurveyOption, LoadSpinner, CarouselDots, IconActionButton, AccessIndicator, PerformanceCard, PresentedByBadge, OnboardingChoice, ContentMetaRow, Avatar, StepIndicator, PresenterImageCircle, FilterApply, Dropdown, DropdownList, CalendarDate, CalendarDayOfWeek, CalendarMonthButton, CalendarYearButton, CalendarDropdownItem, CalendarDropdown, CalendarHeader, Calendar, DatePicker, LoginInput, Popup, Message, DateRangePopup, InterviewMethodBlock, InterviewRoundBlock, InterviewCandidateBlock, InterviewAddCandidateBlock, LaunchInterviewPopup, SidebarOption, SidebarSubOption, SidebarSection, Sidebar } from './components'
 ```
 
 ---
@@ -1373,6 +1383,7 @@ Single calendar date cell with multiple visual states. 54×44px outer cell with 
 | `today` | boolean | `false` | White bg with 2px emerald border |
 | `disabled` | boolean | `false` | No bg, muted text, 20px horizontal strikethrough |
 | `outside` | boolean | `false` | No bg, muted text (previous/next month days) |
+| `inRange` | boolean | `false` | Date sits between the start/end of a selected range — pastel bg, black-75 text (used by `DateRangePopup`). Ignored when `selected` |
 | `onClick` | function | — | Makes cell interactive (renders as `<button>`) |
 | `className` | string | `""` | |
 
@@ -1750,6 +1761,423 @@ Reuses `ChecklistCircleIcon`, `InfoFilledIcon`, `WarningIcon`, `XIcon`, `ResetIc
 
 ---
 
+### DateRangePopup
+
+Custom date range picker popup used for report / analytics date filtering. 954×709 white card with a read-only **From / To** display on the left and a range-aware month calendar on the right, plus Cancel + "Apply date range" CTAs.
+
+```jsx
+const [range, setRange] = useState({ start: null, end: null })
+
+<DateRangePopup
+  value={range}
+  onChange={setRange}
+  onApply={(r) => applyFilter(r)}
+  onCancel={() => setRange({ start: null, end: null })}
+  onClose={closeModal}
+/>
+```
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `value` | `{ start: Date \| null, end: Date \| null }` | — | Controlled range |
+| `defaultValue` | `{ start, end }` | `{ start: null, end: null }` | Initial range when uncontrolled |
+| `onChange` | function | — | `(range) => void` — fires on every calendar click |
+| `onApply` | function | — | `(range) => void` — fires when "Apply date range" is clicked |
+| `onCancel` | function | — | Cancel button handler |
+| `onClose` | function | — | × button handler |
+| `minYear` | number | `currentYear - 10` | Year dropdown lower bound |
+| `maxYear` | number | `currentYear + 10` | Year dropdown upper bound |
+| `weekStartsOn` | `"monday"` \| `"sunday"` | `"monday"` | First day of week |
+| `className` | string | `""` | |
+
+**Selection flow:** first click sets `start` (clears `end`); second click sets `end` if it falls after `start`, otherwise it becomes the new `start`; clicking after both are set begins a fresh range.
+
+**Calendar range rendering:** uses the existing `CalendarHeader` / `CalendarDayOfWeek` / `CalendarDate` primitives. Start + end cells use `selected` (emerald bg, white text); dates between them use the new `inRange` prop on `CalendarDate` (pastel bg, black-75 text). Outside-month days remain non-interactive.
+
+**From / To display fields** are read-only 160×42px bordered boxes rendering the picked range in `DD/MM/YYYY` format (matching the Figma spec).
+
+**Accessibility:** `role="dialog"` + `aria-modal="true"` + `aria-label="Custom date range"` on the card; `aria-label="Close"` on the × button.
+
+---
+
+### Launch-interview content blocks
+
+Four content-stage components that compose into the forthcoming Launch-interview popup. Each is a self-contained 390px-wide block that the parent popup swaps between as the user progresses through the flow (pick a method → pick a round → pick or add a candidate). Designed to be used individually or inside a single popup shell.
+
+**Shared conventions:**
+- All blocks are `w-[390px]` with vertical flex layouts.
+- The small back button (used in Round + Add-candidate) is a 30×30 white/ocean-border square with a 12px `ArrowLeftIcon`.
+- The emerald row CTA (used for Rounds + picked candidates) is a full-width pill with left-aligned `text-xs-strong font-demibold text-white` label + trailing `ArrowRightIcon` (16px).
+- The outlined "Add candidate" CTA (list / search / selected / empty variants) pairs with a filled variant in the Add-candidate form.
+
+---
+
+#### InterviewMethodBlock
+
+"Where to do interview" stage. Instruction line + 3 bordered method rows.
+
+```jsx
+<InterviewMethodBlock onSelect={(id) => navigate(id)} />
+
+{/* Custom methods list */}
+<InterviewMethodBlock
+  prompt="Choose a platform"
+  methods={[
+    { id: 'teams', label: 'Microsoft teams', icon: <MicrosoftTeamsLogo size={24} />, trailing: 'external' },
+    { id: 'zoom',  label: 'Zoom',            icon: <ZoomLogo size={24} />,           trailing: 'external' },
+    { id: 'in-person', label: 'In person interview', icon: <StIcon size={24} className="text-emerald" />, trailing: 'arrow' },
+  ]}
+  onSelect={setMethod}
+/>
+```
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `prompt` | string | Figma instruction | Centred 14px Regular intro line |
+| `methods` | `Method[]` | Default Teams / Zoom / In-person | Each: `{ id, label, icon, trailing, onClick? }`; `trailing` is `'external'` (default) or `'arrow'` |
+| `onSelect` | function | — | `(id) => void` |
+| `className` | string | `""` | |
+
+**Appearance:** each row is `border border-black rounded-[5px] bg-white px-[20px] py-[16px] hover:bg-frost`; 20px gap between icon and label; trailing icon is `OpenInNewWindowIcon` (external links) or `ArrowRightIcon` (in-person / internal flow).
+
+---
+
+#### InterviewRoundBlock
+
+"Round" stage. Back button + stack of emerald round CTAs.
+
+```jsx
+<InterviewRoundBlock onBack={goBack} onSelect={(id) => setRound(id)} />
+
+{/* Custom list */}
+<InterviewRoundBlock
+  rounds={[
+    { id: 'r1', label: 'Round 1 — Intro' },
+    { id: 'r2', label: 'Round 2 — Technical' },
+  ]}
+  onBack={goBack}
+  onSelect={setRound}
+/>
+```
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `rounds` | `{ id, label, onClick? }[]` | 3 default rounds | Renders one emerald pill per item |
+| `onBack` | function | — | Back-button click |
+| `onSelect` | function | — | `(id) => void` |
+| `className` | string | `""` | |
+
+---
+
+#### InterviewCandidateBlock
+
+"Candidate" stage — a single component that covers all four states of candidate selection via the `variant` prop.
+
+```jsx
+{/* List — just a few picks */}
+<InterviewCandidateBlock
+  variant="list"
+  candidates={[{ id: '1', label: 'Ethan Sunburst' }, { id: '2', label: 'Maya Moonbeam' }]}
+  onSelect={pickCandidate}
+  onAdd={openAddForm}
+/>
+
+{/* Search — long list + search bar + custom Scrollbar */}
+<InterviewCandidateBlock
+  variant="search"
+  candidates={allCandidates}
+  searchValue={query}
+  onSearchChange={setQuery}
+  onSearchClear={() => setQuery('')}
+  onSearchSubmit={runSearch}
+  onSelect={pickCandidate}
+  onAdd={openAddForm}
+/>
+
+{/* Selected — single result from a prior search */}
+<InterviewCandidateBlock
+  variant="selected"
+  candidates={[{ id: 'e', label: 'Ethan Moonshine' }]}
+  searchValue="Ethan Moonshine"
+  onSearchChange={setQuery}
+  onSearchClear={clearSelection}
+  onSelect={pickCandidate}
+  onAdd={openAddForm}
+/>
+
+{/* Empty — no candidates yet */}
+<InterviewCandidateBlock variant="empty" onAdd={openAddForm} />
+```
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `variant` | `"list"` \| `"search"` \| `"selected"` \| `"empty"` | `"list"` | Drives which sub-layout renders |
+| `candidates` | `{ id, label, onClick? }[]` | `[]` | For `selected` only the first item is rendered as the result row |
+| `onSelect` | function | — | `(id) => void` |
+| `onAdd` | function | — | Outlined "Add candidate" CTA click |
+| `searchValue` | string | `""` | `search` / `selected` variants |
+| `onSearchChange` | function | — | `(next: string) => void` |
+| `onSearchSubmit` | function | — | Side "Search" button click |
+| `onSearchClear` | function | — | X button inside `SearchInput` |
+| `searchPlaceholder` | string | `"Search for a candidate"` | |
+| `title` | string | `"Please select candidate"` | `selected` variant only |
+| `emptyMessage` | string | `"Please add a candidate to continue"` | `empty` variant only |
+| `className` | string | `""` | |
+
+**Notes:**
+- Reuses `SearchInput` for the search field (forced to `w-[279px]`).
+- The `search` variant wraps the list in a 208px viewport and renders the platform `Scrollbar` overlay on the right when content overflows — mirroring the `TextInput` textarea scroll pattern.
+
+---
+
+#### InterviewAddCandidateBlock
+
+"Add candidate" form stage. Back button + name + profile-link inputs + filled emerald CTA.
+
+```jsx
+{/* Uncontrolled — internal state */}
+<InterviewAddCandidateBlock onBack={goBack} onAdd={({ name, link }) => save(name, link)} />
+
+{/* Controlled */}
+<InterviewAddCandidateBlock
+  name={name} onNameChange={setName}
+  link={link} onLinkChange={setLink}
+  onBack={goBack}
+  onAdd={submit}
+/>
+```
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `name` | string | uncontrolled | Controlled value of the Candidate field |
+| `onNameChange` | function | — | `(next: string) => void` |
+| `link` | string | uncontrolled | Controlled value of the profile-link field |
+| `onLinkChange` | function | — | `(next: string) => void` |
+| `namePlaceholder` | string | `"Ex (Anna Brightlight)"` | |
+| `linkPlaceholder` | string | Figma LinkedIn example | |
+| `nameLabel` | string | `"Candidate"` | |
+| `linkLabel` | string | `"Link to ATS profile, CV, Linkedin profile (Optional)"` | |
+| `onBack` | function | — | Back-button click |
+| `onAdd` | function | — | `({ name, link }) => void` on CTA click |
+| `className` | string | `""` | |
+
+**Note:** the inputs here are inlined (12px Medium label + 42px bordered 14px DemiBold field) rather than reusing `TextInput`, whose 16px label would unbalance the compact 390px-wide block.
+
+---
+
+### LaunchInterviewPopup
+
+Modal shell for the launch-interview flow. 732px white card with a 56px icon + centred title header + top-right close button. The body slot is a swap-point — pass whichever `Interview*Block` matches the current stage.
+
+```jsx
+const [stage, setStage] = useState('method')
+
+{stage === 'method' && (
+  <LaunchInterviewPopup title="Launch interview" onClose={close}>
+    <InterviewMethodBlock onSelect={(id) => setStage('candidate')} />
+  </LaunchInterviewPopup>
+)}
+
+{stage === 'candidate' && (
+  <LaunchInterviewPopup title="Select candidate" onClose={close}>
+    <InterviewCandidateBlock
+      variant="list"
+      candidates={candidates}
+      onSelect={(id) => setStage('round')}
+      onAdd={() => setStage('add')}
+    />
+  </LaunchInterviewPopup>
+)}
+
+{stage === 'round' && (
+  <LaunchInterviewPopup title="Select round" onClose={close}>
+    <InterviewRoundBlock onBack={() => setStage('candidate')} onSelect={launch} />
+  </LaunchInterviewPopup>
+)}
+
+{/* Custom icon override */}
+<LaunchInterviewPopup title="Add candidate" icon={<UserIcon size={56} />} onClose={close}>
+  <InterviewAddCandidateBlock onBack={back} onAdd={save} />
+</LaunchInterviewPopup>
+```
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `title` | string | — | **Required.** Centred 18px DemiBold heading inside a 519px text block |
+| `icon` | ReactNode | `<InterviewingIcon size={56} />` | 56px icon rendered above the title |
+| `children` | ReactNode | — | The current stage body (pass an `Interview*Block` or custom JSX) |
+| `onClose` | function | — | × button handler |
+| `className` | string | `""` | |
+
+**Appearance:** `w-[732px] bg-white rounded-[10px]`, `shadow-[0px_0px_20px_0px_rgba(0,0,0,0.24)]`, symmetric padding `pt-[33px] px-[56px] pb-[56px]` (X is absolutely positioned at `top-[33px] right-[29px]`, matching the existing `Popup` convention). Inner layout is `flex flex-col items-center gap-[40px]` → header column (icon + title with `gap-[16px]`) followed by the body.
+
+**New icon:** adds `InterviewingIcon` to the icon library — the speech bubble with 3 inline dots rendered at the top of the popup.
+
+**Accessibility:** `role="dialog"` + `aria-modal="true"` + `aria-label={title}` on the card; `aria-label="Close"` on the × button.
+
+---
+
+### SidebarOption
+
+Menu row used inside the app sidebar. Two shape variants covering the full Figma matrix (node 4799-3366) across three states (default / hover / selected).
+
+```jsx
+{/* Menu — icon + label, optional dropdown chevron */}
+<SidebarOption label="Organisation" dropdown />
+<SidebarOption label="Organisation" dropdown selected />
+<SidebarOption label="Organisation" icon={<TeamIcon size={16} />} />
+
+{/* AI chat — compact row with trailing delete/add */}
+<SidebarOption variant="aiChat" label="Organisation" action="delete" />
+<SidebarOption variant="aiChat" label="New chat"     action="add" selected />
+```
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `label` | string | `"Organisation"` | Row label |
+| `icon` | ReactNode | `<OrganisationIcon size={16} />` | Leading icon — only rendered when `variant="menu"` |
+| `variant` | `"menu"` \| `"aiChat"` | `"menu"` | See sizing table below |
+| `dropdown` | boolean | `false` | `"menu"` only — shows a 13px chevron on the right |
+| `open` | boolean | `false` | When `dropdown` is true, flips the chevron up (expanded) vs. down (collapsed). Used inside `SidebarSection` |
+| `action` | `"none"` \| `"delete"` \| `"add"` | `"none"` | `"aiChat"` only — trailing 16px action icon (`EraseIcon` / `AddIcon`) |
+| `selected` | boolean | `false` | Pastel background for the current row |
+| `noHover` | boolean | `false` | Suppress the default frost hover colour. Used by `SidebarSection` so the header doesn't flash frost over the pastel group background |
+| `onClick` | function | — | |
+| `ariaLabel` | string | `label` | |
+| `className` | string | `""` | |
+
+**Sizing:**
+
+| Variant | Width | Padding | Label type |
+|---|---|---|---|
+| `menu` | `w-[276px]` | `p-[16px]` | `text-sm-strong font-demibold` (14/18) |
+| `aiChat` | `w-[240px]` | `px-[16px] py-[12px]` | `text-xs font-regular` (12/14, truncated at 174px) |
+
+**State colouring** (both variants):
+- default → transparent
+- hover → `bg-frost` (#EBF5EB) via CSS `hover:`
+- selected → `bg-pastel` (#C2F4C4) — applied when `selected={true}`
+
+**New icon:** adds `OrganisationIcon` to the icon library (the org-chart-style glyph used as the default leading icon for menu variant).
+
+**Accessibility:** renders as a `<button>` with `aria-pressed={selected}`; `aria-label` defaults to the label text.
+
+---
+
+### SidebarSubOption
+
+Child row rendered inside an open `SidebarSection`. Full-width, 16px leading icon + 12px Regular label.
+
+```jsx
+<SidebarSubOption label="Custom Branding" icon={<EditPencilIcon size={16} />} selected />
+<SidebarSubOption label="AI Assistant"    icon={<AiPoweredIcon size={16} />} onClick={pick} />
+```
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `label` | string | — | Row label |
+| `icon` | ReactNode | — | 16px leading icon (inherits `currentColor` so it flips white when selected) |
+| `selected` | boolean | `false` | Ocean bg + white label/icon |
+| `onClick` | function | — | |
+| `className` | string | `""` | |
+
+**States:**
+- default → transparent bg, black text
+- hover → `bg-frost` (CSS-only)
+- selected → `bg-ocean text-white`
+
+**Appearance:** `rounded-[4px] px-[20px] py-[12px] gap-[16px] w-full`, `text-xs font-regular leading-[14px]`.
+
+---
+
+### SidebarSection
+
+Expandable sidebar group (the open-state of a dropdown `SidebarOption`). 276px-wide pastel container wrapping a header row + list of sub-rows. Parent controls the `open` state.
+
+```jsx
+const [open, setOpen] = useState(true)
+const [sel,  setSel]  = useState('brand')
+
+<SidebarSection
+  label="Platform customization"
+  icon={<FilterIcon size={16} />}
+  open={open}
+  onToggle={() => setOpen(o => !o)}
+  items={[
+    { id: 'brand',   label: 'Custom Branding',         icon: <EditPencilIcon size={16} /> },
+    { id: 'email',   label: 'Customise welcome email', icon: <EmailIcon size={16} /> },
+    { id: 'ai',      label: 'AI Assistant',            icon: <AiPoweredIcon size={16} /> },
+  ]}
+  selectedId={sel}
+  onSelect={setSel}
+/>
+
+{/* Full custom rows via children */}
+<SidebarSection label="Reports" icon={<ReportsIcon size={16} />} open onToggle={...}>
+  <SidebarSubOption label="Activity" icon={<ClockIcon size={16} />} />
+  <a href="/reports/export" className="..."><SidebarSubOption .../></a>
+</SidebarSection>
+```
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `label` | string | — | Header row label (forwarded to `SidebarOption`) |
+| `icon` | ReactNode | — | Header leading icon |
+| `open` | boolean | `false` | Controlled open state — collapsed renders just the bare `SidebarOption` |
+| `onToggle` | function | — | Header click; parent toggles `open` |
+| `items` | `{ id, label, icon, onClick? }[]` | `[]` | Data-driven sub-rows |
+| `selectedId` | string | — | Matches an `item.id` (or label fallback) for the selected row |
+| `onSelect` | function | — | `(id) => void` |
+| `children` | ReactNode | — | Rendered instead of `items` when supplied |
+| `className` | string | `""` | |
+
+**Appearance (open):** `w-[276px] bg-pastel rounded-[4px] pb-[16px]`. Header uses `SidebarOption` with `dropdown open noHover` (chevron up, no frost flash over pastel). Sub-row list is `flex flex-col gap-[8px] px-[16px]` — rows are full-width of the inner 244px area.
+
+**Appearance (closed):** passes straight through to `SidebarOption` with `dropdown open={false}` — no pastel container, so collapsing/expanding doesn't change the surrounding width or chrome of the sidebar.
+
+---
+
+### Sidebar
+
+Titled 302px navigation column — generic shell for assembled sidebars. Compose the body by passing `SidebarOption` and/or `SidebarSection` children; the parent owns selection + open state.
+
+```jsx
+const [section, setSection] = useState('account')
+const [notifyOpen, setNotifyOpen] = useState(false)
+const [notifyChoice, setNotifyChoice] = useState('email')
+
+<Sidebar title="My Settings" className="h-screen">
+  <SidebarOption label="Account"             icon={<UserIcon size={16} />}        selected={section === 'account'}  onClick={() => setSection('account')} />
+  <SidebarOption label="Learning experience" icon={<AchievementIcon size={16} />} selected={section === 'learning'} onClick={() => setSection('learning')} />
+  <SidebarOption label="Password"            icon={<LockIcon size={16} />}        selected={section === 'password'} onClick={() => setSection('password')} />
+  <SidebarOption label="Geography"           icon={<GlobeIcon size={16} />}       selected={section === 'geography'} onClick={() => setSection('geography')} />
+  <SidebarSection
+    label="Notifications"
+    icon={<NotificationsIcon size={16} />}
+    open={notifyOpen}
+    onToggle={() => setNotifyOpen(o => !o)}
+    items={[
+      { id: 'email',    label: 'Email notifications',    icon: <EmailIcon size={16} /> },
+      { id: 'platform', label: 'Platform notifications', icon: <PlatformIcon size={16} /> },
+    ]}
+    selectedId={notifyChoice}
+    onSelect={setNotifyChoice}
+  />
+</Sidebar>
+```
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `title` | string | — | 24px DemiBold heading (`text-h3`) |
+| `children` | ReactNode | — | Option rows — `SidebarOption` / `SidebarSection` instances |
+| `className` | string | `""` | Forwarded to the outer `<aside>` — typically used to set height (`h-screen`, `h-[900px]`, etc.) |
+
+**Appearance:** `w-[302px] shrink-0 border-r border-black-10 pt-[40px] px-[13px] pb-[40px]`. Inner column is `flex flex-col gap-[24px]` with the title on top and a 276px-wide nav list below (`gap-[16px]`). 13px horizontal padding centres the 276px rows inside the 302px shell; the 1px right `border-black-10` provides the divider against adjacent page content.
+
+**Accessibility:** renders as `<aside>` with the title in `<h2>`, and the nav list inside `<nav aria-label={title}>`.
+
+---
+
 ## Fonts
 
 Custom font: **TT Hoves Pro** — loaded via `@font-face` in `src/index.css` from `src/Fonts/`.
@@ -1842,6 +2270,16 @@ Custom font: **TT Hoves Pro** — loaded via `@font-face` in `src/index.css` fro
 | `src/components/LoginInput.jsx` | Floating-label input for login / sign-up (text/email/password + error with link support) |
 | `src/components/Popup.jsx` | Modal confirmation / informational popup window (icon + CTAs + don't-show variants) |
 | `src/components/Message.jsx` | Status / notification banner card (success/info/warning/error × none/moreInfo/undo) |
+| `src/components/DateRangePopup.jsx` | Custom date range picker popup (954×709 card, From/To display + range-aware calendar) |
+| `src/components/InterviewMethodBlock.jsx` | Launch-interview content stage — pick Teams / Zoom / in-person |
+| `src/components/InterviewRoundBlock.jsx` | Launch-interview content stage — pick round (back + list of emerald CTAs) |
+| `src/components/InterviewCandidateBlock.jsx` | Launch-interview content stage — candidate picker (list / search / selected / empty variants) |
+| `src/components/InterviewAddCandidateBlock.jsx` | Launch-interview content stage — add-candidate form (name + profile link + filled CTA) |
+| `src/components/LaunchInterviewPopup.jsx` | Modal shell for the launch-interview flow (icon + title + swappable stage body) |
+| `src/components/SidebarOption.jsx` | Sidebar menu row — menu (276px, icon + label, optional dropdown) / aiChat (240px, compact label, optional delete/add action) |
+| `src/components/SidebarSubOption.jsx` | Child row inside an open `SidebarSection` (16px icon + 12px Regular label; ocean selected) |
+| `src/components/SidebarSection.jsx` | Expandable sidebar group — pastel-filled 276px container wrapping a dropdown header + children |
+| `src/components/Sidebar.jsx` | Titled 302px navigation column — generic shell for assembled sidebars (e.g. "My Settings") |
 | `src/Icons/svg/other-company-logos/` | Partner logo SVGs (accenture, avanade, cloudnova, equinix, ericsson) |
 | `src/prototype-images/` | Presenter headshots and reference photos used in Figma prototypes (not imported by components — for visual reference and ad-hoc use) |
 | `src/index.css` | Font loading + Tailwind directives |

@@ -10,6 +10,9 @@
  *   today         boolean   — today marker (emerald 2px border when not selected)
  *   disabled      boolean   — disabled with strikethrough line
  *   outside       boolean   — outside current month (no background, muted text)
+ *   inRange       boolean   — falls between the start/end of a selected range
+ *                              (pastel bg, black-75 text) — used by range pickers
+ *                              (e.g. DateRangePopup). Ignored when `selected`.
  *   onClick       function  — click handler
  *   className     string
  *
@@ -30,6 +33,7 @@ export default function CalendarDate({
   today = false,
   disabled = false,
   outside = false,
+  inRange = false,
   onClick,
   className = '',
 }) {
@@ -51,7 +55,9 @@ export default function CalendarDate({
           ? 'bg-white border-2 border-emerald text-black-75'
           : outside
             ? 'bg-transparent text-black-75'
-            : 'bg-frost text-forest',
+            : inRange
+              ? 'bg-pastel text-black-75'
+              : 'bg-frost text-forest',
     isInteractive ? 'hover:bg-pastel hover:text-black-75' : '',
     today && isInteractive && !selected ? 'hover:bg-pastel hover:border-emerald' : '',
   ].filter(Boolean).join(' ')

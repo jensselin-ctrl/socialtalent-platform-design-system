@@ -3,7 +3,7 @@ import './index.css'
 import caraImg from './assets/cara.png'
 import debbieImg from './assets/debbie.png'
 import {
-  Button, RoundFilledButton, NpsSmileyButton, MoveButton, TabButton, FilterButton, Checkbox, RadioButton, CheckItem, SearchTag, AlertBadge, ProgressCircle, ItemsPerPage, Scrollbar, Tooltip, Toggle, ContentFilter, ProgressBadge, Pagination, ProgressBar, InfoBar, BrowserDownloadButton, SurveyOption, LoadSpinner, CarouselDots, IconActionButton, AccessIndicator, PerformanceCard, PresentedByBadge, OnboardingChoice, ContentMetaRow, Avatar, StepIndicator, PresenterImageCircle, FilterApply, Dropdown, DropdownList, UserRow, DropdownMenuItem, DropdownMenu, SearchInput, TextInput, DateInput, CalendarDate, CalendarDayOfWeek, CalendarMonthButton, CalendarYearButton, CalendarDropdownItem, CalendarDropdown, CalendarHeader, Calendar, DatePicker, LoginInput, Popup, Message
+  Button, RoundFilledButton, NpsSmileyButton, MoveButton, TabButton, FilterButton, Checkbox, RadioButton, CheckItem, SearchTag, AlertBadge, ProgressCircle, ItemsPerPage, Scrollbar, Tooltip, Toggle, ContentFilter, ProgressBadge, Pagination, ProgressBar, InfoBar, BrowserDownloadButton, SurveyOption, LoadSpinner, CarouselDots, IconActionButton, AccessIndicator, PerformanceCard, PresentedByBadge, OnboardingChoice, ContentMetaRow, Avatar, StepIndicator, PresenterImageCircle, FilterApply, Dropdown, DropdownList, UserRow, DropdownMenuItem, DropdownMenu, SearchInput, TextInput, DateInput, CalendarDate, CalendarDayOfWeek, CalendarMonthButton, CalendarYearButton, CalendarDropdownItem, CalendarDropdown, CalendarHeader, Calendar, DatePicker, LoginInput, Popup, Message, DateRangePopup, InterviewMethodBlock, InterviewRoundBlock, InterviewAddCandidateBlock, InterviewCandidateBlock, LaunchInterviewPopup, SidebarOption, SidebarSubOption, SidebarSection, Sidebar
 } from './components'
 import {
   StIcon, LogoHorizontal, LogoTextUnder, BetaIcon,
@@ -35,6 +35,7 @@ import {
   GoogleLogo, MicrosoftLogo, MicrosoftTeamsLogo, ZoomLogo, FirefoxLogo, ChromeLogo,
   SafariLogo, EdgeLogo, AppStoreLogo, GooglePlayLogo,
   FaceHappyIcon, FaceNeutralIcon, FaceSadIcon, FaceSomewhatHappyIcon, FaceSomewhatSadIcon,
+  InterviewingIcon,
 } from './Icons'
 
 // ── Layout helpers ─────────────────────────────────────────────────────────────
@@ -1779,7 +1780,215 @@ function PopupsTab() {
       </p>
 
       <MessageDemo />
+
+      <h2 className="text-h3 font-demibold text-black mt-8">Date range popup (custom date filter)</h2>
+      <p className="text-xs text-black-75 -mt-6">
+        Modal popup used to filter reports by a custom date range. 954px wide card with a
+        read-only From/To display on the left and a range-aware month calendar on the right.
+        Start and end dates fill emerald; dates between them fill pastel.
+      </p>
+
+      <DateRangeDemo />
+
+      <h2 className="text-h3 font-demibold text-black mt-8">Launch interview content blocks</h2>
+      <p className="text-xs text-black-75 -mt-6">
+        Content stages used inside the Launch-interview popup — four building blocks that
+        swap in as the user progresses: pick an interview method, pick a round, pick or
+        add a candidate. All blocks are fixed at 390px wide.
+      </p>
+
+      <InterviewBlocksDemo />
+
+      <h2 className="text-h3 font-demibold text-black mt-8">Launch interview popup</h2>
+      <p className="text-xs text-black-75 -mt-6">
+        Modal shell that wraps the interview stage blocks. 732px card with a 56px icon,
+        centred title, and a top-right close button. Swap the title + body block as the
+        user progresses through the flow.
+      </p>
+
+      <LaunchInterviewPopupDemo />
     </div>
+  )
+}
+
+function LaunchInterviewPopupDemo() {
+  const [stage, setStage] = useState('method')
+  const [candidates, setCandidates] = useState([
+    { id: 'ethan', label: 'Ethan Sunburst' },
+    { id: 'maya', label: 'Maya Moonbeam' },
+  ])
+
+  return (
+    <section className="flex flex-col gap-10">
+      {/* Interactive flow — swaps stages through the same shell */}
+      <div>
+        <p className="text-xs font-medium text-black-75 mb-2">
+          Interactive flow — current stage: <span className="font-demibold">{stage}</span>
+        </p>
+        {stage === 'method' && (
+          <LaunchInterviewPopup title="Launch interview" onClose={() => {}}>
+            <InterviewMethodBlock onSelect={() => setStage('candidate')} />
+          </LaunchInterviewPopup>
+        )}
+        {stage === 'candidate' && (
+          <LaunchInterviewPopup title="Select candidate" onClose={() => {}}>
+            <InterviewCandidateBlock
+              variant="list"
+              candidates={candidates}
+              onSelect={() => setStage('round')}
+              onAdd={() => setStage('add')}
+            />
+          </LaunchInterviewPopup>
+        )}
+        {stage === 'add' && (
+          <LaunchInterviewPopup title="Add candidate" onClose={() => {}}>
+            <InterviewAddCandidateBlock
+              onBack={() => setStage('candidate')}
+              onAdd={({ name }) => {
+                if (name) {
+                  setCandidates((prev) => [
+                    ...prev,
+                    { id: `c-${prev.length}`, label: name },
+                  ])
+                }
+                setStage('candidate')
+              }}
+            />
+          </LaunchInterviewPopup>
+        )}
+        {stage === 'round' && (
+          <LaunchInterviewPopup title="Select round" onClose={() => {}}>
+            <InterviewRoundBlock
+              onBack={() => setStage('candidate')}
+              onSelect={() => setStage('method')}
+            />
+          </LaunchInterviewPopup>
+        )}
+      </div>
+
+      {/* Static snapshots — all three Figma variants side-by-side */}
+      <div>
+        <p className="text-xs font-medium text-black-75 mb-2">Default — Launch interview</p>
+        <LaunchInterviewPopup title="Launch interview" onClose={() => {}}>
+          <InterviewMethodBlock onSelect={() => {}} />
+        </LaunchInterviewPopup>
+      </div>
+
+      <div>
+        <p className="text-xs font-medium text-black-75 mb-2">Variant 2 — Select candidate</p>
+        <LaunchInterviewPopup title="Select candidate" onClose={() => {}}>
+          <InterviewCandidateBlock
+            variant="list"
+            candidates={[
+              { id: 'ethan', label: 'Ethan Sunburst' },
+              { id: 'maya', label: 'Maya Moonbeam' },
+            ]}
+            onSelect={() => {}}
+            onAdd={() => {}}
+          />
+        </LaunchInterviewPopup>
+      </div>
+
+      <div>
+        <p className="text-xs font-medium text-black-75 mb-2">Variant 3 — Select round</p>
+        <LaunchInterviewPopup title="Select round" onClose={() => {}}>
+          <InterviewRoundBlock onBack={() => {}} onSelect={() => {}} />
+        </LaunchInterviewPopup>
+      </div>
+    </section>
+  )
+}
+
+function InterviewBlocksDemo() {
+  const demoCandidates = [
+    { id: 'ethan', label: 'Ethan Sunburst' },
+    { id: 'maya', label: 'Maya Moonbeam' },
+  ]
+  const longList = [
+    'Ethan Sunburst', 'Maya Moonbeam', 'Liam Starshine', 'Ethan Moonshine',
+    'Aiden Brightstar', 'Oliver Sunflare', 'Noah Starlight', 'Lucas Nightglow',
+    'Mason Skywalker', 'Logan Cometshine',
+  ].map((label, i) => ({ id: `c${i}`, label }))
+  const [search, setSearch] = useState('')
+  return (
+    <section className="flex flex-col gap-10">
+      <div>
+        <p className="text-xs font-medium text-black-75 mb-2">Where to do interview</p>
+        <InterviewMethodBlock onSelect={() => {}} />
+      </div>
+
+      <div>
+        <p className="text-xs font-medium text-black-75 mb-2">Round</p>
+        <InterviewRoundBlock onBack={() => {}} onSelect={() => {}} />
+      </div>
+
+      <div>
+        <p className="text-xs font-medium text-black-75 mb-2">Candidate — list (default)</p>
+        <InterviewCandidateBlock variant="list" candidates={demoCandidates} onSelect={() => {}} onAdd={() => {}} />
+      </div>
+
+      <div>
+        <p className="text-xs font-medium text-black-75 mb-2">Candidate — search (long list, scrollable)</p>
+        <InterviewCandidateBlock
+          variant="search"
+          candidates={longList}
+          searchValue={search}
+          onSearchChange={setSearch}
+          onSearchClear={() => setSearch('')}
+          onSearchSubmit={() => {}}
+          onSelect={() => {}}
+          onAdd={() => {}}
+        />
+      </div>
+
+      <div>
+        <p className="text-xs font-medium text-black-75 mb-2">Candidate — search selected (single result)</p>
+        <InterviewCandidateBlock
+          variant="selected"
+          candidates={[{ id: 'ethan-m', label: 'Ethan Moonshine' }]}
+          searchValue="Ethan Moonshine"
+          onSearchChange={() => {}}
+          onSearchClear={() => {}}
+          onSearchSubmit={() => {}}
+          onSelect={() => {}}
+          onAdd={() => {}}
+        />
+      </div>
+
+      <div>
+        <p className="text-xs font-medium text-black-75 mb-2">Candidate — empty (no candidate yet)</p>
+        <InterviewCandidateBlock variant="empty" onAdd={() => {}} />
+      </div>
+
+      <div>
+        <p className="text-xs font-medium text-black-75 mb-2">Add candidate (form)</p>
+        <InterviewAddCandidateBlock onBack={() => {}} onAdd={() => {}} />
+      </div>
+    </section>
+  )
+}
+
+function DateRangeDemo() {
+  const [range, setRange] = useState({
+    start: new Date(2025, 0, 2),
+    end: new Date(2025, 0, 9),
+  })
+  return (
+    <section className="flex flex-col gap-4">
+      <p className="text-xs font-medium text-black-75">
+        Interactive — click a start date, then a second date to complete the range.
+        Selected: <span className="font-demibold">{range.start ? range.start.toLocaleDateString() : '—'}</span>
+        {' → '}
+        <span className="font-demibold">{range.end ? range.end.toLocaleDateString() : '—'}</span>
+      </p>
+      <DateRangePopup
+        value={range}
+        onChange={setRange}
+        onApply={() => {}}
+        onCancel={() => setRange({ start: null, end: null })}
+        onClose={() => {}}
+      />
+    </section>
   )
 }
 
@@ -2189,6 +2398,166 @@ function CalendarDateDemo() {
   )
 }
 
+function SidebarsTab() {
+  return (
+    <div className="flex flex-col gap-10">
+      <h2 className="text-h3 font-demibold text-black">My Settings sidebar</h2>
+      <p className="text-xs text-black-75 -mt-6">
+        First assembled sidebar (Figma node 5419-9024). 302px column with a right divider,
+        "My Settings" heading, and a stack of menu rows. "Notifications" is an expandable
+        dropdown that reveals Email + Platform sub-options when open.
+      </p>
+
+      <MySettingsSidebarDemo />
+
+      <h2 className="text-h3 font-demibold text-black mt-8">Sidebar option (menu row)</h2>
+      <p className="text-xs text-black-75 -mt-6">
+        Row used inside the app sidebar. Two shape variants — "menu" (276px, icon + 14px
+        DemiBold label, optional dropdown chevron) and "aiChat" (240px, 12px Regular label,
+        optional delete/add trailing icon). Three states: default, hover (frost),
+        selected (pastel).
+      </p>
+
+      <section className="flex flex-col gap-8">
+        <div>
+          <p className="text-xs font-medium text-black-75 mb-2">Menu item — with dropdown</p>
+          <div className="flex flex-col gap-4 bg-white p-4 rounded-[4px] border border-black-10 w-fit">
+            <SidebarOption label="Organisation" dropdown />
+            <SidebarOption label="Organisation" dropdown selected />
+            <SidebarDropdownOpenDemo />
+          </div>
+        </div>
+
+        <div>
+          <p className="text-xs font-medium text-black-75 mb-2">Menu item — no dropdown</p>
+          <div className="flex flex-col gap-2 bg-white p-4 rounded-[4px] border border-black-10 w-fit">
+            <SidebarOption label="Organisation" />
+            <SidebarOption label="Organisation" selected />
+          </div>
+        </div>
+
+        <div>
+          <p className="text-xs font-medium text-black-75 mb-2">AI chat — delete action</p>
+          <div className="flex flex-col gap-2 bg-white p-4 rounded-[4px] border border-black-10 w-fit">
+            <SidebarOption variant="aiChat" label="Organisation" />
+            <SidebarOption variant="aiChat" label="Organisation" action="delete" />
+            <SidebarOption variant="aiChat" label="Organisation" action="delete" selected />
+          </div>
+        </div>
+
+        <div>
+          <p className="text-xs font-medium text-black-75 mb-2">AI chat — new chat (add action)</p>
+          <div className="flex flex-col gap-2 bg-white p-4 rounded-[4px] border border-black-10 w-fit">
+            <SidebarOption variant="aiChat" label="New chat" />
+            <SidebarOption variant="aiChat" label="New chat" action="add" />
+            <SidebarOption variant="aiChat" label="New chat" action="add" selected />
+          </div>
+        </div>
+      </section>
+    </div>
+  )
+}
+
+function MySettingsSidebarDemo() {
+  const [section, setSection] = useState('account')
+  const [notificationsOpen, setNotificationsOpen] = useState(false)
+  const [notifyChoice, setNotifyChoice] = useState('email')
+
+  const menuItems = [
+    { id: 'account',  label: 'Account',             icon: <UserIcon size={16} /> },
+    { id: 'learning', label: 'Learning experience', icon: <AchievementIcon size={16} /> },
+    { id: 'password', label: 'Password',            icon: <LockIcon size={16} /> },
+    { id: 'geography',label: 'Geography',           icon: <GlobeIcon size={16} /> },
+  ]
+
+  return (
+    <section className="flex gap-12">
+      {/* Default — notifications collapsed */}
+      <div className="flex flex-col gap-2">
+        <p className="text-xs font-medium text-black-75">Default</p>
+        <Sidebar title="My Settings" className="h-[900px]">
+          {menuItems.map((item) => (
+            <SidebarOption
+              key={item.id}
+              label={item.label}
+              icon={item.icon}
+              selected={section === item.id}
+              onClick={() => setSection(item.id)}
+            />
+          ))}
+          <SidebarSection
+            label="Notifications"
+            icon={<NotificationsIcon size={16} />}
+            open={false}
+            onToggle={() => setNotificationsOpen(true)}
+          />
+        </Sidebar>
+      </div>
+
+      {/* Interactive — notifications controllable */}
+      <div className="flex flex-col gap-2">
+        <p className="text-xs font-medium text-black-75">Interactive — notifications open</p>
+        <Sidebar title="My Settings" className="h-[900px]">
+          {menuItems.map((item) => (
+            <SidebarOption
+              key={item.id}
+              label={item.label}
+              icon={item.icon}
+              selected={section === item.id && !notificationsOpen}
+              onClick={() => {
+                setSection(item.id)
+                setNotificationsOpen(false)
+              }}
+            />
+          ))}
+          <SidebarSection
+            label="Notifications"
+            icon={<NotificationsIcon size={16} />}
+            open={notificationsOpen}
+            onToggle={() => setNotificationsOpen(o => !o)}
+            items={[
+              { id: 'email',    label: 'Email notifications',    icon: <EmailIcon size={16} /> },
+              { id: 'platform', label: 'Platform notifications', icon: <PlatformIcon size={16} /> },
+            ]}
+            selectedId={notificationsOpen ? notifyChoice : undefined}
+            onSelect={(id) => {
+              setNotifyChoice(id)
+              setSection('notifications')
+            }}
+          />
+        </Sidebar>
+      </div>
+    </section>
+  )
+}
+
+function SidebarDropdownOpenDemo() {
+  const [open, setOpen] = useState(true)
+  const [selected, setSelected] = useState('brand')
+
+  const items = [
+    { id: 'brand',     label: 'Custom Branding',         icon: <EditPencilIcon size={16} /> },
+    { id: 'email',     label: 'Customise welcome email', icon: <EmailIcon size={16} /> },
+    { id: 'ai',        label: 'AI Assistant',            icon: <AiPoweredIcon size={16} /> },
+    { id: 'interview', label: 'Interview plan builder',  icon: <UserIcon size={16} /> },
+    { id: 'recording', label: 'Interview recording',     icon: <PodcastIcon size={16} /> },
+  ]
+
+  // Open-state variant — same menu-with-dropdown pattern, expanded to
+  // show its child rows in a pastel container (Figma node 10056-22405).
+  return (
+    <SidebarSection
+      label="Platform customization"
+      icon={<FilterIcon size={16} />}
+      open={open}
+      onToggle={() => setOpen(o => !o)}
+      items={items}
+      selectedId={selected}
+      onSelect={setSelected}
+    />
+  )
+}
+
 const TABS = [
   { id: 'colours',    label: 'Colours' },
   { id: 'fonts',      label: 'Fonts' },
@@ -2199,6 +2568,7 @@ const TABS = [
   { id: 'inputs',     label: 'Input Fields' },
   { id: 'calendar',   label: 'Calendar' },
   { id: 'popups',     label: 'Pop-ups' },
+  { id: 'sidebars',   label: 'Sidebars' },
 ]
 
 export default function App() {
@@ -2228,6 +2598,7 @@ export default function App() {
         {tab === 'inputs'     && <InputFieldsTab />}
         {tab === 'calendar'   && <CalendarTab />}
         {tab === 'popups'     && <PopupsTab />}
+        {tab === 'sidebars'   && <SidebarsTab />}
       </main>
     </div>
   )
