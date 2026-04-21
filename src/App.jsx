@@ -2,8 +2,9 @@ import { useState, useRef, useCallback, useEffect } from 'react'
 import './index.css'
 import caraImg from './assets/cara.png'
 import debbieImg from './assets/debbie.png'
+import EricssonSvg from './Icons/svg/other-company-logos/ericsson.svg?react'
 import {
-  Button, RoundFilledButton, NpsSmileyButton, MoveButton, TabButton, FilterButton, Checkbox, RadioButton, CheckItem, SearchTag, AlertBadge, ProgressCircle, ItemsPerPage, Scrollbar, Tooltip, Toggle, ContentFilter, ProgressBadge, Pagination, ProgressBar, InfoBar, BrowserDownloadButton, SurveyOption, LoadSpinner, CarouselDots, IconActionButton, AccessIndicator, PerformanceCard, PresentedByBadge, OnboardingChoice, ContentMetaRow, Avatar, StepIndicator, PresenterImageCircle, FilterApply, Dropdown, DropdownList, UserRow, DropdownMenuItem, DropdownMenu, SearchInput, TextInput, DateInput, CalendarDate, CalendarDayOfWeek, CalendarMonthButton, CalendarYearButton, CalendarDropdownItem, CalendarDropdown, CalendarHeader, Calendar, DatePicker, LoginInput, Popup, Message, DateRangePopup, InterviewMethodBlock, InterviewRoundBlock, InterviewAddCandidateBlock, InterviewCandidateBlock, LaunchInterviewPopup, SidebarOption, SidebarSubOption, SidebarSection, Sidebar, AiChatSidebar
+  Button, RoundFilledButton, NpsSmileyButton, MoveButton, TabButton, FilterButton, Checkbox, RadioButton, CheckItem, SearchTag, AlertBadge, ProgressCircle, ItemsPerPage, Scrollbar, Tooltip, Toggle, ContentFilter, ProgressBadge, Pagination, ProgressBar, InfoBar, BrowserDownloadButton, SurveyOption, LoadSpinner, CarouselDots, IconActionButton, AccessIndicator, PerformanceCard, PresentedByBadge, OnboardingChoice, ContentMetaRow, Avatar, StepIndicator, PresenterImageCircle, FilterApply, Dropdown, DropdownList, UserRow, DropdownMenuItem, DropdownMenu, SearchInput, TextInput, DateInput, CalendarDate, CalendarDayOfWeek, CalendarMonthButton, CalendarYearButton, CalendarDropdownItem, CalendarDropdown, CalendarHeader, Calendar, DatePicker, LoginInput, Popup, Message, DateRangePopup, InterviewMethodBlock, InterviewRoundBlock, InterviewAddCandidateBlock, InterviewCandidateBlock, LaunchInterviewPopup, SidebarOption, SidebarSubOption, SidebarSection, Sidebar, AiChatSidebar, NavbarItem, NavBlock, AskCara, MenuRow, NavbarDropdownItem, NavbarDropdown, Navbar
 } from './components'
 import {
   StIcon, LogoHorizontal, LogoTextUnder, BetaIcon,
@@ -2832,6 +2833,430 @@ function SidebarDropdownOpenDemo() {
   )
 }
 
+function NavBarTab() {
+  const [current, setCurrent] = useState('home')
+
+  const items = [
+    { id: 'home',   label: 'Home',     icon: <HomeIcon size={16} /> },
+    { id: 'learn',  label: 'Learn',    icon: <AchievementIcon size={16} /> },
+    { id: 'team',   label: 'Team',     icon: <TeamIcon size={16} /> },
+    { id: 'reports',label: 'Reports',  icon: <ReportsIcon size={16} /> },
+  ]
+
+  return (
+    <div className="flex flex-col gap-10">
+      <h2 className="text-h3 font-demibold text-black">Nav bar item</h2>
+      <p className="text-xs text-black-75 -mt-6">
+        Top-navigation item (Figma node 16008-10504). Compact 8px-padded,
+        6px-rounded row with an optional 16px leading icon, a 14px DemiBold
+        label, and an optional trailing dropdown chevron. Three states:
+        default (transparent), hover (frost), current (pear + ocean text).
+        The chevron flips from down → up on hover / current.
+      </p>
+
+      <section className="flex flex-col gap-8">
+        <div>
+          <p className="text-xs font-medium text-black-75 mb-2">With icon</p>
+          <div className="flex items-center gap-3 bg-white p-3 rounded-[4px] border border-black-10 w-fit">
+            <NavbarItem label="Home" />
+            <NavbarItem label="Home" current />
+            <NavbarItem label="Me" dropdown />
+            <NavbarItem label="Me" dropdown current />
+          </div>
+        </div>
+
+        <div>
+          <p className="text-xs font-medium text-black-75 mb-2">Without icon</p>
+          <div className="flex items-center gap-3 bg-white p-3 rounded-[4px] border border-black-10 w-fit">
+            <NavbarItem label="Home" showIcon={false} />
+            <NavbarItem label="Home" showIcon={false} current />
+            <NavbarItem label="Me" showIcon={false} dropdown />
+            <NavbarItem label="Me" showIcon={false} dropdown current />
+          </div>
+        </div>
+
+        <div>
+          <p className="text-xs font-medium text-black-75 mb-2">Interactive — one current at a time</p>
+          <div className="flex items-center gap-3 bg-white p-3 rounded-[4px] border border-black-10 w-fit">
+            {items.map(({ id, label, icon }) => (
+              <NavbarItem
+                key={id}
+                label={label}
+                icon={icon}
+                current={current === id}
+                onClick={() => setCurrent(id)}
+              />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <h2 className="text-h3 font-demibold text-black mt-8">Nav block</h2>
+      <p className="text-xs text-black-75 -mt-6">
+        Horizontal row of `NavbarItem` entries (Figma node 16008-11774).
+        Two gap scales — primary (40px, icon rows) and secondary (12px,
+        dropdown rows) — cover the four Figma variants: Primary,
+        Secondary, learning only, and learning only + hire enabled.
+      </p>
+
+      <NavBlockDemo />
+
+      <h2 className="text-h3 font-demibold text-black mt-8">Ask Cara pill</h2>
+      <p className="text-xs text-black-75 -mt-6">
+        AI assistant pill (Figma node 16090-5474). 40px Cara photo + "Ask
+        Cara" label on a soft pastel→frost gradient. Used in the middle
+        of the top nav strip when the AI assistant is enabled.
+      </p>
+
+      <div className="bg-white p-4 rounded-[4px] border border-black-10 w-fit">
+        <AskCara src={caraImg} />
+      </div>
+
+      <h2 className="text-h3 font-demibold text-black mt-8">Menu row (full nav bar)</h2>
+      <p className="text-xs text-black-75 -mt-6">
+        Top navigation strip (Figma node 17287-90446). 1280px shell that
+        assembles brand + primary NavBlock + optional centred AskCara +
+        secondary NavBlock. Three Figma variants (Default, Ask Cara,
+        Cobranding) are handled by swapping the slot contents.
+      </p>
+
+      <MenuRowDemo />
+
+      <h2 className="text-h3 font-demibold text-black mt-8">Nav bar dropdown item</h2>
+      <p className="text-xs text-black-75 -mt-6">
+        Row inside a top-nav dropdown panel (Figma node 7577-21441).
+        Optional 20px leading icon + 14px DemiBold label + optional
+        trailing lime notification badge. Two states: default (white)
+        and hover (frost).
+      </p>
+
+      <section className="flex flex-col gap-8">
+        <div>
+          <p className="text-xs font-medium text-black-75 mb-2">With icon</p>
+          <div className="bg-white p-2 rounded-[10px] border border-black-10 shadow-[0_0_10px_0_rgba(29,29,27,0.13)] w-fit">
+            <NavbarDropdownItem icon={<ReportsIcon size={20} />} label="Reports" />
+            <NavbarDropdownItem icon={<ReportsIcon size={20} />} label="Reports" notifications={1} />
+          </div>
+        </div>
+
+        <div>
+          <p className="text-xs font-medium text-black-75 mb-2">Without icon</p>
+          <div className="bg-white p-2 rounded-[10px] border border-black-10 shadow-[0_0_10px_0_rgba(29,29,27,0.13)] w-fit">
+            <NavbarDropdownItem label="Text goes here" />
+            <NavbarDropdownItem label="Text goes here" notifications={1} />
+          </div>
+        </div>
+      </section>
+
+      <h2 className="text-h3 font-demibold text-black mt-8">Navbar dropdown panel</h2>
+      <p className="text-xs text-black-75 -mt-6">
+        Dropdown panel opened from the top nav (Figma node 11230-4898).
+        White card with optional user header / title / CTA and a
+        body slot composed from `NavbarDropdownItem` rows grouped by
+        `NavbarDropdown.Section`. Four Figma variants — Default,
+        Switch account, Admin dropdown, Help — all produced via slot
+        composition.
+      </p>
+
+      <NavbarDropdownDemos />
+
+      <h2 className="text-h3 font-demibold text-black mt-8">Full navbar</h2>
+      <p className="text-xs text-black-75 -mt-6">
+        Complete top navigation (Figma node 16008-10676). Composes
+        `MenuRow` style top bar with `NavbarDropdown` overlays on
+        Admin / Me / Help. Four states: Default (closed), Admin open,
+        Me open, Help open. Click a secondary nav item to toggle its
+        dropdown.
+      </p>
+
+      <NavbarInteractiveDemo />
+    </div>
+  )
+}
+
+function NavbarInteractiveDemo() {
+  const [open, setOpen] = useState(null)
+
+  const meLearning = (
+    <NavbarDropdown.Section label="Learning" className="w-[302px]">
+      <NavbarDropdownItem icon={<LearningPathIcon size={20} />}    label="My assigned learning" />
+      <NavbarDropdownItem icon={<MyProgressIcon size={20} />}      label="My learning progress" />
+      <NavbarDropdownItem icon={<AchievementIcon size={20} />}     label="My achievements" />
+      <NavbarDropdownItem icon={<SaveIcon size={20} />}            label="My saved content" />
+      <NavbarDropdownItem icon={<RecommendIcon size={20} />}       label="Recommended to me" />
+      <NavbarDropdownItem icon={<RecentlyWatchedIcon size={20} />} label="Recently watched" />
+      <NavbarDropdownItem icon={<ContentIcon size={20} />}         label="Challenges" notifications={1} />
+      <NavbarDropdownItem icon={<ProgramIcon size={20} />}         label="My program" />
+    </NavbarDropdown.Section>
+  )
+  const meRightColumn = (
+    <div className="flex flex-col gap-[40px]">
+      <NavbarDropdown.Section label="What’s new">
+        <NavbarDropdownItem icon={<NotificationsIcon size={20} />} label="Notifications" notifications={1} />
+        <NavbarDropdownItem icon={<FlagIcon size={20} />}          label="Announcements" />
+      </NavbarDropdown.Section>
+      <NavbarDropdown.Section label="Settings">
+        <NavbarDropdownItem icon={<MySettingsIcon size={20} />} label="My settings" />
+        <NavbarDropdownItem icon={<LogOutIcon size={20} />}     label="Log out" />
+      </NavbarDropdown.Section>
+    </div>
+  )
+
+  return (
+    <div className="bg-black-5 rounded-[4px] -mx-[80px]">
+      <Navbar
+        primary={<NavBlock items={primaryNavItems} />}
+        secondary={[
+          { id: 'admin', label: 'Admin' },
+          { id: 'me',    label: 'Me', notification: true },
+          { id: 'help',  label: 'Help' },
+        ]}
+        dropdowns={{
+          admin: (
+            <NavbarDropdown title="Admin settings" headerGap={12}>
+              <div className="flex flex-col w-[300px]">
+                <NavbarDropdownItem icon={<InsightsIcon size={20} />}      label="Insights" />
+                <NavbarDropdownItem icon={<ReportsIcon size={20} />}       label="My reports" />
+                <NavbarDropdownItem icon={<GridIcon size={20} />}          label="Organisation" />
+                <NavbarDropdownItem icon={<TeamIcon size={20} />}          label="Users" />
+                <NavbarDropdownItem icon={<ExternalVideoIcon size={20} />} label="Content" />
+                <NavbarDropdownItem icon={<AdminIcon size={20} />}         label="Alter company" />
+                <NavbarDropdownItem icon={<DocumentIcon size={20} />}      label="Audit Logs" />
+              </div>
+            </NavbarDropdown>
+          ),
+          me: (
+            <NavbarDropdown
+              user={{ initials: 'SD', name: 'Shannon Davids', subtitle: 'SocialTalent - Product' }}
+            >
+              <div className="flex gap-[24px] items-start">
+                {meLearning}
+                {meRightColumn}
+              </div>
+            </NavbarDropdown>
+          ),
+          help: (
+            <NavbarDropdown title="How can we help?" headerGap={12}>
+              <div className="flex flex-col w-[300px]">
+                <NavbarDropdownItem icon={<ReportIssueIcon size={20} />} label="Company admin support" />
+                <NavbarDropdownItem icon={<HelpCentreIcon size={20} />}  label="SocialTalent help centre" />
+              </div>
+            </NavbarDropdown>
+          ),
+        }}
+        dropdownClassName={{
+          admin: 'right-0 top-[78px]',
+          me:    'right-0 top-[78px]',
+          help:  'right-0 top-[78px]',
+        }}
+        open={open}
+        onOpenChange={setOpen}
+      />
+    </div>
+  )
+}
+
+function NavbarDropdownDemos() {
+  const meLearning = (
+    <NavbarDropdown.Section label="Learning" className="w-[302px]">
+      <NavbarDropdownItem icon={<LearningPathIcon size={20} />}    label="My assigned learning" />
+      <NavbarDropdownItem icon={<MyProgressIcon size={20} />}      label="My learning progress" />
+      <NavbarDropdownItem icon={<AchievementIcon size={20} />}     label="My achievements" />
+      <NavbarDropdownItem icon={<SaveIcon size={20} />}            label="My saved content" />
+      <NavbarDropdownItem icon={<RecommendIcon size={20} />}       label="Recommended to me" />
+      <NavbarDropdownItem icon={<RecentlyWatchedIcon size={20} />} label="Recently watched" />
+      <NavbarDropdownItem icon={<ContentIcon size={20} />}         label="Challenges" />
+      <NavbarDropdownItem icon={<ProgramIcon size={20} />}         label="My program" />
+    </NavbarDropdown.Section>
+  )
+  const meRightColumn = (
+    <div className="flex flex-col gap-[40px]">
+      <NavbarDropdown.Section label="What’s new">
+        <NavbarDropdownItem icon={<NotificationsIcon size={20} />} label="Notifications" notifications={1} />
+        <NavbarDropdownItem icon={<FlagIcon size={20} />}          label="Announcements" />
+      </NavbarDropdown.Section>
+      <NavbarDropdown.Section label="Settings">
+        <NavbarDropdownItem icon={<MySettingsIcon size={20} />} label="My settings" />
+        <NavbarDropdownItem icon={<LogOutIcon size={20} />}     label="Log out" />
+      </NavbarDropdown.Section>
+    </div>
+  )
+
+  return (
+    <section className="flex flex-col gap-8">
+      <div>
+        <p className="text-xs font-medium text-black-75 mb-2">Default — user header + 2-column body</p>
+        <NavbarDropdown
+          user={{ initials: 'SD', name: 'Shannon Davids', subtitle: 'SocialTalent - Product' }}
+        >
+          <div className="flex gap-[24px] items-start">
+            {meLearning}
+            {meRightColumn}
+          </div>
+        </NavbarDropdown>
+      </div>
+
+      <div>
+        <p className="text-xs font-medium text-black-75 mb-2">Switch account — user header + trailing CTA</p>
+        <NavbarDropdown
+          user={{ initials: 'SD', name: 'Shannon Davids', subtitle: 'SocialTalent - Product' }}
+          cta={{ label: 'Switch account', icon: <AdminIcon size={12} /> }}
+        >
+          <div className="flex gap-[24px] items-start">
+            {meLearning}
+            {meRightColumn}
+          </div>
+        </NavbarDropdown>
+      </div>
+
+      <div>
+        <p className="text-xs font-medium text-black-75 mb-2">Admin dropdown — title header + stacked body</p>
+        <NavbarDropdown title="Admin settings" headerGap={12}>
+          <div className="flex flex-col w-[300px]">
+            <NavbarDropdownItem icon={<InsightsIcon size={20} />}       label="Insights" />
+            <NavbarDropdownItem icon={<ReportsIcon size={20} />}        label="My reports" />
+            <NavbarDropdownItem icon={<GridIcon size={20} />}           label="Organisation" />
+            <NavbarDropdownItem icon={<TeamIcon size={20} />}           label="Users" />
+            <NavbarDropdownItem icon={<ExternalVideoIcon size={20} />}  label="Content" />
+            <NavbarDropdownItem icon={<AdminIcon size={20} />}          label="Alter company" />
+            <NavbarDropdownItem icon={<DocumentIcon size={20} />}       label="Audit Logs" />
+          </div>
+        </NavbarDropdown>
+      </div>
+
+      <div>
+        <p className="text-xs font-medium text-black-75 mb-2">Help — title header + stacked body</p>
+        <NavbarDropdown title="How can we help?" headerGap={12}>
+          <div className="flex flex-col w-[300px]">
+            <NavbarDropdownItem icon={<ReportIssueIcon size={20} />} label="Company admin support" />
+            <NavbarDropdownItem icon={<HelpCentreIcon size={20} />}  label="SocialTalent help centre" />
+          </div>
+        </NavbarDropdown>
+      </div>
+    </section>
+  )
+}
+
+const primaryNavItems = [
+  { id: 'home',     label: 'Home',     icon: <HomeIcon size={16} />,        current: true },
+  { id: 'hire',     label: 'Hire',     icon: <UserIcon size={16} /> },
+  { id: 'practice', label: 'Practice', icon: <AiPoweredIcon size={16} /> },
+  { id: 'learn',    label: 'Learn',    icon: <AchievementIcon size={16} /> },
+]
+
+const secondaryNavItems = [
+  { id: 'admin', label: 'Admin', showIcon: false, dropdown: true },
+  { id: 'me',    label: 'Me',    showIcon: false, dropdown: true },
+  { id: 'help',  label: 'Help',  showIcon: false, dropdown: true },
+]
+
+function MenuRowDemo() {
+  return (
+    <section className="flex flex-col gap-8">
+      <div>
+        <p className="text-xs font-medium text-black-75 mb-2">Default — brand + primary + secondary</p>
+        <div className="bg-white p-6 rounded-[4px] border border-black-10 overflow-x-auto">
+          <MenuRow
+            primary={<NavBlock items={primaryNavItems} />}
+            secondary={<NavBlock variant="secondary" ariaLabel="Secondary" items={secondaryNavItems} />}
+          />
+        </div>
+      </div>
+
+      <div>
+        <p className="text-xs font-medium text-black-75 mb-2">Ask Cara — brand + primary + AskCara + secondary</p>
+        <div className="bg-white p-6 rounded-[4px] border border-black-10 overflow-x-auto">
+          <MenuRow
+            primary={<NavBlock items={primaryNavItems} />}
+            center={<AskCara src={caraImg} />}
+            secondary={<NavBlock variant="secondary" ariaLabel="Secondary" items={secondaryNavItems} />}
+          />
+        </div>
+      </div>
+
+      <div>
+        <p className="text-xs font-medium text-black-75 mb-2">Cobranding — partner logo + caption in the brand slot</p>
+        <div className="bg-white p-6 rounded-[4px] border border-black-10 overflow-x-auto">
+          <MenuRow
+            brand={
+              <div className="flex flex-col">
+                <EricssonSvg className="h-[40px] w-auto" />
+                <span className="text-xxs font-medium text-black leading-[14px]">
+                  On the SocialTalent platform
+                </span>
+              </div>
+            }
+            primary={<NavBlock items={primaryNavItems} />}
+            secondary={<NavBlock variant="secondary" ariaLabel="Secondary" items={secondaryNavItems} />}
+          />
+        </div>
+      </div>
+    </section>
+  )
+}
+
+function NavBlockDemo() {
+  return (
+    <section className="flex flex-col gap-8">
+      <div>
+        <p className="text-xs font-medium text-black-75 mb-2">Primary (4 items, icons, 40px gap)</p>
+        <div className="bg-white p-4 rounded-[4px] border border-black-10 w-fit">
+          <NavBlock
+            items={[
+              { id: 'home',     label: 'Home',     icon: <HomeIcon size={16} />,        current: true },
+              { id: 'hire',     label: 'Hire',     icon: <UserIcon size={16} /> },
+              { id: 'practice', label: 'Practice', icon: <AiPoweredIcon size={16} /> },
+              { id: 'learn',    label: 'Learn',    icon: <AchievementIcon size={16} /> },
+            ]}
+          />
+        </div>
+      </div>
+
+      <div>
+        <p className="text-xs font-medium text-black-75 mb-2">Secondary (dropdowns, no icons, 12px gap)</p>
+        <div className="bg-white p-4 rounded-[4px] border border-black-10 w-fit">
+          <NavBlock
+            variant="secondary"
+            ariaLabel="Secondary"
+            items={[
+              { id: 'admin', label: 'Admin', showIcon: false, dropdown: true },
+              { id: 'me',    label: 'Me',    showIcon: false, dropdown: true },
+              { id: 'help',  label: 'Help',  showIcon: false, dropdown: true },
+            ]}
+          />
+        </div>
+      </div>
+
+      <div>
+        <p className="text-xs font-medium text-black-75 mb-2">Learning only (3 items)</p>
+        <div className="bg-white p-4 rounded-[4px] border border-black-10 w-fit">
+          <NavBlock
+            items={[
+              { id: 'home',     label: 'Home',     icon: <HomeIcon size={16} />,        current: true },
+              { id: 'explore',  label: 'Explore',  icon: <ExploreIcon size={16} /> },
+              { id: 'practice', label: 'Practice', icon: <AiPoweredIcon size={16} /> },
+            ]}
+          />
+        </div>
+      </div>
+
+      <div>
+        <p className="text-xs font-medium text-black-75 mb-2">Learning only + hire enabled (4 items)</p>
+        <div className="bg-white p-4 rounded-[4px] border border-black-10 w-fit">
+          <NavBlock
+            items={[
+              { id: 'home',     label: 'Home',     icon: <HomeIcon size={16} />,        current: true },
+              { id: 'explore',  label: 'Explore',  icon: <ExploreIcon size={16} /> },
+              { id: 'practice', label: 'Practice', icon: <AiPoweredIcon size={16} /> },
+              { id: 'hire',     label: 'Hire',     icon: <UserIcon size={16} /> },
+            ]}
+          />
+        </div>
+      </div>
+    </section>
+  )
+}
+
 const TABS = [
   { id: 'colours',    label: 'Colours',          Component: ColoursTab },
   { id: 'fonts',      label: 'Fonts',            Component: FontsTab },
@@ -2843,6 +3268,7 @@ const TABS = [
   { id: 'calendar',   label: 'Calendar',         Component: CalendarTab },
   { id: 'popups',     label: 'Pop-ups',          Component: PopupsTab },
   { id: 'sidebars',   label: 'Sidebars',         Component: SidebarsTab },
+  { id: 'navbar',     label: 'Nav bar',          Component: NavBarTab },
 ]
 
 export default function App() {

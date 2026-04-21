@@ -105,7 +105,14 @@ src/
 │   ├── SidebarSubOption.jsx           # Child row inside an open SidebarSection
 │   ├── SidebarSection.jsx             # Expandable sidebar group (pastel container + header + children)
 │   ├── Sidebar.jsx                    # Titled 302px navigation column (wraps option rows)
-│   └── AiChatSidebar.jsx              # 273px AI chat history sidebar (New chat + dated groups + scroll overlay)
+│   ├── AiChatSidebar.jsx              # 273px AI chat history sidebar (New chat + dated groups + scroll overlay)
+│   ├── NavbarItem.jsx                 # Top-navigation item (icon + label + optional dropdown chevron)
+│   ├── NavBlock.jsx                   # Horizontal row of NavbarItems (primary 40px gap / secondary 12px gap)
+│   ├── AskCara.jsx                    # "Ask Cara" AI pill (40px Cara photo + label on gradient-8 bg, gradient-6 on hover)
+│   ├── MenuRow.jsx                    # 1280px menu row shell (brand + primary + optional AskCara + secondary)
+│   ├── NavbarDropdownItem.jsx         # Row inside a top-nav dropdown panel (20px icon + label + optional AlertBadge)
+│   ├── NavbarDropdown.jsx             # Dropdown panel shell (user/title header + optional CTA + children sections)
+│   └── Navbar.jsx                     # Full top-nav bar — fluid width, 1280px content column, managed dropdown state
 ├── Icons/
 │   ├── index.jsx         # Icon library — all icons exported here
 │   └── svg/              # Raw SVG files (import via ?react, not directly)
@@ -241,7 +248,7 @@ All components live in `src/components/` and are exported from `src/components/i
 
 ```jsx
 import { Button, RoundFilledButton, NpsSmileyButton, MoveButton, TabButton, FilterButton,
-  Checkbox, RadioButton, CheckItem, SearchTag, AlertBadge, ProgressCircle, ItemsPerPage, Scrollbar, Tooltip, Toggle, ContentFilter, ProgressBadge, Pagination, ProgressBar, InfoBar, BrowserDownloadButton, SurveyOption, LoadSpinner, CarouselDots, IconActionButton, AccessIndicator, PerformanceCard, PresentedByBadge, OnboardingChoice, ContentMetaRow, Avatar, StepIndicator, PresenterImageCircle, FilterApply, Dropdown, DropdownList, CalendarDate, CalendarDayOfWeek, CalendarMonthButton, CalendarYearButton, CalendarDropdownItem, CalendarDropdown, CalendarHeader, Calendar, DatePicker, LoginInput, Popup, Message, DateRangePopup, InterviewMethodBlock, InterviewRoundBlock, InterviewCandidateBlock, InterviewAddCandidateBlock, LaunchInterviewPopup, SidebarOption, SidebarSubOption, SidebarSection, Sidebar, AiChatSidebar } from './components'
+  Checkbox, RadioButton, CheckItem, SearchTag, AlertBadge, ProgressCircle, ItemsPerPage, Scrollbar, Tooltip, Toggle, ContentFilter, ProgressBadge, Pagination, ProgressBar, InfoBar, BrowserDownloadButton, SurveyOption, LoadSpinner, CarouselDots, IconActionButton, AccessIndicator, PerformanceCard, PresentedByBadge, OnboardingChoice, ContentMetaRow, Avatar, StepIndicator, PresenterImageCircle, FilterApply, Dropdown, DropdownList, CalendarDate, CalendarDayOfWeek, CalendarMonthButton, CalendarYearButton, CalendarDropdownItem, CalendarDropdown, CalendarHeader, Calendar, DatePicker, LoginInput, Popup, Message, DateRangePopup, InterviewMethodBlock, InterviewRoundBlock, InterviewCandidateBlock, InterviewAddCandidateBlock, LaunchInterviewPopup, SidebarOption, SidebarSubOption, SidebarSection, Sidebar, AiChatSidebar, NavbarItem, NavBlock, AskCara, MenuRow, NavbarDropdownItem, NavbarDropdown, Navbar } from './components'
 ```
 
 ---
@@ -2274,6 +2281,282 @@ const [selected, setSelected] = useState(null)
 
 ---
 
+### NavbarItem
+
+Top-navigation item (Figma node 16008-10504). Compact 8px-padded, 6px-rounded row used inside the platform's top nav bar. Optional 16px leading icon + 14px DemiBold label + optional trailing dropdown chevron.
+
+```jsx
+<NavbarItem label="Home" />
+<NavbarItem label="Home" current />
+<NavbarItem label="Me" dropdown />
+<NavbarItem label="Me" dropdown current />
+<NavbarItem label="Learn" showIcon={false} />
+<NavbarItem label="Me" icon={<UserIcon size={16} />} dropdown />
+```
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `label` | string | `"Home"` | Row label |
+| `icon` | ReactNode | `<HomeIcon size={16} />` | 16px leading icon |
+| `showIcon` | boolean | `true` | Suppress the leading icon slot (matches Figma `icon1={false}` variants) |
+| `dropdown` | boolean | `false` | Render a trailing 16px chevron |
+| `current` | boolean | `false` | Apply the "current page" visuals (pear bg + ocean text) |
+| `onClick` | function | — | |
+| `ariaLabel` | string | `label` | |
+| `className` | string | `""` | |
+
+**States:**
+- default → transparent bg, black label
+- hover → `bg-frost` (#EBF5EB), black label (CSS `hover:`)
+- current → `bg-pear` (#E2FFDC), `text-ocean` (#02271F)
+
+**Chevron (when `dropdown` is true):** down by default, flips up on hover (via `group-hover:` opacity swap of two stacked chevron icons) and up when `current`. Two stacked icons + opacity transition keeps the animation crisp without a rotation calculation.
+
+**Appearance:** `inline-flex items-center gap-[12px] p-[8px] rounded-[6px] transition-colors`. Icon wrapper pins `text-black` (or `text-ocean` when current) so the icon's `fill-current` resolves correctly.
+
+**Accessibility:** renders as a `<button>` with `aria-current="page"` when `current` is true. `aria-label` defaults to `label`.
+
+---
+
+### NavBlock
+
+Horizontal row of `NavbarItem` entries (Figma node 16008-11774). Composes the four Figma variants (Primary, Secondary, learning only, learning only + hire enabled) through a single data-driven component.
+
+```jsx
+{/* Primary — icons, one "current", 40px gap */}
+<NavBlock items={[
+  { id: 'home',     label: 'Home',     icon: <HomeIcon size={16} />,        current: true },
+  { id: 'hire',     label: 'Hire',     icon: <UserIcon size={16} /> },
+  { id: 'practice', label: 'Practice', icon: <AiPoweredIcon size={16} /> },
+  { id: 'learn',    label: 'Learn',    icon: <AchievementIcon size={16} /> },
+]} />
+
+{/* Secondary — dropdowns, no icons, 12px gap */}
+<NavBlock variant="secondary" ariaLabel="Secondary" items={[
+  { id: 'admin', label: 'Admin', showIcon: false, dropdown: true },
+  { id: 'me',    label: 'Me',    showIcon: false, dropdown: true },
+  { id: 'help',  label: 'Help',  showIcon: false, dropdown: true },
+]} />
+
+{/* Learning only — 3 items, icons */}
+<NavBlock items={[
+  { id: 'home',     label: 'Home',     icon: <HomeIcon size={16} />, current: true },
+  { id: 'explore',  label: 'Explore',  icon: <ExploreIcon size={16} /> },
+  { id: 'practice', label: 'Practice', icon: <AiPoweredIcon size={16} /> },
+]} />
+
+{/* Custom children — full layout control */}
+<NavBlock ariaLabel="Utility">
+  <NavbarItem label="Home" current />
+  <NavbarItem label="Me" dropdown />
+</NavBlock>
+```
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `variant` | `"primary"` \| `"secondary"` | `"primary"` | Drives the default gap (40px vs 12px) |
+| `items` | `NavItem[]` | `[]` | Data-driven rows — each entry accepts the same props as `NavbarItem`, plus an optional `id` used as the React key |
+| `gap` | number | variant-derived | Override the variant's default gap in px |
+| `children` | ReactNode | — | Rendered instead of `items` when supplied — use for custom layouts |
+| `ariaLabel` | string | `"Primary"` | Forwarded to the outer `<nav>` (`aria-label`) |
+| `className` | string | `""` | |
+
+**Appearance:** `inline-flex items-center` with the gap driven by inline `style={{ gap }}` (40px for primary / 12px for secondary by default). Rendered as `<nav aria-label={ariaLabel}>` so each block is independently landmarkable — pair the primary strip (`aria-label="Primary"`) with a secondary row (`aria-label="Secondary"`) in the same header.
+
+---
+
+### AskCara
+
+"Ask Cara" AI assistant pill (Figma node 16090-5476). 40px Cara photo + "Ask Cara" label on a soft pastel→frost gradient. Used in the middle of the top navigation strip when the AI assistant is enabled.
+
+```jsx
+import caraImg from './assets/cara.png'
+<AskCara src={caraImg} onClick={() => openChat()} />
+```
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `label` | string | `"Ask Cara"` | Pill label |
+| `src` | string | — | Avatar photo URL |
+| `alt` | string | `"Cara"` | Avatar alt text |
+| `onClick` | function | — | |
+| `className` | string | `""` | |
+
+**States:** default → `bg-gradient-8` (pastel → frost, 135°); hover → `bg-gradient-6` (frost → lime, 135°) via `transition-[background-image]`. Reuses `Avatar variant="photo-chat"` for the 40px photo.
+
+---
+
+### MenuRow
+
+Top navigation strip (Figma node 17287-90446). 1280px shell that assembles brand + primary `NavBlock` + optional centred `AskCara` pill + secondary `NavBlock`. Three Figma variants — **Default**, **Ask Cara**, **Cobranding** — all produced via slot composition rather than a `variant` prop.
+
+```jsx
+// Default
+<MenuRow
+  primary={<NavBlock items={primaryItems} />}
+  secondary={<NavBlock variant="secondary" ariaLabel="Secondary" items={secondaryItems} />}
+/>
+
+// Ask Cara
+<MenuRow
+  primary={<NavBlock items={primaryItems} />}
+  center={<AskCara src={caraImg} />}
+  secondary={<NavBlock variant="secondary" ariaLabel="Secondary" items={secondaryItems} />}
+/>
+
+// Cobranding
+<MenuRow
+  brand={
+    <div className="flex flex-col">
+      <EricssonLogo className="h-[40px] w-auto" />
+      <span className="text-xxs font-medium">On the SocialTalent platform</span>
+    </div>
+  }
+  primary={<NavBlock items={primaryItems} />}
+  secondary={<NavBlock variant="secondary" ariaLabel="Secondary" items={secondaryItems} />}
+/>
+```
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `brand` | ReactNode | `<StIcon size={32} />` in a leaf-coloured 32×32 div | Left branding element |
+| `primary` | ReactNode | — | Primary `NavBlock` (40px gap, icon rows) |
+| `secondary` | ReactNode | — | Secondary `NavBlock` (12px gap, dropdown rows) |
+| `center` | ReactNode | — | Optional middle slot (typically `<AskCara />`) |
+| `width` | number \| string | `1280` | Shell width in px or CSS string |
+| `className` | string | `""` | |
+| `ariaLabel` | string | `"Main navigation"` | Forwarded to the outer `<header>` |
+
+**Appearance:** `flex items-end justify-between` so the 32px ST icon baselines with the 34px NavBlock items (matches Figma's `items-end`). Brand colour for the default StIcon is propagated through a parent `<div className="text-leaf flex size-[32px]">` because `wrap()`'s inline `color: currentColor` overrides direct `text-*` classes on the icon.
+
+---
+
+### NavbarDropdownItem
+
+Row inside a top-nav dropdown panel (Figma node 7577-21441). Optional 20px leading icon + 14px DemiBold label + optional trailing lime notification badge. Two states: default (white) and hover (frost).
+
+```jsx
+<NavbarDropdownItem icon={<ReportsIcon size={20} />} label="Reports" />
+<NavbarDropdownItem label="Billing" />
+<NavbarDropdownItem icon={<NotificationsIcon size={20} />} label="Notifications" notifications={1} />
+```
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `label` | string | `"Text goes here"` | Row label |
+| `icon` | ReactNode | — | Optional 20px leading icon |
+| `notifications` | number | `0` | Trailing `AlertBadge` count — omit / 0 hides the badge; > 9 renders as "9+" via `AlertBadge` |
+| `onClick` | function | — | |
+| `ariaLabel` | string | `label` | |
+| `className` | string | `""` | |
+
+**Appearance:** `flex items-center gap-[16px] px-[20px] py-[12px] rounded-[10px] bg-white hover:bg-frost transition-colors`. Label width is driven by Figma's spec: `whitespace-nowrap` when a notification is present, otherwise fixed column (`w-[224px]` with icon / `w-[260px]` without) so rows line up vertically inside the same panel. Reuses `AlertBadge` for the lime count pill.
+
+---
+
+### NavbarDropdown
+
+Dropdown panel opened from the top nav (Figma node 11230-4898). White card with optional user/title header + optional trailing CTA + body slot composed from `NavbarDropdownItem` rows grouped by `NavbarDropdown.Section`. Four Figma variants — **Default**, **Switch account**, **Admin dropdown**, **Help** — all produced via slot composition.
+
+```jsx
+// Default / Switch account — user header + 2-column body
+<NavbarDropdown
+  user={{ initials: 'SD', name: 'Shannon Davids', subtitle: 'SocialTalent - Product' }}
+  cta={{ label: 'Switch account', icon: <AdminIcon size={12} /> }}  // omit for Default
+>
+  <div className="flex gap-[24px] items-start">
+    <NavbarDropdown.Section label="Learning" className="w-[302px]">
+      <NavbarDropdownItem icon={<LearningPathIcon size={20} />} label="My assigned learning" />
+      {/* … */}
+    </NavbarDropdown.Section>
+    <div className="flex flex-col gap-[40px]">
+      <NavbarDropdown.Section label="What’s new">
+        <NavbarDropdownItem icon={<NotificationsIcon size={20} />} label="Notifications" notifications={1} />
+        <NavbarDropdownItem icon={<FlagIcon size={20} />} label="Announcements" />
+      </NavbarDropdown.Section>
+      <NavbarDropdown.Section label="Settings">
+        <NavbarDropdownItem icon={<MySettingsIcon size={20} />} label="My settings" />
+        <NavbarDropdownItem icon={<LogOutIcon size={20} />} label="Log out" />
+      </NavbarDropdown.Section>
+    </div>
+  </div>
+</NavbarDropdown>
+
+// Admin / Help — title header + stacked body
+<NavbarDropdown title="Admin settings" headerGap={12}>
+  <div className="flex flex-col w-[300px]">
+    <NavbarDropdownItem icon={<InsightsIcon size={20} />} label="Insights" />
+    {/* … */}
+  </div>
+</NavbarDropdown>
+```
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `user` | `{ initials?, name, subtitle, src?, alt? }` | — | User header (40px avatar + DemiBold name + Regular subtitle). Pass `src` to render a photo; otherwise falls back to initials |
+| `title` | string | — | 12px Medium `text-black-75` header label. Ignored when `user` is set |
+| `cta` | `{ label, icon?, onClick? }` \| ReactNode | — | Optional trailing action next to the user header |
+| `headerGap` | number | `37` | Gap in px between header row and body. Figma uses 37 for Default/Switch account; pass `12` for Admin/Help |
+| `children` | ReactNode | — | Body content. Use `NavbarDropdown.Section` for labelled groups |
+| `className` | string | `""` | |
+
+**Sub-component:** `NavbarDropdown.Section` — `{ label, children, className }` — renders a 12px Medium label above a stack of `NavbarDropdownItem` children.
+
+**Appearance:** `bg-white rounded-[10px] shadow-[0_0_10px_0_rgba(29,29,27,0.13)] px-[32px] py-[24px] inline-flex flex-col items-start` with header-to-body gap driven by inline `style={{ gap: headerGap }}`.
+
+---
+
+### Navbar
+
+Full top-navigation bar (Figma node 16008-10676). Composes the 70px top strip (brand + primary `NavBlock` + secondary dropdown triggers) with `NavbarDropdown` overlays for Admin / Me / Help. Fluid-width by default (`w-full`) with an inner 1280px content column capped via `max-width` — gives the Figma 80px gutters on a 1440px viewport and centres the bar on wider screens.
+
+```jsx
+const [open, setOpen] = useState(null)
+
+<Navbar
+  primary={<NavBlock items={primaryNavItems} />}
+  secondary={[
+    { id: 'admin', label: 'Admin' },
+    { id: 'me',    label: 'Me', notification: true },
+    { id: 'help',  label: 'Help' },
+  ]}
+  dropdowns={{
+    admin: <NavbarDropdown title="Admin settings" headerGap={12}>…</NavbarDropdown>,
+    me:    <NavbarDropdown user={user}>…</NavbarDropdown>,
+    help:  <NavbarDropdown title="How can we help?" headerGap={12}>…</NavbarDropdown>,
+  }}
+  dropdownClassName={{
+    admin: 'right-0 top-[78px]',
+    me:    'right-0 top-[78px]',
+    help:  'right-0 top-[78px]',
+  }}
+  open={open}
+  onOpenChange={setOpen}
+/>
+```
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `brand` | ReactNode | `<StIcon size={32} />` in a leaf-coloured 32×32 div | Left branding element |
+| `primary` | ReactNode | — | Primary `NavBlock` on the left |
+| `secondary` | `{ id, label, notification? }[]` | `[]` | Right-hand dropdown triggers. Rendered as `NavbarItem dropdown` rows; `current` is driven by open state |
+| `dropdowns` | `{ [id]: ReactNode }` | `{}` | Dropdown panels keyed by secondary item id (typically `<NavbarDropdown />` instances) |
+| `dropdownClassName` | `{ [id]: string }` | `{}` | Tailwind positioning classes per panel, relative to the 1280px content column. Default `right-0 top-[78px]` works for Admin/Me/Help |
+| `open` | id \| null | — | Controlled open state |
+| `defaultOpen` | id \| null | `null` | Uncontrolled initial state |
+| `onOpenChange` | function | — | `(nextId | null) => void` |
+| `contentWidth` | number \| string | `1280` | Inner content column max-width. Pass `'100%'` for a fully fluid nav |
+| `className` | string | `""` | |
+| `ariaLabel` | string | `"Main navigation"` | Forwarded to the outer `<header>` |
+
+**Appearance:** `relative w-full bg-white` with `shadow-[0_0_10px_0_rgba(29,29,27,0.13)]` — shadow drops while any dropdown is open so the panel's own shadow takes over. 70px bar height (`h-[70px] flex items-center`). Inner content column: `max-w-[1280px] w-full mx-auto flex items-end justify-between` — `items-end` so the 32px ST icon baselines with the 34px NavBlock items (matches Figma spec). Dropdown layer is absolutely-positioned inside the content column so panel positions scale with the content rail at any viewport width.
+
+**Notification indicator:** `notification: true` on a secondary item adds a 6px lime dot at `top-[4px] left-[4px]` inside the pill — matches the Figma indicator (frame-absolute [1226, 23] on 1440-wide Default).
+
+**Controlled / uncontrolled:** pass `open` + `onOpenChange` for parent-managed state; otherwise the component tracks state internally via `defaultOpen`. Clicking a secondary item toggles its dropdown; clicking the same item again closes it.
+
+---
+
 ## Fonts
 
 Custom font: **TT Hoves Pro** — loaded via `@font-face` in `src/index.css` from `src/Fonts/`.
@@ -2377,6 +2660,13 @@ Custom font: **TT Hoves Pro** — loaded via `@font-face` in `src/index.css` fro
 | `src/components/SidebarSection.jsx` | Expandable sidebar group — pastel-filled 276px container wrapping a dropdown header + children |
 | `src/components/Sidebar.jsx` | Titled 302px navigation column — generic shell for assembled sidebars (e.g. "My Settings") |
 | `src/components/AiChatSidebar.jsx` | 273px AI chat history sidebar — "New chat" row + dated groups (Previous 7 Days / 30 Days / month / year) + overlay Scrollbar |
+| `src/components/NavbarItem.jsx` | Top-navigation item — 16px icon + 14px DemiBold label + optional dropdown chevron; default/hover/current states |
+| `src/components/NavBlock.jsx` | Horizontal row of `NavbarItem` entries — primary (40px gap) / secondary (12px gap) variants, data-driven or children slot |
+| `src/components/AskCara.jsx` | "Ask Cara" AI assistant pill — 40px Cara photo + label on gradient-8 bg, gradient-6 on hover |
+| `src/components/MenuRow.jsx` | 1280px menu row shell — brand + primary NavBlock + optional centred AskCara + secondary NavBlock, `items-end` baseline alignment |
+| `src/components/NavbarDropdownItem.jsx` | Row inside a top-nav dropdown panel — 20px icon + 14px label + optional trailing lime notification badge |
+| `src/components/NavbarDropdown.jsx` | Dropdown panel shell (4 Figma variants) — user/title header + optional CTA + `NavbarDropdown.Section` children |
+| `src/components/Navbar.jsx` | Full top-nav bar — fluid `w-full`, 1280px content column, 70px bar, managed dropdown overlays (Admin/Me/Help) |
 | `src/Icons/svg/other-company-logos/` | Partner logo SVGs (accenture, avanade, cloudnova, equinix, ericsson) |
 | `src/prototype-images/` | Presenter headshots and reference photos used in Figma prototypes (not imported by components — for visual reference and ad-hoc use) |
 | `src/index.css` | Font loading + Tailwind directives |
