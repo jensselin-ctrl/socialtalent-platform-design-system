@@ -2380,6 +2380,6 @@ Custom font: **TT Hoves Pro** — loaded via `@font-face` in `src/index.css` fro
 | `src/Icons/svg/other-company-logos/` | Partner logo SVGs (accenture, avanade, cloudnova, equinix, ericsson) |
 | `src/prototype-images/` | Presenter headshots and reference photos used in Figma prototypes (not imported by components — for visual reference and ad-hoc use) |
 | `src/index.css` | Font loading + Tailwind directives |
-| `src/App.jsx` | Root component / component showcase |
+| `src/App.jsx` | Root component / component showcase. Shell layout: 273px aiChat-style `SidebarOption` nav on the left (sticky, full-height, no icons, no "New chat" row), and a `max-w-[1440px] px-[80px]` main column on the right that renders an `text-h1` page heading + the active section |
 | `vite.config.js` | Build configuration (includes vite-plugin-svgr) |
 | `eslint.config.js` | Linting rules (flat config) |

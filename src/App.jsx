@@ -2833,46 +2833,55 @@ function SidebarDropdownOpenDemo() {
 }
 
 const TABS = [
-  { id: 'colours',    label: 'Colours' },
-  { id: 'fonts',      label: 'Fonts' },
-  { id: 'icons',      label: 'Icons' },
-  { id: 'buttons',    label: 'Buttons' },
-  { id: 'components', label: 'Small Components' },
-  { id: 'dropdown',   label: 'Dropdown' },
-  { id: 'inputs',     label: 'Input Fields' },
-  { id: 'calendar',   label: 'Calendar' },
-  { id: 'popups',     label: 'Pop-ups' },
-  { id: 'sidebars',   label: 'Sidebars' },
+  { id: 'colours',    label: 'Colours',          Component: ColoursTab },
+  { id: 'fonts',      label: 'Fonts',            Component: FontsTab },
+  { id: 'icons',      label: 'Icons',            Component: IconsTab },
+  { id: 'buttons',    label: 'Buttons',          Component: ButtonsTab },
+  { id: 'components', label: 'Small Components', Component: SmallComponentsTab },
+  { id: 'dropdown',   label: 'Dropdown',         Component: DropdownTab },
+  { id: 'inputs',     label: 'Input Fields',     Component: InputFieldsTab },
+  { id: 'calendar',   label: 'Calendar',         Component: CalendarTab },
+  { id: 'popups',     label: 'Pop-ups',          Component: PopupsTab },
+  { id: 'sidebars',   label: 'Sidebars',         Component: SidebarsTab },
 ]
 
 export default function App() {
   const [tab, setTab] = useState('colours')
+  const active = TABS.find((t) => t.id === tab) ?? TABS[0]
+  const ActiveComponent = active.Component
 
   return (
-    <div className="min-h-screen bg-white">
-      <div className="sticky top-0 z-10 bg-white">
-        <div className="max-w-[1440px] mx-auto px-10">
-        <div className="flex items-end gap-1 border-b border-black pt-4" role="tablist" aria-label="Design system sections">
+    <div className="min-h-screen bg-white flex">
+      {/* Left-hand navigation — aiChat-style text rows (no icons),
+          same 273px column as `AiChatSidebar`. `sticky top-0 h-screen`
+          keeps the column pinned while the main content scrolls. */}
+      <aside
+        aria-label="Design system sections"
+        className="w-[273px] shrink-0 border-r border-black-10 sticky top-0 h-screen overflow-y-auto pt-[40px] px-[17px]"
+      >
+        <nav className="flex flex-col items-start w-[240px]">
           {TABS.map(({ id, label }) => (
-            <TabButton key={id} active={tab === id} onClick={() => setTab(id)} size="small">
-              {label}
-            </TabButton>
+            <SidebarOption
+              key={id}
+              variant="aiChat"
+              label={label}
+              selected={tab === id}
+              onClick={() => setTab(id)}
+            />
           ))}
-        </div>
-        </div>
-      </div>
+        </nav>
+      </aside>
 
-      <main className="max-w-[1440px] mx-auto px-10 py-10">
-        {tab === 'colours'    && <ColoursTab />}
-        {tab === 'fonts'      && <FontsTab />}
-        {tab === 'icons'      && <IconsTab />}
-        {tab === 'buttons'    && <ButtonsTab />}
-        {tab === 'components' && <SmallComponentsTab />}
-        {tab === 'dropdown'   && <DropdownTab />}
-        {tab === 'inputs'     && <InputFieldsTab />}
-        {tab === 'calendar'   && <CalendarTab />}
-        {tab === 'popups'     && <PopupsTab />}
-        {tab === 'sidebars'   && <SidebarsTab />}
+      {/* Main content column. Max width 1440px (1280px content area
+          + 80px padding on each side) — constrained so the showcase
+          stays readable on wide monitors. */}
+      <main className="flex-1 min-w-0">
+        <div className="max-w-[1440px] px-[80px] py-10">
+          <h1 className="text-h1 font-demibold text-black leading-none mb-10">
+            {active.label}
+          </h1>
+          <ActiveComponent />
+        </div>
       </main>
     </div>
   )
