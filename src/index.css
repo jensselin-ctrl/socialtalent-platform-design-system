@@ -37,3 +37,12 @@ body {
   font-weight: 400;
   color: #1D1D1B;
 }
+
+/* ─── Utilities ───────────────────────────────────────────────────────────
+   `.scrollbar-hide` suppresses the native browser scrollbar. Used wherever
+   we overlay the platform `Scrollbar` component (AiChatSidebar, HiringBlock,
+   InterviewCandidateBlock, TextInput textarea, DropdownList/Menu, etc.).
+   Without this rule the native bar shows through and collides with the
+   overlay — the "two scrollbars" bug. */
+.scrollbar-hide::-webkit-scrollbar { display: none; }
+.scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }

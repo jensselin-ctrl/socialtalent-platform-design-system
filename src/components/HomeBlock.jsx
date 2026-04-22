@@ -152,7 +152,11 @@ export default function HomeBlock({
   className = '',
 }) {
   const tokens = COLOUR_TOKENS[colour] ?? COLOUR_TOKENS.green
-  const base = `group/block w-[564px] rounded-[10px] p-[20px] transition-colors ${tokens.base} ${tokens.hover}`
+  // `w-full max-w-[564px]` instead of a fixed 564 — fills the parent up to
+  // the Figma 564px max. Matters inside a scrollable HiringBlock.List where
+  // the scroll wrapper reserves 8px for the overlay Scrollbar; a fixed width
+  // would overflow past that reservation and the card would overlap the bar.
+  const base = `group/block w-full max-w-[564px] rounded-[10px] p-[20px] transition-colors ${tokens.base} ${tokens.hover}`
 
   // ── Empty ──────────────────────────────────────────────────────────
   if (type === 'empty') {

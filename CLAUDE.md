@@ -127,7 +127,8 @@ src/
 │   ├── FreeTrialBlock.jsx             # Selectable learning-path card with presenter image + meta row + radio selector
 │   ├── HomeGreeting.jsx               # Home-page greeting header (date caption + "Good morning/afternoon/night, {name}" + smile icon)
 │   ├── HomeBlock.jsx                  # 564px home-page content widget (notification / interview / media / empty × green / grey, hover reveals View CTA + Remove)
-│   └── InterviewMetricsBlock.jsx      # Horizontal three-up metrics row (small / long / roles) composing three `PerformanceCard` instances
+│   ├── InterviewMetricsBlock.jsx      # Horizontal three-up metrics row (small / long / roles) composing three `PerformanceCard` instances
+│   └── HiringBlock.jsx                # 628px home-page section shell — header (icon + title + View all) + slot body + optional Scrollbar
 ├── Icons/
 │   ├── index.jsx         # Icon library — all icons exported here
 │   └── svg/              # Raw SVG files (import via ?react, not directly)
@@ -263,7 +264,7 @@ All components live in `src/components/` and are exported from `src/components/i
 
 ```jsx
 import { Button, RoundFilledButton, NpsSmileyButton, MoveButton, TabButton, FilterButton,
-  Checkbox, RadioButton, CheckItem, SearchTag, AlertBadge, ProgressCircle, ItemsPerPage, Scrollbar, Tooltip, Toggle, ContentFilter, ProgressBadge, Pagination, ProgressBar, InfoBar, BrowserDownloadButton, SurveyOption, LoadSpinner, CarouselDots, IconActionButton, AccessIndicator, PerformanceCard, PresentedByBadge, OnboardingChoice, ContentMetaRow, Avatar, StepIndicator, PresenterImageCircle, FilterApply, Dropdown, DropdownList, CalendarDate, CalendarDayOfWeek, CalendarMonthButton, CalendarYearButton, CalendarDropdownItem, CalendarDropdown, CalendarHeader, Calendar, DatePicker, LoginInput, Popup, Message, DateRangePopup, InterviewMethodBlock, InterviewRoundBlock, InterviewCandidateBlock, InterviewAddCandidateBlock, LaunchInterviewPopup, SidebarOption, SidebarSubOption, SidebarSection, Sidebar, AiChatSidebar, NavbarItem, NavBlock, AskCara, MenuRow, NavbarDropdownItem, NavbarDropdown, Navbar, ViewByToggle, WeeklyGoalBlock, WeeklyGoalCard, SearchLearningBlock, FilterDropdown, FilterBar, PageHeader, OnboardingBackground, LoginFooter, LanguageSelector, LoginSignupPanel, FreeTrialBlock, HomeGreeting, HomeBlock, InterviewMetricsBlock } from './components'
+  Checkbox, RadioButton, CheckItem, SearchTag, AlertBadge, ProgressCircle, ItemsPerPage, Scrollbar, Tooltip, Toggle, ContentFilter, ProgressBadge, Pagination, ProgressBar, InfoBar, BrowserDownloadButton, SurveyOption, LoadSpinner, CarouselDots, IconActionButton, AccessIndicator, PerformanceCard, PresentedByBadge, OnboardingChoice, ContentMetaRow, Avatar, StepIndicator, PresenterImageCircle, FilterApply, Dropdown, DropdownList, CalendarDate, CalendarDayOfWeek, CalendarMonthButton, CalendarYearButton, CalendarDropdownItem, CalendarDropdown, CalendarHeader, Calendar, DatePicker, LoginInput, Popup, Message, DateRangePopup, InterviewMethodBlock, InterviewRoundBlock, InterviewCandidateBlock, InterviewAddCandidateBlock, LaunchInterviewPopup, SidebarOption, SidebarSubOption, SidebarSection, Sidebar, AiChatSidebar, NavbarItem, NavBlock, AskCara, MenuRow, NavbarDropdownItem, NavbarDropdown, Navbar, ViewByToggle, WeeklyGoalBlock, WeeklyGoalCard, SearchLearningBlock, FilterDropdown, FilterBar, PageHeader, OnboardingBackground, LoginFooter, LanguageSelector, LoginSignupPanel, FreeTrialBlock, HomeGreeting, HomeBlock, InterviewMetricsBlock, HiringBlock } from './components'
 ```
 
 ---
@@ -3199,6 +3200,82 @@ Horizontal three-up metrics row (Figma node 15744-3032 "InterviewMetricsBloksInd
 
 ---
 
+### HiringBlock
+
+628px home-page section shell (Figma node 15698-24682 "Hiring blocs") — a titled white card that holds any combination of home-page content via slots. Figma's Type × Status × Scroll variant matrix is produced entirely by composition — no monolithic variant enum.
+
+```jsx
+{/* Latest notifications — Start (empty) */}
+<HiringBlock
+  icon={<NotificationsIcon size={24} />}
+  title="Your interview performance"
+  onViewAll={() => openAll()}
+>
+  <InterviewMetricsBlock size="small" items={metrics} />
+  <HiringBlock.SubSection title="Interview performance feedback">
+    <HomeBlock type="empty" emptyIcon={<InterviewingIcon size={20} />} emptyLabel="No interview feedback." />
+  </HiringBlock.SubSection>
+</HiringBlock>
+
+{/* Latest notifications — Active */}
+<HiringBlock icon={<NotificationsIcon size={24} />} title="Your interview performance" onViewAll={…}>
+  <InterviewMetricsBlock size="small" items={metrics} />
+  <HiringBlock.SubSection title="Interview performance feedback">
+    <HomeBlock type="notification" colour="green" title="…" description="…" ctaLabel="View" onCta={…} onRemove={…} />
+    <HomeBlock type="notification" colour="grey"  title="…" description="…" ctaLabel="View" onCta={…} onRemove={…} />
+  </HiringBlock.SubSection>
+</HiringBlock>
+
+{/* Upcoming interviews — Active with scroll (list scrolls) */}
+<HiringBlock icon={<CalenderIcon size={24} />} title="Upcoming interviews" onViewAll={…}>
+  <HiringBlock.List maxHeight={330}>
+    {interviews.map(iv => (
+      <HomeBlock key={iv.id} type="interview" name={iv.name} role={iv.role} meta={iv.meta} ctaLabel="Prepare" onCta={…} />
+    ))}
+  </HiringBlock.List>
+</HiringBlock>
+
+{/* Catch up — metrics pinned at top, only the list below scrolls */}
+<HiringBlock icon={<StarIcon size={24} />} title="Your open roles" onViewAll={…}>
+  <InterviewMetricsBlock size="roles" items={rolesMetrics} />
+  <HiringBlock.SubSection title="Catch up">
+    <HiringBlock.List maxHeight={250}>
+      {notifications.map(n => <HomeBlock key={n.id} type="notification" {…n} />)}
+    </HiringBlock.List>
+  </HiringBlock.SubSection>
+</HiringBlock>
+
+{/* Newest released content */}
+<HiringBlock icon={<StarIcon size={24} />} title="Newest released content" onViewAll={…}>
+  <HomeBlock type="media" colour="green" thumbnail={…} title="…" meta={<ContentMetaRow size="compact" …/>} ctaLabel="View" onCta={…} />
+  <HomeBlock type="media" colour="grey"  thumbnail={…} title="…" meta={<ContentMetaRow size="compact" …/>} ctaLabel="View" onCta={…} />
+</HiringBlock>
+```
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `icon` | ReactNode | — | 24px leading glyph in the header |
+| `title` | string | `""` | 18px DemiBold H4 title |
+| `viewAllLabel` | string | `"View all"` | CTA label |
+| `onViewAll` | function | — | When present, renders the "View all" ghost button on the right. Omit to hide the CTA |
+| `children` | ReactNode | — | Body content (typically `InterviewMetricsBlock`, `HomeBlock` stacks, `HiringBlock.SubSection` wrappers, etc.) |
+| `className` | string | `""` | |
+
+**Sub-components:**
+
+- `HiringBlock.SubSection` — `{ title, children, className }`. Renders a 14px DemiBold label above its children with a 12px gap. Used for labelled groups like "Interview performance feedback" or "Catch up" within a larger block.
+- `HiringBlock.List` — `{ children, maxHeight?, className }`. Tight-stack wrapper with an 8px gap between rows. Matches Figma's Upcoming interviews / Newest content / Activities / Catch up body spacing (vs the 24px block-level gap between major sections). When `maxHeight` is set, the list becomes a scroll pane with the overlay platform `Scrollbar` on the right and the native browser scrollbar hidden via `.scrollbar-hide` (see below).
+
+**Scroll scope:** `maxHeight` lives on `HiringBlock.List` (NOT on the outer `HiringBlock`) so a card with mixed fixed content and a scrollable list — e.g. Catch up where a metrics row sits above the list — keeps the metrics pinned and only the list scrolls. Upcoming interviews (whose body is just a list) simply wraps its rows in a `<HiringBlock.List maxHeight={…}>`.
+
+**Scrollbar geometry (Figma spec, node 15953-27587):** the body is 564px wide (628 card − 2 × 32 padding). Inside the scroll wrapper we reserve `pr-[8px]` — 4px gap + 4px bar — and position the `Scrollbar` at `right-0 w-1`. `HomeBlock` is `w-full max-w-[564px]` so it honours the parent's reserved space instead of overflowing past the bar.
+
+**Appearance:** `w-[628px] bg-white rounded-[20px] px-[32px] py-[24px] flex flex-col gap-[24px]`. Header row uses `justify-between` for the title group (icon + title) and the "View all" ghost button.
+
+**Atomic composition:** the shell is ~140 lines; every body primitive (`InterviewMetricsBlock`, `HomeBlock`, `ContentMetaRow`) already existed. Adding a new home-page section type never requires touching this file — just compose different children.
+
+---
+
 ## Fonts
 
 Custom font: **TT Hoves Pro** — loaded via `@font-face` in `src/index.css` from `src/Fonts/`.
@@ -3216,6 +3293,7 @@ Custom font: **TT Hoves Pro** — loaded via `@font-face` in `src/index.css` fro
 - **Tailwind classes only** for styling — no inline styles except for dynamic `color` in Icon wrappers
 - **No hardcoded colors or sizes** — always use Tailwind design tokens
 - ESLint rule: `no-unused-vars` ignores variables starting with uppercase or containing underscores
+- **`.scrollbar-hide` utility** — defined in `src/index.css`. Apply it to any element that uses `overflow-y-auto`/`overflow-x-auto` alongside the platform `Scrollbar` overlay (HiringBlock.List, AiChatSidebar, InterviewCandidateBlock, TextInput textarea, DropdownList/Menu, FilterDropdown). Without it the native browser scrollbar shows through and collides with the overlay — the "two scrollbars" bug.
 
 ### Atomic design — always compose, never duplicate
 
@@ -3350,6 +3428,7 @@ Examples of the pattern in practice:
 | `src/components/HomeGreeting.jsx` | Home-page greeting header — auto time-of-day greeting (morning/afternoon/night) + 40px smile icon, 12px date caption on top |
 | `src/components/HomeBlock.jsx` | 564px home-page content widget — notification / interview / media / empty × green / grey; composes `IconActionButton` (Remove) + `ContentMetaRow` (media meta) |
 | `src/components/InterviewMetricsBlock.jsx` | Horizontal three-up metrics row — small / long / roles, composes three `PerformanceCard` instances |
+| `src/components/HiringBlock.jsx` | 628px home-page section shell — header (icon + title + "View all") + slot body + optional overlay `Scrollbar`; `HiringBlock.SubSection` for labelled groups |
 | `src/Icons/svg/other-company-logos/` | Partner logo SVGs (accenture, avanade, cloudnova, equinix, ericsson) |
 | `src/prototype-images/` | Presenter headshots and reference photos used in Figma prototypes (not imported by components — for visual reference and ad-hoc use) |
 | `src/index.css` | Font loading + Tailwind directives |

@@ -7,7 +7,7 @@ import edImg from './prototype-images/EdNathanson.png'
 import EricssonSvg from './Icons/svg/other-company-logos/ericsson.svg?react'
 import AccentureSvg from './Icons/svg/other-company-logos/accenture.svg?react'
 import {
-  Button, RoundFilledButton, NpsSmileyButton, MoveButton, TabButton, FilterButton, Checkbox, RadioButton, CheckItem, SearchTag, AlertBadge, ProgressCircle, ItemsPerPage, Scrollbar, Tooltip, Toggle, ContentFilter, ProgressBadge, Pagination, ProgressBar, InfoBar, BrowserDownloadButton, SurveyOption, LoadSpinner, CarouselDots, IconActionButton, AccessIndicator, PerformanceCard, PresentedByBadge, OnboardingChoice, ContentMetaRow, Avatar, StepIndicator, PresenterImageCircle, FilterApply, Dropdown, DropdownList, UserRow, DropdownMenuItem, DropdownMenu, SearchInput, TextInput, DateInput, CalendarDate, CalendarDayOfWeek, CalendarMonthButton, CalendarYearButton, CalendarDropdownItem, CalendarDropdown, CalendarHeader, Calendar, DatePicker, LoginInput, Popup, Message, DateRangePopup, InterviewMethodBlock, InterviewRoundBlock, InterviewAddCandidateBlock, InterviewCandidateBlock, LaunchInterviewPopup, SidebarOption, SidebarSubOption, SidebarSection, Sidebar, AiChatSidebar, NavbarItem, NavBlock, AskCara, MenuRow, NavbarDropdownItem, NavbarDropdown, Navbar, ViewByToggle, WeeklyGoalBlock, WeeklyGoalCard, SearchLearningBlock, FilterDropdown, FilterBar, PageHeader, OnboardingBackground, LoginFooter, LanguageSelector, LoginSignupPanel, FreeTrialBlock, HomeGreeting, HomeBlock, InterviewMetricsBlock
+  Button, RoundFilledButton, NpsSmileyButton, MoveButton, TabButton, FilterButton, Checkbox, RadioButton, CheckItem, SearchTag, AlertBadge, ProgressCircle, ItemsPerPage, Scrollbar, Tooltip, Toggle, ContentFilter, ProgressBadge, Pagination, ProgressBar, InfoBar, BrowserDownloadButton, SurveyOption, LoadSpinner, CarouselDots, IconActionButton, AccessIndicator, PerformanceCard, PresentedByBadge, OnboardingChoice, ContentMetaRow, Avatar, StepIndicator, PresenterImageCircle, FilterApply, Dropdown, DropdownList, UserRow, DropdownMenuItem, DropdownMenu, SearchInput, TextInput, DateInput, CalendarDate, CalendarDayOfWeek, CalendarMonthButton, CalendarYearButton, CalendarDropdownItem, CalendarDropdown, CalendarHeader, Calendar, DatePicker, LoginInput, Popup, Message, DateRangePopup, InterviewMethodBlock, InterviewRoundBlock, InterviewAddCandidateBlock, InterviewCandidateBlock, LaunchInterviewPopup, SidebarOption, SidebarSubOption, SidebarSection, Sidebar, AiChatSidebar, NavbarItem, NavBlock, AskCara, MenuRow, NavbarDropdownItem, NavbarDropdown, Navbar, ViewByToggle, WeeklyGoalBlock, WeeklyGoalCard, SearchLearningBlock, FilterDropdown, FilterBar, PageHeader, OnboardingBackground, LoginFooter, LanguageSelector, LoginSignupPanel, FreeTrialBlock, HomeGreeting, HomeBlock, InterviewMetricsBlock, HiringBlock
 } from './components'
 import {
   StIcon, LogoHorizontal, LogoTextUnder, BetaIcon,
@@ -4271,6 +4271,223 @@ function HomePageTab() {
           />
         </div>
       </section>
+
+      <h2 className="text-h3 font-demibold text-black pt-4">Hiring block (home-page section shell)</h2>
+      <p className="text-xs text-black-75 -mt-6">
+        628px titled white card (Figma node 15698-24682 "Hiring blocs") that
+        holds any combination of home-page content via slots. Figma's Type ×
+        Status × Scroll matrix is produced entirely by composition — no
+        monolithic variant enum. Set `maxHeight` to enable the overlay
+        Scrollbar. Use `HiringBlock.List` to wrap a stack of rows with the
+        Figma 8px gap (Upcoming interviews / Newest content / Activities /
+        Catch up). Use `HiringBlock.SubSection` for labelled sub-sections.
+      </p>
+
+      {(() => {
+        const upcomingInterviews = [
+          { name: 'Jessica Taylor',  role: 'Project Coordinator',    meta: ['Round 3', 'March 15, 2026', '9:30 AM'] },
+          { name: 'Amanda Collins',  role: 'Team Leader',            meta: ['Round 1', 'April 10, 2026', '2:00 PM'] },
+          { name: 'Samantha Lee',    role: 'Operations Manager',     meta: ['Round 4', 'May 30, 2026', '11:45 AM'] },
+          { name: 'Sondra Ewans',    role: 'Development Supervisor', meta: ['Round 2', 'June 5, 2026', '3:15 PM'] },
+          { name: 'Alex Chen',       role: 'Product Designer',       meta: ['Round 1', 'June 7, 2026', '9:00 AM'] },
+          { name: 'Priya Raman',     role: 'Engineering Manager',    meta: ['Round 2', 'June 10, 2026', '1:30 PM'] },
+        ]
+
+        const notificationRows = (
+          <>
+            <HomeBlock
+              type="notification" colour="green"
+              title="Your interview with Adam Prottel"
+              description="Cara have some important feedback for you."
+              ctaLabel="View" onCta={() => {}} onRemove={() => {}}
+            />
+            <HomeBlock
+              type="notification" colour="grey"
+              title="Positive interviewing trend"
+              description="Your performance has gently gone down, check the latest feedback to improve your strenght."
+              ctaLabel="View" onCta={() => {}} onRemove={() => {}}
+            />
+          </>
+        )
+
+        const catchUpRows = (
+          <>
+            <HomeBlock type="notification" colour="green" title="Marketing Specialist" description="Interviews completed, read Christina by Alex Thompson."       ctaLabel="View" onCta={() => {}} onRemove={() => {}} />
+            <HomeBlock type="notification" colour="grey"  title="Sales rep"             description="You have been assigned to HR for the Sales rep role by Rachel Miller."    ctaLabel="View" onCta={() => {}} onRemove={() => {}} />
+            <HomeBlock type="notification" colour="green" title="Product marketing manager" description="You have been assigned as Hiring manager."                ctaLabel="View" onCta={() => {}} onRemove={() => {}} />
+            <HomeBlock type="notification" colour="grey"  title="Product marketing manager" description="Cara has generated a hiring plan for you to review and feedback."    ctaLabel="View" onCta={() => {}} onRemove={() => {}} />
+          </>
+        )
+
+        const metricsStart = (
+          <InterviewMetricsBlock size="small" items={[
+            { progress: 0, label: 'Your average hiring plan coverage rate.', tooltip: '% of interviews where you followed the plan' },
+            { progress: 0, label: 'Your interviews with risky behaviours.',  tooltip: '% of interviews with risky behaviours', tone: 'negative' },
+            { progress: 0, label: 'Your average candidate talk ratio.',      tooltip: '% of time the candidate was speaking' },
+          ]} />
+        )
+
+        const metricsActive = (
+          <InterviewMetricsBlock size="small" items={[
+            { progress: 84,  label: 'Your average hiring plan coverage rate.', tooltip: '% of interviews where you followed the plan' },
+            { progress: 0.2, label: 'Your interviews with risky behaviours.',  tooltip: '% of interviews with risky behaviours', tone: 'negative' },
+            { progress: 52,  label: 'Your average candidate talk ratio.',      tooltip: '% of time the candidate was speaking' },
+          ]} />
+        )
+
+        const rolesMetrics = (
+          <InterviewMetricsBlock size="roles" items={[
+            { count: 24,     label: 'Roles owned by you.' },
+            { count: 24,     label: 'Roles with interviews assigned to you.' },
+            { count: '21/36', label: 'Roles that have undergone one or more interviews' },
+          ]} />
+        )
+
+        const StageLabel = ({ children }) => (
+          <p className="text-xs font-medium text-black-75 mb-3">{children}</p>
+        )
+
+        const StageGroup = ({ title, children }) => (
+          <div className="flex flex-col gap-[16px] w-full items-start">
+            <h3 className="text-h4 font-demibold text-black">{title}</h3>
+            <div className="flex flex-wrap gap-[32px]">{children}</div>
+          </div>
+        )
+
+        return (
+          <section className="flex flex-col gap-[48px] bg-frost rounded-[20px] p-[40px] items-start">
+
+            {/* ─────────── Latest notifications ─────────── */}
+            <StageGroup title="Latest notifications">
+              <div>
+                <StageLabel>Start</StageLabel>
+                <HiringBlock icon={<NotificationsIcon size={24} />} title="Your interview performance" onViewAll={() => {}}>
+                  {metricsStart}
+                  <HiringBlock.SubSection title="Interview performance feedback">
+                    <HomeBlock type="empty" emptyIcon={<InterviewingIcon size={20} />} emptyLabel="No interview feedback." />
+                  </HiringBlock.SubSection>
+                </HiringBlock>
+              </div>
+              <div>
+                <StageLabel>Active</StageLabel>
+                <HiringBlock icon={<NotificationsIcon size={24} />} title="Your interview performance" onViewAll={() => {}}>
+                  {metricsActive}
+                  <HiringBlock.SubSection title="Interview performance feedback">
+                    <HiringBlock.List>{notificationRows}</HiringBlock.List>
+                  </HiringBlock.SubSection>
+                </HiringBlock>
+              </div>
+            </StageGroup>
+
+            {/* ─────────── Upcoming interviews ─────────── */}
+            <StageGroup title="Upcoming interviews">
+              <div>
+                <StageLabel>Start</StageLabel>
+                <HiringBlock icon={<CalenderIcon size={24} />} title="Upcoming interviews" onViewAll={() => {}}>
+                  <HomeBlock type="empty" emptyIcon={<InterviewingIcon size={20} />} emptyLabel="No interviews scheduled." />
+                </HiringBlock>
+              </div>
+              <div>
+                <StageLabel>Active</StageLabel>
+                <HiringBlock icon={<CalenderIcon size={24} />} title="Upcoming interviews" onViewAll={() => {}}>
+                  <HiringBlock.List>
+                    {upcomingInterviews.slice(0, 4).map((iv, i) => (
+                      <HomeBlock key={i} type="interview" colour={i % 2 === 0 ? 'green' : 'grey'}
+                        name={iv.name} role={iv.role} meta={iv.meta}
+                        ctaLabel="Prepare" onCta={() => {}} />
+                    ))}
+                  </HiringBlock.List>
+                </HiringBlock>
+              </div>
+              <div>
+                <StageLabel>Active + Scroll</StageLabel>
+                <HiringBlock icon={<CalenderIcon size={24} />} title="Upcoming interviews" onViewAll={() => {}}>
+                  <HiringBlock.List maxHeight={330}>
+                    {upcomingInterviews.map((iv, i) => (
+                      <HomeBlock key={i} type="interview" colour={i % 2 === 0 ? 'green' : 'grey'}
+                        name={iv.name} role={iv.role} meta={iv.meta}
+                        ctaLabel="Prepare" onCta={() => {}} />
+                    ))}
+                  </HiringBlock.List>
+                </HiringBlock>
+              </div>
+            </StageGroup>
+
+            {/* ─────────── Your open roles + Catch up ─────────── */}
+            <StageGroup title="Catch up (with Your open roles metrics)">
+              <div>
+                <StageLabel>Start</StageLabel>
+                <HiringBlock icon={<StarIcon size={24} />} title="Your open roles" onViewAll={() => {}}>
+                  {rolesMetrics}
+                  <HiringBlock.SubSection title="Catch up">
+                    <HomeBlock type="empty" emptyLabel="You are all caught up." />
+                  </HiringBlock.SubSection>
+                </HiringBlock>
+              </div>
+              <div>
+                <StageLabel>Active</StageLabel>
+                <HiringBlock icon={<StarIcon size={24} />} title="Your open roles" onViewAll={() => {}}>
+                  {rolesMetrics}
+                  <HiringBlock.SubSection title="Catch up">
+                    <HiringBlock.List>{catchUpRows}</HiringBlock.List>
+                  </HiringBlock.SubSection>
+                </HiringBlock>
+              </div>
+              <div>
+                <StageLabel>Active + Scroll</StageLabel>
+                <HiringBlock icon={<StarIcon size={24} />} title="Your open roles" onViewAll={() => {}}>
+                  {rolesMetrics}
+                  <HiringBlock.SubSection title="Catch up">
+                    <HiringBlock.List maxHeight={250}>
+                      {catchUpRows}
+                      {catchUpRows}
+                    </HiringBlock.List>
+                  </HiringBlock.SubSection>
+                </HiringBlock>
+              </div>
+            </StageGroup>
+
+            {/* ─────────── Newest released content ─────────── */}
+            <StageGroup title="Newest released content">
+              <div>
+                <StageLabel>Active</StageLabel>
+                <HiringBlock icon={<StarIcon size={24} />} title="Newest released content" onViewAll={() => {}}>
+                  <HiringBlock.List>
+                    <HomeBlock type="media" colour="green" thumbnail={edImg}    thumbnailAlt="Ed Nathanson"
+                      title="How to Hire for Senior Leadership Positions as a Hiring Manager"
+                      meta={<ContentMetaRow size="compact" type="learning-path" duration="1 hr 35 mins" badge="ai" activities="Activities" />}
+                      ctaLabel="View" onCta={() => {}} />
+                    <HomeBlock type="media" colour="grey"  thumbnail={aimeeImg} thumbnailAlt="Aimee Bateman"
+                      title="The Hiring Manager's Storytelling Playbook"
+                      meta={<ContentMetaRow size="compact" type="learning-path" duration="1 hr 10 mins" badge="ai" activities="Activities" />}
+                      ctaLabel="View" onCta={() => {}} />
+                  </HiringBlock.List>
+                </HiringBlock>
+              </div>
+            </StageGroup>
+
+            {/* ─────────── Activities, practice with Cara ─────────── */}
+            <StageGroup title="Activities, practice with Cara">
+              <div>
+                <StageLabel>Active</StageLabel>
+                <HiringBlock icon={<AiPoweredIcon size={24} />} title="Activities, practice with Cara" onViewAll={() => {}}>
+                  <HiringBlock.List>
+                    <HomeBlock type="media" colour="green" thumbnail={aimeeImg} thumbnailAlt="Practice"
+                      title="Using hiring criteria to write interview questions"
+                      meta={<ContentMetaRow size="compact" type="practice" duration="10 mins" />}
+                      ctaLabel="View" onCta={() => {}} />
+                    <HomeBlock type="media" colour="grey"  thumbnail={edImg}    thumbnailAlt="Practice"
+                      title="Creating a great interview process reflection"
+                      meta={<ContentMetaRow size="compact" type="practice" duration="12 mins" />}
+                      ctaLabel="View" onCta={() => {}} />
+                  </HiringBlock.List>
+                </HiringBlock>
+              </div>
+            </StageGroup>
+
+          </section>
+        )
+      })()}
     </div>
   )
 }
