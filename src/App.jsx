@@ -4,7 +4,7 @@ import caraImg from './assets/cara.png'
 import debbieImg from './assets/debbie.png'
 import EricssonSvg from './Icons/svg/other-company-logos/ericsson.svg?react'
 import {
-  Button, RoundFilledButton, NpsSmileyButton, MoveButton, TabButton, FilterButton, Checkbox, RadioButton, CheckItem, SearchTag, AlertBadge, ProgressCircle, ItemsPerPage, Scrollbar, Tooltip, Toggle, ContentFilter, ProgressBadge, Pagination, ProgressBar, InfoBar, BrowserDownloadButton, SurveyOption, LoadSpinner, CarouselDots, IconActionButton, AccessIndicator, PerformanceCard, PresentedByBadge, OnboardingChoice, ContentMetaRow, Avatar, StepIndicator, PresenterImageCircle, FilterApply, Dropdown, DropdownList, UserRow, DropdownMenuItem, DropdownMenu, SearchInput, TextInput, DateInput, CalendarDate, CalendarDayOfWeek, CalendarMonthButton, CalendarYearButton, CalendarDropdownItem, CalendarDropdown, CalendarHeader, Calendar, DatePicker, LoginInput, Popup, Message, DateRangePopup, InterviewMethodBlock, InterviewRoundBlock, InterviewAddCandidateBlock, InterviewCandidateBlock, LaunchInterviewPopup, SidebarOption, SidebarSubOption, SidebarSection, Sidebar, AiChatSidebar, NavbarItem, NavBlock, AskCara, MenuRow, NavbarDropdownItem, NavbarDropdown, Navbar
+  Button, RoundFilledButton, NpsSmileyButton, MoveButton, TabButton, FilterButton, Checkbox, RadioButton, CheckItem, SearchTag, AlertBadge, ProgressCircle, ItemsPerPage, Scrollbar, Tooltip, Toggle, ContentFilter, ProgressBadge, Pagination, ProgressBar, InfoBar, BrowserDownloadButton, SurveyOption, LoadSpinner, CarouselDots, IconActionButton, AccessIndicator, PerformanceCard, PresentedByBadge, OnboardingChoice, ContentMetaRow, Avatar, StepIndicator, PresenterImageCircle, FilterApply, Dropdown, DropdownList, UserRow, DropdownMenuItem, DropdownMenu, SearchInput, TextInput, DateInput, CalendarDate, CalendarDayOfWeek, CalendarMonthButton, CalendarYearButton, CalendarDropdownItem, CalendarDropdown, CalendarHeader, Calendar, DatePicker, LoginInput, Popup, Message, DateRangePopup, InterviewMethodBlock, InterviewRoundBlock, InterviewAddCandidateBlock, InterviewCandidateBlock, LaunchInterviewPopup, SidebarOption, SidebarSubOption, SidebarSection, Sidebar, AiChatSidebar, NavbarItem, NavBlock, AskCara, MenuRow, NavbarDropdownItem, NavbarDropdown, Navbar, ViewByToggle, WeeklyGoalBlock, WeeklyGoalCard, SearchLearningBlock, FilterDropdown, FilterBar, PageHeader
 } from './components'
 import {
   StIcon, LogoHorizontal, LogoTextUnder, BetaIcon,
@@ -779,6 +779,8 @@ function SmallComponentsTab() {
   const [toggleYesNo, setToggleYesNo] = useState(false)
   const [contentFilter, setContentFilter] = useState('Learning paths')
   const [page, setPage] = useState(1)
+  const [viewByRoles, setViewByRoles] = useState('Roles')
+  const [viewByLearn, setViewByLearn] = useState('Learn')
   return (
     <div className="flex flex-col gap-10">
       <h2 className="text-h3 font-demibold text-black">Select options</h2>
@@ -811,6 +813,21 @@ function SmallComponentsTab() {
       <Section title="Search tag">
         <div className="flex flex-wrap items-center gap-4">
           <SearchTag label="Selected search term" />
+        </div>
+      </Section>
+
+      <Section title="View by toggle">
+        <div className="flex flex-col gap-4">
+          <ViewByToggle
+            options={['Roles', 'Frequency']}
+            value={viewByRoles}
+            onChange={setViewByRoles}
+          />
+          <ViewByToggle
+            options={['Learn', 'Hire']}
+            value={viewByLearn}
+            onChange={setViewByLearn}
+          />
         </div>
       </Section>
 
@@ -3257,6 +3274,629 @@ function NavBlockDemo() {
   )
 }
 
+function HeaderBlocksTab() {
+  return (
+    <div className="flex flex-col gap-10">
+      <h2 className="text-h3 font-demibold text-black">Weekly goal block</h2>
+      <p className="text-xs text-black-75 -mt-6">
+        411×65 frost pill (Figma node 1724-2915) showing weekly learning-
+        goal progress. Emerald bar fills a pastel track with the current /
+        target scale below, plus a trailing target glyph. Three Figma
+        variants — Start, Ongoing, Complete — are produced by varying the
+        `current` prop against `target`.
+      </p>
+
+      <section className="flex flex-col gap-4">
+        <div>
+          <p className="text-xs font-medium text-black-75 mb-2">Start (0 / 30 min)</p>
+          <WeeklyGoalBlock current={0} target={30} />
+        </div>
+        <div>
+          <p className="text-xs font-medium text-black-75 mb-2">Ongoing (15 / 30 min)</p>
+          <WeeklyGoalBlock current={15} target={30} />
+        </div>
+        <div>
+          <p className="text-xs font-medium text-black-75 mb-2">Complete (30 / 30 min)</p>
+          <WeeklyGoalBlock current={30} target={30} />
+        </div>
+      </section>
+
+      <h2 className="text-h3 font-demibold text-black mt-8">Weekly goal card</h2>
+      <p className="text-xs text-black-75 -mt-6">
+        Composite block (Figma node 1752-4608) stacking `WeeklyGoalBlock`
+        with a two-up streak row (Current streak / Best streak). Both
+        streak pills share the 411px column width with an 8px gap.
+      </p>
+
+      <WeeklyGoalCard
+        current={15}
+        target={30}
+        currentStreak={2}
+        bestStreak={5}
+      />
+
+      <h2 className="text-h3 font-demibold text-black mt-8">Search learning block</h2>
+      <p className="text-xs text-black-75 -mt-6">
+        Search header for learning / content discovery pages (Figma node
+        16043-25955). 410px `SearchInput` + outlined ocean "Search" CTA.
+        Covers the four Figma variants — Default (empty), start typing
+        (focused empty), Typing (partial query + suggestions panel),
+        Applied (selected term with clear button) — via `value` +
+        `suggestions`.
+      </p>
+
+      <SearchLearningBlockDemo />
+
+      <h2 className="text-h3 font-demibold text-black mt-8">Filter dropdown</h2>
+      <p className="text-xs text-black-75 -mt-6">
+        200px header filter select (Figma node 15531-23102). Two modes:
+        `type="single"` shows a dropdown of mutually-exclusive options
+        (Range / Licence / Content / Achievements variants); `type="multi"`
+        shows a searchable checklist with an overlay scrollbar (Core team
+        / Region variants). Click outside to close.
+      </p>
+
+      <FilterDropdownDemos />
+
+      <h2 className="text-h3 font-demibold text-black mt-8">Filter bar</h2>
+      <p className="text-xs text-black-75 -mt-6">
+        Header filter row (Figma node 16833-28563). 1216px bar with 56px
+        left inset that hosts a gap-8 row of `FilterDropdown`s and a
+        right-anchored Apply CTA. The Apply button is grey at rest and
+        flips to emerald when `pending` (user has unapplied changes).
+      </p>
+
+      <FilterBarDemo />
+
+      <h2 className="text-h3 font-demibold text-black mt-8">Page header</h2>
+      <p className="text-xs text-black-75 -mt-6">
+        Full page header card (Figma node 15183-10920). 1280px white
+        rounded card that crowns every main page — composes an icon +
+        title + description column with an optional right-side slot
+        (ViewByToggle, FilterDropdown, SearchLearningBlock, CTA,
+        WeeklyGoalCard, stat pills) and an optional full-width
+        `bottom` slot (FilterBar, ContentFilter). All 11 Figma
+        variants are reachable via composition.
+      </p>
+
+      <PageHeaderDemos />
+    </div>
+  )
+}
+
+function PillStat({ icon, value, label }) {
+  return (
+    <div className="bg-pear rounded-[10px] p-[12px] flex flex-col items-center gap-[12px] shrink-0">
+      <div className="bg-white h-[40px] rounded-[2px] px-[9px] flex items-center justify-center gap-[6px]">
+        {icon && <span className="shrink-0 size-[20px] flex items-center justify-center text-black">{icon}</span>}
+        <span className="text-accent font-demibold text-black leading-[20px] whitespace-nowrap">{value}</span>
+      </div>
+      <span className="text-xs font-medium text-black leading-[14px] whitespace-nowrap">{label}</span>
+    </div>
+  )
+}
+
+function StreakStat({ current, best }) {
+  return (
+    <div className="bg-pear rounded-[10px] p-[12px] flex flex-col items-center gap-[12px] shrink-0">
+      <div className="flex gap-[12px]">
+        <div className="bg-white h-[40px] rounded-[2px] px-[9px] flex items-center justify-center">
+          <span className="text-accent font-demibold text-black leading-[20px] whitespace-nowrap">Current {current}</span>
+        </div>
+        <div className="bg-white h-[40px] rounded-[2px] px-[9px] flex items-center justify-center">
+          <span className="text-accent font-demibold text-black leading-[20px] whitespace-nowrap">Best {best}</span>
+        </div>
+      </div>
+      <span className="text-xs font-medium text-black leading-[14px] whitespace-nowrap">Streaks</span>
+    </div>
+  )
+}
+
+// Self-contained stateful FilterBar for the Insights / Insights
+// learning page-header variants. Each instance manages its own
+// filter values, committed snapshot and loading flag so the Apply /
+// Clear action flow is fully functional inside the card.
+function InsightsFilterBar() {
+  const defaults = { range: 'last-90', licence: 'all', regions: [], teams: [] }
+  const [range, setRange] = useState(defaults.range)
+  const [licence, setLicence] = useState(defaults.licence)
+  const [regions, setRegions] = useState(defaults.regions)
+  const [teams, setTeams] = useState(defaults.teams)
+  const [committed, setCommitted] = useState(null)
+  const [loading, setLoading] = useState(false)
+
+  const same = (a, b) => (
+    a.range === b.range
+    && a.licence === b.licence
+    && a.regions.join('|') === b.regions.join('|')
+    && a.teams.join('|') === b.teams.join('|')
+  )
+  const isDefault = (v) => same(v, defaults)
+  const current = { range, licence, regions, teams }
+
+  let flowState = 'none'
+  if (loading) flowState = 'loading'
+  else if (committed) flowState = same(current, committed) ? 'clear' : 'apply-and-clear'
+  else if (!isDefault(current)) flowState = 'apply'
+
+  const handleApply = () => {
+    setLoading(true)
+    setTimeout(() => { setCommitted(current); setLoading(false) }, 800)
+  }
+  const handleClear = () => {
+    setRange(defaults.range)
+    setLicence(defaults.licence)
+    setRegions(defaults.regions)
+    setTeams(defaults.teams)
+    setCommitted(null)
+  }
+
+  return (
+    <FilterBar
+      width="100%"
+      state={flowState}
+      onApply={handleApply}
+      onClear={handleClear}
+    >
+      <FilterDropdown
+        options={[
+          { value: 'last-7',  label: 'Last 7 days' },
+          { value: 'last-30', label: 'Last 30 days' },
+          { value: 'last-90', label: 'Last 90 days' },
+          { value: 'custom',  label: 'Custom range' },
+        ]}
+        value={range}
+        onChange={setRange}
+      />
+      <FilterDropdown
+        options={[
+          { value: 'all',         label: 'All licences' },
+          { value: 'recruiter',   label: 'Recruiter' },
+          { value: 'interviewer', label: 'Interviewer' },
+        ]}
+        value={licence}
+        onChange={setLicence}
+      />
+      <FilterDropdown
+        type="multi"
+        label="Region"
+        options={['Albania', 'Belgium', 'Canada', 'Denmark']}
+        value={regions}
+        onChange={setRegions}
+      />
+      <FilterDropdown
+        type="multi"
+        label="Team"
+        options={['Legal Eagles', 'HR Heroes', 'Finance Wizards']}
+        value={teams}
+        onChange={setTeams}
+      />
+    </FilterBar>
+  )
+}
+
+function PageHeaderDemos() {
+  const [viewBy, setViewBy] = useState('Hire')
+  const [viewByLH, setViewByLH] = useState('Learn')
+  const [interviewRange, setInterviewRange] = useState('last-90')
+  const [contentType, setContentType] = useState('Learning paths')
+  const [contentRange, setContentRange] = useState('recently-watched')
+  const [achievementFilter, setAchievementFilter] = useState('all')
+  const [search, setSearch] = useState('')
+
+  // PageHeader cards live on pages with a frost background —
+  // wrapping each variant in a frost panel mirrors how it'll look
+  // in production.
+  const variantWrapper = 'bg-frost p-6 rounded-[8px]'
+
+  return (
+    <section className="flex flex-col gap-10">
+
+      {/* 1. Insights */}
+      <div>
+        <p className="text-xs font-medium text-black-75 mb-2">Insights</p>
+        <div className={variantWrapper}>
+          <PageHeader
+            icon={<InsightsIcon size={32} />}
+            title="Welcome back Anna, here’s your company insights"
+            description="From 01 Aug 2025 to 01 Nov 2025"
+            right={
+              <ViewByToggle options={['Learn', 'Hire']} value={viewBy} onChange={setViewBy} />
+            }
+            bottom={<InsightsFilterBar />}
+          />
+        </div>
+      </div>
+
+      {/* 2. Interview user */}
+      <div>
+        <p className="text-xs font-medium text-black-75 mb-2">Interview user</p>
+        <div className={variantWrapper}>
+          <PageHeader
+            icon={<InsightsIcon size={32} />}
+            title="Marissa, here’s your interview insights"
+            description="From 01 Aug 2025 to 01 Nov 2025"
+            right={
+              <FilterDropdown
+                options={[
+                  { value: 'last-7',  label: 'Last 7 days' },
+                  { value: 'last-30', label: 'Last 30 days' },
+                  { value: 'last-90', label: 'Last 90 days' },
+                ]}
+                value={interviewRange}
+                onChange={setInterviewRange}
+              />
+            }
+          />
+        </div>
+      </div>
+
+      {/* 3. Hire */}
+      <div>
+        <p className="text-xs font-medium text-black-75 mb-2">Hire</p>
+        <div className={variantWrapper}>
+          <PageHeader
+            icon={<AiPoweredIcon size={32} />}
+            title="Hire"
+            description="Get ready to run better interviews. Use our hiring tool to prepare your questions, build a structured rubric, and launch the Interview assistant—everything you need to hire with confidence."
+            right={
+              <Button iconRight={<AddIcon size={16} />}>New role</Button>
+            }
+          />
+        </div>
+      </div>
+
+      {/* 4. Practice */}
+      <div>
+        <p className="text-xs font-medium text-black-75 mb-2">Practice</p>
+        <div className={variantWrapper}>
+          <PageHeader
+            icon={<AiPoweredIcon size={32} />}
+            title="Practice"
+            description="Practice with Cara and you’ll become a hiring expert! From identifying your team’s needs to making confident, data-driven hiring decisions, you’ll master the skills to hire smarter and faster."
+          />
+        </div>
+      </div>
+
+      {/* 5. Learn */}
+      <div>
+        <p className="text-xs font-medium text-black-75 mb-2">Learn</p>
+        <div className={variantWrapper}>
+          <PageHeader
+            icon={<AchievementIcon size={32} />}
+            title="Learn"
+            description="Discover essential content that will sharpen your hiring expertise. Start learning now and elevate your hiring skills!"
+            right={
+              <SearchLearningBlock
+                value={search}
+                onChange={setSearch}
+                onClear={() => setSearch('')}
+                placeholder="Search for content"
+              />
+            }
+          />
+        </div>
+      </div>
+
+      {/* 6. Learn no search */}
+      <div>
+        <p className="text-xs font-medium text-black-75 mb-2">Learn no search</p>
+        <div className={variantWrapper}>
+          <PageHeader
+            icon={<AchievementIcon size={32} />}
+            title="Learn"
+            description="Discover essential content that will sharpen your hiring expertise. Start learning now and elevate your hiring skills!"
+          />
+        </div>
+      </div>
+
+      {/* 7. Insights learning (with filter bar) */}
+      <div>
+        <p className="text-xs font-medium text-black-75 mb-2">Insights learning</p>
+        <div className={variantWrapper}>
+          <PageHeader
+            icon={<InsightsIcon size={32} />}
+            title="Welcome back Anna, here’s your company insights"
+            description="From 01 Aug 2025 to 01 Nov 2025"
+            right={
+              <ViewByToggle options={['Learn', 'Hire']} value={viewByLH} onChange={setViewByLH} />
+            }
+            bottom={<InsightsFilterBar />}
+          />
+        </div>
+      </div>
+
+      {/* 8. My progress */}
+      <div>
+        <p className="text-xs font-medium text-black-75 mb-2">My progress</p>
+        <div className={variantWrapper}>
+          <PageHeader
+            avatar={<Avatar variant="my-progress" initials="SD" />}
+            title="Shannon Davids"
+            subtitle="Employees"
+            cta={
+              <Button size="small" variant="secondary" alt iconRight={<ArrowRightIcon size={12} />}>
+                My settings
+              </Button>
+            }
+            right={<WeeklyGoalCard current={0} target={30} currentStreak={2} bestStreak={5} />}
+          />
+        </div>
+      </div>
+
+      {/* 9. My progress streaks */}
+      <div>
+        <p className="text-xs font-medium text-black-75 mb-2">My progress streaks</p>
+        <div className={variantWrapper}>
+          <PageHeader
+            avatar={<Avatar variant="my-progress" initials="SD" />}
+            title="Shannon Davids"
+            subtitle="Employees"
+            cta={
+              <Button size="small" variant="secondary" alt iconRight={<ArrowRightIcon size={12} />}>
+                My settings
+              </Button>
+            }
+            right={
+              <div className="flex flex-col gap-[8px] items-end">
+                <div className="flex gap-[12px]">
+                  <PillStat icon={<MissionBadgeIcon size={20} />} value="47" label="Badges" />
+                  <PillStat icon={<GoalIcon size={20} />}         value="28" label="Goals" />
+                  <StreakStat current={2} best={12} />
+                </div>
+                <a href="#" className="text-xxs font-regular text-link leading-[14px] underline">More Info</a>
+              </div>
+            }
+          />
+        </div>
+      </div>
+
+      {/* 10. My content */}
+      <div>
+        <p className="text-xs font-medium text-black-75 mb-2">My content</p>
+        <div className={variantWrapper}>
+          <PageHeader
+            icon={<UserIcon size={32} />}
+            title="My content"
+            description="Your recently watched, saved, and recommended content."
+            right={
+              <FilterDropdown
+                options={[
+                  { value: 'recently-watched',  label: 'Recently watched' },
+                  { value: 'saved',             label: 'Saved' },
+                  { value: 'recommended',       label: 'Recommended to me' },
+                ]}
+                value={contentRange}
+                onChange={setContentRange}
+              />
+            }
+            bottom={
+              <ContentFilter value={contentType} onChange={setContentType} />
+            }
+          />
+        </div>
+      </div>
+
+      {/* 11. My achievements */}
+      <div>
+        <p className="text-xs font-medium text-black-75 mb-2">My achievements</p>
+        <div className={variantWrapper}>
+          <PageHeader
+            icon={<AchievementIcon size={32} />}
+            title="My achievements"
+            description="Your certificates and badges from completed learning paths and missions."
+            right={
+              <FilterDropdown
+                options={[
+                  { value: 'all',           label: 'All' },
+                  { value: 'certificates',  label: 'Certificates' },
+                  { value: 'badges',        label: 'Badges' },
+                ]}
+                value={achievementFilter}
+                onChange={setAchievementFilter}
+              />
+            }
+          />
+        </div>
+      </div>
+    </section>
+  )
+}
+
+function FilterBarDemo() {
+  const defaults = { range: 'last-90', licence: 'all', regions: [], teams: [] }
+  const [range, setRange] = useState(defaults.range)
+  const [licence, setLicence] = useState(defaults.licence)
+  const [regions, setRegions] = useState(defaults.regions)
+  const [teams, setTeams] = useState(defaults.teams)
+  // `committed` is the last-applied snapshot. `null` means "never applied".
+  const [committed, setCommitted] = useState(null)
+  const [loading, setLoading] = useState(false)
+
+  const same = (a, b) => (
+    a.range === b.range
+    && a.licence === b.licence
+    && a.regions.join('|') === b.regions.join('|')
+    && a.teams.join('|') === b.teams.join('|')
+  )
+  const isDefault = (v) => same(v, defaults)
+  const current = { range, licence, regions, teams }
+
+  // Derive the action-flow state.
+  let flowState = 'none'
+  if (loading) {
+    flowState = 'loading'
+  } else if (committed) {
+    // Filters have been applied at least once.
+    flowState = same(current, committed) ? 'clear' : 'apply-and-clear'
+  } else if (!isDefault(current)) {
+    // No prior commit but user has diverged from defaults → Apply only.
+    flowState = 'apply'
+  }
+
+  const handleApply = () => {
+    setLoading(true)
+    // Fake latency so the LoadSpinner state is visible in the showcase.
+    setTimeout(() => {
+      setCommitted(current)
+      setLoading(false)
+    }, 800)
+  }
+
+  const handleClear = () => {
+    setRange(defaults.range)
+    setLicence(defaults.licence)
+    setRegions(defaults.regions)
+    setTeams(defaults.teams)
+    setCommitted(null)
+  }
+
+  return (
+    <div className="overflow-x-auto">
+      <FilterBar
+        state={flowState}
+        onApply={handleApply}
+        onClear={handleClear}
+      >
+        <FilterDropdown
+          options={[
+            { value: 'last-7',  label: 'Last 7 days' },
+            { value: 'last-30', label: 'Last 30 days' },
+            { value: 'last-90', label: 'Last 90 days' },
+            { value: 'custom',  label: 'Custom range' },
+          ]}
+          value={range}
+          onChange={setRange}
+        />
+        <FilterDropdown
+          options={[
+            { value: 'all',         label: 'All licences' },
+            { value: 'recruiter',   label: 'Recruiter' },
+            { value: 'interviewer', label: 'Interviewer' },
+          ]}
+          value={licence}
+          onChange={setLicence}
+        />
+        <FilterDropdown
+          type="multi"
+          label="Region"
+          options={['Albania', 'Belgium', 'Canada', 'Denmark', 'Egypt', 'Finland', 'Germany', 'Hungary', 'India', 'Japan']}
+          value={regions}
+          onChange={setRegions}
+        />
+        <FilterDropdown
+          type="multi"
+          label="Team"
+          options={['Legal Eagles', 'HR Heroes', 'Finance Wizards', 'Marketing Mavericks', 'Diversity Champions', 'Recruitment Rangers']}
+          value={teams}
+          onChange={setTeams}
+        />
+      </FilterBar>
+    </div>
+  )
+}
+
+function FilterDropdownDemos() {
+  const [range, setRange] = useState('last-90')
+  const [licence, setLicence] = useState('all')
+  const [teams, setTeams] = useState([])
+  const [regions, setRegions] = useState([])
+
+  return (
+    <section className="flex flex-wrap items-start gap-8">
+      <div>
+        <p className="text-xs font-medium text-black-75 mb-2">Range (single)</p>
+        <FilterDropdown
+          options={[
+            { value: 'last-7',  label: 'Last 7 days' },
+            { value: 'last-30', label: 'Last 30 days' },
+            { value: 'last-90', label: 'Last 90 days' },
+            { value: 'custom',  label: 'Custom range' },
+          ]}
+          value={range}
+          onChange={setRange}
+        />
+      </div>
+
+      <div>
+        <p className="text-xs font-medium text-black-75 mb-2">Licence type (single)</p>
+        <FilterDropdown
+          options={[
+            { value: 'all',         label: 'All licences' },
+            { value: 'recruiter',   label: 'Recruiter' },
+            { value: 'interviewer', label: 'Interviewer' },
+          ]}
+          value={licence}
+          onChange={setLicence}
+        />
+      </div>
+
+      <div>
+        <p className="text-xs font-medium text-black-75 mb-2">Core team (multi)</p>
+        <FilterDropdown
+          type="multi"
+          label="Team"
+          options={[
+            'Legal Eagles', 'HR Heroes', 'Finance Wizards', 'Marketing Mavericks',
+            'Diversity Champions', 'Recruitment Rangers', 'Performance Pioneers',
+            'Tactical Innovators', 'Visionary Planners', 'Insight Architects',
+            'Strategic Navigators', 'Future Thinkers', 'Dynamic Strategists',
+            'Creative Analysts', 'Proactive Strategists',
+          ]}
+          value={teams}
+          onChange={setTeams}
+        />
+      </div>
+
+      <div>
+        <p className="text-xs font-medium text-black-75 mb-2">Region (multi)</p>
+        <FilterDropdown
+          type="multi"
+          label="Region"
+          options={[
+            'Albania', 'Belgium', 'Canada', 'Denmark', 'Egypt', 'Finland',
+            'Germany', 'Hungary', 'India', 'Japan', 'Kenya', 'Latvia',
+            'Mexico', 'Norway', 'Oman',
+          ]}
+          value={regions}
+          onChange={setRegions}
+        />
+      </div>
+    </section>
+  )
+}
+
+function SearchLearningBlockDemo() {
+  const [q, setQ] = useState('')
+  const [committed, setCommitted] = useState(false)
+
+  const pool = ['Leadership', 'Leadership training', 'Leadership goal', 'Leadership style', 'Leadership problems']
+  const suggestions = q && !committed
+    ? pool.filter(s => s.toLowerCase().includes(q.toLowerCase())).slice(0, 5)
+    : []
+
+  return (
+    <section className="flex flex-col gap-8">
+      <div>
+        <p className="text-xs font-medium text-black-75 mb-2">Interactive — type "lead" to see suggestions</p>
+        <SearchLearningBlock
+          value={q}
+          onChange={(v) => { setQ(v); setCommitted(false) }}
+          onClear={() => { setQ(''); setCommitted(false) }}
+          onSearch={() => setCommitted(true)}
+          suggestions={suggestions}
+          onSuggestionClick={(s) => { setQ(s); setCommitted(true) }}
+        />
+      </div>
+
+      <div>
+        <p className="text-xs font-medium text-black-75 mb-2">Applied — term committed, X clears</p>
+        <SearchLearningBlock value="Leadership" onChange={() => {}} onClear={() => {}} onSearch={() => {}} />
+      </div>
+    </section>
+  )
+}
+
 const TABS = [
   { id: 'colours',    label: 'Colours',          Component: ColoursTab },
   { id: 'fonts',      label: 'Fonts',            Component: FontsTab },
@@ -3269,6 +3909,7 @@ const TABS = [
   { id: 'popups',     label: 'Pop-ups',          Component: PopupsTab },
   { id: 'sidebars',   label: 'Sidebars',         Component: SidebarsTab },
   { id: 'navbar',     label: 'Nav bar',          Component: NavBarTab },
+  { id: 'headers',    label: 'Header blocks',    Component: HeaderBlocksTab },
 ]
 
 export default function App() {

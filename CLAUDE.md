@@ -112,7 +112,14 @@ src/
 │   ├── MenuRow.jsx                    # 1280px menu row shell (brand + primary + optional AskCara + secondary)
 │   ├── NavbarDropdownItem.jsx         # Row inside a top-nav dropdown panel (20px icon + label + optional AlertBadge)
 │   ├── NavbarDropdown.jsx             # Dropdown panel shell (user/title header + optional CTA + children sections)
-│   └── Navbar.jsx                     # Full top-nav bar — fluid width, 1280px content column, managed dropdown state
+│   ├── Navbar.jsx                     # Full top-nav bar — fluid width, 1280px content column, managed dropdown state
+│   ├── ViewByToggle.jsx               # Two-option "View by" segmented toggle (frost track + lime active pill)
+│   ├── WeeklyGoalBlock.jsx            # 411×65 frost pill showing weekly learning-goal progress
+│   ├── WeeklyGoalCard.jsx             # WeeklyGoalBlock + two-up streak row (Current / Best streak)
+│   ├── SearchLearningBlock.jsx        # 410px SearchInput + outlined CTA + optional autocomplete panel
+│   ├── FilterDropdown.jsx             # 200px header filter select (single-select list / multi-select checklist modes)
+│   ├── FilterBar.jsx                  # Row of filter dropdowns + FilterApply action flow (Apply/Loading/Clear/Apply-and-Clear)
+│   └── PageHeader.jsx                 # 1280px page-header card — slot-based shell covering all 11 Figma variants
 ├── Icons/
 │   ├── index.jsx         # Icon library — all icons exported here
 │   └── svg/              # Raw SVG files (import via ?react, not directly)
@@ -248,7 +255,7 @@ All components live in `src/components/` and are exported from `src/components/i
 
 ```jsx
 import { Button, RoundFilledButton, NpsSmileyButton, MoveButton, TabButton, FilterButton,
-  Checkbox, RadioButton, CheckItem, SearchTag, AlertBadge, ProgressCircle, ItemsPerPage, Scrollbar, Tooltip, Toggle, ContentFilter, ProgressBadge, Pagination, ProgressBar, InfoBar, BrowserDownloadButton, SurveyOption, LoadSpinner, CarouselDots, IconActionButton, AccessIndicator, PerformanceCard, PresentedByBadge, OnboardingChoice, ContentMetaRow, Avatar, StepIndicator, PresenterImageCircle, FilterApply, Dropdown, DropdownList, CalendarDate, CalendarDayOfWeek, CalendarMonthButton, CalendarYearButton, CalendarDropdownItem, CalendarDropdown, CalendarHeader, Calendar, DatePicker, LoginInput, Popup, Message, DateRangePopup, InterviewMethodBlock, InterviewRoundBlock, InterviewCandidateBlock, InterviewAddCandidateBlock, LaunchInterviewPopup, SidebarOption, SidebarSubOption, SidebarSection, Sidebar, AiChatSidebar, NavbarItem, NavBlock, AskCara, MenuRow, NavbarDropdownItem, NavbarDropdown, Navbar } from './components'
+  Checkbox, RadioButton, CheckItem, SearchTag, AlertBadge, ProgressCircle, ItemsPerPage, Scrollbar, Tooltip, Toggle, ContentFilter, ProgressBadge, Pagination, ProgressBar, InfoBar, BrowserDownloadButton, SurveyOption, LoadSpinner, CarouselDots, IconActionButton, AccessIndicator, PerformanceCard, PresentedByBadge, OnboardingChoice, ContentMetaRow, Avatar, StepIndicator, PresenterImageCircle, FilterApply, Dropdown, DropdownList, CalendarDate, CalendarDayOfWeek, CalendarMonthButton, CalendarYearButton, CalendarDropdownItem, CalendarDropdown, CalendarHeader, Calendar, DatePicker, LoginInput, Popup, Message, DateRangePopup, InterviewMethodBlock, InterviewRoundBlock, InterviewCandidateBlock, InterviewAddCandidateBlock, LaunchInterviewPopup, SidebarOption, SidebarSubOption, SidebarSection, Sidebar, AiChatSidebar, NavbarItem, NavBlock, AskCara, MenuRow, NavbarDropdownItem, NavbarDropdown, Navbar, ViewByToggle, WeeklyGoalBlock, WeeklyGoalCard, SearchLearningBlock, FilterDropdown, FilterBar, PageHeader } from './components'
 ```
 
 ---
@@ -2557,6 +2564,258 @@ const [open, setOpen] = useState(null)
 
 ---
 
+### ViewByToggle
+
+Two-option "View by" segmented toggle (Figma node 16632-17501). 14px DemiBold "View by" label + frost-filled pill track containing two equally-sized CTAs — active option uses `bg-lime`.
+
+```jsx
+const [view, setView] = useState('Roles')
+<ViewByToggle options={['Roles', 'Frequency']} value={view} onChange={setView} />
+<ViewByToggle options={['Learn', 'Hire']} value={view} onChange={setView} />
+```
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `label` | string | `"View by"` | Prefix label (14px DemiBold) |
+| `options` | `[string, string]` | `['Roles', 'Frequency']` | The two option labels |
+| `value` | string | `options[0]` | Currently selected option |
+| `onChange` | function | — | `(next: string) => void` |
+| `className` | string | `""` | |
+
+**Appearance:** Track `bg-frost p-[2px] rounded-[4px]`. Each button `w-[92px] px-[16px] py-[8px] rounded-[4px] text-xs-strong font-demibold`. Active: `bg-lime`. Inactive: transparent → `hover:bg-pastel`. A single component covers all four Figma variants by varying the `options` tuple and which side is selected.
+
+---
+
+### WeeklyGoalBlock
+
+411×65 frost pill (Figma node 1724-2915) showing weekly learning-goal progress. Label + 218px progress bar (pastel track, emerald fill) with scale labels below + 24px trailing `GoalIcon`.
+
+```jsx
+<WeeklyGoalBlock current={0} target={30} />   {/* Start */}
+<WeeklyGoalBlock current={15} target={30} />  {/* Ongoing */}
+<WeeklyGoalBlock current={30} target={30} />  {/* Complete */}
+```
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `label` | string | `"Weekly Goal"` | Block label |
+| `current` | number | `0` | Completed progress (same unit as `target`) |
+| `target` | number | `30` | Target goal |
+| `unit` | string | `"min"` | Unit shown after scale numbers |
+| `icon` | ReactNode | `<GoalIcon size={24} />` | Trailing icon |
+| `className` | string | `""` | |
+
+**Appearance:** `w-[411px] h-[65px] bg-frost rounded-[5px] pl-[24px] pr-[23px]`, 20px gap between label / progress / icon. Inline progress bar: `h-[16px] bg-pastel rounded-[16px]` with emerald fill animated via `transition-[width]`. `role="progressbar"` + `aria-valuemin/max/now`; outer `role="group"` with descriptive aria-label.
+
+---
+
+### WeeklyGoalCard
+
+Composite block (Figma node 1752-4608) stacking `WeeklyGoalBlock` with a two-up streak row (Current streak / Best streak). Both streak pills share the 411px column width with 8px gap.
+
+```jsx
+<WeeklyGoalCard current={15} target={30} currentStreak={2} bestStreak={5} />
+```
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `label` / `current` / `target` / `unit` / `icon` | | | Forwarded to `WeeklyGoalBlock` |
+| `currentStreak` | number | `0` | Current-streak count |
+| `bestStreak` | number | `0` | Best-streak count |
+| `currentStreakLabel` | string | `"Current streak"` | |
+| `bestStreakLabel` | string | `"Best streak"` | |
+| `className` | string | `""` | |
+
+**Appearance:** 411px column with 8px stack gap. Streak pills: `bg-frost rounded-[5px] h-[40px] px-[40px] py-[8px]`, 18px DemiBold count (`text-h4`) + 12px Medium caption with 6px gap, each pill `flex-1` so they split the row evenly.
+
+---
+
+### SearchLearningBlock
+
+Search header with autocomplete suggestions (Figma node 16043-25955). 410px `SearchInput` + outlined ocean "Search" CTA button, with an optional autocomplete dropdown below. Covers all four Figma variants — Default (empty), start typing (focused empty), Typing (partial query + suggestions), Applied (selected term with clear button).
+
+```jsx
+const [q, setQ] = useState('')
+const [committed, setCommitted] = useState(false)
+const suggestions = q && !committed
+  ? pool.filter(s => s.toLowerCase().includes(q.toLowerCase()))
+  : []
+
+<SearchLearningBlock
+  value={q}
+  onChange={(v) => { setQ(v); setCommitted(false) }}
+  onClear={() => { setQ(''); setCommitted(false) }}
+  onSearch={() => runSearch(q)}
+  suggestions={suggestions}
+  onSuggestionClick={(s) => { setQ(s); setCommitted(true) }}
+/>
+```
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `value` | string | `""` | Controlled input value |
+| `onChange` | function | — | `(next: string) => void` |
+| `onSearch` | function | — | `(value: string) => void` — fires on CTA click or Enter keypress |
+| `onClear` | function | — | Fires when SearchInput's X is clicked |
+| `placeholder` | string | `"Search"` | |
+| `suggestions` | `string[]` | `[]` | Autocomplete suggestions. Empty/omit to hide the panel |
+| `onSuggestionClick` | function | — | `(suggestion: string) => void` |
+| `ctaLabel` | string | `"Search"` | |
+| `width` | number \| string | `410` | Search-field width |
+| `className` | string | `""` | |
+
+**Appearance:** Reuses `SearchInput` (forced to the `width` via inline style) + `Button variant="secondary" alt` (outlined ocean "Search") with 24px gap. Dropdown panel: `bg-white rounded-[5px] shadow-[0_0_10px_0_rgba(29,29,27,0.13)] p-[24px]`, each suggestion is a `hover:bg-frost` row with 14px DemiBold label. Enter key on the field fires `onSearch` the same as clicking the CTA.
+
+---
+
+### FilterDropdown
+
+200px header filter select (Figma node 15531-23102). Two modes — single-select list and multi-select checklist with overlay scrollbar.
+
+```jsx
+{/* Single-select (Range / Licence / Content / Achievements variants) */}
+<FilterDropdown
+  options={[
+    { value: 'last-7',  label: 'Last 7 days' },
+    { value: 'last-30', label: 'Last 30 days' },
+    { value: 'last-90', label: 'Last 90 days' },
+    { value: 'custom',  label: 'Custom range' },
+  ]}
+  value={range}
+  onChange={setRange}
+/>
+
+{/* Multi-select (Core team / Region variants) */}
+<FilterDropdown
+  type="multi"
+  label="Team"
+  options={['Legal Eagles', 'HR Heroes', 'Finance Wizards']}
+  value={teams}
+  onChange={setTeams}
+/>
+```
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `type` | `"single"` \| `"multi"` | `"single"` | Select mode |
+| `label` | string | `"Select"` | Trigger label (multi always / single when no selection) |
+| `options` | `(string \| { value, label })[]` | `[]` | Available options |
+| `value` | `string \| string[]` | — | Current selection. Single: one option value. Multi: array of option values |
+| `onChange` | function | — | single: `(value) => void`; multi: `(values) => void` |
+| `open` | boolean | — | Controlled open state |
+| `defaultOpen` | boolean | `false` | Uncontrolled initial state |
+| `onOpenChange` | function | — | `(open: boolean) => void` |
+| `width` | number \| string | `200` | Trigger width |
+| `maxHeight` | number | `432` | Multi-select panel max height |
+| `className` | string | `""` | |
+
+**Trigger states** (reuses the `Dropdown` component's conventions):
+- Closed, no selection → white bg, black border, chevron down
+- Closed, multi-select WITH selection → white bg + black border + **lime `AlertBadge` count**, chevron down
+- Open, single-select → `bg-emerald text-white`, chevron up
+- Open, multi-select with NO selection → white bg, black border, blinking caret (`animate-pulse` border), chevron up
+- Open, multi-select WITH selection → `bg-emerald text-white`, chevron up, no badge
+
+**Panel:** absolutely-positioned overlay (`absolute left-0 right-0 top-full mt-[4px] z-20`) so it floats above surrounding content instead of growing the parent's height. Click-outside closes the panel.
+
+**Single-select panel:** `bg-white border border-black rounded-[4px] p-[2px] gap-[2px]`. Each row: `px-[9px] py-[13px] rounded-[2px] text-xs font-medium`, frost default / emerald-hover (white text) / **ocean selected** (white text).
+
+**Multi-select panel:** `bg-white border border-black rounded-[4px]` with fixed `maxHeight`. Uses `Checkbox` for each option (16px checkbox + label, 16px vertical gap). Overlay `Scrollbar` appears when content exceeds the viewport.
+
+---
+
+### FilterBar
+
+Row of filter dropdowns with an Apply/Clear action flow (Figma node 16833-28563). Wraps `FilterDropdown` instances and trails with a `FilterApply` action block on the right.
+
+```jsx
+const [state, setState] = useState('none')
+
+<FilterBar state={state} onApply={applyFilters} onClear={clearFilters}>
+  <FilterDropdown options={ranges}   value={range}   onChange={setRange} />
+  <FilterDropdown options={licences} value={licence} onChange={setLicence} />
+  <FilterDropdown type="multi" label="Region" options={regions} value={r} onChange={setR} />
+  <FilterDropdown type="multi" label="Team"   options={teams}   value={t} onChange={setT} />
+</FilterBar>
+```
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `children` | ReactNode | — | Filter row content (typically `<FilterDropdown />` instances) |
+| `state` | `"none"` \| `"apply"` \| `"loading"` \| `"clear"` \| `"apply-and-clear"` | `"none"` | Action-flow state. `"none"` omits the action block entirely |
+| `onApply` | function | — | Apply click handler |
+| `onClear` | function | — | Clear click handler |
+| `width` | number \| string | `1216` | Bar width; pass `'100%'` for fluid |
+| `className` | string | `""` | |
+
+**Appearance:** `flex items-start justify-between pl-[56px]` — `items-start` keeps triggers pinned to the top even when a multi-select panel opens (panels are absolutely positioned, but `items-start` also protects against any future in-flow panel). Filter row: `flex flex-wrap items-start gap-[8px]`. Action block: reuses the `FilterApply` organism for the full Apply/Loading/Clear/Apply-and-Clear lifecycle — no inline CTA reimplementation.
+
+**Typical lifecycle (parent-driven):** `"none"` at defaults → `"apply"` after any change → `"loading"` on click → `"clear"` once committed → `"apply-and-clear"` if further changes happen.
+
+---
+
+### PageHeader
+
+Top-of-page header card (Figma node 15183-10920 "Header filter"). 1280px white rounded card that crowns every main page. Composes a leading block (icon + title OR avatar + title + subtitle + CTA) with an optional right-side control slot and an optional full-width bottom row.
+
+**Placement:** PageHeader cards live on pages whose background is `bg-frost` (#EBF5EB) — the white card sits on the frost panel, and option-blocks that follow further down the page share the same frost ground.
+
+Instead of hard-coding the 11 Figma variants (Insights / Interview user / Hire / Practice / Learn / Learn no search / Insights learning / My progress / My progress streaks / My content / My acheivments), the component exposes four slot groups so any combination is reachable via composition.
+
+```jsx
+// Insights — icon + filter bar bottom
+<PageHeader
+  icon={<InsightsIcon size={32} />}
+  title="Welcome back Anna, here's your company insights"
+  description="From 01 Aug 2025 to 01 Nov 2025"
+  right={<ViewByToggle options={['Learn', 'Hire']} value={view} onChange={setView} />}
+  bottom={<FilterBar state={state} onApply={apply} onClear={clear}>{filters}</FilterBar>}
+/>
+
+// Hire — single CTA on the right
+<PageHeader
+  icon={<AiPoweredIcon size={32} />}
+  title="Hire"
+  description="Get ready to run better interviews…"
+  right={<Button iconRight={<AddIcon size={16} />}>New role</Button>}
+/>
+
+// My progress — avatar layout with stat pills
+<PageHeader
+  avatar={<Avatar variant="my-progress" initials="SD" />}
+  title="Shannon Davids"
+  subtitle="Employees"
+  cta={<Button size="small" variant="secondary" alt iconRight={<ArrowRightIcon size={12} />}>My settings</Button>}
+  right={<WeeklyGoalCard current={0} target={30} currentStreak={2} bestStreak={5} />}
+/>
+
+// My content — single-select filter + content-filter bottom
+<PageHeader
+  icon={<UserIcon size={32} />}
+  title="My content"
+  description="Your recently watched, saved, and recommended content."
+  right={<FilterDropdown options={contentRange} value={c} onChange={setC} />}
+  bottom={<ContentFilter value={t} onChange={setT} />}
+/>
+```
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `icon` | ReactNode | — | 32px glyph next to the title |
+| `avatar` | ReactNode | — | 90px avatar (my-progress variants) — replaces the icon + title row |
+| `title` | string | — | 24px DemiBold heading |
+| `subtitle` | string | — | 14px Regular caption under the title (avatar variants only) |
+| `description` | string \| ReactNode | — | 14px/16px Regular body text. Rendered with `pl-[56px]` inset so it aligns past the icon column |
+| `cta` | ReactNode | — | Small action button under the title (avatar variants only) |
+| `right` | ReactNode | — | Right-side slot (ViewByToggle / FilterDropdown / SearchLearningBlock / Button / WeeklyGoalCard / stat-pill row) |
+| `bottom` | ReactNode | — | Full-width bottom row. Supplying this flips the card into column layout with 24px gap |
+| `titleSize` | `"h3"` \| `"h4"` | `"h3"` | Drop to h4 (18/21.9) for denser layouts |
+| `className` | string | `""` | |
+
+**Appearance:** `w-full max-w-[1280px] bg-white rounded-[20px] p-[24px]`. When `bottom` is supplied, outer is `flex flex-col gap-[24px]` with the top row using `flex items-center justify-between gap-[24px]`. Otherwise the card itself uses that row layout directly.
+
+---
+
 ## Fonts
 
 Custom font: **TT Hoves Pro** — loaded via `@font-face` in `src/index.css` from `src/Fonts/`.
@@ -2574,6 +2833,32 @@ Custom font: **TT Hoves Pro** — loaded via `@font-face` in `src/index.css` fro
 - **Tailwind classes only** for styling — no inline styles except for dynamic `color` in Icon wrappers
 - **No hardcoded colors or sizes** — always use Tailwind design tokens
 - ESLint rule: `no-unused-vars` ignores variables starting with uppercase or containing underscores
+
+### Atomic design — always compose, never duplicate
+
+This design system follows an **atomic design mindset**. Every new component is built by composing the primitives that already exist (atoms → molecules → organisms → templates) rather than reimplementing layouts or visuals inline. Before writing any JSX for a new component, check `src/components/index.js` and the Components section above for an existing primitive that already handles the pattern — if one exists, import it and compose, don't duplicate.
+
+Concretely:
+
+- **Atoms** — `Button`, `Checkbox`, `RadioButton`, `SearchTag`, `AlertBadge`, `Avatar`, `Tooltip`, `LoadSpinner`, `Scrollbar`, icons, etc. Single-purpose UI tokens.
+- **Molecules** — `SearchInput`, `TextInput`, `DateInput`, `CheckItem`, `UserRow`, `DropdownMenuItem`, `NavbarItem`, `SidebarOption`, `FilterDropdown`, `ViewByToggle`, `WeeklyGoalBlock`, `NavbarDropdownItem`, etc. Small compositions of atoms.
+- **Organisms** — `NavBlock`, `MenuRow`, `Navbar`, `NavbarDropdown`, `FilterBar`, `SearchLearningBlock`, `WeeklyGoalCard`, `AiChatSidebar`, `Sidebar`, `DatePicker`, `LaunchInterviewPopup`, `DateRangePopup`, etc. Larger, feature-complete assemblies that reuse molecules.
+- **Templates** — `PageHeader` and its 11 variants. Full page-level layouts that compose organisms via slots.
+
+Examples of the pattern in practice:
+
+- `WeeklyGoalCard` stacks `WeeklyGoalBlock` + two custom streak pills — no inline reimplementation of the goal block's progress bar.
+- `Navbar` composes `NavbarItem` dropdowns in its secondary slot and absolute-positions `NavbarDropdown` instances below them — it doesn't reimplement a dropdown trigger or panel.
+- `FilterBar` wraps the existing `FilterApply` action flow instead of building its own Apply/Clear/Loading buttons.
+- `NavbarDropdown` uses `Avatar` for its user header and nests `NavbarDropdown.Section` + `NavbarDropdownItem` for every body row.
+- `PageHeader`'s 11 Figma variants are produced by slotting `ViewByToggle`, `FilterDropdown`, `FilterBar`, `SearchLearningBlock`, `WeeklyGoalCard`, `ContentFilter`, and `Button` into its `right` / `bottom` / `cta` slots — the header itself is just a shell.
+
+**When building something new:**
+
+1. Identify the atoms / molecules it needs. If one is missing from the library, build the atom first (so it's reusable elsewhere), then assemble the organism from it.
+2. Prefer slot-based props (`children`, `left`, `right`, `bottom`, `cta`) over `variant` enums when a component has many shape permutations — Figma's variant list is usually expressible via composition.
+3. Surface filter / dropdown / action-flow state via controlled props (`value` / `onChange`, `open` / `onOpenChange`, `state` / `onApply` / `onClear`) so parents can wire multiple instances together or coordinate with other state.
+4. Reuse the established state conventions — e.g. the `Dropdown` component's *closed + filter applied* state uses a lime `AlertBadge` count, and `FilterDropdown` follows the same pattern rather than inventing a new "checked" visual.
 
 ---
 
@@ -2667,6 +2952,13 @@ Custom font: **TT Hoves Pro** — loaded via `@font-face` in `src/index.css` fro
 | `src/components/NavbarDropdownItem.jsx` | Row inside a top-nav dropdown panel — 20px icon + 14px label + optional trailing lime notification badge |
 | `src/components/NavbarDropdown.jsx` | Dropdown panel shell (4 Figma variants) — user/title header + optional CTA + `NavbarDropdown.Section` children |
 | `src/components/Navbar.jsx` | Full top-nav bar — fluid `w-full`, 1280px content column, 70px bar, managed dropdown overlays (Admin/Me/Help) |
+| `src/components/ViewByToggle.jsx` | Two-option "View by" segmented toggle — frost track + lime active pill |
+| `src/components/WeeklyGoalBlock.jsx` | 411×65 frost pill showing weekly learning-goal progress — pastel track + emerald fill + GoalIcon |
+| `src/components/WeeklyGoalCard.jsx` | WeeklyGoalBlock + two-up streak row (Current / Best streak) |
+| `src/components/SearchLearningBlock.jsx` | 410px `SearchInput` + outlined ocean CTA + optional autocomplete panel |
+| `src/components/FilterDropdown.jsx` | 200px header filter select — single-select list / multi-select checklist, overlay-positioned panel |
+| `src/components/FilterBar.jsx` | Row of `FilterDropdown`s + `FilterApply` action flow (Apply/Loading/Clear/Apply-and-Clear) |
+| `src/components/PageHeader.jsx` | 1280px page-header card — slot-based shell covering all 11 Figma variants, designed to sit on `bg-frost` |
 | `src/Icons/svg/other-company-logos/` | Partner logo SVGs (accenture, avanade, cloudnova, equinix, ericsson) |
 | `src/prototype-images/` | Presenter headshots and reference photos used in Figma prototypes (not imported by components — for visual reference and ad-hoc use) |
 | `src/index.css` | Font loading + Tailwind directives |
