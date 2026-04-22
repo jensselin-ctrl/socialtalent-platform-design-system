@@ -1,18 +1,27 @@
 /**
- * PerformanceCard — Stat card showing a percentage progress circle + description
+ * PerformanceCard — Stat card (Figma "PerformanceType")
  *
- * Pear (light green) background card, 240px wide. Top row has a 68px
- * percentage progress badge on the left and an info icon on the right.
- * Below is a short description label.
+ * Two variants covering both Figma `property1` options:
  *
- * The info icon shows a Big tooltip on hover (4px caret-to-icon gap).
- * Tooltip offset: Tooltip has pb-[10px] below its caret tip, so
- * 4px gap → bottom-[calc(100%-6px)] (4 - 10 = -6).
+ * • "percent" — Pear card with a 68px percentage progress ring + info
+ *   icon + short description label. Two widths:
+ *     size="default" → 240px wide, 14px Regular caption (18px line-height)
+ *     size="small"   → 180px wide, 12px Regular caption (14px line-height)
+ *
+ * • "count"   — Lime 180×116 card with a big DemiBold number + info
+ *   icon + small Regular caption. Used on the homepage roles info block.
+ *
+ * Both variants share the same top row layout (value + info icon) and
+ * bottom caption. The info icon shows a Big tooltip on hover (4px
+ * caret-to-icon gap) — same tooltip-offset math as IconActionButton.
  *
  * Props:
- *   progress   number   — 0–100 percentage value shown in the ring   default: 0
- *   label      string   — description text below the circle          default: ''
- *   tooltip    string   — text shown in the info icon tooltip         default: ''
+ *   variant    "percent" | "count"   default: "percent"
+ *   size       "default" | "small"   default: "default"   — percent variant only
+ *   progress   number  — 0–100 percentage (percent variant)
+ *   count      number|string — big value shown (count variant)
+ *   label      string  — caption below the value
+ *   tooltip    string  — info-icon tooltip text (omit to hide)
  *   className  string
  */
 
@@ -20,13 +29,44 @@ import ProgressBadge from './ProgressBadge'
 import Tooltip from './Tooltip'
 import { InfoIcon } from '../Icons'
 
-export default function PerformanceCard({ progress = 0, label = '', tooltip = '', className = '' }) {
-  return (
-    <div className={`w-[240px] bg-pear border border-pistache rounded-[10px] p-[12px] flex flex-col gap-[16px] ${className}`}>
-      <div className="flex items-start justify-between w-full">
-        <ProgressBadge type="percentage" progress={progress} size={68} />
+export default function PerformanceCard({
+  variant = 'percent',
+  size = 'default',
+  progress = 0,
+  count = 0,
+  label = '',
+  tooltip = '',
+  tone = 'positive',
+  className = '',
+}) {
+  const isCount = variant === 'count'
+  const isSmall = size === 'small'
 
-        {/* Info icon with tooltip */}
+  const cardClasses = isCount
+    ? 'w-[180px] h-[116px] bg-lime rounded-[10px] p-[12px] flex flex-col gap-[16px]'
+    : isSmall
+      ? 'w-[180px] bg-pear border border-pistache rounded-[10px] p-[12px] flex flex-col gap-[16px]'
+      : 'w-[240px] bg-pear border border-pistache rounded-[10px] p-[12px] flex flex-col gap-[16px]'
+
+  const labelClasses = isCount || isSmall
+    ? 'text-xs font-regular text-black leading-[14px]'
+    : 'text-sm font-regular text-black leading-[18px]'
+
+  return (
+    <div className={`${cardClasses} ${className}`}>
+      <div className="flex items-start justify-between w-full">
+        {isCount ? (
+          <p className="text-h2 font-demibold text-forest leading-[48px] whitespace-nowrap">
+            {count}
+          </p>
+        ) : (
+          <ProgressBadge type="percentage" progress={progress} size={68} tone={tone} />
+        )}
+
+        {/* Info icon with tooltip. The wrapper must NOT apply `whitespace-nowrap`
+            here — that would propagate to the Tooltip's `<p>` and override its
+            max-w wrap (340px Big / 280px Small). z-20 keeps the tooltip above
+            neighbouring cards in a horizontal row (e.g. InterviewMetricsBlock). */}
         <div className="relative group shrink-0">
           <InfoIcon size={20} className="text-black" />
           {tooltip && (
@@ -34,14 +74,14 @@ export default function PerformanceCard({ progress = 0, label = '', tooltip = ''
               absolute left-1/2 -translate-x-1/2
               bottom-[calc(100%-6px)]
               opacity-0 group-hover:opacity-100 transition-opacity
-              pointer-events-none z-10 whitespace-nowrap
+              pointer-events-none z-20
             ">
               <Tooltip text={tooltip} size="Big" align="Center" />
             </div>
           )}
         </div>
       </div>
-      <p className="text-sm font-regular text-black leading-[18px]">
+      <p className={labelClasses}>
         {label}
       </p>
     </div>

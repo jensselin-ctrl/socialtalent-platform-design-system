@@ -4,15 +4,21 @@
  * Props:
  *   progress    number   — 0–100 completion percentage   default: 0
  *   size        number   — diameter in px                default: 24
+ *   tone        "positive" | "negative"                  default: "positive"
+ *                — "positive" renders an emerald arc (progress / completion).
+ *                  "negative" renders a stop (red) arc (risk / warning metrics
+ *                  such as the "risky behaviours" card in the interview
+ *                  metrics row).
  *   className   string
  *
  * States:
  *   0%    → lime ring only (start)
- *   >0%   → emerald arc over lime ring (in progress)
- *   100%  → full emerald ring (complete)
+ *   >0%   → emerald/stop arc over lime ring (in progress)
+ *   100%  → full emerald/stop ring (complete)
  */
 
-export default function ProgressCircle({ progress = 0, size = 24, className = '' }) {
+export default function ProgressCircle({ progress = 0, size = 24, tone = 'positive', className = '' }) {
+  const arcStroke = tone === 'negative' ? 'stroke-stop' : 'stroke-emerald'
   const strokeWidth = 1
   const radius = (size - strokeWidth) / 2
   const circumference = 2 * Math.PI * radius
@@ -48,7 +54,7 @@ export default function ProgressCircle({ progress = 0, size = 24, className = ''
           cx={size / 2}
           cy={size / 2}
           r={radius}
-          className="stroke-emerald"
+          className={arcStroke}
           strokeWidth={strokeWidth}
           strokeDasharray={circumference}
           strokeDashoffset={dashOffset}

@@ -27,6 +27,7 @@ export default function ProgressBadge({
   value = '',
   state = 'default',
   size = 68,
+  tone = 'positive',
   className = '',
 }) {
   // "Open" challenge → solid emerald circle, white content
@@ -49,7 +50,7 @@ export default function ProgressBadge({
       {/* Background layer: solid fill (open) or progress ring */}
       {isOpen
         ? <div className="absolute inset-0 rounded-full bg-emerald" />
-        : <ProgressCircle progress={progress} size={size} />
+        : <ProgressCircle progress={progress} size={size} tone={tone} />
       }
 
       {/* Content overlay — inherits text colour for currentColor icons */}

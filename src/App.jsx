@@ -7,7 +7,7 @@ import edImg from './prototype-images/EdNathanson.png'
 import EricssonSvg from './Icons/svg/other-company-logos/ericsson.svg?react'
 import AccentureSvg from './Icons/svg/other-company-logos/accenture.svg?react'
 import {
-  Button, RoundFilledButton, NpsSmileyButton, MoveButton, TabButton, FilterButton, Checkbox, RadioButton, CheckItem, SearchTag, AlertBadge, ProgressCircle, ItemsPerPage, Scrollbar, Tooltip, Toggle, ContentFilter, ProgressBadge, Pagination, ProgressBar, InfoBar, BrowserDownloadButton, SurveyOption, LoadSpinner, CarouselDots, IconActionButton, AccessIndicator, PerformanceCard, PresentedByBadge, OnboardingChoice, ContentMetaRow, Avatar, StepIndicator, PresenterImageCircle, FilterApply, Dropdown, DropdownList, UserRow, DropdownMenuItem, DropdownMenu, SearchInput, TextInput, DateInput, CalendarDate, CalendarDayOfWeek, CalendarMonthButton, CalendarYearButton, CalendarDropdownItem, CalendarDropdown, CalendarHeader, Calendar, DatePicker, LoginInput, Popup, Message, DateRangePopup, InterviewMethodBlock, InterviewRoundBlock, InterviewAddCandidateBlock, InterviewCandidateBlock, LaunchInterviewPopup, SidebarOption, SidebarSubOption, SidebarSection, Sidebar, AiChatSidebar, NavbarItem, NavBlock, AskCara, MenuRow, NavbarDropdownItem, NavbarDropdown, Navbar, ViewByToggle, WeeklyGoalBlock, WeeklyGoalCard, SearchLearningBlock, FilterDropdown, FilterBar, PageHeader, OnboardingBackground, LoginFooter, LanguageSelector, LoginSignupPanel, FreeTrialBlock
+  Button, RoundFilledButton, NpsSmileyButton, MoveButton, TabButton, FilterButton, Checkbox, RadioButton, CheckItem, SearchTag, AlertBadge, ProgressCircle, ItemsPerPage, Scrollbar, Tooltip, Toggle, ContentFilter, ProgressBadge, Pagination, ProgressBar, InfoBar, BrowserDownloadButton, SurveyOption, LoadSpinner, CarouselDots, IconActionButton, AccessIndicator, PerformanceCard, PresentedByBadge, OnboardingChoice, ContentMetaRow, Avatar, StepIndicator, PresenterImageCircle, FilterApply, Dropdown, DropdownList, UserRow, DropdownMenuItem, DropdownMenu, SearchInput, TextInput, DateInput, CalendarDate, CalendarDayOfWeek, CalendarMonthButton, CalendarYearButton, CalendarDropdownItem, CalendarDropdown, CalendarHeader, Calendar, DatePicker, LoginInput, Popup, Message, DateRangePopup, InterviewMethodBlock, InterviewRoundBlock, InterviewAddCandidateBlock, InterviewCandidateBlock, LaunchInterviewPopup, SidebarOption, SidebarSubOption, SidebarSection, Sidebar, AiChatSidebar, NavbarItem, NavBlock, AskCara, MenuRow, NavbarDropdownItem, NavbarDropdown, Navbar, ViewByToggle, WeeklyGoalBlock, WeeklyGoalCard, SearchLearningBlock, FilterDropdown, FilterBar, PageHeader, OnboardingBackground, LoginFooter, LanguageSelector, LoginSignupPanel, FreeTrialBlock, HomeGreeting, HomeBlock, InterviewMetricsBlock
 } from './components'
 import {
   StIcon, LogoHorizontal, LogoTextUnder, BetaIcon,
@@ -929,6 +929,19 @@ function SmallComponentsTab() {
               </div>
             </div>
           </div>
+          <div>
+            <Label>Long text — wraps at max-width (340px Big / 280px Small)</Label>
+            <div className="flex items-start gap-10 mt-4">
+              <div className="flex flex-col items-start gap-2">
+                <Tooltip text="Interviewing training by John Vlastelica - Admin this is so long I don't think it would ever be a longer name for an learning Path" />
+                <span className="text-xs text-black-50">Big · 340px</span>
+              </div>
+              <div className="flex flex-col items-start gap-2">
+                <Tooltip size="Small" text="Interviewing training by John Vlastelica - Admin this is so long I don't think it would ever be a longer name for an learning Path" />
+                <span className="text-xs text-black-50">Small · 280px</span>
+              </div>
+            </div>
+          </div>
         </div>
       </Section>
       <Section title="Progress badge">
@@ -1110,6 +1123,14 @@ function SmallComponentsTab() {
           <PerformanceCard progress={84} label="Of all interviewers assessed the full hiring criteria." tooltip="Based on last 30 days of activity" />
           <PerformanceCard progress={42} label="Of candidates passed the technical screening round." tooltip="Updated weekly" />
           <PerformanceCard progress={100} label="Completion rate across all assigned learning paths." tooltip="All active learning paths included" />
+        </div>
+      </Section>
+
+      <Section title="Count (Roles info block)">
+        <div className="flex items-start gap-6">
+          <PerformanceCard variant="count" count={24} label="Roles owned by you." tooltip="Your active hiring roles" />
+          <PerformanceCard variant="count" count={12} label="Candidates in review." tooltip="Awaiting your feedback" />
+          <PerformanceCard variant="count" count={7} label="Interviews scheduled this week." tooltip="Across all open roles" />
         </div>
       </Section>
 
@@ -4047,6 +4068,213 @@ function LoginSignupPanelDemos() {
   )
 }
 
+function HomePageTab() {
+  const videoMeta = <ContentMetaRow size="compact" type="learning-path" duration="1 hr 35 mins" badge="ai" activities="Activities" />
+  const practiceMeta = <ContentMetaRow size="compact" type="practice" duration="10 mins" />
+
+  return (
+    <div className="flex flex-col gap-10">
+      <h2 className="text-h3 font-demibold text-black">Home greeting header</h2>
+      <p className="text-xs text-black-75 -mt-6">
+        Home-page greeting header (Figma node 15699-3762). Stacks a 12px
+        Medium date caption above a 40px DemiBold greeting + trailing smile
+        icon. The greeting auto-derives from the current hour (Morning
+        05:01–12:00 · Afternoon 12:01–21:00 · Night 21:01–05:00), and the
+        date auto-formats as "Weekday DD Month". Override either by passing
+        explicit `greeting` / `date` props.
+      </p>
+
+      <section className="flex flex-col gap-8 p-[40px] rounded-[20px] bg-frost">
+        <div>
+          <p className="text-xs font-medium text-black-75 mb-2">Auto (uses current time)</p>
+          <HomeGreeting name="Marissa" />
+        </div>
+
+        <div>
+          <p className="text-xs font-medium text-black-75 mb-2">Compact meta row — Learning path (home-page block)</p>
+          <ContentMetaRow
+            size="compact"
+            type="learning-path"
+            duration="1 hr 35 mins"
+            badge="ai"
+            activities="Activities"
+          />
+        </div>
+
+        <div>
+          <p className="text-xs font-medium text-black-75 mb-2">Compact meta row — Practice</p>
+          <ContentMetaRow size="compact" type="practice" duration="10 mins" />
+        </div>
+
+        <div>
+          <p className="text-xs font-medium text-black-75 mb-2">Forced morning</p>
+          <HomeGreeting name="Marissa" timeOfDay="morning" />
+        </div>
+
+        <div>
+          <p className="text-xs font-medium text-black-75 mb-2">Forced afternoon</p>
+          <HomeGreeting name="Marissa" timeOfDay="afternoon" />
+        </div>
+
+        <div>
+          <p className="text-xs font-medium text-black-75 mb-2">Forced night</p>
+          <HomeGreeting name="Marissa" timeOfDay="night" />
+        </div>
+      </section>
+
+      <h2 className="text-h3 font-demibold text-black pt-4">Home block</h2>
+      <p className="text-xs text-black-75 -mt-6">
+        564px home-page content widget (Figma node 15698-24647 "RolesBlock").
+        Four types × two colours. Hover any card to reveal the View/Prepare
+        CTA + Remove button — the Remove button reuses `IconActionButton`
+        (small) with an X icon and the "Remove" tooltip. Media variants
+        compose `ContentMetaRow size="compact"`.
+      </p>
+
+      <section className="grid grid-cols-2 gap-[16px] max-w-[1160px]">
+        {/* Notification — green / grey × default / hover demo (hover lives on the card) */}
+        <HomeBlock
+          type="notification"
+          colour="green"
+          title="Feedback"
+          description="Cara have some important feedback for you"
+          ctaLabel="View"
+          onCta={() => {}}
+          onRemove={() => {}}
+        />
+        <HomeBlock
+          type="notification"
+          colour="grey"
+          title="Feedback"
+          description="Cara have some important feedback for you"
+          ctaLabel="View"
+          onCta={() => {}}
+          onRemove={() => {}}
+        />
+
+        {/* Interview */}
+        <HomeBlock
+          type="interview"
+          colour="green"
+          name="Amanda Collins"
+          role="Product owner"
+          meta={['Round 2', '23 Feb 2026', '10.15 am']}
+          ctaLabel="Prepare"
+          onCta={() => {}}
+          onRemove={() => {}}
+        />
+        <HomeBlock
+          type="interview"
+          colour="grey"
+          name="Amanda Collins"
+          role="Product owner"
+          meta={['Round 2', '23 Feb 2026', '10.15 am']}
+          ctaLabel="Prepare"
+          onCta={() => {}}
+          onRemove={() => {}}
+        />
+
+        {/* Media — Video */}
+        <HomeBlock
+          type="media"
+          colour="green"
+          thumbnail={edImg}
+          thumbnailAlt="Ed Nathanson"
+          title="How to Hire for Senior Leadership Positions as a Hiring Manager"
+          meta={videoMeta}
+          ctaLabel="View"
+          onCta={() => {}}
+          onRemove={() => {}}
+        />
+        <HomeBlock
+          type="media"
+          colour="grey"
+          thumbnail={edImg}
+          thumbnailAlt="Ed Nathanson"
+          title="How to Hire for Senior Leadership Positions as a Hiring Manager"
+          meta={videoMeta}
+          ctaLabel="View"
+          onCta={() => {}}
+          onRemove={() => {}}
+        />
+
+        {/* Media — Activity (Practice meta) */}
+        <HomeBlock
+          type="media"
+          colour="green"
+          thumbnail={debbieImg}
+          thumbnailAlt="Debbie Danon"
+          title="Using hiring criteria to write interview questions"
+          meta={practiceMeta}
+          ctaLabel="View"
+          onCta={() => {}}
+          onRemove={() => {}}
+        />
+        <HomeBlock
+          type="media"
+          colour="grey"
+          thumbnail={debbieImg}
+          thumbnailAlt="Debbie Danon"
+          title="Using hiring criteria to write interview questions"
+          meta={practiceMeta}
+          ctaLabel="View"
+          onCta={() => {}}
+          onRemove={() => {}}
+        />
+
+        {/* Empty state */}
+        <HomeBlock type="empty" colour="green" emptyLabel="Text goes here" />
+      </section>
+
+      <h2 className="text-h3 font-demibold text-black pt-4">Interview metrics block</h2>
+      <p className="text-xs text-black-75 -mt-6">
+        Horizontal three-up metrics row (Figma node 15744-3032). Three sizes
+        — small / long / roles — each composing three `PerformanceCard`
+        instances. Hover any info icon to see its tooltip (native
+        PerformanceCard behaviour, no extra state).
+      </p>
+
+      <section className="flex flex-col gap-[40px] bg-frost rounded-[20px] p-[40px]">
+        <div>
+          <p className="text-xs font-medium text-black-75 mb-2">Small — 564px, 180px percent cards</p>
+          <InterviewMetricsBlock
+            size="small"
+            items={[
+              { progress: 84, label: 'Your average hiring plan coverage rate.', tooltip: '% of interviews where you followed the plan' },
+              { progress: 0.2, label: 'Your interviews with risky behaviours.', tooltip: '% of interviews where you displayed risky behaviours or asked risky questions', tone: 'negative' },
+              { progress: 52, label: 'Your average candidate talk ratio.', tooltip: '% of time the candidate was speaking during an interview' },
+            ]}
+          />
+        </div>
+
+        <div>
+          <p className="text-xs font-medium text-black-75 mb-2">Long — 768px, 240px percent cards</p>
+          <InterviewMetricsBlock
+            size="long"
+            items={[
+              { progress: 84, label: 'Your average hiring plan coverage rate.', tooltip: '% of interviews where you followed the plan' },
+              { progress: 0.2, label: 'Your interviews with risky behaviours.', tooltip: '% of interviews where you displayed risky behaviours or asked risky questions', tone: 'negative' },
+              { progress: 52, label: 'Your average candidate talk ratio.', tooltip: '% of time the candidate was speaking during an interview' },
+            ]}
+          />
+        </div>
+
+        <div>
+          <p className="text-xs font-medium text-black-75 mb-2">Small roles — 564px, 180px count cards</p>
+          <InterviewMetricsBlock
+            size="roles"
+            items={[
+              { count: 24, label: 'Roles owned by you.', tooltip: 'These are roles that you have either created or been assigned as the owner.' },
+              { count: 24, label: 'Roles with interviews assigned to you.', tooltip: 'These are roles that you have been assigned to conduct one or more interview round.' },
+              { count: '21/36', label: 'Roles that have undergone one or more interviews', tooltip: 'The number of roles that you have access to where one or more candidates have had at least one interview.' },
+            ]}
+          />
+        </div>
+      </section>
+    </div>
+  )
+}
+
 const TABS = [
   { id: 'colours',    label: 'Colours',          Component: ColoursTab },
   { id: 'fonts',      label: 'Fonts',            Component: FontsTab },
@@ -4061,6 +4289,7 @@ const TABS = [
   { id: 'navbar',     label: 'Nav bar',          Component: NavBarTab },
   { id: 'headers',    label: 'Header blocks',    Component: HeaderBlocksTab },
   { id: 'login',      label: 'Login/Onboarding', Component: LoginOnboardingTab },
+  { id: 'home',       label: 'Home page',        Component: HomePageTab },
 ]
 
 export default function App() {

@@ -124,7 +124,10 @@ src/
 │   ├── LoginFooter.jsx                # Copyright footer (LogoHorizontal + auto-injected current year)
 │   ├── LanguageSelector.jsx           # LanguagesIcon + 298px FilterDropdown with 274px scrollable language list
 │   ├── LoginSignupPanel.jsx           # 817×900 marketing panel for login split layout (heading / brand + language + app badges)
-│   └── FreeTrialBlock.jsx             # Selectable learning-path card with presenter image + meta row + radio selector
+│   ├── FreeTrialBlock.jsx             # Selectable learning-path card with presenter image + meta row + radio selector
+│   ├── HomeGreeting.jsx               # Home-page greeting header (date caption + "Good morning/afternoon/night, {name}" + smile icon)
+│   ├── HomeBlock.jsx                  # 564px home-page content widget (notification / interview / media / empty × green / grey, hover reveals View CTA + Remove)
+│   └── InterviewMetricsBlock.jsx      # Horizontal three-up metrics row (small / long / roles) composing three `PerformanceCard` instances
 ├── Icons/
 │   ├── index.jsx         # Icon library — all icons exported here
 │   └── svg/              # Raw SVG files (import via ?react, not directly)
@@ -260,7 +263,7 @@ All components live in `src/components/` and are exported from `src/components/i
 
 ```jsx
 import { Button, RoundFilledButton, NpsSmileyButton, MoveButton, TabButton, FilterButton,
-  Checkbox, RadioButton, CheckItem, SearchTag, AlertBadge, ProgressCircle, ItemsPerPage, Scrollbar, Tooltip, Toggle, ContentFilter, ProgressBadge, Pagination, ProgressBar, InfoBar, BrowserDownloadButton, SurveyOption, LoadSpinner, CarouselDots, IconActionButton, AccessIndicator, PerformanceCard, PresentedByBadge, OnboardingChoice, ContentMetaRow, Avatar, StepIndicator, PresenterImageCircle, FilterApply, Dropdown, DropdownList, CalendarDate, CalendarDayOfWeek, CalendarMonthButton, CalendarYearButton, CalendarDropdownItem, CalendarDropdown, CalendarHeader, Calendar, DatePicker, LoginInput, Popup, Message, DateRangePopup, InterviewMethodBlock, InterviewRoundBlock, InterviewCandidateBlock, InterviewAddCandidateBlock, LaunchInterviewPopup, SidebarOption, SidebarSubOption, SidebarSection, Sidebar, AiChatSidebar, NavbarItem, NavBlock, AskCara, MenuRow, NavbarDropdownItem, NavbarDropdown, Navbar, ViewByToggle, WeeklyGoalBlock, WeeklyGoalCard, SearchLearningBlock, FilterDropdown, FilterBar, PageHeader, OnboardingBackground, LoginFooter, LanguageSelector, LoginSignupPanel, FreeTrialBlock } from './components'
+  Checkbox, RadioButton, CheckItem, SearchTag, AlertBadge, ProgressCircle, ItemsPerPage, Scrollbar, Tooltip, Toggle, ContentFilter, ProgressBadge, Pagination, ProgressBar, InfoBar, BrowserDownloadButton, SurveyOption, LoadSpinner, CarouselDots, IconActionButton, AccessIndicator, PerformanceCard, PresentedByBadge, OnboardingChoice, ContentMetaRow, Avatar, StepIndicator, PresenterImageCircle, FilterApply, Dropdown, DropdownList, CalendarDate, CalendarDayOfWeek, CalendarMonthButton, CalendarYearButton, CalendarDropdownItem, CalendarDropdown, CalendarHeader, Calendar, DatePicker, LoginInput, Popup, Message, DateRangePopup, InterviewMethodBlock, InterviewRoundBlock, InterviewCandidateBlock, InterviewAddCandidateBlock, LaunchInterviewPopup, SidebarOption, SidebarSubOption, SidebarSection, Sidebar, AiChatSidebar, NavbarItem, NavBlock, AskCara, MenuRow, NavbarDropdownItem, NavbarDropdown, Navbar, ViewByToggle, WeeklyGoalBlock, WeeklyGoalCard, SearchLearningBlock, FilterDropdown, FilterBar, PageHeader, OnboardingBackground, LoginFooter, LanguageSelector, LoginSignupPanel, FreeTrialBlock, HomeGreeting, HomeBlock, InterviewMetricsBlock } from './components'
 ```
 
 ---
@@ -559,9 +562,10 @@ SVG-based circular progress indicator.
 |---|---|---|---|
 | `progress` | number | `0` | 0–100 completion percentage |
 | `size` | number | `24` | Diameter in px |
+| `tone` | `"positive"` \| `"negative"` | `"positive"` | Arc colour — `positive` = emerald (progress / completion), `negative` = stop/red (risk metrics e.g. "risky behaviours") |
 | `className` | string | `""` | |
 
-**Appearance:** 1px stroke, white interior fill, `lime` background ring + `emerald` progress arc, `strokeLinecap="round"`, starts from top (`rotate -90deg`).
+**Appearance:** 1px stroke, white interior fill, `lime` background ring + emerald (or stop, per `tone`) progress arc, `strokeLinecap="round"`, starts from top (`rotate -90deg`).
 
 ---
 
@@ -623,6 +627,8 @@ Dark tooltip bubble with a downward-pointing caret. Two sizes, three caret align
 | `className` | string | `""` | |
 
 **Appearance:** `ocean` background, white `text-xs` (Big) or `text-xxs` (Small) `font-medium` text, `rounded-[5px]` bubble. Caret: 12px `rotate-45` ocean square, `rounded-[2px]`, positioned at bottom-center/left/right.
+
+**Max-width (Figma spec, node 628-462):** the bubble caps at `max-w-[340px]` for Big and `max-w-[280px]` for Small. Short labels render on a single line; long text wraps inside the bubble at the cap so tooltips never stretch off-screen.
 
 ---
 
@@ -982,21 +988,37 @@ Inline Yes/No access state indicator — 56×20px row with label and coloured ic
 
 ### PerformanceCard
 
-240px wide stat card showing a percentage progress ring, an info icon, and a text description.
+Stat card — covers both Figma `PerformanceType` variants (node 15183-10742):
+
+- `variant="percent"` (default) — pear card with a 68px progress ring + caption. Used for percentage KPIs. Two widths:
+  - `size="default"` → 240px wide, 14px caption (18px line-height)
+  - `size="small"` → 180px wide, 12px caption (14px line-height)
+- `variant="count"` — 180×116 lime card with a big DemiBold number in forest + small caption. Used for the homepage "Roles info block".
 
 ```jsx
+{/* Percent */}
 <PerformanceCard progress={84} label="Of all interviewers assessed the full hiring criteria." />
-<PerformanceCard progress={42} label="Of candidates passed the technical screening round." />
+<PerformanceCard progress={42} label="Of candidates passed the technical screening round." tooltip="Updated weekly" />
+
+{/* Count */}
+<PerformanceCard variant="count" count={24} label="Roles owned by you." />
+<PerformanceCard variant="count" count={12} label="Candidates in review." tooltip="Awaiting your feedback" />
 ```
 
 | Prop | Type | Default | Notes |
 |---|---|---|---|
-| `progress` | number | `0` | 0–100 percentage shown in the ring and as `${progress}%` label |
-| `label` | string | `""` | Description text below the circle |
-| `tooltip` | string | `""` | Text shown in the info icon tooltip on hover; omit to hide tooltip |
+| `variant` | `"percent"` \| `"count"` | `"percent"` | Figma `property1` |
+| `size` | `"default"` \| `"small"` | `"default"` | Percent variant only. `small` → 180px wide + 12px caption; `default` → 240px wide + 14px caption |
+| `tone` | `"positive"` \| `"negative"` | `"positive"` | Percent variant only. `negative` renders the progress arc in stop/red — use for risk metrics (e.g. "risky behaviours") |
+| `progress` | number | `0` | 0–100 percentage (percent variant only) |
+| `count` | number \| string | `0` | Big value shown (count variant only) |
+| `label` | string | `""` | Caption below the value |
+| `tooltip` | string | `""` | Info-icon tooltip text; omit to hide |
 | `className` | string | `""` | |
 
-**Appearance:** `w-[240px] bg-pear border border-pistache rounded-[10px] p-[12px] flex flex-col gap-[16px]`. Top row: `ProgressBadge type="percentage" size={68}` on the left, `InfoIcon` at 20px on the right (`justify-between`). Description: `text-sm font-regular text-black leading-[18px]`. Reuses `ProgressBadge` internally (pastel track + emerald arc, centred `${progress}%` in `text-accent font-demibold`).
+**Appearance (percent):** `w-[240px] bg-pear border border-pistache rounded-[10px] p-[12px] flex flex-col gap-[16px]`. Top row: `ProgressBadge type="percentage" size={68}` on the left, `InfoIcon` at 20px on the right. Caption: `text-sm font-regular text-black leading-[18px]`.
+
+**Appearance (count):** `w-[180px] h-[116px] bg-lime rounded-[10px] p-[12px] flex flex-col gap-[16px]` (no border). Top row: `text-h2 font-demibold text-forest leading-[48px]` number + 20px `InfoIcon`. Caption: `text-xs font-regular text-black leading-[14px]`.
 
 **Tooltip:** `InfoIcon` is wrapped in `relative group`. The `Tooltip` component (`size="Big"`, `align="Center"`) fades in on hover using `opacity-0 group-hover:opacity-100`. Gap: 4px caret-to-icon → `bottom-[calc(100%-6px)]` (same `pb-[10px]` offset math as `IconActionButton`).
 
@@ -1103,24 +1125,32 @@ Horizontal metadata row for content type cards. Displays content type icon + lab
 
 {/* AI badge */}
 <ContentMetaRow type="mission" duration="1 hr 45 mins" count={5} points={660} badge="ai" activities={4} />
+
+{/* Compact — home-page practice block (Figma node 15729-2184) */}
+<ContentMetaRow size="compact" type="learning-path" duration="1 hr 35 mins" badge="ai" activities="Activities" />
+<ContentMetaRow size="compact" type="practice" duration="10 mins" />
 ```
 
 | Prop | Type | Default | Notes |
 |---|---|---|---|
-| `type` | `"learning-path"` \| `"mission"` \| `"course"` | `"learning-path"` | Determines icon, label, and sub-count label |
+| `type` | `"learning-path"` \| `"mission"` \| `"course"` \| `"practice"` | `"learning-path"` | Determines icon, label, and sub-count label. `practice` renders just clock + duration (no type label) |
+| `size` | `"normal"` \| `"compact"` | `"normal"` | `compact` shrinks the type icon to 12px, the type label to 12px Medium black-75, and tightens row gap to 8px — used on home-page block widgets |
 | `duration` | string | `""` | e.g. `'6 hr 35 mins'` or `'30 mins'` |
 | `count` | number | — | Mission count (learning-path) or course count (mission); omit for course |
 | `points` | number | — | XP points shown for mission and course types |
 | `badge` | `"none"` \| `"beta"` \| `"ai"` | `"none"` | Trailing indicator |
-| `activities` | number | — | Activity count shown when `badge="ai"` |
+| `activities` | number \| string | — | Number → `"N Activities"`; string → literal label (e.g. `"Activities"`); omit → AI icon only |
 | `className` | string | `""` | |
 
 **Layout per type:**
 - `learning-path`: `[LP icon] Learning path | [clock] duration | [mission icon] N missions | [badge?]`
 - `mission`: `[mission icon] Mission | [clock] duration | [course icon] N courses | N points | [badge?]`
 - `course`: `[course icon] Course | [clock] duration | N points | [badge?]`
+- `practice`: `[clock] duration`
 
-**Appearance:** `flex items-center gap-[9px]`. Pipes are `w-px h-[15px] bg-black`. Type label: `text-sm font-demibold text-black-75 leading-[18px]`. Metadata: `text-xs font-medium text-black leading-[16px]`. Icons: type icon at 16px, sub-count icon and clock at 12px. BETA uses `BetaIcon`. AI uses `AiPoweredIcon` at 12px + activities text.
+**Appearance (normal):** `flex items-center gap-[9px]`. Pipes are `w-px h-[15px] bg-black`. Type label: `text-sm font-demibold text-black-75 leading-[18px]`. Metadata: `text-xs font-medium text-black leading-[16px]`. Icons: type icon at 16px, sub-count icon and clock at 12px. BETA uses `BetaIcon`. AI uses `AiPoweredIcon` at 12px + activities text.
+
+**Appearance (compact):** `gap-[8px]` and `gap-[8px]` between icon+label pairs; type icon at 12px; type label at `text-xs font-medium text-black-75 leading-[14px]`; metadata at `text-xs font-medium text-black leading-[14px]`.
 
 ---
 
@@ -3004,6 +3034,171 @@ const [pick, setPick] = useState('inclusive')
 
 ---
 
+### HomeGreeting
+
+Home-page greeting header (Figma node 15699-3762 "HeaderHome"). Two stacked lines: a 12px Medium date caption above a 40px DemiBold `Good {morning|afternoon|night}, {name}` greeting with a trailing 40px smile icon.
+
+```jsx
+{/* Auto — derives greeting from current hour, date from today */}
+<HomeGreeting name="Marissa" />
+
+{/* Forced time band */}
+<HomeGreeting name="Marissa" timeOfDay="afternoon" />
+
+{/* Explicit date + greeting override */}
+<HomeGreeting
+  name="Marissa"
+  date={new Date(2025, 2, 15)}           // 15 March 2025
+  greeting="Welcome back, Marissa"
+  icon={<SparkleIcon size={40} />}
+/>
+```
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `name` | string | `""` | Name shown in the greeting |
+| `timeOfDay` | `"auto"` \| `"morning"` \| `"afternoon"` \| `"night"` | `"auto"` | Auto bands: Morning 05:01–12:00 · Afternoon 12:01–21:00 · Night 21:01–05:00 |
+| `date` | Date \| string | `new Date()` | Date instance is auto-formatted as "Weekday DD Month" via `locale`; pass a pre-formatted string to bypass formatting |
+| `locale` | string | `"en-GB"` | BCP-47 tag for date formatting |
+| `greeting` | string | — | Overrides the computed greeting line |
+| `icon` | ReactNode | `<FaceHappyIcon size={40} />` | Trailing 40px icon |
+| `className` | string | `""` | |
+
+**Appearance:** `inline-flex flex-col gap-[2px]`. Date line: `text-xs-semi font-medium leading-[14px] text-black`. Greeting row: `flex items-center gap-[20px]`, heading `text-h2 font-demibold leading-[48px] text-black`, icon wrapper `inline-flex size-[40px]`.
+
+**Atomic composition:** reuses `FaceHappyIcon` from the icon library so the ring/eyes/smile shape matches the NPS happy face and there's no duplicated SVG asset. Pass your own `icon` slot to swap in a different glyph.
+
+---
+
+### HomeBlock
+
+564px home-page content widget (Figma node 15698-24647 "RolesBlock") — a dashboard card with four body types × two colour schemes, revealing a View/Prepare CTA + Remove button on hover.
+
+```jsx
+{/* Notification — checkmark + title + description */}
+<HomeBlock
+  type="notification"
+  colour="green"
+  title="Feedback"
+  description="Cara have some important feedback for you"
+  ctaLabel="View"
+  onCta={openFeedback}
+  onRemove={dismiss}
+/>
+
+{/* Interview — name | role + meta row (round / date / time) */}
+<HomeBlock
+  type="interview"
+  colour="green"
+  name="Amanda Collins"
+  role="Product owner"
+  meta={['Round 2', '23 Feb 2026', '10.15 am']}
+  ctaLabel="Prepare"
+  onCta={openInterview}
+  onRemove={dismiss}
+/>
+
+{/* Media — thumbnail + title + ContentMetaRow (compact) */}
+<HomeBlock
+  type="media"
+  colour="green"
+  thumbnail={presenterImg}
+  thumbnailAlt="Ed Nathanson"
+  title="How to Hire for Senior Leadership Positions as a Hiring Manager"
+  meta={<ContentMetaRow size="compact" type="learning-path" duration="1 hr 35 mins" badge="ai" activities="Activities" />}
+  ctaLabel="View"
+  onCta={play}
+  onRemove={dismiss}
+/>
+
+{/* Empty state */}
+<HomeBlock type="empty" colour="green" emptyLabel="Text goes here" />
+```
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `type` | `"notification"` \| `"interview"` \| `"media"` \| `"empty"` | `"notification"` | Body layout |
+| `colour` | `"green"` \| `"grey"` | `"green"` | Green: `bg-frost` → `bg-pear` on hover. Grey: `bg-black-5` → `bg-black-10` on hover |
+| `ctaLabel` | string | — | Emerald outlined CTA label ("View" / "Prepare" / …). Hidden when omitted |
+| `onCta` | function | — | CTA click handler |
+| `onRemove` | function | — | When supplied on `type="notification"`, a small `IconActionButton` with an X icon and "Remove" tooltip appears next to the CTA on hover. Ignored on interview / media / empty variants (those don't expose a remove affordance per Figma) |
+| `icon` | ReactNode | `<CheckIcon size={20} />` | Notification leading glyph |
+| `title` | string | — | Notification / media title (14px DemiBold) |
+| `description` | string | — | Notification body (12px Regular) |
+| `name` | string | — | Interview person name |
+| `role` | string | — | Interview role |
+| `meta` | `string[]` \| ReactNode | — | Interview: array rendered with pipe separators. Media: JSX (typically `<ContentMetaRow size="compact" … />`) |
+| `thumbnail` | string | — | Media image URL (rendered inside a 100×72 rounded frame) |
+| `thumbnailAlt` | string | `""` | |
+| `thumbnailPosition` | string | `"center"` | CSS `object-position` — tune for face-aware crop |
+| `emptyIcon` | ReactNode | `<CheckIcon size={20} />` | Empty-state glyph |
+| `emptyLabel` | string | `"Text goes here"` | |
+| `className` | string | `""` | |
+
+**Appearance:** `w-[564px] rounded-[10px] p-[20px] transition-colors`. The outer card:
+- Changes its own bg via plain `hover:bg-pear` / `hover:bg-black-10` (a group can't group-hover itself — this is direct hover on the card)
+- Carries Tailwind's named group `group/block` so descendants can hook `group-hover/block:*`
+- Hover-actions container: `opacity-0 group-hover/block:opacity-100 transition-opacity` (layout stable, no reflow)
+
+The nested `IconActionButton` keeps its own unnamed `group` internally, so hovering the icon (not the whole card) triggers its lime bg + "Remove" tooltip — the card-level hover only reveals the CTA + Remove in their **default** states.
+
+**Remove on notification only:** per the Figma variant matrix, the `X`/Remove icon only appears on the notification variant. Interview / media hover reveals just the View / Prepare CTA — `onRemove` is ignored on those types.
+
+**Atomic composition:**
+- `IconActionButton size="small"` + `XIcon` + `label="Remove"` — identical to the isolated Figma node 15952-27423 "Remove" component, reused instead of reimplemented
+- `ContentMetaRow size="compact"` slotted into the `meta` prop on media variants — matches Figma node 15729-2184 "ContentPracticeBlockInfo"
+- `CheckIcon` / `InterviewingIcon` from the icon library
+- The emerald outlined CTA is an inline `<button>` (Figma design uses emerald — the existing alt secondary `Button` is ocean; the local inline style stays faithful to spec without introducing a new `Button` variant)
+
+---
+
+### InterviewMetricsBlock
+
+Horizontal three-up metrics row (Figma node 15744-3032 "InterviewMetricsBloksIndividualUser"). Composes exactly three `PerformanceCard` instances — no new card layout, no new tooltip logic.
+
+```jsx
+{/* Small — 564px, 180px percent cards */}
+<InterviewMetricsBlock
+  size="small"
+  items={[
+    { progress: 84, label: 'Your average hiring plan coverage rate.', tooltip: '% of interviews where you followed the plan' },
+    { progress: 0.2, label: 'Your interviews with risky behaviours.', tooltip: '% of interviews where you displayed risky behaviours' },
+    { progress: 52, label: 'Your average candidate talk ratio.', tooltip: '% of time the candidate was speaking' },
+  ]}
+/>
+
+{/* Long — 768px, 240px percent cards */}
+<InterviewMetricsBlock size="long" items={[…]} />
+
+{/* Small roles — 564px, 180px count cards */}
+<InterviewMetricsBlock
+  size="roles"
+  items={[
+    { count: 24, label: 'Roles owned by you.', tooltip: '…' },
+    { count: 24, label: 'Roles with interviews assigned to you.', tooltip: '…' },
+    { count: '21/36', label: 'Roles that have undergone one or more interviews', tooltip: '…' },
+  ]}
+/>
+```
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `size` | `"small"` \| `"long"` \| `"roles"` | `"small"` | Drives card variant + width + gap |
+| `items` | `Card[]` | `[]` | Exactly 3. Percent shape: `{ progress, label, tooltip?, tone? }` (pass `tone: 'negative'` for risk metrics → red arc). Count (`roles`) shape: `{ count, label, tooltip? }` |
+| `className` | string | `""` | |
+
+**Sizing matrix:**
+
+| size | Row width | Gap | Card |
+|---|---|---|---|
+| `small` | 564px | 12px | `<PerformanceCard variant="percent" size="small" />` |
+| `long` | 768px | 24px | `<PerformanceCard variant="percent" size="default" />` |
+| `roles` | 564px | 12px | `<PerformanceCard variant="count" />` |
+
+**Hover states:** the Figma "Hover 1/2/3" variants are just the native `InfoIcon` tooltip on each card — no extra state or wiring needed. `PerformanceCard` already handles it via `group-hover`.
+
+---
+
 ## Fonts
 
 Custom font: **TT Hoves Pro** — loaded via `@font-face` in `src/index.css` from `src/Fonts/`.
@@ -3152,6 +3347,9 @@ Examples of the pattern in practice:
 | `src/components/LanguageSelector.jsx` | LanguagesIcon + 298px single-select `FilterDropdown` (274px scrollable panel) |
 | `src/components/LoginSignupPanel.jsx` | 817×900 marketing panel for login split layout (heading / co-brand + language + app badges, composes `OnboardingBackground`) |
 | `src/components/FreeTrialBlock.jsx` | Selectable learning-path card — 628px white card with image + `ContentMetaRow` + title + description + `PresenterImageCircle` + `RadioButton` |
+| `src/components/HomeGreeting.jsx` | Home-page greeting header — auto time-of-day greeting (morning/afternoon/night) + 40px smile icon, 12px date caption on top |
+| `src/components/HomeBlock.jsx` | 564px home-page content widget — notification / interview / media / empty × green / grey; composes `IconActionButton` (Remove) + `ContentMetaRow` (media meta) |
+| `src/components/InterviewMetricsBlock.jsx` | Horizontal three-up metrics row — small / long / roles, composes three `PerformanceCard` instances |
 | `src/Icons/svg/other-company-logos/` | Partner logo SVGs (accenture, avanade, cloudnova, equinix, ericsson) |
 | `src/prototype-images/` | Presenter headshots and reference photos used in Figma prototypes (not imported by components — for visual reference and ad-hoc use) |
 | `src/index.css` | Font loading + Tailwind directives |
