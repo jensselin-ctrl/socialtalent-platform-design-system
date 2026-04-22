@@ -48,6 +48,13 @@
  *   width       number | string     — default 200 (px)
  *   maxHeight   number              — multi-select panel max height
  *                                      in px. Default 432
+ *   panelMaxHeight number            — single-select panel max height
+ *                                      in px. When set, the single-
+ *                                      select list becomes scrollable
+ *                                      with an overlay `Scrollbar`
+ *                                      (matches the language-selector
+ *                                      pattern). Omit for an
+ *                                      unconstrained list.
  *   className   string
  *
  * Usage
@@ -99,6 +106,7 @@ export default function FilterDropdown({
   onOpenChange,
   width = 200,
   maxHeight = 432,
+  panelMaxHeight,
   className = '',
 }) {
   const isControlled = openProp !== undefined
@@ -217,6 +225,7 @@ export default function FilterDropdown({
               options={norm}
               value={value}
               onChange={(next) => { onChange?.(next); setOpen(false) }}
+              panelMaxHeight={panelMaxHeight}
             />
           )}
         </div>
@@ -225,12 +234,27 @@ export default function FilterDropdown({
   )
 }
 
-function SinglePanel({ options, value, onChange }) {
-  return (
-    <div
-      role="listbox"
-      className="w-full bg-white border border-black rounded-[4px] p-[2px] flex flex-col gap-[2px]"
-    >
+function SinglePanel({ options, value, onChange, panelMaxHeight }) {
+  const scrollRef = useRef(null)
+  const [scroll, setScroll] = useState({ thumbRatio: 1, progress: 0, overflows: false })
+  const scrollable = typeof panelMaxHeight === 'number'
+
+  const update = useCallback(() => {
+    const el = scrollRef.current
+    if (!el) return
+    const { scrollTop, scrollHeight, clientHeight } = el
+    const overflows = scrollHeight > clientHeight + 1
+    setScroll({
+      thumbRatio: overflows ? clientHeight / scrollHeight : 1,
+      progress: overflows ? scrollTop / (scrollHeight - clientHeight) : 0,
+      overflows,
+    })
+  }, [])
+
+  useEffect(() => { if (scrollable) update() }, [scrollable, update, options])
+
+  const items = (
+    <div className="flex flex-col gap-[2px] w-full">
       {options.map((opt) => {
         const isSelected = opt.value === value
         return (
@@ -253,6 +277,46 @@ function SinglePanel({ options, value, onChange }) {
           </button>
         )
       })}
+    </div>
+  )
+
+  if (!scrollable) {
+    return (
+      <div
+        role="listbox"
+        className="w-full bg-white border border-black rounded-[4px] p-[2px]"
+      >
+        {items}
+      </div>
+    )
+  }
+
+  // Scrollable variant — used by language selector and other long lists.
+  // Mirrors the MultiPanel pattern: scroll-hidden viewport inside a
+  // fixed-height bordered card + absolute overlay Scrollbar.
+  return (
+    <div
+      role="listbox"
+      className="relative w-full bg-white border border-black rounded-[4px] p-[2px]"
+      style={{ height: `${panelMaxHeight}px` }}
+    >
+      <div
+        ref={scrollRef}
+        onScroll={update}
+        className="h-full overflow-y-auto scrollbar-hide pr-[6px]"
+        style={{ scrollbarWidth: 'none' }}
+      >
+        {items}
+      </div>
+      {scroll.overflows && (
+        <div className="absolute right-[4px] top-[4px] bottom-[4px] flex items-stretch pointer-events-none">
+          <Scrollbar
+            thumbRatio={scroll.thumbRatio}
+            scrollProgress={scroll.progress}
+            className="h-full"
+          />
+        </div>
+      )}
     </div>
   )
 }

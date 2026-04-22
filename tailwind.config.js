@@ -86,6 +86,12 @@ module.exports = {
       animation: {
         // Spin + cycle emerald→ocean→emerald→ocean each quarter turn
         'spin-color': 'spin-color 1s linear infinite',
+        // Onboarding background — slowly shifting pastel↔frost
+        // gradient (Figma node 1435-21389). Animates the
+        // `background-position` of an oversized multi-stop gradient
+        // so the pastel hot-spot drifts across the viewport without
+        // any rotation artefacts / visible seams.
+        'onboarding-bg': 'onboarding-bg 30s ease-in-out infinite',
       },
       keyframes: {
         'spin-color': {
@@ -94,6 +100,11 @@ module.exports = {
           '50%':  { transform: 'rotate(180deg)', color: '#147D5C' },
           '75%':  { transform: 'rotate(270deg)', color: '#02271F' },
           '100%': { transform: 'rotate(360deg)', color: '#147D5C' },
+        },
+        'onboarding-bg': {
+          '0%':   { backgroundPosition:   '0% 50%' },
+          '50%':  { backgroundPosition: '100% 50%' },
+          '100%': { backgroundPosition:   '0% 50%' },
         },
       },
     },

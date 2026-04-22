@@ -119,7 +119,12 @@ src/
 │   ├── SearchLearningBlock.jsx        # 410px SearchInput + outlined CTA + optional autocomplete panel
 │   ├── FilterDropdown.jsx             # 200px header filter select (single-select list / multi-select checklist modes)
 │   ├── FilterBar.jsx                  # Row of filter dropdowns + FilterApply action flow (Apply/Loading/Clear/Apply-and-Clear)
-│   └── PageHeader.jsx                 # 1280px page-header card — slot-based shell covering all 11 Figma variants
+│   ├── PageHeader.jsx                 # 1280px page-header card — slot-based shell covering all 11 Figma variants
+│   ├── OnboardingBackground.jsx       # Animated gradient-8 backdrop for login / onboarding (shifting background-position)
+│   ├── LoginFooter.jsx                # Copyright footer (LogoHorizontal + auto-injected current year)
+│   ├── LanguageSelector.jsx           # LanguagesIcon + 298px FilterDropdown with 274px scrollable language list
+│   ├── LoginSignupPanel.jsx           # 817×900 marketing panel for login split layout (heading / brand + language + app badges)
+│   └── FreeTrialBlock.jsx             # Selectable learning-path card with presenter image + meta row + radio selector
 ├── Icons/
 │   ├── index.jsx         # Icon library — all icons exported here
 │   └── svg/              # Raw SVG files (import via ?react, not directly)
@@ -255,7 +260,7 @@ All components live in `src/components/` and are exported from `src/components/i
 
 ```jsx
 import { Button, RoundFilledButton, NpsSmileyButton, MoveButton, TabButton, FilterButton,
-  Checkbox, RadioButton, CheckItem, SearchTag, AlertBadge, ProgressCircle, ItemsPerPage, Scrollbar, Tooltip, Toggle, ContentFilter, ProgressBadge, Pagination, ProgressBar, InfoBar, BrowserDownloadButton, SurveyOption, LoadSpinner, CarouselDots, IconActionButton, AccessIndicator, PerformanceCard, PresentedByBadge, OnboardingChoice, ContentMetaRow, Avatar, StepIndicator, PresenterImageCircle, FilterApply, Dropdown, DropdownList, CalendarDate, CalendarDayOfWeek, CalendarMonthButton, CalendarYearButton, CalendarDropdownItem, CalendarDropdown, CalendarHeader, Calendar, DatePicker, LoginInput, Popup, Message, DateRangePopup, InterviewMethodBlock, InterviewRoundBlock, InterviewCandidateBlock, InterviewAddCandidateBlock, LaunchInterviewPopup, SidebarOption, SidebarSubOption, SidebarSection, Sidebar, AiChatSidebar, NavbarItem, NavBlock, AskCara, MenuRow, NavbarDropdownItem, NavbarDropdown, Navbar, ViewByToggle, WeeklyGoalBlock, WeeklyGoalCard, SearchLearningBlock, FilterDropdown, FilterBar, PageHeader } from './components'
+  Checkbox, RadioButton, CheckItem, SearchTag, AlertBadge, ProgressCircle, ItemsPerPage, Scrollbar, Tooltip, Toggle, ContentFilter, ProgressBadge, Pagination, ProgressBar, InfoBar, BrowserDownloadButton, SurveyOption, LoadSpinner, CarouselDots, IconActionButton, AccessIndicator, PerformanceCard, PresentedByBadge, OnboardingChoice, ContentMetaRow, Avatar, StepIndicator, PresenterImageCircle, FilterApply, Dropdown, DropdownList, CalendarDate, CalendarDayOfWeek, CalendarMonthButton, CalendarYearButton, CalendarDropdownItem, CalendarDropdown, CalendarHeader, Calendar, DatePicker, LoginInput, Popup, Message, DateRangePopup, InterviewMethodBlock, InterviewRoundBlock, InterviewCandidateBlock, InterviewAddCandidateBlock, LaunchInterviewPopup, SidebarOption, SidebarSubOption, SidebarSection, Sidebar, AiChatSidebar, NavbarItem, NavBlock, AskCara, MenuRow, NavbarDropdownItem, NavbarDropdown, Navbar, ViewByToggle, WeeklyGoalBlock, WeeklyGoalCard, SearchLearningBlock, FilterDropdown, FilterBar, PageHeader, OnboardingBackground, LoginFooter, LanguageSelector, LoginSignupPanel, FreeTrialBlock } from './components'
 ```
 
 ---
@@ -810,27 +815,52 @@ Uses `aria-pressed` for WCAG compliance. `font-demibold text-black text-center` 
 
 ### BrowserDownloadButton
 
-Icon row button with a flexible left icon and right-side action icon. Primarily used on browser-compatibility screens to prompt users to download a supported browser, but the `icon` prop accepts any 24px icon/logo so it can be repurposed for other row-button patterns — for example **"Sign in with Google"** or **"Continue with Microsoft"** on a login page (swap `icon` for `<GoogleLogo size={24} />` or `<MicrosoftLogo size={24} />` and adjust the label accordingly). Lives in the **Buttons** tab.
+Icon row button with optional leading + trailing icon slots (Figma node 7233-8732). Four slot permutations (logo × download icon, each optional) with fixed Figma widths applied automatically based on slot presence.
+
+**When to use:**
+- Browser-compatibility prompts ("Download Firefox", "Download Chrome", …)
+- File download buttons (CSVs, reports, user exports)
+- Third-party identity sign-in ("Sign in with Google", "Continue with Microsoft", SSO flows)
+
+**When NOT to use:**
+- **Never as a normal CTA.** Use `Button` for Save / Apply / Submit / Delete, etc.
+- Not for navigation ("View details", "Open page") — use `Button` or a styled `<a>`.
+
+The visual identity (outlined row + leading logo + trailing supporting icon) signals a specific contract: "triggers a download or connects an external account". Using it for regular CTAs dilutes that signal.
 
 ```jsx
-{/* Browser download */}
-<BrowserDownloadButton label="Download Firefox" icon={<FirefoxLogo size={24} />} className="w-[258px]" />
-<BrowserDownloadButton label="Download Chrome"  icon={<ChromeLogo  size={24} />} className="w-[258px]" />
-<BrowserDownloadButton label="Download Firefox" className="w-[214px]" /> {/* no logo */}
+// Browser download (logo + download icon, auto w-[258px])
+<BrowserDownloadButton label="Download Firefox" icon={<FirefoxLogo size={24} />} />
 
-{/* Login / SSO */}
-<BrowserDownloadButton label="Sign in with Google"    icon={<GoogleLogo    size={24} />} className="w-[258px]" />
-<BrowserDownloadButton label="Sign in with Microsoft" icon={<MicrosoftLogo size={24} />} className="w-[258px]" />
+// Download icon only (auto w-[214px])
+<BrowserDownloadButton label="Download Firefox" />
+
+// Logo only (content-width, no trailing icon)
+<BrowserDownloadButton label="Download Firefox" icon={<FirefoxLogo size={24} />} rightIcon={null} />
+
+// Label only (content-width)
+<BrowserDownloadButton label="Download Firefox" rightIcon={null} />
+
+// Login / SSO — swap trailing icon for an arrow
+<BrowserDownloadButton label="Sign in with Google" icon={<GoogleLogo size={24} />} rightIcon={<ArrowRightIcon size={24} />} />
 ```
 
 | Prop | Type | Default | Notes |
 |---|---|---|---|
-| `label` | string | `"Download"` | Button text, e.g. "Download Firefox" or "Sign in with Google" |
-| `icon` | JSX | — | Left logo/icon at 24px — any icon from the library works here |
+| `label` | string | `"Download"` | Button text |
+| `icon` | JSX | — | Leading 24px logo/icon. Omit for the no-logo variants |
+| `rightIcon` | JSX | `<DownloadIcon size={24} />` | Trailing 24px icon. Pass `null` to hide |
 | `onClick` | function | — | |
-| `className` | string | `""` | Use to set width; Figma: `w-[258px]` (with icon) / `w-[214px]` (without) |
+| `className` | string | `""` | Overrides the auto-applied Figma width |
 
-**Appearance:** `border border-black rounded-[5px]`, `px-[20px] py-[16px]`, white bg → `hover:bg-frost`. Left side: optional icon + `text-sm-strong font-demibold text-black` label with `gap-[20px]`. Right side: `DownloadIcon` at 24px. `justify-between` spreads the two sides.
+**Width rules (auto-applied from slot presence):**
+- logo + rightIcon → `w-[258px]` + `justify-between`
+- rightIcon only → `w-[214px]` + `justify-between`
+- logo only / no icons → content-width (no `justify-between`; label hugs left)
+
+A `className` with a `w-*` class wins over the defaults.
+
+**Appearance:** `border border-black rounded-[5px]`, `px-[20px] py-[16px]`, white bg → `hover:bg-frost`. 20px gap between leading logo and label.
 
 ---
 
@@ -2707,6 +2737,7 @@ const suggestions = q && !committed
 | `onOpenChange` | function | — | `(open: boolean) => void` |
 | `width` | number \| string | `200` | Trigger width |
 | `maxHeight` | number | `432` | Multi-select panel max height |
+| `panelMaxHeight` | number | — | Single-select panel max height. When set, the single-select list becomes scrollable with an overlay `Scrollbar` (matches the language-selector pattern). Omit for an unconstrained list |
 | `className` | string | `""` | |
 
 **Trigger states** (reuses the `Dropdown` component's conventions):
@@ -2813,6 +2844,163 @@ Instead of hard-coding the 11 Figma variants (Insights / Interview user / Hire /
 | `className` | string | `""` | |
 
 **Appearance:** `w-full max-w-[1280px] bg-white rounded-[20px] p-[24px]`. When `bottom` is supplied, outer is `flex flex-col gap-[24px]` with the top row using `flex items-center justify-between gap-[24px]`. Otherwise the card itself uses that row layout directly.
+
+---
+
+### OnboardingBackground
+
+Animated gradient backdrop for login / onboarding pages (Figma node 1435-21389). Full-bleed `gradient-8` (pastel ↔ frost) panel whose pastel hot-spot drifts slowly across the viewport so the four Figma frames (Rectangle 1557–1560) blend into a single continuous "breathing" motion.
+
+```jsx
+<OnboardingBackground className="min-h-screen">
+  <LoginCard />
+</OnboardingBackground>
+```
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `children` | ReactNode | — | Content rendered above the gradient layer via `z-10` stacking |
+| `duration` | number | `30` | Animation duration in seconds. Overrides the Tailwind keyframe via inline `animationDuration` so pages can tune pace without touching the config |
+| `className` | string | `""` | Applied to the outer wrapper — use for sizing (`w-screen h-screen`, `min-h-screen`, fixed dimensions, etc.) |
+
+**Appearance:** `relative overflow-hidden bg-frost`. A single oversized layer fills `absolute inset-0` with a `linear-gradient(140deg, pastel 0%, frost 50%, pastel 100%)` at `background-size: 400% 400%`, animated via the new `animate-onboarding-bg` Tailwind keyframe (`background-position` cycles `0% 50% → 100% 50% → 0% 50%`). No rotation, no edge seams. `will-change: background-position` nudges the browser to the GPU path.
+
+---
+
+### LoginFooter
+
+Copyright footer for login / onboarding pages (Figma node 4953-8620). 160px `LogoHorizontal` stacked above a 12px Medium copyright line; the current year is auto-injected.
+
+```jsx
+<LoginFooter />
+<LoginFooter year={2024} brand="socialtalent.com, inc." />
+```
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `year` | number | `new Date().getFullYear()` | Year in the copyright line |
+| `brand` | string | `"socialtalent.com, inc."` | Brand name (white-label override) |
+| `className` | string | `""` | Forwarded to the outer `<footer>` |
+
+**Appearance:** `inline-flex flex-col gap-[12px] items-start`. Reuses the existing `LogoHorizontal` icon.
+
+---
+
+### LanguageSelector
+
+Language picker for login / onboarding pages (Figma node 5755-26562). 32px `LanguagesIcon` paired with a 298px single-select `FilterDropdown`; open state shows a 274px scrollable list with overlay scrollbar.
+
+```jsx
+const [lang, setLang] = useState('en-us')
+<LanguageSelector value={lang} onChange={setLang} />
+
+<LanguageSelector
+  options={[{ value: 'fr', label: 'Français' }, …]}
+  value={lang}
+  onChange={setLang}
+/>
+```
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `options` | `{ value, label }[]` | 9-language default set | Default: English (US), Deutsch, Español (LATAM), 日本語, Português do Brasil, 中文 (Zh-Cn), Pусский, 한국어, 中國人 (Zh-Hk) |
+| `value` | string | `"en-us"` | Currently selected option |
+| `onChange` | function | — | `(value: string) => void` |
+| `width` | number | `298` | Dropdown field width |
+| `panelMaxHeight` | number | `274` | Scrollable panel height |
+| `className` | string | `""` | |
+
+**Atomic composition:** reuses `LanguagesIcon` + `FilterDropdown` (with the new `panelMaxHeight` prop). No duplicated dropdown logic.
+
+---
+
+### LoginSignupPanel
+
+Marketing panel for the login / sign-up split layout (Figma node 5755-26317). 817×900 slot-based shell that sits on the right side of login / sign-up pages, composing `OnboardingBackground` + heading (or co-brand logo + subtitle + description) + `LanguageSelector` + optional App Store / Google Play download row.
+
+```jsx
+// Normal — heading variant
+<LoginSignupPanel
+  heading="Enabling hiring excellence!"
+  language={<LanguageSelector value={lang} onChange={setLang} />}
+/>
+
+// Co-brand (e.g. Accenture)
+<LoginSignupPanel
+  brand={<AccentureSvg width={302} />}
+  brandSubtitle="On the SocialTalent platform"
+  description="Welcome to our interview training program…"
+  language={<LanguageSelector value={lang} onChange={setLang} />}
+/>
+
+// Without app badges
+<LoginSignupPanel
+  heading="Enabling hiring excellence!"
+  language={<LanguageSelector value={lang} onChange={setLang} />}
+  showAppBadges={false}
+/>
+```
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `heading` | string | — | Main heading (Normal variant) |
+| `brand` | ReactNode | — | Co-brand logo (replaces heading) |
+| `brandSubtitle` | string | — | Small line under the brand logo (e.g. "On the SocialTalent platform") |
+| `description` | string | — | Body paragraph (co-brand variant) |
+| `language` | ReactNode | — | Typically `<LanguageSelector />` |
+| `showAppBadges` | boolean | `true` | Render the mobile-app row |
+| `appHeading` | string | `"SocialTalent on the go!"` | |
+| `appDescription` | string | default copy | |
+| `onAppStoreClick` / `onGooglePlayClick` | function | — | |
+| `animated` | boolean | `true` | Use `OnboardingBackground` vs static `bg-gradient-8` (reduced-motion / print fallback) |
+| `width` / `height` | number | `817` / `900` | Panel dimensions in px |
+| `className` | string | `""` | |
+
+**Atomic composition:** reuses `OnboardingBackground`, `AppStoreLogo`, `GooglePlayLogo`. Language selection is composed via the `language` slot so the parent controls state.
+
+---
+
+### FreeTrialBlock
+
+Selectable learning-path card for the free-trial signup flow (Figma node 1678-9776). 628px white card: full-bleed header image + `ContentMetaRow` meta strip + title + description + presenter row + big `RadioButton` selector.
+
+```jsx
+const [pick, setPick] = useState('inclusive')
+
+<FreeTrialBlock
+  image={presenterImg}
+  imageAlt="Debbie Danon"
+  title="Licensed Inclusive Leader"
+  duration="28 mins"
+  count={1}
+  description="Teams will perform at their best when …"
+  presenter={{ name: 'Cobih Obih', photo: presenterPhoto }}
+  selected={pick === 'inclusive'}
+  onSelect={() => setPick('inclusive')}
+/>
+```
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `image` | string | — | 16:9 header image URL |
+| `imageAlt` | string | `""` | |
+| `type` | `"learning-path"` \| `"mission"` \| `"course"` | `"learning-path"` | Drives `ContentMetaRow` icon + label |
+| `duration` | string | — | e.g. `"28 mins"` |
+| `count` | number | — | Sub-content count (forwarded to `ContentMetaRow`) |
+| `points` | number | — | Optional XP points |
+| `title` | string | — | 18px DemiBold card title |
+| `description` | string | — | 14px Regular body |
+| `presenter` | `{ name, photo? }` | — | Presenter info shown below description |
+| `selected` | boolean | `false` | Highlights emerald border + fills radio |
+| `onSelect` | function | — | Fired on card / radio click |
+| `selectLabel` | string | `"Select this learning path"` | |
+| `className` | string | `""` | |
+
+**Image crop:** the 16:9 source is rendered at `w-full h-auto` inside a 200px `overflow-hidden` wrapper with a `-mt-[12px]` offset — matches Figma's `mask-size 628×200` + `mask-position 0 12` so the presenter's face sits at the same vertical position as the design.
+
+**Atomic composition:** reuses `ContentMetaRow` (meta strip), `PresenterImageCircle size="small"` (32px photo with white ring), and `RadioButton size="big"` (20px filled selector). Entire card is a `<button aria-pressed>`.
+
+**Selected-state border trick:** the resting state renders a transparent 1px border (`border border-transparent`) so the card doesn't shift by 1px when the emerald selection border appears.
 
 ---
 
@@ -2959,6 +3147,11 @@ Examples of the pattern in practice:
 | `src/components/FilterDropdown.jsx` | 200px header filter select — single-select list / multi-select checklist, overlay-positioned panel |
 | `src/components/FilterBar.jsx` | Row of `FilterDropdown`s + `FilterApply` action flow (Apply/Loading/Clear/Apply-and-Clear) |
 | `src/components/PageHeader.jsx` | 1280px page-header card — slot-based shell covering all 11 Figma variants, designed to sit on `bg-frost` |
+| `src/components/OnboardingBackground.jsx` | Animated gradient-8 backdrop for login / onboarding (shifting background-position, `animate-onboarding-bg`) |
+| `src/components/LoginFooter.jsx` | Copyright footer — `LogoHorizontal` + auto-injected current year |
+| `src/components/LanguageSelector.jsx` | LanguagesIcon + 298px single-select `FilterDropdown` (274px scrollable panel) |
+| `src/components/LoginSignupPanel.jsx` | 817×900 marketing panel for login split layout (heading / co-brand + language + app badges, composes `OnboardingBackground`) |
+| `src/components/FreeTrialBlock.jsx` | Selectable learning-path card — 628px white card with image + `ContentMetaRow` + title + description + `PresenterImageCircle` + `RadioButton` |
 | `src/Icons/svg/other-company-logos/` | Partner logo SVGs (accenture, avanade, cloudnova, equinix, ericsson) |
 | `src/prototype-images/` | Presenter headshots and reference photos used in Figma prototypes (not imported by components — for visual reference and ad-hoc use) |
 | `src/index.css` | Font loading + Tailwind directives |

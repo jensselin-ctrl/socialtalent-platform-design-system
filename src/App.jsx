@@ -2,9 +2,12 @@ import { useState, useRef, useCallback, useEffect } from 'react'
 import './index.css'
 import caraImg from './assets/cara.png'
 import debbieImg from './assets/debbie.png'
+import aimeeImg from './prototype-images/AimeeBateman.png'
+import edImg from './prototype-images/EdNathanson.png'
 import EricssonSvg from './Icons/svg/other-company-logos/ericsson.svg?react'
+import AccentureSvg from './Icons/svg/other-company-logos/accenture.svg?react'
 import {
-  Button, RoundFilledButton, NpsSmileyButton, MoveButton, TabButton, FilterButton, Checkbox, RadioButton, CheckItem, SearchTag, AlertBadge, ProgressCircle, ItemsPerPage, Scrollbar, Tooltip, Toggle, ContentFilter, ProgressBadge, Pagination, ProgressBar, InfoBar, BrowserDownloadButton, SurveyOption, LoadSpinner, CarouselDots, IconActionButton, AccessIndicator, PerformanceCard, PresentedByBadge, OnboardingChoice, ContentMetaRow, Avatar, StepIndicator, PresenterImageCircle, FilterApply, Dropdown, DropdownList, UserRow, DropdownMenuItem, DropdownMenu, SearchInput, TextInput, DateInput, CalendarDate, CalendarDayOfWeek, CalendarMonthButton, CalendarYearButton, CalendarDropdownItem, CalendarDropdown, CalendarHeader, Calendar, DatePicker, LoginInput, Popup, Message, DateRangePopup, InterviewMethodBlock, InterviewRoundBlock, InterviewAddCandidateBlock, InterviewCandidateBlock, LaunchInterviewPopup, SidebarOption, SidebarSubOption, SidebarSection, Sidebar, AiChatSidebar, NavbarItem, NavBlock, AskCara, MenuRow, NavbarDropdownItem, NavbarDropdown, Navbar, ViewByToggle, WeeklyGoalBlock, WeeklyGoalCard, SearchLearningBlock, FilterDropdown, FilterBar, PageHeader
+  Button, RoundFilledButton, NpsSmileyButton, MoveButton, TabButton, FilterButton, Checkbox, RadioButton, CheckItem, SearchTag, AlertBadge, ProgressCircle, ItemsPerPage, Scrollbar, Tooltip, Toggle, ContentFilter, ProgressBadge, Pagination, ProgressBar, InfoBar, BrowserDownloadButton, SurveyOption, LoadSpinner, CarouselDots, IconActionButton, AccessIndicator, PerformanceCard, PresentedByBadge, OnboardingChoice, ContentMetaRow, Avatar, StepIndicator, PresenterImageCircle, FilterApply, Dropdown, DropdownList, UserRow, DropdownMenuItem, DropdownMenu, SearchInput, TextInput, DateInput, CalendarDate, CalendarDayOfWeek, CalendarMonthButton, CalendarYearButton, CalendarDropdownItem, CalendarDropdown, CalendarHeader, Calendar, DatePicker, LoginInput, Popup, Message, DateRangePopup, InterviewMethodBlock, InterviewRoundBlock, InterviewAddCandidateBlock, InterviewCandidateBlock, LaunchInterviewPopup, SidebarOption, SidebarSubOption, SidebarSection, Sidebar, AiChatSidebar, NavbarItem, NavBlock, AskCara, MenuRow, NavbarDropdownItem, NavbarDropdown, Navbar, ViewByToggle, WeeklyGoalBlock, WeeklyGoalCard, SearchLearningBlock, FilterDropdown, FilterBar, PageHeader, OnboardingBackground, LoginFooter, LanguageSelector, LoginSignupPanel, FreeTrialBlock
 } from './components'
 import {
   StIcon, LogoHorizontal, LogoTextUnder, BetaIcon,
@@ -632,18 +635,36 @@ function ButtonsTab() {
 
       <h2 className="text-h3 font-demibold text-black pt-4">Browser Download Button</h2>
 
-      <Section title="With browser logo">
+      <Section title="Logo + download icon (258px)">
         <div className="flex flex-col gap-3">
-          <BrowserDownloadButton label="Download Firefox" icon={<FirefoxLogo size={24} />} className="w-[258px]" />
-          <BrowserDownloadButton label="Download Chrome"  icon={<ChromeLogo  size={24} />} className="w-[258px]" />
-          <BrowserDownloadButton label="Download Safari"  icon={<SafariLogo  size={24} />} className="w-[258px]" />
-          <BrowserDownloadButton label="Download Edge"    icon={<EdgeLogo    size={24} />} className="w-[258px]" />
+          <BrowserDownloadButton label="Download Firefox" icon={<FirefoxLogo size={24} />} />
+          <BrowserDownloadButton label="Download Chrome"  icon={<ChromeLogo  size={24} />} />
+          <BrowserDownloadButton label="Download Safari"  icon={<SafariLogo  size={24} />} />
+          <BrowserDownloadButton label="Download Edge"    icon={<EdgeLogo    size={24} />} />
         </div>
       </Section>
 
-      <Section title="Without logo">
+      <Section title="Download icon only (214px)">
         <div className="flex flex-col gap-3">
-          <BrowserDownloadButton label="Download Firefox" className="w-[214px]" />
+          <BrowserDownloadButton label="Download Firefox" />
+        </div>
+      </Section>
+
+      <Section title="Logo only (content-width)">
+        <div className="flex flex-col items-start gap-3">
+          <BrowserDownloadButton label="Download Firefox" icon={<FirefoxLogo size={24} />} rightIcon={null} />
+          <BrowserDownloadButton label="Download Chrome"  icon={<ChromeLogo  size={24} />} rightIcon={null} />
+          <BrowserDownloadButton label="Download Safari"  icon={<SafariLogo  size={24} />} rightIcon={null} />
+          <BrowserDownloadButton label="Download Edge"    icon={<EdgeLogo    size={24} />} rightIcon={null} />
+        </div>
+      </Section>
+
+      <Section title="Label only (content-width)">
+        <div className="flex flex-col items-start gap-3">
+          <BrowserDownloadButton label="Download Firefox" rightIcon={null} />
+          <BrowserDownloadButton label="Download Chrome"  rightIcon={null} />
+          <BrowserDownloadButton label="Download Safari"  rightIcon={null} />
+          <BrowserDownloadButton label="Download Edge"    rightIcon={null} />
         </div>
       </Section>
 
@@ -3897,6 +3918,135 @@ function SearchLearningBlockDemo() {
   )
 }
 
+function LoginOnboardingTab() {
+  return (
+    <div className="flex flex-col gap-10">
+      <h2 className="text-h3 font-demibold text-black">Onboarding background</h2>
+      <p className="text-xs text-black-75 -mt-6">
+        Animated gradient backdrop (Figma node 1435-21389). A full-bleed
+        `gradient-8` panel whose fill direction rotates slowly so the
+        four Figma frames (Rectangle 1557–1560) blend into a continuous
+        "breathing" motion. Used on login, sign-up, and onboarding pages.
+        Pass the page body as children; use `className` to size (e.g.
+        `min-h-screen`, fixed dimensions, etc.).
+      </p>
+
+      <OnboardingBackground className="w-full h-[480px] rounded-[12px] border border-black-10" />
+
+      <h2 className="text-h3 font-demibold text-black mt-8">Login footer</h2>
+      <p className="text-xs text-black-75 -mt-6">
+        Copyright footer for login / onboarding pages (Figma node
+        4953-8620). 160px `LogoHorizontal` stacked above a 12px Medium
+        copyright line. Current year is auto-injected at runtime.
+      </p>
+
+      <LoginFooter />
+
+      <h2 className="text-h3 font-demibold text-black mt-8">Language selector</h2>
+      <p className="text-xs text-black-75 -mt-6">
+        Language picker for login / onboarding pages (Figma node
+        5755-26562). Composes `LanguagesIcon` (32px) + a 298px
+        single-select `FilterDropdown` with a 274px scrollable panel.
+        Default list covers the 9 languages shipped in Figma.
+      </p>
+
+      <LanguageSelectorDemo />
+
+      <h2 className="text-h3 font-demibold text-black mt-8">Login / signup panel</h2>
+      <p className="text-xs text-black-75 -mt-6">
+        Marketing panel (Figma node 5755-26317) that sits on the right
+        side of the login / sign-up split layout. 817×900 slot-based
+        shell composing `OnboardingBackground` + heading (or co-brand
+        logo + subtitle + description) + `LanguageSelector` + optional
+        App Store / Google Play download row.
+      </p>
+
+      <LoginSignupPanelDemos />
+
+      <h2 className="text-h3 font-demibold text-black mt-8">Free-trial block</h2>
+      <p className="text-xs text-black-75 -mt-6">
+        Selectable learning-path card (Figma node 1678-9776) used on
+        the free-trial signup flow. 628px white card with a full-bleed
+        header image, `ContentMetaRow` meta strip, title + description,
+        presenter row (`PresenterImageCircle`), and a big `RadioButton`
+        selector. Selected state adds an emerald border.
+      </p>
+
+      <FreeTrialBlockDemo />
+    </div>
+  )
+}
+
+function FreeTrialBlockDemo() {
+  const [pick, setPick] = useState('inclusive')
+  return (
+    <section className="flex flex-col gap-6 items-start">
+      <FreeTrialBlock
+        image={debbieImg}
+        imageAlt="Debbie Danon"
+        title="Licensed Inclusive Leader"
+        duration="28 mins"
+        count={1}
+        description="Teams will perform at their best when they feel included and empowered at work. In this learning path, discover the keys to allyship and the language of inclusion. Learn how to discuss mental health with your team, the importance of adjusting your style to reflect need, and other tools for becoming a truly inclusion-focused leader."
+        presenter={{ name: 'Cobih Obih', photo: caraImg }}
+        selected={pick === 'inclusive'}
+        onSelect={() => setPick('inclusive')}
+      />
+      <FreeTrialBlock
+        image={aimeeImg}
+        imageAlt="Aimee Bateman"
+        title="Interview Like a Pro"
+        duration="35 mins"
+        count={2}
+        description="Master the art of structured interviews — from rubric design to live Q&A. Learn how to probe candidate responses, manage bias, and commit to decisions you can defend."
+        presenter={{ name: 'Ed Nathanson', photo: edImg }}
+        selected={pick === 'interview'}
+        onSelect={() => setPick('interview')}
+      />
+    </section>
+  )
+}
+
+function LanguageSelectorDemo() {
+  const [lang, setLang] = useState('en-us')
+  return <LanguageSelector value={lang} onChange={setLang} />
+}
+
+function LoginSignupPanelDemos() {
+  const [langA, setLangA] = useState('en-us')
+  const [langB, setLangB] = useState('en-us')
+  return (
+    <section className="flex flex-col gap-8">
+      <div>
+        <p className="text-xs font-medium text-black-75 mb-2">Normal — heading + language + app badges</p>
+        <LoginSignupPanel
+          heading="Enabling hiring excellence!"
+          language={<LanguageSelector value={langA} onChange={setLangA} />}
+        />
+      </div>
+
+      <div>
+        <p className="text-xs font-medium text-black-75 mb-2">Co-brand (Accenture) — logo + subtitle + description</p>
+        <LoginSignupPanel
+          brand={<AccentureSvg width={302} className="h-[83px]" />}
+          brandSubtitle="On the SocialTalent platform"
+          description="Welcome to our interview training program! Throughout this training, we'll equip you with essential techniques and valuable insights to boost your interview skills and confidence. Let's embrace challenges and make your interview experiences."
+          language={<LanguageSelector value={langB} onChange={setLangB} />}
+        />
+      </div>
+
+      <div>
+        <p className="text-xs font-medium text-black-75 mb-2">Normal without app badges</p>
+        <LoginSignupPanel
+          heading="Enabling hiring excellence!"
+          language={<LanguageSelector value={langA} onChange={setLangA} />}
+          showAppBadges={false}
+        />
+      </div>
+    </section>
+  )
+}
+
 const TABS = [
   { id: 'colours',    label: 'Colours',          Component: ColoursTab },
   { id: 'fonts',      label: 'Fonts',            Component: FontsTab },
@@ -3910,6 +4060,7 @@ const TABS = [
   { id: 'sidebars',   label: 'Sidebars',         Component: SidebarsTab },
   { id: 'navbar',     label: 'Nav bar',          Component: NavBarTab },
   { id: 'headers',    label: 'Header blocks',    Component: HeaderBlocksTab },
+  { id: 'login',      label: 'Login/Onboarding', Component: LoginOnboardingTab },
 ]
 
 export default function App() {
