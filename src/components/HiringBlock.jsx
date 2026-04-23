@@ -124,7 +124,7 @@ function ViewAllButton({ label, onClick }) {
         shrink-0 flex items-center justify-center
         px-[16px] py-[8px] rounded-[4px]
         text-xs-strong font-demibold text-black leading-[14px]
-        hover:bg-frost transition-colors
+        hover:bg-pear transition-colors
       "
     >
       {label}

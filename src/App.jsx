@@ -4,10 +4,11 @@ import caraImg from './assets/cara.png'
 import debbieImg from './assets/debbie.png'
 import aimeeImg from './prototype-images/AimeeBateman.png'
 import edImg from './prototype-images/EdNathanson.png'
+import johnnyImg from './prototype-images/JohnnyCampbell.png'
 import EricssonSvg from './Icons/svg/other-company-logos/ericsson.svg?react'
 import AccentureSvg from './Icons/svg/other-company-logos/accenture.svg?react'
 import {
-  Button, RoundFilledButton, NpsSmileyButton, MoveButton, TabButton, FilterButton, Checkbox, RadioButton, CheckItem, SearchTag, AlertBadge, ProgressCircle, ItemsPerPage, Scrollbar, Tooltip, Toggle, ContentFilter, ProgressBadge, Pagination, ProgressBar, InfoBar, BrowserDownloadButton, SurveyOption, LoadSpinner, CarouselDots, IconActionButton, AccessIndicator, PerformanceCard, PresentedByBadge, OnboardingChoice, ContentMetaRow, Avatar, StepIndicator, PresenterImageCircle, FilterApply, Dropdown, DropdownList, UserRow, DropdownMenuItem, DropdownMenu, SearchInput, TextInput, DateInput, CalendarDate, CalendarDayOfWeek, CalendarMonthButton, CalendarYearButton, CalendarDropdownItem, CalendarDropdown, CalendarHeader, Calendar, DatePicker, LoginInput, Popup, Message, DateRangePopup, InterviewMethodBlock, InterviewRoundBlock, InterviewAddCandidateBlock, InterviewCandidateBlock, LaunchInterviewPopup, SidebarOption, SidebarSubOption, SidebarSection, Sidebar, AiChatSidebar, NavbarItem, NavBlock, AskCara, MenuRow, NavbarDropdownItem, NavbarDropdown, Navbar, ViewByToggle, WeeklyGoalBlock, WeeklyGoalCard, SearchLearningBlock, FilterDropdown, FilterBar, PageHeader, OnboardingBackground, LoginFooter, LanguageSelector, LoginSignupPanel, FreeTrialBlock, HomeGreeting, HomeBlock, InterviewMetricsBlock, HiringBlock
+  Button, RoundFilledButton, NpsSmileyButton, MoveButton, TabButton, FilterButton, Checkbox, RadioButton, CheckItem, SearchTag, AlertBadge, ProgressCircle, ItemsPerPage, Scrollbar, Tooltip, Toggle, ContentFilter, ProgressBadge, Pagination, ProgressBar, InfoBar, BrowserDownloadButton, SurveyOption, LoadSpinner, CarouselDots, IconActionButton, AccessIndicator, PerformanceCard, PresentedByBadge, OnboardingChoice, ContentMetaRow, Avatar, StepIndicator, PresenterImageCircle, FilterApply, Dropdown, DropdownList, UserRow, DropdownMenuItem, DropdownMenu, SearchInput, TextInput, DateInput, CalendarDate, CalendarDayOfWeek, CalendarMonthButton, CalendarYearButton, CalendarDropdownItem, CalendarDropdown, CalendarHeader, Calendar, DatePicker, LoginInput, Popup, Message, DateRangePopup, InterviewMethodBlock, InterviewRoundBlock, InterviewAddCandidateBlock, InterviewCandidateBlock, LaunchInterviewPopup, SidebarOption, SidebarSubOption, SidebarSection, Sidebar, AiChatSidebar, NavbarItem, NavBlock, AskCara, MenuRow, NavbarDropdownItem, NavbarDropdown, Navbar, ViewByToggle, WeeklyGoalBlock, WeeklyGoalCard, SearchLearningBlock, FilterDropdown, FilterBar, PageHeader, OnboardingBackground, LoginFooter, LanguageSelector, LoginSignupPanel, FreeTrialBlock, HomeGreeting, HomeBlock, InterviewMetricsBlock, HiringBlock, ResumeLearning, AssignedLearningBlock, InsightsRow, SortButton, InterviewFeedbackBlock, InterviewPerformanceBlock
 } from './components'
 import {
   StIcon, LogoHorizontal, LogoTextUnder, BetaIcon,
@@ -1246,6 +1247,30 @@ function SmallComponentsTab() {
           <div className="flex flex-col gap-2">
             <FilterApply state="apply-and-clear" />
             <span className="text-xs text-black-50">Apply and clear</span>
+          </div>
+        </div>
+      </Section>
+
+      <Section title="Sort button (table header)">
+        <p className="text-xs text-black-75 mb-3">
+          Inline sort control used in table headers (Figma node 7847-12357).
+          Three states — unsorted (black-75, both arrows) / ascending
+          (link-blue, up arrow) / descending (link-blue, down arrow). Hidden
+          arrows keep the column width stable via `opacity-0`. Used inside
+          the `InsightsRow` header on the Interview performance table.
+        </p>
+        <div className="flex flex-wrap items-center gap-10">
+          <div className="flex flex-col gap-2">
+            <SortButton label="Mission" state="none" onClick={() => {}} />
+            <span className="text-xs text-black-50">Unsorted</span>
+          </div>
+          <div className="flex flex-col gap-2">
+            <SortButton label="Mission" state="desc" onClick={() => {}} />
+            <span className="text-xs text-black-50">Descending</span>
+          </div>
+          <div className="flex flex-col gap-2">
+            <SortButton label="Mission" state="asc" onClick={() => {}} />
+            <span className="text-xs text-black-50">Ascending</span>
           </div>
         </div>
       </Section>
@@ -4488,6 +4513,156 @@ function HomePageTab() {
           </section>
         )
       })()}
+
+      <h2 className="text-h3 font-demibold text-black pt-4">Resume learning card</h2>
+      <p className="text-xs text-black-75 -mt-6">
+        564×317 home-page learning card (Figma node 15718-2127 "ResumeLearning").
+        Six variants — Start / Continue (hero image + Play CTA), Quiz /
+        Challenge / Activity / Next LP locked (gradient panel + centred glyph
+        + Arrow CTA). Locked drops the CTA for an "Available on …" date.
+        Activity inverts to the dark emerald→ocean gradient with white text
+        and a round portrait in the centre — drop a photo into the
+        `centerSlot` prop.
+      </p>
+
+      <section className="flex flex-col gap-[32px] bg-frost rounded-[20px] p-[40px] items-start">
+        <div className="grid grid-cols-2 gap-[32px]">
+          <div>
+            <p className="text-xs font-medium text-black-75 mb-3">Start</p>
+            <ResumeLearning variant="start" image={johnnyImg} imageAlt="Presenter" onCta={() => {}} />
+          </div>
+          <div>
+            <p className="text-xs font-medium text-black-75 mb-3">Continue</p>
+            <ResumeLearning variant="continue" image={johnnyImg} imageAlt="Presenter" onCta={() => {}} />
+          </div>
+
+          <div>
+            <p className="text-xs font-medium text-black-75 mb-3">Quiz</p>
+            <ResumeLearning variant="quiz" onCta={() => {}} />
+          </div>
+          <div>
+            <p className="text-xs font-medium text-black-75 mb-3">Challenge</p>
+            <ResumeLearning variant="challenge" onCta={() => {}} />
+          </div>
+
+          <div>
+            <p className="text-xs font-medium text-black-75 mb-3">Next LP locked</p>
+            <ResumeLearning variant="locked" availabilityLabel="Available on 27th of May 2024" />
+          </div>
+          <div>
+            <p className="text-xs font-medium text-black-75 mb-3">Activity (with Cara portrait)</p>
+            <ResumeLearning
+              variant="activity"
+              description={
+                <>
+                  <p className="leading-[14px] mb-0">Make the most of what you&rsquo;ve learned by jumping into this activity with Cara.</p>
+                  <p className="leading-[14px]">It&rsquo;ll only take 10 minutes!</p>
+                </>
+              }
+              centerSlot={
+                <div className="size-[60px] rounded-full overflow-hidden ring-2 ring-white">
+                  <img src={caraImg} alt="Cara" className="w-full h-full object-cover" />
+                </div>
+              }
+              onCta={() => {}}
+            />
+          </div>
+        </div>
+      </section>
+
+      <h2 className="text-h3 font-demibold text-black pt-4">Assigned learning block</h2>
+      <p className="text-xs text-black-75 -mt-6">
+        628px "Your currently assigned learning path" card (Figma node
+        15718-2141 "LearningBlocks"). Composes `HiringBlock` (shell + header
+        with "More info" CTA) + `ResumeLearning` (hero) + `ProgressBar` rows
+        (time left + missions completed). Two variants — Start (empty bars)
+        and Progress (filled bars + Continue CTA).
+      </p>
+
+      <section className="flex flex-col gap-[32px] bg-frost rounded-[20px] p-[40px] items-start">
+        <div className="flex flex-col gap-[32px]">
+          <div>
+            <p className="text-xs font-medium text-black-75 mb-3">Start</p>
+            <AssignedLearningBlock variant="start" image={johnnyImg} imageAlt="Johnny Campbell" onCta={() => {}} onMoreInfo={() => {}} />
+          </div>
+          <div>
+            <p className="text-xs font-medium text-black-75 mb-3">Progress</p>
+            <AssignedLearningBlock variant="progress" image={johnnyImg} imageAlt="Johnny Campbell" onCta={() => {}} onMoreInfo={() => {}} />
+          </div>
+        </div>
+      </section>
+
+      <h2 className="text-h3 font-demibold text-black pt-4">Interview performance block</h2>
+      <p className="text-xs text-black-75 -mt-6">
+        1280px KPI card (Figma node 15901-30112 "InterviewPerformance"). Same
+        shell pattern as `InterviewFeedbackBlock` (icon + H3 title + 14px
+        description indented 56px), with an `InterviewMetricsBlock size="long"`
+        body instead of a table. Ships with sensible default metrics so you
+        get the exact Figma render out of the box; pass your own `metrics`
+        array to customise.
+      </p>
+
+      <section className="flex flex-col gap-[24px] bg-frost rounded-[20px] py-[40px] items-center -mx-[20px]">
+        <InterviewPerformanceBlock />
+      </section>
+
+      <h2 className="text-h3 font-demibold text-black pt-4">Interview feedback block</h2>
+      <p className="text-xs text-black-75 -mt-6">
+        1280px insights table card (Figma node 15831-3546 "InterviewerMetric").
+        Three variants driven by data: pass `rows=[]` for the empty state,
+        pass a row array for the plain list, and add the `pagination` prop
+        to get the items-per-page selector + centred `Pagination` footer.
+        Composes `InsightsRow` (header + rows via `SortButton`), `ItemsPerPage`
+        and `Pagination` — no new primitives.
+      </p>
+
+      {(() => {
+        // Data shared across the Less-than-10 and More-than-10 variants.
+        const sampleRows = [
+          { cells: ['Confidential or sensitive information', 'Critical', '23 Feb 2026'] },
+          { cells: ['Non job related questions',             'Critical', '23 Feb 2026'] },
+          { cells: ['Hiring plan coverage',                  'Critical', '23 Feb 2026'] },
+          { cells: ['Hiring plan coverage',                  'Critical', '23 Feb 2026'] },
+          { cells: ['Confidential or sensitive information', 'Critical', '23 Feb 2026'] },
+        ]
+        const tenPlus = [
+          ...sampleRows,
+          { cells: ['Non job related questions',             'Critical', '23 Feb 2026'] },
+          { cells: ['Confidential or sensitive information', 'Critical', '23 Feb 2026'] },
+          { cells: ['Confidential or sensitive information', 'Critical', '23 Feb 2026'] },
+          { cells: ['Hiring plan coverage',                  'Critical', '23 Feb 2026'] },
+          { cells: ['Hiring plan coverage',                  'Critical', '23 Feb 2026'] },
+        ].map((r, i) => ({ ...r, onView: () => void i }))
+
+        return (
+          <section className="flex flex-col gap-[40px] bg-frost rounded-[20px] py-[40px] items-center -mx-[20px]">
+            <div className="flex flex-col gap-2">
+              <p className="text-xs font-medium text-black-75">No feedback yet</p>
+              <InterviewFeedbackBlock rows={[]} onSort={() => {}} />
+            </div>
+
+            <div className="flex flex-col gap-2">
+              <p className="text-xs font-medium text-black-75">Less than 10</p>
+              <InterviewFeedbackBlock rows={sampleRows.map(r => ({ ...r, onView: () => {} }))} onSort={() => {}} />
+            </div>
+
+            <div className="flex flex-col gap-2">
+              <p className="text-xs font-medium text-black-75">More than 10 — paginated</p>
+              <InterviewFeedbackBlock
+                rows={tenPlus}
+                onSort={() => {}}
+                pagination={{
+                  currentPage: 1,
+                  totalPages: 3,
+                  onPageChange: () => {},
+                  itemsPerPage: 10,
+                  onItemsPerPageChange: () => {},
+                }}
+              />
+            </div>
+          </section>
+        )
+      })()}
     </div>
   )
 }
@@ -4506,7 +4681,7 @@ const TABS = [
   { id: 'navbar',     label: 'Nav bar',          Component: NavBarTab },
   { id: 'headers',    label: 'Header blocks',    Component: HeaderBlocksTab },
   { id: 'login',      label: 'Login/Onboarding', Component: LoginOnboardingTab },
-  { id: 'home',       label: 'Home page',        Component: HomePageTab },
+  { id: 'home',       label: 'Home/Interview performance', Component: HomePageTab },
 ]
 
 export default function App() {

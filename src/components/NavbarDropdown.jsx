@@ -103,7 +103,7 @@ function renderCta(cta) {
     <button
       type="button"
       onClick={onClick}
-      className="inline-flex items-center gap-[12px] px-[16px] py-[8px] rounded-[4px] hover:bg-frost transition-colors"
+      className="inline-flex items-center gap-[12px] px-[16px] py-[8px] rounded-[4px] hover:bg-pear transition-colors"
     >
       <span className="text-xs-strong font-demibold text-black leading-[14px] whitespace-nowrap">
         {label}

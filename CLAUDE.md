@@ -128,7 +128,13 @@ src/
 │   ├── HomeGreeting.jsx               # Home-page greeting header (date caption + "Good morning/afternoon/night, {name}" + smile icon)
 │   ├── HomeBlock.jsx                  # 564px home-page content widget (notification / interview / media / empty × green / grey, hover reveals View CTA + Remove)
 │   ├── InterviewMetricsBlock.jsx      # Horizontal three-up metrics row (small / long / roles) composing three `PerformanceCard` instances
-│   └── HiringBlock.jsx                # 628px home-page section shell — header (icon + title + View all) + slot body + optional Scrollbar
+│   ├── HiringBlock.jsx                # 628px home-page section shell — header (icon + title + View all) + slot body + optional Scrollbar
+│   ├── ResumeLearning.jsx             # 564×317 home-page learning card — start/continue hero, quiz/challenge/activity/locked gradient panels
+│   ├── AssignedLearningBlock.jsx      # 628px "currently assigned learning path" wrapper — composes HiringBlock + ResumeLearning + two ProgressBar rows
+│   ├── SortButton.jsx                 # Inline table-header sort control — 3 states (none / asc / desc), uses dropdown arrow icons
+│   ├── InsightsRow.jsx                # 1216px feedback-table row — header (SortButton cells) / data (green/grey zebra, View CTA)
+│   ├── InterviewFeedbackBlock.jsx     # 1280px "Your interview feedback" insights table card — empty / list / paginated variants
+│   └── InterviewPerformanceBlock.jsx  # 1280px "Your interview performance" KPI card — header + InterviewMetricsBlock size="long"
 ├── Icons/
 │   ├── index.jsx         # Icon library — all icons exported here
 │   └── svg/              # Raw SVG files (import via ?react, not directly)
@@ -264,7 +270,7 @@ All components live in `src/components/` and are exported from `src/components/i
 
 ```jsx
 import { Button, RoundFilledButton, NpsSmileyButton, MoveButton, TabButton, FilterButton,
-  Checkbox, RadioButton, CheckItem, SearchTag, AlertBadge, ProgressCircle, ItemsPerPage, Scrollbar, Tooltip, Toggle, ContentFilter, ProgressBadge, Pagination, ProgressBar, InfoBar, BrowserDownloadButton, SurveyOption, LoadSpinner, CarouselDots, IconActionButton, AccessIndicator, PerformanceCard, PresentedByBadge, OnboardingChoice, ContentMetaRow, Avatar, StepIndicator, PresenterImageCircle, FilterApply, Dropdown, DropdownList, CalendarDate, CalendarDayOfWeek, CalendarMonthButton, CalendarYearButton, CalendarDropdownItem, CalendarDropdown, CalendarHeader, Calendar, DatePicker, LoginInput, Popup, Message, DateRangePopup, InterviewMethodBlock, InterviewRoundBlock, InterviewCandidateBlock, InterviewAddCandidateBlock, LaunchInterviewPopup, SidebarOption, SidebarSubOption, SidebarSection, Sidebar, AiChatSidebar, NavbarItem, NavBlock, AskCara, MenuRow, NavbarDropdownItem, NavbarDropdown, Navbar, ViewByToggle, WeeklyGoalBlock, WeeklyGoalCard, SearchLearningBlock, FilterDropdown, FilterBar, PageHeader, OnboardingBackground, LoginFooter, LanguageSelector, LoginSignupPanel, FreeTrialBlock, HomeGreeting, HomeBlock, InterviewMetricsBlock, HiringBlock } from './components'
+  Checkbox, RadioButton, CheckItem, SearchTag, AlertBadge, ProgressCircle, ItemsPerPage, Scrollbar, Tooltip, Toggle, ContentFilter, ProgressBadge, Pagination, ProgressBar, InfoBar, BrowserDownloadButton, SurveyOption, LoadSpinner, CarouselDots, IconActionButton, AccessIndicator, PerformanceCard, PresentedByBadge, OnboardingChoice, ContentMetaRow, Avatar, StepIndicator, PresenterImageCircle, FilterApply, Dropdown, DropdownList, CalendarDate, CalendarDayOfWeek, CalendarMonthButton, CalendarYearButton, CalendarDropdownItem, CalendarDropdown, CalendarHeader, Calendar, DatePicker, LoginInput, Popup, Message, DateRangePopup, InterviewMethodBlock, InterviewRoundBlock, InterviewCandidateBlock, InterviewAddCandidateBlock, LaunchInterviewPopup, SidebarOption, SidebarSubOption, SidebarSection, Sidebar, AiChatSidebar, NavbarItem, NavBlock, AskCara, MenuRow, NavbarDropdownItem, NavbarDropdown, Navbar, ViewByToggle, WeeklyGoalBlock, WeeklyGoalCard, SearchLearningBlock, FilterDropdown, FilterBar, PageHeader, OnboardingBackground, LoginFooter, LanguageSelector, LoginSignupPanel, FreeTrialBlock, HomeGreeting, HomeBlock, InterviewMetricsBlock, HiringBlock, ResumeLearning, AssignedLearningBlock, SortButton, InsightsRow, InterviewFeedbackBlock, InterviewPerformanceBlock } from './components'
 ```
 
 ---
@@ -723,7 +729,7 @@ Small transparent icon button that switches to `bg-lime` on hover and shows an o
 
 **Appearance:** Transparent bg → `bg-lime` on hover, `p-[4px] rounded-[4px]`. Outer wrapper is explicitly sized (`size-[28px]` / `size-[20px]`). Tooltip (reuses `Tooltip` component, `align="Center"`) appears above the button, fades in via `opacity-0 → opacity-100` using the Tailwind `group`/`group-hover:` pattern. Tooltip has `pointer-events-none` and `whitespace-nowrap` to prevent layout shifts.
 
-**Tooltip positioning note:** The `Tooltip` component has `pb-[10px]` of transparent space below its caret tip (required to prevent caret clipping). The `bottom` offset in `IconActionButton` subtracts this 10px so the visual gap matches spec: `bottom-[calc(100%-2px)]` for normal (8−10=−2) and `bottom-[calc(100%-6px)]` for small (4−10=−6).
+**Tooltip positioning note:** The tooltip is rendered through a React portal into `document.body` with `position: fixed`, positioned from the button's `getBoundingClientRect()` and re-computed on scroll (capture phase, so nested scroll containers count) and resize. This is important because the button is commonly used inside `overflow-y: auto` scroll panes (e.g. `HiringBlock.List` in the Catch up card) — a purely absolute-positioned tooltip would be clipped by the scroll viewport. Fixed-positioned portal escapes every ancestor overflow context. Visibility is JS-driven via `useState` + `onMouseEnter/Leave` + `onFocus/Blur` (so keyboard focus shows the tip) + Escape dismisses it. The same 8px / 4px caret-to-button gap is preserved by offsetting `top` by `+2` (normal) / `+6` (small), mirroring the original `calc(100% − 2px)` / `calc(100% − 6px)` maths.
 
 ---
 
@@ -3274,6 +3280,184 @@ Horizontal three-up metrics row (Figma node 15744-3032 "InterviewMetricsBloksInd
 
 **Atomic composition:** the shell is ~140 lines; every body primitive (`InterviewMetricsBlock`, `HomeBlock`, `ContentMetaRow`) already existed. Adding a new home-page section type never requires touching this file — just compose different children.
 
+**Ghost CTA hover:** the "View all" / "More info" ghost button uses `hover:bg-pear`, matching the canonical `Button intent="ghost"` convention. `NavbarDropdown`'s trailing CTA follows the same rule — ghost/transparent CTAs across the system always use `bg-pear` on hover, never `bg-frost`.
+
+---
+
+### ResumeLearning
+
+564×317 home-page learning card (Figma node 15718-2127 "ResumeLearning"). Two shape families cover all six Figma variants:
+
+- **Hero family** (`variant="start" | "continue"`) — full-bleed background image + 119° dark→transparent overlay gradient + text block (eyebrow + title, top-left) + emerald "Start learning" / "Continue learning" CTA with trailing `PlayCtaIcon` (white circle + emerald triangle, turns leaf on hover to match the pill).
+- **Gradient family** (`variant="quiz" | "challenge" | "activity" | "locked"`) — 150.15° `frost → lime` panel (or `emerald → ocean` for Activity with white text) + 60px centred glyph + text block + emerald Arrow-right CTA. `locked` swaps the CTA for an "Available on …" date line.
+
+```jsx
+<ResumeLearning variant="start" image={johnnyImg} onCta={openLp} />
+<ResumeLearning variant="continue" image={johnnyImg} onCta={resumeLp} />
+<ResumeLearning variant="quiz" onCta={startQuiz} />
+<ResumeLearning variant="challenge" onCta={startChallenge} />
+<ResumeLearning variant="locked" availabilityLabel="Available on 27th of May 2024" />
+<ResumeLearning
+  variant="activity"
+  description={<p>Make the most of what you've learned …</p>}
+  centerSlot={<div className="size-[60px] rounded-full overflow-hidden ring-2 ring-white"><img src={caraImg} /></div>}
+  onCta={startActivity}
+/>
+```
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `variant` | `"start"` \| `"continue"` \| `"quiz"` \| `"challenge"` \| `"activity"` \| `"locked"` | `"start"` | |
+| `image` / `imageAlt` | string | — | Hero variants only |
+| `eyebrow` / `title` | string | Figma defaults per variant | Override the top copy |
+| `description` | ReactNode | — | Activity variant body |
+| `ctaLabel` | string | Figma defaults per variant | |
+| `onCta` | function | — | |
+| `ctaIcon` | ReactNode | Play (hero) / Arrow (panel) | |
+| `availabilityLabel` | string | `"Available on 27th of May 2024"` | `locked` only |
+| `centerSlot` | ReactNode | Default glyph per variant (QuizIcon / AchievementIcon / LockIcon / FaceHappyIcon) | Drop a presenter photo or custom node |
+| `className` | string | `""` | |
+
+**Atomic composition:** reuses `PlayFilledSvg` (raw — bypasses `wrap()` for two-tone theming, same pattern as `RoundFilledButton`), `ArrowRightIcon`, `QuizIcon`, `AchievementIcon`, `LockIcon`, `FaceHappyIcon`. No new SVG assets.
+
+---
+
+### AssignedLearningBlock
+
+628px home-page card for the learner's currently assigned learning path (Figma node 15718-2141 "LearningBlocks"). Wraps existing primitives into the "Your currently assigned learning path" layout: `HiringBlock` header (icon + title + "More info" ghost CTA) → `ResumeLearning` hero → footer title + two `ProgressBar` rows (time left + missions completed).
+
+```jsx
+<AssignedLearningBlock variant="start"    image={johnnyImg} onCta={startLp}    onMoreInfo={…} />
+<AssignedLearningBlock variant="progress" image={johnnyImg} onCta={continueLp} onMoreInfo={…} />
+```
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `variant` | `"start"` \| `"progress"` | `"start"` | Drives hero variant + progress values |
+| `headerIcon` / `headerTitle` / `moreInfoLabel` / `onMoreInfo` | | | Forwarded to `HiringBlock` |
+| `image` / `imageAlt` / `eyebrow` / `title` / `ctaLabel` / `onCta` | | | Forwarded to `ResumeLearning` |
+| `contentTitle` | string | `"The 5 stories every Hiring Manager must tell"` | 16px DemiBold line under the hero |
+| `timeProgress` / `timeLabel` | number / string | `50`/`"50 mins left"` (progress) · `0`/`"1 hr 30 mins left"` (start) | |
+| `missionsProgress` / `missionsLabel` | number / string | `50`/`"1/2 Missions completed"` (progress) · `0`/`"0/2 Missions completed"` (start) | |
+| `className` | string | `""` | |
+
+**Atomic composition:** `HiringBlock` + `ResumeLearning` + `ProgressBar` + `LearningPathIcon` / `ClockIcon` / `MissionBadgeIcon`. No new primitives.
+
+---
+
+### SortButton
+
+Inline table-header sort control (Figma node 7847-12357 "Secont filter custom"). 12px DemiBold label paired with a stacked up/down arrow column.
+
+```jsx
+<SortButton label="Mission" state="none" onClick={cycle} />  {/* unsorted — black-75, both arrows */}
+<SortButton label="Mission" state="desc" onClick={cycle} />  {/* link-blue, only down arrow visible */}
+<SortButton label="Mission" state="asc"  onClick={cycle} />  {/* link-blue, only up arrow visible   */}
+```
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `label` | string | — | Required column label |
+| `state` | `"none"` \| `"asc"` \| `"desc"` | `"none"` | Parent owns transitions (typical cycle: none → desc → asc → none) |
+| `onClick` | function | — | |
+| `className` | string | `""` | |
+
+**Stable width:** the "hidden" arrow in `asc` / `desc` is rendered at `opacity-0` rather than removed, so column width stays identical across states and surrounding rows don't reflow. Reuses `DropdownArrowUpIcon` + `DropdownArrowDownIcon` at 12px.
+
+---
+
+### InsightsRow
+
+1216px insights-table row (Figma node 15831-3518 "UserBlocksInsights"). Two shape variants stacked with a flex column to build the full table:
+
+- `variant="header"` — pear bg (60px tall), each cell is a `SortButton` with per-column sort state.
+- `variant="row"` — data row. Two colour schemes (`colour="green"` frost → pear / `colour="grey"` black-5 → black-10) with native CSS hover, ending in an emerald View CTA + trailing `ShowIcon`.
+
+```jsx
+<div className="flex flex-col w-[1216px]">
+  <InsightsRow variant="header" cells={['Feedback type', 'Severity Guidance:', 'Date']} sortState={['asc','none','none']} onSort={setSort} />
+  <InsightsRow colour="green" cells={['Confidential or sensitive information', 'Critical', '23 Feb 2026']} onCta={openFeedback} />
+  <InsightsRow colour="grey"  cells={['Non job related questions',             'Critical', '23 Feb 2026']} onCta={openFeedback} />
+  …
+</div>
+```
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `variant` | `"header"` \| `"row"` | `"row"` | |
+| `colour` | `"green"` \| `"grey"` | `"green"` | Data rows only |
+| `cells` | string[] | `[]` | 3 text cells |
+| `columnWidths` | number[] | `[400, 140, 140]` | |
+| `actionWidth` | number | `200` | Right-aligned action column |
+| `ctaLabel` / `ctaIcon` / `onCta` | | `"View"` / `<ShowIcon size={12} />` | Data row CTA |
+| `sortable` | bool \| bool[] | `true` | Header only |
+| `sortState` | `"none"\|"asc"\|"desc"` or array | — | Header only; single state applies to all, array per-column |
+| `onSort` | function | — | `(index: number) => void` |
+| `className` | string | `""` | |
+
+Uses `w-full` + `justify-between` so rows always stretch to fill the parent column (1216px inside `InterviewFeedbackBlock`). Composes `SortButton` (header cells) + `ShowIcon` (View CTA) — no inline sort-arrow SVG.
+
+---
+
+### InterviewFeedbackBlock
+
+1280px "Your interview feedback" insights table card (Figma node 15831-3546 "InterviewerMetric"). Three variants driven entirely by data (no variant enum):
+
+- **Empty** — `rows={[]}`. Column header still renders above a full-width frost empty-state pill with `InterviewingIcon` + "No interview feedback.".
+- **List** — `rows={[…]}`. Header + alternating green/grey data rows (zebra striped via `i % 2`).
+- **Paginated** — add the `pagination` prop. Appends a right-aligned `ItemsPerPage` inside the card and a centred `Pagination` bar in the footer.
+
+```jsx
+<InterviewFeedbackBlock
+  rows={[
+    { cells: ['Confidential or sensitive information', 'Critical', '23 Feb 2026'], onView: () => {} },
+    { cells: ['Non job related questions',             'Critical', '23 Feb 2026'], onView: () => {} },
+    …
+  ]}
+  sortState={['asc', 'none', 'none']}
+  onSort={setSort}
+  pagination={{
+    currentPage: 1, totalPages: 3, onPageChange: setPage,
+    itemsPerPage: 10, onItemsPerPageChange: setPerPage,
+  }}
+/>
+```
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `title` / `description` / `icon` | string / ReactNode | Figma defaults + `<FeedbackIcon size={32} />` | Header row |
+| `columns` | string[] | `['Feedback type', 'Severity Guidance:', 'Date']` | |
+| `columnWidths` / `actionWidth` | number[] / number | `[400, 140, 140]` / `200` | |
+| `sortable` / `sortState` / `onSort` | | | Forwarded to header `InsightsRow` |
+| `rows` | `{ cells: string[], onView?: () => void }[]` | `[]` | Empty → empty-state variant |
+| `emptyIcon` / `emptyLabel` | ReactNode / string | `<InterviewingIcon size={20} />` / `"No interview feedback."` | |
+| `pagination` | `{ currentPage, totalPages, onPageChange, itemsPerPage?, itemsPerPageOptions?, onItemsPerPageChange? }` | — | Enables the paginated footer |
+| `className` | string | `""` | |
+
+**Atomic composition:** `InsightsRow` (header via `SortButton` + data zebra rows) + `ItemsPerPage` + `Pagination` + `FeedbackIcon` + `InterviewingIcon`. The empty state is inlined instead of `HomeBlock type="empty"` because `HomeBlock` caps at 564px (a home-page widget) while the empty row here spans the full 1216px column.
+
+**Centering within 1440px:** the card is exactly 1280px, matching the main column inner width (`1440 − 2 × 80px padding`). When wrapped in a `bg-frost` backdrop, use `py-[40px] items-center -mx-[20px]` on the wrapper so the frost bleeds 20px into the column padding without pushing the 1280px card into overflow.
+
+---
+
+### InterviewPerformanceBlock
+
+1280px "Your interview performance" KPI card (Figma node 15901-30112 "InterviewPerformance"). Same shell as `InterviewFeedbackBlock` (icon + H3 title + 14px description indented 56px) with an `InterviewMetricsBlock size="long"` body — the 3-up 240px percent cards for hiring plan coverage / risky behaviours / talk ratio.
+
+```jsx
+<InterviewPerformanceBlock />                              {/* Figma defaults: 84 / 0.2 neg / 52 */}
+<InterviewPerformanceBlock metrics={customMetrics} />      {/* Override the three cards      */}
+```
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `title` / `description` / `icon` | | `"Your interview performance"` / Figma copy / `<InterviewingIcon size={32} />` | |
+| `metrics` | `{ progress, label, tooltip?, tone? }[]` | 3 Figma defaults (hiring plan coverage / risky behaviours negative / talk ratio) | Passed to `InterviewMetricsBlock` |
+| `size` | `"small"` \| `"long"` \| `"roles"` | `"long"` | |
+| `className` | string | `""` | |
+
+**Atomic composition:** `InterviewMetricsBlock` + `InterviewingIcon` only. The shell (icon + title + description) is inlined rather than extracted into a shared primitive because only two cards use it so far; pull it into a shared `InsightsSection` if a third consumer appears.
+
 ---
 
 ## Fonts
@@ -3429,6 +3613,12 @@ Examples of the pattern in practice:
 | `src/components/HomeBlock.jsx` | 564px home-page content widget — notification / interview / media / empty × green / grey; composes `IconActionButton` (Remove) + `ContentMetaRow` (media meta) |
 | `src/components/InterviewMetricsBlock.jsx` | Horizontal three-up metrics row — small / long / roles, composes three `PerformanceCard` instances |
 | `src/components/HiringBlock.jsx` | 628px home-page section shell — header (icon + title + "View all") + slot body + optional overlay `Scrollbar`; `HiringBlock.SubSection` for labelled groups |
+| `src/components/ResumeLearning.jsx` | 564×317 home-page learning card — Start / Continue (hero image + Play CTA) / Quiz / Challenge / Activity / Next LP locked (gradient panel + centred glyph + Arrow CTA) |
+| `src/components/AssignedLearningBlock.jsx` | 628px "currently assigned learning path" card — composes `HiringBlock` + `ResumeLearning` + two `ProgressBar` rows (time left + missions completed) |
+| `src/components/SortButton.jsx` | Inline table-header sort control — 3 states (`none` grey + both arrows, `asc` / `desc` link-blue + single arrow, `opacity-0` to keep width stable) |
+| `src/components/InsightsRow.jsx` | 1216px interview-performance table row — `header` (pear bg + `SortButton` per cell) / `row` (green / grey zebra, native CSS hover, emerald View CTA + `ShowIcon`) |
+| `src/components/InterviewFeedbackBlock.jsx` | 1280px "Your interview feedback" insights table card — empty / list / paginated variants (driven by `rows` + optional `pagination` prop) |
+| `src/components/InterviewPerformanceBlock.jsx` | 1280px "Your interview performance" KPI card — icon + H3 title + description header with `InterviewMetricsBlock size="long"` body |
 | `src/Icons/svg/other-company-logos/` | Partner logo SVGs (accenture, avanade, cloudnova, equinix, ericsson) |
 | `src/prototype-images/` | Presenter headshots and reference photos used in Figma prototypes (not imported by components — for visual reference and ad-hoc use) |
 | `src/index.css` | Font loading + Tailwind directives |
