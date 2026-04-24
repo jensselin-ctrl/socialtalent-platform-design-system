@@ -138,7 +138,10 @@ src/
 │   ├── RoleHeader.jsx                 # Hire-page 1280×60 pear pill — single "Your roles" label
 │   ├── RolesBlock.jsx                 # Hire-page 1280px row — role / template × green / grey × edit (owner) vs viewer; embeds DotsMenu in owner mode
 │   ├── DotsMenu.jsx                   # DotsVertical trigger + right-aligned DropdownMenu panel — hover-open, Escape closes
-│   └── RolesPanel.jsx                 # Hire-page 1280px card — tab row (2 or 3 tabs) + SearchLearningBlock + RoleHeader + row slot / empty-state pill + optional Pagination footer
+│   ├── RolesPanel.jsx                 # Hire-page 1280px card — tab row (2 or 3 tabs) + SearchLearningBlock + RoleHeader + row slot / empty-state pill + optional Pagination footer
+│   ├── ScoringBadge.jsx               # Interview-intelligence NPS sentiment smiley + optional count (wraps NpsSmileyButton)
+│   ├── InterviewPlanTabs.jsx          # Interview-plan round tab row — 193×50 forest/frost pills (2 / 3 / 4 rounds), 1px full-width underline
+│   └── InterviewPlanTopbar.jsx        # Interview-plan 1062px sticky top bar — heading + CTAs + InterviewPlanTabs (default / role-owner / interviewer variants)
 ├── Icons/
 │   ├── index.jsx         # Icon library — all icons exported here
 │   └── svg/              # Raw SVG files (import via ?react, not directly)
@@ -274,7 +277,7 @@ All components live in `src/components/` and are exported from `src/components/i
 
 ```jsx
 import { Button, RoundFilledButton, NpsSmileyButton, MoveButton, TabButton, FilterButton,
-  Checkbox, RadioButton, CheckItem, SearchTag, AlertBadge, ProgressCircle, ItemsPerPage, Scrollbar, Tooltip, Toggle, ContentFilter, ProgressBadge, Pagination, ProgressBar, InfoBar, BrowserDownloadButton, SurveyOption, LoadSpinner, CarouselDots, IconActionButton, AccessIndicator, PerformanceCard, PresentedByBadge, OnboardingChoice, ContentMetaRow, Avatar, StepIndicator, PresenterImageCircle, FilterApply, Dropdown, DropdownList, CalendarDate, CalendarDayOfWeek, CalendarMonthButton, CalendarYearButton, CalendarDropdownItem, CalendarDropdown, CalendarHeader, Calendar, DatePicker, LoginInput, Popup, Message, DateRangePopup, InterviewMethodBlock, InterviewRoundBlock, InterviewCandidateBlock, InterviewAddCandidateBlock, LaunchInterviewPopup, SidebarOption, SidebarSubOption, SidebarSection, Sidebar, AiChatSidebar, NavbarItem, NavBlock, AskCara, MenuRow, NavbarDropdownItem, NavbarDropdown, Navbar, ViewByToggle, WeeklyGoalBlock, WeeklyGoalCard, SearchLearningBlock, FilterDropdown, FilterBar, PageHeader, OnboardingBackground, LoginFooter, LanguageSelector, LoginSignupPanel, FreeTrialBlock, HomeGreeting, HomeBlock, InterviewMetricsBlock, HiringBlock, ResumeLearning, AssignedLearningBlock, SortButton, InsightsRow, InterviewFeedbackBlock, InterviewPerformanceBlock, RoleHeader, RolesBlock, DotsMenu, RolesPanel } from './components'
+  Checkbox, RadioButton, CheckItem, SearchTag, AlertBadge, ProgressCircle, ItemsPerPage, Scrollbar, Tooltip, Toggle, ContentFilter, ProgressBadge, Pagination, ProgressBar, InfoBar, BrowserDownloadButton, SurveyOption, LoadSpinner, CarouselDots, IconActionButton, AccessIndicator, PerformanceCard, PresentedByBadge, OnboardingChoice, ContentMetaRow, Avatar, StepIndicator, PresenterImageCircle, FilterApply, Dropdown, DropdownList, CalendarDate, CalendarDayOfWeek, CalendarMonthButton, CalendarYearButton, CalendarDropdownItem, CalendarDropdown, CalendarHeader, Calendar, DatePicker, LoginInput, Popup, Message, DateRangePopup, InterviewMethodBlock, InterviewRoundBlock, InterviewCandidateBlock, InterviewAddCandidateBlock, LaunchInterviewPopup, SidebarOption, SidebarSubOption, SidebarSection, Sidebar, AiChatSidebar, NavbarItem, NavBlock, AskCara, MenuRow, NavbarDropdownItem, NavbarDropdown, Navbar, ViewByToggle, WeeklyGoalBlock, WeeklyGoalCard, SearchLearningBlock, FilterDropdown, FilterBar, PageHeader, OnboardingBackground, LoginFooter, LanguageSelector, LoginSignupPanel, FreeTrialBlock, HomeGreeting, HomeBlock, InterviewMetricsBlock, HiringBlock, ResumeLearning, AssignedLearningBlock, SortButton, InsightsRow, InterviewFeedbackBlock, InterviewPerformanceBlock, RoleHeader, RolesBlock, DotsMenu, RolesPanel, ScoringBadge, InterviewPlanTabs, InterviewPlanTopbar } from './components'
 ```
 
 ---
@@ -3623,6 +3626,93 @@ const active = TAB_CONFIG[tab]
 
 **Footer layout** (Figma "Full" state): the card uses symmetric `p-[32px]` with `gap-[48px]` between the major sections (tabs / search / content / pagination). `ItemsPerPage` lives **inside** the content section — the content column is `flex flex-col gap-[16px] items-end`, with the header + rows stack stretched full-width at the top and the right-aligned `ItemsPerPage` selector 16px below the last row. `Pagination` is its own major section 48px below, centred inside the 1216px column via `flex justify-center`. Mirrors the `InterviewFeedbackBlock` footer pattern so both insights cards share the same shape.
 
+**Search row → Standard search variant.** `RolesPanel` renders `SearchLearningBlock` without the `suggestions` / `onSuggestionClick` props, so the autocomplete dropdown never appears — this is the "Standard search" variant shown in the Input-Fields tab. Hire-tab placeholders (`"Search for roles"` / `"Search for interviews"` / `"Search for templates"`) are forwarded via `searchPlaceholder` and stay intact.
+
+---
+
+### ScoringBadge
+
+NPS sentiment smiley + optional count label (Figma node 12767-1491 "ScoringComponent"). First component in the Interview-intelligence family.
+
+```jsx
+<ScoringBadge />                                  {/* Default — nonExisting, outlined */}
+<ScoringBadge state="happy" selected />           {/* Filled, any state */}
+<ScoringBadge state="sad" count={2} />            {/* Panel — smiley + count label */}
+<ScoringBadge state="neutral" selected count={5} />
+```
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `state` | `"nonExisting"` \| `"sad"` \| `"somewhatSad"` \| `"neutral"` \| `"somewhatHappy"` \| `"happy"` | `"nonExisting"` | Forwarded to `NpsSmileyButton.state` |
+| `selected` | boolean | `false` | Outlined (false) vs filled (true) |
+| `size` | `"small"` \| `"big"` | `"small"` | Forwarded to `NpsSmileyButton.size` |
+| `count` | number \| string \| null | — | When supplied, renders the panel variant: smiley + 4px gap + 14px DemiBold label |
+| `onClick` | function | — | |
+| `ariaLabel` | string | — | |
+| `className` | string | `""` | |
+
+**Atomic composition:** reuses `NpsSmileyButton` (size `"small"` = 32px) rather than re-implementing the smiley SVGs. Default state is `nonExisting` — blue outlined ring with diagonal bar — the "no rating" placeholder used in empty insights cells.
+
+---
+
+### InterviewPlanTabs
+
+Tab row for picking between interview rounds (Figma node 12719-1344 "InterviewPlanTabs", variants 2 / 3 / 4 rounds). Each pill is fixed 193×50 with rounded top corners, 24px gap, 14px DemiBold label, and a 1px black underline stretching the full parent width.
+
+```jsx
+<InterviewPlanTabs count={3} />                              {/* 3 default-labelled rounds */}
+<InterviewPlanTabs count={4} activeIndex={idx} onChange={setIdx} />
+<InterviewPlanTabs rounds={['Phone screen', 'Technical', 'Final']} defaultActiveIndex={1} />
+```
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `rounds` | string[] | — | Custom labels. Overrides `count` |
+| `count` | 2 \| 3 \| 4 | `2` | Auto-generates `['Interview round 1', …]` |
+| `activeIndex` / `defaultActiveIndex` / `onChange` | | | Controlled / uncontrolled selection |
+| `className` | string | `""` | |
+
+**Appearance:** Active = `bg-forest text-white`. Inactive = `bg-frost text-black-75 hover:bg-pistache hover:text-black`. `whitespace-nowrap` + `overflow-hidden` keep labels on a single centred line.
+
+**Why not reuse `RolesPanel`'s `PanelTab`?** The geometry is near-identical (194 vs 193 px — a Figma rounding quirk, same forest/frost colouring, same 24px gap, same 1px underline). Kept separate because the APIs diverge: `RolesPanel` mixes named tabs from a fixed enum, whereas this row is always a numbered list of rounds where the parent typically just supplies `count`.
+
+---
+
+### InterviewPlanTopbar
+
+1062px sticky top bar for the Interview-plan page (Figma node 14416-12564 "InterviewPlanStickyTopbar"). Heading block on the left, CTA row on the right, `InterviewPlanTabs` across the bottom. Three variants via a single `variant` prop, each picking its own default title / description / CTA set.
+
+```jsx
+<InterviewPlanTopbar variant="default"     onAddRound={add} onApprove={approve} />
+<InterviewPlanTopbar variant="role-owner"  onViewCandidates={view} onAddRound={add} />
+<InterviewPlanTopbar variant="interviewer" onViewCandidates={view} />
+
+{/* Forwarded tab state */}
+<InterviewPlanTopbar
+  variant="default"
+  count={4}
+  activeRoundIndex={round}
+  onRoundChange={setRound}
+/>
+```
+
+| `variant` | Default title | CTAs |
+|---|---|---|
+| `default` | "Review and approve your interview plan" | `Add round` (secondary + `AddIcon`) + `Approve Interview Plan` (primary + `CheckIcon`) |
+| `role-owner` | "Interview plan for [Role name]" | `View candidates` (secondary + `ShowIcon`) + `Add round` (secondary + `AddIcon`) |
+| `interviewer` | "Interview plan for [Role name]" | `View candidates` only |
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `variant` | `"default"` \| `"role-owner"` \| `"interviewer"` | `"default"` | |
+| `title` / `description` | string | Figma defaults | Override the variant default copy |
+| `onAddRound` / `onApprove` / `onViewCandidates` | function | — | CTA handlers (only rendered where the variant includes each) |
+| `rounds` / `count` / `activeRoundIndex` / `defaultActiveRound` / `onRoundChange` | | | Forwarded to `InterviewPlanTabs` |
+| `width` | number \| string | `1062` | Outer bar width |
+| `className` | string | `""` | |
+
+**Atomic composition:** every CTA is a plain `Button`. The default emerald colour scheme + `size="normal"` padding (`px-5 py-3 = 20/12`) + `gap-4` (16px) already match the Figma CTA spec exactly, so no inline button styling was needed. `InterviewPlanTabs` handles the round pills + underline below the header.
+
 ---
 
 ## Fonts
@@ -3788,6 +3878,9 @@ Examples of the pattern in practice:
 | `src/components/RolesBlock.jsx` | Hire-page 1280px row — role / template × green / grey × edit (owner) / viewer, embeds `DotsMenu` in owner mode with per-type default actions |
 | `src/components/DotsMenu.jsx` | `DotsVerticalIcon` trigger + right-aligned `DropdownMenu` panel — hover-open / leave-close, Escape also closes |
 | `src/components/RolesPanel.jsx` | Hire-page 1280px card — tab row (2 or 3 tabs) + `SearchLearningBlock` + `RoleHeader` + row slot / empty-state pill + optional `Pagination` footer; covers all 12 Figma variants via data-driven props |
+| `src/components/ScoringBadge.jsx` | Interview-intelligence — `NpsSmileyButton` (small, 32px) + optional 14px DemiBold count label for the panel variant |
+| `src/components/InterviewPlanTabs.jsx` | Interview-plan round tabs — 193×50 forest/frost pills (2 / 3 / 4 rounds), 1px full-width black underline, controlled or uncontrolled |
+| `src/components/InterviewPlanTopbar.jsx` | Interview-plan 1062px sticky top bar — heading + description + CTA row + `InterviewPlanTabs`; default / role-owner / interviewer variants reuse the `Button` component |
 | `src/Icons/svg/other-company-logos/` | Partner logo SVGs (accenture, avanade, cloudnova, equinix, ericsson) |
 | `src/prototype-images/` | Presenter headshots and reference photos used in Figma prototypes (not imported by components — for visual reference and ad-hoc use) |
 | `src/index.css` | Font loading + Tailwind directives |

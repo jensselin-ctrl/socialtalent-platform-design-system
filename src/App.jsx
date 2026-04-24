@@ -8,7 +8,7 @@ import johnnyImg from './prototype-images/JohnnyCampbell.png'
 import EricssonSvg from './Icons/svg/other-company-logos/ericsson.svg?react'
 import AccentureSvg from './Icons/svg/other-company-logos/accenture.svg?react'
 import {
-  Button, RoundFilledButton, NpsSmileyButton, MoveButton, TabButton, FilterButton, Checkbox, RadioButton, CheckItem, SearchTag, AlertBadge, ProgressCircle, ItemsPerPage, Scrollbar, Tooltip, Toggle, ContentFilter, ProgressBadge, Pagination, ProgressBar, InfoBar, BrowserDownloadButton, SurveyOption, LoadSpinner, CarouselDots, IconActionButton, AccessIndicator, PerformanceCard, PresentedByBadge, OnboardingChoice, ContentMetaRow, Avatar, StepIndicator, PresenterImageCircle, FilterApply, Dropdown, DropdownList, UserRow, DropdownMenuItem, DropdownMenu, SearchInput, TextInput, DateInput, CalendarDate, CalendarDayOfWeek, CalendarMonthButton, CalendarYearButton, CalendarDropdownItem, CalendarDropdown, CalendarHeader, Calendar, DatePicker, LoginInput, Popup, Message, DateRangePopup, InterviewMethodBlock, InterviewRoundBlock, InterviewAddCandidateBlock, InterviewCandidateBlock, LaunchInterviewPopup, SidebarOption, SidebarSubOption, SidebarSection, Sidebar, AiChatSidebar, NavbarItem, NavBlock, AskCara, MenuRow, NavbarDropdownItem, NavbarDropdown, Navbar, ViewByToggle, WeeklyGoalBlock, WeeklyGoalCard, SearchLearningBlock, FilterDropdown, FilterBar, PageHeader, OnboardingBackground, LoginFooter, LanguageSelector, LoginSignupPanel, FreeTrialBlock, HomeGreeting, HomeBlock, InterviewMetricsBlock, HiringBlock, ResumeLearning, AssignedLearningBlock, InsightsRow, SortButton, InterviewFeedbackBlock, InterviewPerformanceBlock, RoleHeader, RolesBlock, DotsMenu, RolesPanel
+  Button, RoundFilledButton, NpsSmileyButton, MoveButton, TabButton, FilterButton, Checkbox, RadioButton, CheckItem, SearchTag, AlertBadge, ProgressCircle, ItemsPerPage, Scrollbar, Tooltip, Toggle, ContentFilter, ProgressBadge, Pagination, ProgressBar, InfoBar, BrowserDownloadButton, SurveyOption, LoadSpinner, CarouselDots, IconActionButton, AccessIndicator, PerformanceCard, PresentedByBadge, OnboardingChoice, ContentMetaRow, Avatar, StepIndicator, PresenterImageCircle, FilterApply, Dropdown, DropdownList, UserRow, DropdownMenuItem, DropdownMenu, SearchInput, TextInput, DateInput, CalendarDate, CalendarDayOfWeek, CalendarMonthButton, CalendarYearButton, CalendarDropdownItem, CalendarDropdown, CalendarHeader, Calendar, DatePicker, LoginInput, Popup, Message, DateRangePopup, InterviewMethodBlock, InterviewRoundBlock, InterviewAddCandidateBlock, InterviewCandidateBlock, LaunchInterviewPopup, SidebarOption, SidebarSubOption, SidebarSection, Sidebar, AiChatSidebar, NavbarItem, NavBlock, AskCara, MenuRow, NavbarDropdownItem, NavbarDropdown, Navbar, ViewByToggle, WeeklyGoalBlock, WeeklyGoalCard, SearchLearningBlock, FilterDropdown, FilterBar, PageHeader, OnboardingBackground, LoginFooter, LanguageSelector, LoginSignupPanel, FreeTrialBlock, HomeGreeting, HomeBlock, InterviewMetricsBlock, HiringBlock, ResumeLearning, AssignedLearningBlock, InsightsRow, SortButton, InterviewFeedbackBlock, InterviewPerformanceBlock, RoleHeader, RolesBlock, DotsMenu, RolesPanel, ScoringBadge, InterviewPlanTabs, InterviewPlanTopbar
 } from './components'
 import {
   StIcon, LogoHorizontal, LogoTextUnder, BetaIcon,
@@ -1709,6 +1709,20 @@ function InputFieldsTab() {
   const [search1, setSearch1] = useState('')
   const [search2, setSearch2] = useState('Typing')
 
+  // SearchLearningBlock — interactive autocomplete variant. Pre-populated
+  // with "Lead" so the suggestions panel is visible on first render; user
+  // can keep typing or click a suggestion to commit it.
+  const [learnQuery, setLearnQuery] = useState('Lead')
+  const [learnCommitted, setLearnCommitted] = useState(false)
+  const learnPool = ['Leadership', 'Leadership training', 'Leadership goal', 'Leadership style', 'Leadership problems']
+  const learnSuggestions = learnQuery && !learnCommitted
+    ? learnPool.filter(s => s.toLowerCase().includes(learnQuery.toLowerCase())).slice(0, 5)
+    : []
+
+  // Standard search — plain field + CTA, no suggestions / committed state
+  // ever surfaces the dropdown panel (Figma variant without autocomplete).
+  const [standardQuery, setStandardQuery] = useState('')
+
   const [text1, setText1] = useState('')
   const [text2, setText2] = useState('Text has been entered')
   const [text3, setText3] = useState('')
@@ -1723,15 +1737,49 @@ function InputFieldsTab() {
   return (
     <div className="flex flex-col gap-10">
       <section>
-        <h2 className="text-h3 font-demibold text-black mb-6">Search Input</h2>
-        <div className="flex flex-col gap-6">
+        <h2 className="text-h3 font-demibold text-black mb-6">Search fields</h2>
+        <div className="flex flex-col gap-8">
           <div>
-            <p className="text-xs font-medium text-black-75 mb-2">Default (empty)</p>
+            <p className="text-xs font-medium text-black-75 mb-2">Search Input — Default (empty)</p>
             <SearchInput value={search1} onChange={setSearch1} />
           </div>
           <div>
-            <p className="text-xs font-medium text-black-75 mb-2">With value (shows clear button)</p>
+            <p className="text-xs font-medium text-black-75 mb-2">Search Input — With value (shows clear button)</p>
             <SearchInput value={search2} onChange={setSearch2} />
+          </div>
+
+          <div>
+            <p className="text-xs font-medium text-black-75 mb-2">
+              Standard search — field + CTA, no autocomplete dropdown.
+              Same `SearchLearningBlock` component with the
+              `suggestions` / `onSuggestionClick` props omitted, so the
+              panel never renders.
+            </p>
+            <SearchLearningBlock
+              value={standardQuery}
+              onChange={setStandardQuery}
+              onClear={() => setStandardQuery('')}
+              onSearch={() => {}}
+            />
+          </div>
+
+          {/* Suggestions panel is absolutely positioned inside the
+              SearchLearningBlock, so this wrapper needs `pb-[220px]` to
+              reserve space for the panel and keep the next caption from
+              being overlapped in the showcase view. */}
+          <div className="pb-[220px]">
+            <p className="text-xs font-medium text-black-75 mb-2">
+              Typing with suggestions — click a suggestion to commit it
+              and dismiss the panel.
+            </p>
+            <SearchLearningBlock
+              value={learnQuery}
+              onChange={(v) => { setLearnQuery(v); setLearnCommitted(false) }}
+              onClear={() => { setLearnQuery(''); setLearnCommitted(false) }}
+              onSearch={() => setLearnCommitted(true)}
+              suggestions={learnSuggestions}
+              onSuggestionClick={(s) => { setLearnQuery(s); setLearnCommitted(true) }}
+            />
           </div>
         </div>
       </section>
@@ -3382,18 +3430,6 @@ function HeaderBlocksTab() {
         bestStreak={5}
       />
 
-      <h2 className="text-h3 font-demibold text-black mt-8">Search learning block</h2>
-      <p className="text-xs text-black-75 -mt-6">
-        Search header for learning / content discovery pages (Figma node
-        16043-25955). 410px `SearchInput` + outlined ocean "Search" CTA.
-        Covers the four Figma variants — Default (empty), start typing
-        (focused empty), Typing (partial query + suggestions panel),
-        Applied (selected term with clear button) — via `value` +
-        `suggestions`.
-      </p>
-
-      <SearchLearningBlockDemo />
-
       <h2 className="text-h3 font-demibold text-black mt-8">Filter dropdown</h2>
       <p className="text-xs text-black-75 -mt-6">
         200px header filter select (Figma node 15531-23102). Two modes:
@@ -3928,37 +3964,6 @@ function FilterDropdownDemos() {
           value={regions}
           onChange={setRegions}
         />
-      </div>
-    </section>
-  )
-}
-
-function SearchLearningBlockDemo() {
-  const [q, setQ] = useState('')
-  const [committed, setCommitted] = useState(false)
-
-  const pool = ['Leadership', 'Leadership training', 'Leadership goal', 'Leadership style', 'Leadership problems']
-  const suggestions = q && !committed
-    ? pool.filter(s => s.toLowerCase().includes(q.toLowerCase())).slice(0, 5)
-    : []
-
-  return (
-    <section className="flex flex-col gap-8">
-      <div>
-        <p className="text-xs font-medium text-black-75 mb-2">Interactive — type "lead" to see suggestions</p>
-        <SearchLearningBlock
-          value={q}
-          onChange={(v) => { setQ(v); setCommitted(false) }}
-          onClear={() => { setQ(''); setCommitted(false) }}
-          onSearch={() => setCommitted(true)}
-          suggestions={suggestions}
-          onSuggestionClick={(s) => { setQ(s); setCommitted(true) }}
-        />
-      </div>
-
-      <div>
-        <p className="text-xs font-medium text-black-75 mb-2">Applied — term committed, X clears</p>
-        <SearchLearningBlock value="Leadership" onChange={() => {}} onClear={() => {}} onSearch={() => {}} />
       </div>
     </section>
   )
@@ -4964,6 +4969,125 @@ function HireTab() {
   )
 }
 
+// ── Interview intelligence ─────────────────────────────────────────────────────
+
+function InterviewIntelligenceTab() {
+  const [roundIndex2, setRoundIndex2] = useState(0)
+  const [roundIndex3, setRoundIndex3] = useState(0)
+  const [roundIndex4, setRoundIndex4] = useState(0)
+
+  return (
+    <div className="flex flex-col gap-10">
+      <h2 className="text-h3 font-demibold text-black">Interview plan tabs</h2>
+      <p className="text-xs text-black-75 -mt-6">
+        Tab row for selecting between interview rounds (Figma node
+        12719-1344 "InterviewPlanTabs"). Fixed 193×50 pills with
+        rounded top corners, 24px gap, 14px DemiBold labels, separated
+        by a 1px black underline that stretches full-width. Matches
+        the Hire-page tab geometry (`RolesPanel` uses the same 14px
+        DemiBold on 194×50 pills with forest/frost colouring) but
+        kept as its own component because the API shape diverges —
+        this row is always a numbered list of rounds where the parent
+        typically just supplies `count`.
+      </p>
+
+      <section className="flex flex-col gap-[24px] items-start">
+        <p className="text-xs font-medium text-black-75">2 rounds (default) — interactive</p>
+        <InterviewPlanTabs count={2} activeIndex={roundIndex2} onChange={setRoundIndex2} />
+
+        <p className="text-xs font-medium text-black-75 pt-[16px]">3 rounds — interactive</p>
+        <InterviewPlanTabs count={3} activeIndex={roundIndex3} onChange={setRoundIndex3} />
+
+        <p className="text-xs font-medium text-black-75 pt-[16px]">4 rounds — interactive</p>
+        <InterviewPlanTabs count={4} activeIndex={roundIndex4} onChange={setRoundIndex4} />
+
+        <p className="text-xs font-medium text-black-75 pt-[16px]">Custom labels via `rounds` prop</p>
+        <InterviewPlanTabs
+          rounds={['Phone screen', 'Technical', 'Culture fit', 'Final']}
+          defaultActiveIndex={1}
+        />
+      </section>
+
+      <h2 className="text-h3 font-demibold text-black pt-4">Interview plan topbar</h2>
+      <p className="text-xs text-black-75 -mt-6">
+        1062px sticky top bar (Figma node 14416-12564
+        "InterviewPlanStickyTopbar") — heading block on the left,
+        CTAs on the right, `InterviewPlanTabs` across the bottom. Three
+        variants swap the default title, description, and CTA set:
+        `default` (Add round + Approve), `role-owner` (View candidates +
+        Add round), `interviewer` (View candidates only). Reuses `Button`
+        for every CTA (default emerald colour scheme, 20/12 padding,
+        16px gap — already matches Figma).
+      </p>
+
+      <section className="flex flex-col gap-[32px] items-start">
+        <p className="text-xs font-medium text-black-75">Default — review & approve (Add round + Approve Interview Plan)</p>
+        <InterviewPlanTopbar variant="default" />
+
+        <p className="text-xs font-medium text-black-75 pt-[16px]">Role owner — View candidates + Add round</p>
+        <InterviewPlanTopbar variant="role-owner" />
+
+        <p className="text-xs font-medium text-black-75 pt-[16px]">Interviewer — View candidates only</p>
+        <InterviewPlanTopbar variant="interviewer" />
+      </section>
+
+      <h2 className="text-h3 font-demibold text-black pt-4">Scoring badge</h2>
+      <p className="text-xs text-black-75 -mt-6">
+        NPS sentiment smiley + optional count label (Figma node
+        12767-1491 "ScoringComponent"). Two layout variants: default
+        (smiley only) and panel (smiley + 4px gap + 14px DemiBold count
+        to the right). Reuses the existing `NpsSmileyButton` (size
+        "small" = 32px) — all six sentiment states (`nonExisting` /
+        `sad` / `somewhatSad` / `neutral` / `somewhatHappy` / `happy`)
+        are forwarded via `state`, with `selected` toggling outlined vs
+        filled.
+      </p>
+
+      <section className="flex flex-col gap-[24px] items-start">
+        <p className="text-xs font-medium text-black-75">Default — smiley only, all states, outlined</p>
+        <div className="flex items-center gap-[24px]">
+          <ScoringBadge state="nonExisting" />
+          <ScoringBadge state="sad" />
+          <ScoringBadge state="somewhatSad" />
+          <ScoringBadge state="neutral" />
+          <ScoringBadge state="somewhatHappy" />
+          <ScoringBadge state="happy" />
+        </div>
+
+        <p className="text-xs font-medium text-black-75 pt-[16px]">Default — selected (filled)</p>
+        <div className="flex items-center gap-[24px]">
+          <ScoringBadge state="nonExisting" selected />
+          <ScoringBadge state="sad" selected />
+          <ScoringBadge state="somewhatSad" selected />
+          <ScoringBadge state="neutral" selected />
+          <ScoringBadge state="somewhatHappy" selected />
+          <ScoringBadge state="happy" selected />
+        </div>
+
+        <p className="text-xs font-medium text-black-75 pt-[16px]">Panel — smiley + count, outlined</p>
+        <div className="flex items-center gap-[24px]">
+          <ScoringBadge state="nonExisting" count={2} />
+          <ScoringBadge state="sad" count={1} />
+          <ScoringBadge state="somewhatSad" count={3} />
+          <ScoringBadge state="neutral" count={5} />
+          <ScoringBadge state="somewhatHappy" count={7} />
+          <ScoringBadge state="happy" count={12} />
+        </div>
+
+        <p className="text-xs font-medium text-black-75 pt-[16px]">Panel — smiley + count, selected (filled)</p>
+        <div className="flex items-center gap-[24px]">
+          <ScoringBadge state="nonExisting" selected count={2} />
+          <ScoringBadge state="sad" selected count={1} />
+          <ScoringBadge state="somewhatSad" selected count={3} />
+          <ScoringBadge state="neutral" selected count={5} />
+          <ScoringBadge state="somewhatHappy" selected count={7} />
+          <ScoringBadge state="happy" selected count={12} />
+        </div>
+      </section>
+    </div>
+  )
+}
+
 const TABS = [
   { id: 'colours',    label: 'Colours',          Component: ColoursTab },
   { id: 'fonts',      label: 'Fonts',            Component: FontsTab },
@@ -4980,6 +5104,7 @@ const TABS = [
   { id: 'login',      label: 'Login/Onboarding', Component: LoginOnboardingTab },
   { id: 'home',       label: 'Home/Interview performance', Component: HomePageTab },
   { id: 'hire',       label: 'Hire',             Component: HireTab },
+  { id: 'interview-intelligence', label: 'Interview intelligence', Component: InterviewIntelligenceTab },
 ]
 
 export default function App() {
