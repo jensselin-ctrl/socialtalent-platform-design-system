@@ -8,7 +8,7 @@ import johnnyImg from './prototype-images/JohnnyCampbell.png'
 import EricssonSvg from './Icons/svg/other-company-logos/ericsson.svg?react'
 import AccentureSvg from './Icons/svg/other-company-logos/accenture.svg?react'
 import {
-  Button, RoundFilledButton, NpsSmileyButton, MoveButton, TabButton, FilterButton, Checkbox, RadioButton, CheckItem, SearchTag, AlertBadge, ProgressCircle, ItemsPerPage, Scrollbar, Tooltip, Toggle, ContentFilter, ProgressBadge, Pagination, ProgressBar, InfoBar, BrowserDownloadButton, SurveyOption, LoadSpinner, CarouselDots, IconActionButton, AccessIndicator, PerformanceCard, PresentedByBadge, OnboardingChoice, ContentMetaRow, Avatar, StepIndicator, PresenterImageCircle, FilterApply, Dropdown, DropdownList, UserRow, DropdownMenuItem, DropdownMenu, SearchInput, TextInput, DateInput, CalendarDate, CalendarDayOfWeek, CalendarMonthButton, CalendarYearButton, CalendarDropdownItem, CalendarDropdown, CalendarHeader, Calendar, DatePicker, LoginInput, Popup, Message, DateRangePopup, InterviewMethodBlock, InterviewRoundBlock, InterviewAddCandidateBlock, InterviewCandidateBlock, LaunchInterviewPopup, SidebarOption, SidebarSubOption, SidebarSection, Sidebar, AiChatSidebar, NavbarItem, NavBlock, AskCara, MenuRow, NavbarDropdownItem, NavbarDropdown, Navbar, ViewByToggle, WeeklyGoalBlock, WeeklyGoalCard, SearchLearningBlock, FilterDropdown, FilterBar, PageHeader, OnboardingBackground, LoginFooter, LanguageSelector, LoginSignupPanel, FreeTrialBlock, HomeGreeting, HomeBlock, InterviewMetricsBlock, HiringBlock, ResumeLearning, AssignedLearningBlock, InsightsRow, SortButton, InterviewFeedbackBlock, InterviewPerformanceBlock, RoleHeader, RolesBlock, DotsMenu, RolesPanel, ScoringBadge, InterviewPlanTabs, InterviewPlanTopbar
+  Button, RoundFilledButton, NpsSmileyButton, MoveButton, TabButton, FilterButton, Checkbox, RadioButton, CheckItem, SearchTag, AlertBadge, ProgressCircle, ItemsPerPage, Scrollbar, Tooltip, Toggle, ContentFilter, ProgressBadge, Pagination, ProgressBar, InfoBar, BrowserDownloadButton, SurveyOption, LoadSpinner, CarouselDots, IconActionButton, AccessIndicator, PerformanceCard, PresentedByBadge, OnboardingChoice, ContentMetaRow, Avatar, StepIndicator, PresenterImageCircle, FilterApply, Dropdown, DropdownList, UserRow, DropdownMenuItem, DropdownMenu, SearchInput, TextInput, DateInput, CalendarDate, CalendarDayOfWeek, CalendarMonthButton, CalendarYearButton, CalendarDropdownItem, CalendarDropdown, CalendarHeader, Calendar, DatePicker, LoginInput, Popup, Message, DateRangePopup, InterviewMethodBlock, InterviewRoundBlock, InterviewAddCandidateBlock, InterviewCandidateBlock, LaunchInterviewPopup, SidebarOption, SidebarSubOption, SidebarSection, Sidebar, AiChatSidebar, NavbarItem, NavBlock, AskCara, MenuRow, NavbarDropdownItem, NavbarDropdown, Navbar, ViewByToggle, WeeklyGoalBlock, WeeklyGoalCard, SearchLearningBlock, FilterDropdown, FilterBar, PageHeader, OnboardingBackground, LoginFooter, LanguageSelector, LoginSignupPanel, FreeTrialBlock, HomeGreeting, HomeBlock, InterviewMetricsBlock, HiringBlock, ResumeLearning, AssignedLearningBlock, InsightsRow, SortButton, InterviewFeedbackBlock, InterviewPerformanceBlock, RoleHeader, RolesBlock, DotsMenu, RolesPanel, ScoringBadge, InterviewPlanTabs, InterviewPlanTopbar, ScoringRubric, InterviewContentBlock, InterviewPlanBlock
 } from './components'
 import {
   StIcon, LogoHorizontal, LogoTextUnder, BetaIcon,
@@ -4971,6 +4971,32 @@ function HireTab() {
 
 // ── Interview intelligence ─────────────────────────────────────────────────────
 
+// Rubric copy for the Hiring-criteria demo — verbatim from Figma
+// node 14376-10055 "Hiring criteria 1 / Default". There's always
+// exactly one rubric per hiring-criteria block, sitting below the
+// question rows — regardless of how many criterion questions the
+// block contains.
+const HIRING_CRITERIA_RUBRIC = [
+  { state: 'nonExisting',   description: "Candidate don't have this criteria." },
+  { state: 'sad',           description: 'Generic global messaging.' },
+  { state: 'somewhatSad',   description: 'Clear story + one metric.' },
+  { state: 'neutral',       description: 'Clear adaptation + one test.' },
+  { state: 'somewhatHappy', description: 'Multiple refinements based on feedback.' },
+  { state: 'happy',         description: 'Data-driven localization with high engagement.' },
+]
+
+// Rubric copy for the Screening-with-rubric demo — verbatim from
+// Figma node 14792-11964 "Screening with rubrik / Default", including
+// the spelling as shipped in the design file ("Por", "Exelent").
+const SCREENING_RUBRIC = [
+  { state: 'nonExisting',   description: 'None existing' },
+  { state: 'sad',           description: 'Por' },
+  { state: 'somewhatSad',   description: 'Fair' },
+  { state: 'neutral',       description: 'Good' },
+  { state: 'somewhatHappy', description: 'Great' },
+  { state: 'happy',         description: 'Exelent' },
+]
+
 function InterviewIntelligenceTab() {
   const [roundIndex2, setRoundIndex2] = useState(0)
   const [roundIndex3, setRoundIndex3] = useState(0)
@@ -5083,6 +5109,480 @@ function InterviewIntelligenceTab() {
           <ScoringBadge state="somewhatHappy" selected count={7} />
           <ScoringBadge state="happy" selected count={12} />
         </div>
+      </section>
+
+      <h2 className="text-h3 font-demibold text-black pt-4">Scoring rubric</h2>
+      <p className="text-xs text-black-75 -mt-6">
+        998px rubric row (Figma node 12610-3052
+        "ScoringRubricInterviewPlan"). 14px DemiBold "Scoring Rubric"
+        title above a 6-criterion row — each cell stacks a 32px
+        `ScoringBadge` above a 136px description line, separated by
+        1px vertical dividers. The `items` array is fully
+        override­able, so parents can reorder or rename criteria
+        without touching the component.
+      </p>
+
+      <section className="flex flex-col gap-[24px] items-start">
+        <ScoringRubric />
+      </section>
+
+      <h2 className="text-h3 font-demibold text-black pt-4">Interview content block</h2>
+      <p className="text-xs text-black-75 -mt-6">
+        Content pills for the interview-plan page (Figma node
+        12574-11296 "ContentBlocksHiringHelper", 15 variants). Four
+        semantic types (`question`, `followUp`, `aiSummary`,
+        `myNotes`) share the same rounded pill shell, with distinct
+        bg colours and default icons. Size axis (`small` 295px /
+        `big` 487px) applies to `question` + `followUp`; state flags
+        (`loading`, `empty`, `edit`, `undo`, `scroll`) layer on top.
+      </p>
+
+      <section className="flex flex-col gap-[24px] items-start">
+        <p className="text-xs font-medium text-black-75">Question — small (compact pill)</p>
+        <InterviewContentBlock
+          type="question"
+          size="small"
+          number={1}
+          question="Tell me about a time when you developed or led a go-to-market strategy for a product launch. How did you approach it, what was your biggest challenges and how did you overcome them?"
+        />
+
+        <p className="text-xs font-medium text-black-75 pt-[16px]">Follow up — small</p>
+        <InterviewContentBlock
+          type="followUp"
+          size="small"
+          items={[
+            'What were your key goals and how did you define them?',
+            'How did you determine target audiences and channels?',
+          ]}
+        />
+
+        <p className="text-xs font-medium text-black-75 pt-[16px]">Question — big (no edit)</p>
+        <InterviewContentBlock
+          type="question"
+          size="big"
+          number={1}
+          question="Tell me about a time when you developed or led a go-to-market strategy for a product launch. How did you approach it, what was your biggest challenges and how did you overcome them?"
+        />
+
+        <p className="text-xs font-medium text-black-75 pt-[16px]">Question — big, edit (Modify)</p>
+        <InterviewContentBlock
+          type="question"
+          size="big"
+          number={1}
+          question="Tell me about a time when you developed or led a go-to-market strategy for a product launch. How did you approach it, what was your biggest challenges and how did you overcome them?"
+          edit
+          onEdit={() => {}}
+        />
+
+        <p className="text-xs font-medium text-black-75 pt-[16px]">Question — big, undo + edit</p>
+        <InterviewContentBlock
+          type="question"
+          size="big"
+          number={1}
+          question="Tell me about a time when you developed or led a go-to-market strategy for a product launch. How did you approach it, what was your biggest challenges and how did you overcome them?"
+          edit
+          undo
+          onEdit={() => {}}
+          onUndo={() => {}}
+        />
+
+        <p className="text-xs font-medium text-black-75 pt-[16px]">Question — big, loading</p>
+        <InterviewContentBlock type="question" size="big" loading />
+
+        <p className="text-xs font-medium text-black-75 pt-[16px]">Follow up — big (no edit)</p>
+        <InterviewContentBlock
+          type="followUp"
+          size="big"
+          items={[
+            'What were your key goals and how did you define them?',
+            'How did you determine target audiences and channels?',
+          ]}
+        />
+
+        <p className="text-xs font-medium text-black-75 pt-[16px]">Follow up — big, edit</p>
+        <InterviewContentBlock
+          type="followUp"
+          size="big"
+          items={[
+            'What were your key goals and how did you define them?',
+            'How did you determine target audiences and channels?',
+          ]}
+          edit
+          onEdit={() => {}}
+        />
+
+        <p className="text-xs font-medium text-black-75 pt-[16px]">Follow up — big, undo + edit</p>
+        <InterviewContentBlock
+          type="followUp"
+          size="big"
+          items={[
+            'What were your key goals and how did you define them?',
+            'How did you determine target audiences and channels?',
+          ]}
+          edit
+          undo
+          onEdit={() => {}}
+          onUndo={() => {}}
+        />
+
+        <p className="text-xs font-medium text-black-75 pt-[16px]">Follow up — big, loading</p>
+        <InterviewContentBlock type="followUp" size="big" loading />
+
+        <p className="text-xs font-medium text-black-75 pt-[16px]">AI summary — default</p>
+        <InterviewContentBlock
+          type="aiSummary"
+          summary={
+            <>
+              <p>The candidate kicked off with confidence, ready to dive into their 3–5 years of B2B SaaS product-marketing wins and share how they've nailed Irish GTM campaigns.</p>
+              <p>&nbsp;</p>
+              <p>They grasped the two-question, 15-minute-per-topic format instantly and were eager to showcase their expertise. We'll be in touch within two business days about next steps.</p>
+            </>
+          }
+        />
+
+        <p className="text-xs font-medium text-black-75 pt-[16px]">AI summary — loading (generating)</p>
+        <InterviewContentBlock
+          type="aiSummary"
+          summary="Our AI summary is currently being generated. Please check back in a moment."
+          loading
+        />
+
+        <p className="text-xs font-medium text-black-75 pt-[16px]">AI summary — empty (no transcript)</p>
+        <InterviewContentBlock type="aiSummary" empty />
+
+        <p className="text-xs font-medium text-black-75 pt-[16px]">AI summary — scroll (300px viewport)</p>
+        <InterviewContentBlock
+          type="aiSummary"
+          scroll
+          maxHeight={300}
+          summary={
+            <>
+              {Array.from({ length: 4 }, (_, i) => (
+                <div key={i}>
+                  <p>The candidate kicked off with confidence, ready to dive into their 3–5 years of B2B SaaS product-marketing wins and share how they've nailed Irish GTM campaigns.</p>
+                  <p>&nbsp;</p>
+                  <p>They grasped the two-question, 15-minute-per-topic format instantly and were eager to showcase their expertise. We'll be in touch within two business days about next steps.</p>
+                  <p>&nbsp;</p>
+                </div>
+              ))}
+            </>
+          }
+        />
+
+        <p className="text-xs font-medium text-black-75 pt-[16px]">My notes — textarea</p>
+        <InterviewContentBlock
+          type="myNotes"
+          notes="The candidate was enthusiastic about the role and actively participated in the discussion."
+          onNotesChange={() => {}}
+        />
+      </section>
+
+      <h2 className="text-h3 font-demibold text-black pt-4">Interview plan block</h2>
+      <p className="text-xs text-black-75 -mt-6">
+        Collapsible 1062px section card (Figma frame 14376-10010, 28
+        variants). Slot-based body — compose `InterviewContentBlock`
+        rows (paired Question + Follow-up via
+        `InterviewPlanBlock.Row`) and `ScoringRubric` strips to match
+        any type. Attribute axis covers editable (`default`),
+        interviewer view (`noEdit`), the assign-question CTA state,
+        and the multi-interviewer assignee display. Sequence rules:
+        first block hides `Move up`, last hides `Move down`.
+      </p>
+
+      <section className="flex flex-col gap-[24px] items-start">
+        <p className="text-xs font-medium text-black-75">Closed — collapsed header only</p>
+        <InterviewPlanBlock
+          type="closed"
+          title="Introduction"
+          duration="5 mins"
+          goal="Goal: Establish a good first impression"
+          defaultCollapsed
+          isFirst
+        />
+
+        <p className="text-xs font-medium text-black-75 pt-[16px]">Closed — no edit (interviewer view, no chevron)</p>
+        <InterviewPlanBlock
+          type="closed"
+          title="Introduction"
+          duration="5 mins"
+          goal="Goal: Establish a good first impression"
+          attribute="noEdit"
+          defaultCollapsed
+        />
+
+        <p className="text-xs font-medium text-black-75 pt-[16px]">Introduction — expanded, highlighted ocean border</p>
+        <InterviewPlanBlock
+          type="introduction"
+          title="Introduction"
+          duration="5 mins"
+          goal="Goal: Establish a good first impression"
+          highlighted
+          isFirst
+        >
+          <InterviewContentBlock
+            type="question"
+            size="big"
+            number={1}
+            question="Briefly share who you are, your role, and what to expect from the interview. Then invite the candidate to introduce themselves and talk a little about their background."
+            edit
+            onEdit={() => {}}
+          />
+        </InterviewPlanBlock>
+
+        <p className="text-xs font-medium text-black-75 pt-[16px]">Screening — expanded, 5 Question blocks in a 2+2+1 grid (no follow-ups)</p>
+        <InterviewPlanBlock
+          type="screening"
+          title="Screening questions"
+          duration="10 mins"
+          goal="Goal: Validate core HR and People Partnering experience relevant to the role"
+        >
+          {/* Row 1 — two question blocks side by side */}
+          <InterviewPlanBlock.Row>
+            <InterviewContentBlock
+              type="question"
+              size="big"
+              number={1}
+              question="What are your current salary expectations?"
+              edit
+              onEdit={() => {}}
+            />
+            <InterviewContentBlock
+              type="question"
+              size="big"
+              number={1}
+              question="What prompted your interest in this role and our company?"
+              edit
+              onEdit={() => {}}
+            />
+          </InterviewPlanBlock.Row>
+          {/* Row 2 — two question blocks side by side */}
+          <InterviewPlanBlock.Row>
+            <InterviewContentBlock
+              type="question"
+              size="big"
+              number={1}
+              question="What is your current notice period or availability?"
+              edit
+              onEdit={() => {}}
+            />
+            <InterviewContentBlock
+              type="question"
+              size="big"
+              number={1}
+              question="Why are you leaving (or why did you leave) your current/most recent role?"
+              edit
+              onEdit={() => {}}
+            />
+          </InterviewPlanBlock.Row>
+          {/* Row 3 — single question block, left-aligned */}
+          <InterviewContentBlock
+            type="question"
+            size="big"
+            number={1}
+            question="Are you eligible to work in the Country/Region that this role is based in?"
+            edit
+            onEdit={() => {}}
+          />
+        </InterviewPlanBlock>
+
+        <p className="text-xs font-medium text-black-75 pt-[16px]">Screening with rubric — same 5 question blocks + one rubric below (None existing / Por / Fair / Good / Great / Exelent, verbatim from Figma)</p>
+        <InterviewPlanBlock
+          type="screeningWithRubric"
+          title="Screening questions"
+          duration="10 mins"
+          goal="Goal: Validate core HR and People Partnering experience relevant to the role"
+        >
+          <InterviewPlanBlock.Row>
+            <InterviewContentBlock
+              type="question"
+              size="big"
+              number={1}
+              question="What are your current salary expectations?"
+              edit
+              onEdit={() => {}}
+            />
+            <InterviewContentBlock
+              type="question"
+              size="big"
+              number={1}
+              question="What prompted your interest in this role and in our company?"
+              edit
+              onEdit={() => {}}
+            />
+          </InterviewPlanBlock.Row>
+          <InterviewPlanBlock.Row>
+            <InterviewContentBlock
+              type="question"
+              size="big"
+              number={1}
+              question="What is your current notice period or availability?"
+              edit
+              onEdit={() => {}}
+            />
+            <InterviewContentBlock
+              type="question"
+              size="big"
+              number={1}
+              question="Why are you leaving (or why did you leave) your current/most recent role?"
+              edit
+              onEdit={() => {}}
+            />
+          </InterviewPlanBlock.Row>
+          <InterviewContentBlock
+            type="question"
+            size="big"
+            number={1}
+            question="Are you eligible to work in the Country/Region that this role is based in?"
+            edit
+            onEdit={() => {}}
+          />
+          <ScoringRubric items={SCREENING_RUBRIC} />
+        </InterviewPlanBlock>
+
+        <p className="text-xs font-medium text-black-75 pt-[16px]">Hiring criteria 1 — one criterion section</p>
+        <InterviewPlanBlock
+          type="hiringCriteria"
+          title="Hiring criteria"
+          duration="10 mins"
+          goal="Goal: Validate core HR and People Partnering experience relevant to the role"
+        >
+          <InterviewPlanBlock.Row>
+            <InterviewContentBlock
+              type="question"
+              size="big"
+              number={1}
+              question="Tell me about a time when you developed or led a go-to-market strategy for a product launch. How did you approach it, what was your biggest challenges and how did you overcome them?"
+              edit
+              onEdit={() => {}}
+            />
+            <InterviewContentBlock
+              type="followUp"
+              size="big"
+              items={[
+                'What were your key goals and how did you define them?',
+                'How did you determine target audiences and channels?',
+              ]}
+              edit
+              onEdit={() => {}}
+            />
+          </InterviewPlanBlock.Row>
+          <ScoringRubric items={HIRING_CRITERIA_RUBRIC} />
+        </InterviewPlanBlock>
+
+        <p className="text-xs font-medium text-black-75 pt-[16px]">Hiring criteria 3 — three question rows + one rubric total (one rubric per block, not per row)</p>
+        <InterviewPlanBlock
+          type="hiringCriteria"
+          title="Hiring criteria"
+          duration="30 mins"
+          goal="Goal: Validate core HR and People Partnering experience relevant to the role"
+        >
+          {[0, 1, 2].map((i) => (
+            <InterviewPlanBlock.Row key={i}>
+              <InterviewContentBlock
+                type="question"
+                size="big"
+                number={i + 1}
+                question="Tell me about a time when you developed or led a go-to-market strategy for a product launch. How did you approach it, what was your biggest challenges and how did you overcome them?"
+                edit
+                onEdit={() => {}}
+              />
+              <InterviewContentBlock
+                type="followUp"
+                size="big"
+                items={[
+                  'What were your key goals and how did you define them?',
+                  'How did you determine target audiences and channels?',
+                ]}
+                edit
+                onEdit={() => {}}
+              />
+            </InterviewPlanBlock.Row>
+          ))}
+          <ScoringRubric items={HIRING_CRITERIA_RUBRIC} />
+        </InterviewPlanBlock>
+
+        <p className="text-xs font-medium text-black-75 pt-[16px]">Close out — expanded, last-block rule (no Move down)</p>
+        <InterviewPlanBlock
+          type="closeOut"
+          title="Close out"
+          duration="5 mins"
+          goal="Goal: Answer candidate questions and close on a positive note"
+          isLast
+        >
+          <InterviewContentBlock
+            type="question"
+            size="big"
+            number={1}
+            question="Invite the candidate to ask any questions and explain next steps in the hiring process."
+            edit
+            onEdit={() => {}}
+          />
+        </InterviewPlanBlock>
+
+        <p className="text-xs font-medium text-black-75 pt-[16px]">Assign question — radio list of interviewers, only Edit time action visible</p>
+        <InterviewPlanBlock
+          type="introduction"
+          title="Introduction"
+          duration="5 mins"
+          goal="Goal: Establish a good first impression"
+          attribute="assignQuestion"
+          assigneeOptions={['George Harris', 'Maria Smith', 'Jordan Lee']}
+          selectedAssignee={null}
+          onAssigneeChange={() => {}}
+        >
+          <InterviewContentBlock
+            type="question"
+            size="big"
+            number={1}
+            question="Briefly share who you are, your role, and what to expect from the interview. Then invite the candidate to introduce themselves and talk a little about their background."
+            edit
+            onEdit={() => {}}
+          />
+        </InterviewPlanBlock>
+
+        <p className="text-xs font-medium text-black-75 pt-[16px]">Question assigned — "Questions asked by: {`{name}`}" inline label, no action icons</p>
+        <InterviewPlanBlock
+          type="introduction"
+          title="Introduction"
+          duration="5 mins"
+          goal="Goal: Establish a good first impression"
+          attribute="questionAssigned"
+          assigneeName="Anna Brightlight"
+        >
+          <InterviewContentBlock
+            type="question"
+            size="big"
+            number={1}
+            question="Briefly share who you are, your role, and what to expect from the interview. Then invite the candidate to introduce themselves and talk a little about their background."
+          />
+        </InterviewPlanBlock>
+
+        <p className="text-xs font-medium text-black-75 pt-[16px]">No edit — interviewer view, no action icons or chevron</p>
+        <InterviewPlanBlock
+          type="hiringCriteria"
+          title="Hiring criteria"
+          duration="10 mins"
+          goal="Goal: Validate core HR and People Partnering experience relevant to the role"
+          attribute="noEdit"
+        >
+          <InterviewPlanBlock.Row>
+            <InterviewContentBlock
+              type="question"
+              size="big"
+              number={1}
+              question="Tell me about a time when you developed or led a go-to-market strategy for a product launch."
+            />
+            <InterviewContentBlock
+              type="followUp"
+              size="big"
+              items={[
+                'What were your key goals and how did you define them?',
+                'How did you determine target audiences and channels?',
+              ]}
+            />
+          </InterviewPlanBlock.Row>
+          <ScoringRubric items={HIRING_CRITERIA_RUBRIC} />
+        </InterviewPlanBlock>
       </section>
     </div>
   )

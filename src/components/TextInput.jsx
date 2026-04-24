@@ -22,6 +22,9 @@
  *   disabled      boolean   — disabled state (grey bg, muted border)
  *   minHeight     number    — textarea minimum height in px       default: 120
  *   maxHeight     number    — textarea max height (scroll after)  default: none
+ *   width         number | string — default: 628. Pass a smaller value
+ *                                    (or "100%") when nesting inside a
+ *                                    narrower container than the default.
  *   className     string
  */
 
@@ -40,6 +43,7 @@ export default function TextInput({
   disabled = false,
   minHeight = 120,
   maxHeight,
+  width = 628,
   className = '',
 }) {
   const isTextarea = type === 'textarea'
@@ -95,7 +99,10 @@ export default function TextInput({
   ].filter(Boolean).join(' ')
 
   return (
-    <div className={['flex flex-col gap-2 w-[628px]', className].filter(Boolean).join(' ')}>
+    <div
+      className={['flex flex-col gap-2', className].filter(Boolean).join(' ')}
+      style={{ width }}
+    >
       {label && (
         <p className="text-semi font-medium text-black leading-[20px]">{label}</p>
       )}

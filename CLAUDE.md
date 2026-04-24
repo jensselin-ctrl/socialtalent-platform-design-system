@@ -141,7 +141,10 @@ src/
 │   ├── RolesPanel.jsx                 # Hire-page 1280px card — tab row (2 or 3 tabs) + SearchLearningBlock + RoleHeader + row slot / empty-state pill + optional Pagination footer
 │   ├── ScoringBadge.jsx               # Interview-intelligence NPS sentiment smiley + optional count (wraps NpsSmileyButton)
 │   ├── InterviewPlanTabs.jsx          # Interview-plan round tab row — 193×50 forest/frost pills (2 / 3 / 4 rounds), 1px full-width underline
-│   └── InterviewPlanTopbar.jsx        # Interview-plan 1062px sticky top bar — heading + CTAs + InterviewPlanTabs (default / role-owner / interviewer variants)
+│   ├── InterviewPlanTopbar.jsx        # Interview-plan 1062px sticky top bar — heading + CTAs + InterviewPlanTabs (default / role-owner / interviewer variants)
+│   ├── ScoringRubric.jsx              # 998px rubric row — title + horizontal scoring criteria, data-driven items
+│   ├── InterviewContentBlock.jsx      # Interview-plan content pill — question / follow-up / AI summary / my notes (15 variants)
+│   └── InterviewPlanBlock.jsx         # Interview-plan 1062px collapsible section card — 7 types × 4 attributes, slot-based body
 ├── Icons/
 │   ├── index.jsx         # Icon library — all icons exported here
 │   └── svg/              # Raw SVG files (import via ?react, not directly)
@@ -277,7 +280,7 @@ All components live in `src/components/` and are exported from `src/components/i
 
 ```jsx
 import { Button, RoundFilledButton, NpsSmileyButton, MoveButton, TabButton, FilterButton,
-  Checkbox, RadioButton, CheckItem, SearchTag, AlertBadge, ProgressCircle, ItemsPerPage, Scrollbar, Tooltip, Toggle, ContentFilter, ProgressBadge, Pagination, ProgressBar, InfoBar, BrowserDownloadButton, SurveyOption, LoadSpinner, CarouselDots, IconActionButton, AccessIndicator, PerformanceCard, PresentedByBadge, OnboardingChoice, ContentMetaRow, Avatar, StepIndicator, PresenterImageCircle, FilterApply, Dropdown, DropdownList, CalendarDate, CalendarDayOfWeek, CalendarMonthButton, CalendarYearButton, CalendarDropdownItem, CalendarDropdown, CalendarHeader, Calendar, DatePicker, LoginInput, Popup, Message, DateRangePopup, InterviewMethodBlock, InterviewRoundBlock, InterviewCandidateBlock, InterviewAddCandidateBlock, LaunchInterviewPopup, SidebarOption, SidebarSubOption, SidebarSection, Sidebar, AiChatSidebar, NavbarItem, NavBlock, AskCara, MenuRow, NavbarDropdownItem, NavbarDropdown, Navbar, ViewByToggle, WeeklyGoalBlock, WeeklyGoalCard, SearchLearningBlock, FilterDropdown, FilterBar, PageHeader, OnboardingBackground, LoginFooter, LanguageSelector, LoginSignupPanel, FreeTrialBlock, HomeGreeting, HomeBlock, InterviewMetricsBlock, HiringBlock, ResumeLearning, AssignedLearningBlock, SortButton, InsightsRow, InterviewFeedbackBlock, InterviewPerformanceBlock, RoleHeader, RolesBlock, DotsMenu, RolesPanel, ScoringBadge, InterviewPlanTabs, InterviewPlanTopbar } from './components'
+  Checkbox, RadioButton, CheckItem, SearchTag, AlertBadge, ProgressCircle, ItemsPerPage, Scrollbar, Tooltip, Toggle, ContentFilter, ProgressBadge, Pagination, ProgressBar, InfoBar, BrowserDownloadButton, SurveyOption, LoadSpinner, CarouselDots, IconActionButton, AccessIndicator, PerformanceCard, PresentedByBadge, OnboardingChoice, ContentMetaRow, Avatar, StepIndicator, PresenterImageCircle, FilterApply, Dropdown, DropdownList, CalendarDate, CalendarDayOfWeek, CalendarMonthButton, CalendarYearButton, CalendarDropdownItem, CalendarDropdown, CalendarHeader, Calendar, DatePicker, LoginInput, Popup, Message, DateRangePopup, InterviewMethodBlock, InterviewRoundBlock, InterviewCandidateBlock, InterviewAddCandidateBlock, LaunchInterviewPopup, SidebarOption, SidebarSubOption, SidebarSection, Sidebar, AiChatSidebar, NavbarItem, NavBlock, AskCara, MenuRow, NavbarDropdownItem, NavbarDropdown, Navbar, ViewByToggle, WeeklyGoalBlock, WeeklyGoalCard, SearchLearningBlock, FilterDropdown, FilterBar, PageHeader, OnboardingBackground, LoginFooter, LanguageSelector, LoginSignupPanel, FreeTrialBlock, HomeGreeting, HomeBlock, InterviewMetricsBlock, HiringBlock, ResumeLearning, AssignedLearningBlock, SortButton, InsightsRow, InterviewFeedbackBlock, InterviewPerformanceBlock, RoleHeader, RolesBlock, DotsMenu, RolesPanel, ScoringBadge, InterviewPlanTabs, InterviewPlanTopbar, ScoringRubric, InterviewContentBlock, InterviewPlanBlock } from './components'
 ```
 
 ---
@@ -3715,6 +3718,143 @@ Tab row for picking between interview rounds (Figma node 12719-1344 "InterviewPl
 
 ---
 
+### ScoringRubric
+
+998px rubric row (Figma node 12610-3052 "ScoringRubricInterviewPlan"). Title + horizontal row of scoring criteria separated by 1px vertical hairlines. Each cell stacks a 32px `ScoringBadge` above a 136px 12px-regular description.
+
+```jsx
+<ScoringRubric />                                  {/* Figma 6-state default */}
+<ScoringRubric title="Scoring Rubric" items={items} />  {/* custom items */}
+```
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `title` | string | `"Scoring Rubric"` | 14px DemiBold, above the row |
+| `items` | `{ state, description }[]` | Figma 6-state rubric (nonExisting → happy) | |
+| `width` | number \| string | `998` | |
+| `className` | string | `""` | |
+
+**Atomic composition:** reuses `ScoringBadge` (which in turn wraps `NpsSmileyButton`). The leading 1px divider is folded into each `RubricItem` rather than rendered as separate siblings so Tailwind's `justify-between` spacing stays consistent regardless of item count.
+
+---
+
+### InterviewContentBlock
+
+Content pill for the interview-plan page (Figma node 12574-11296 "ContentBlocksHiringHelper", 15 variants). Four semantic types share the rounded 5px pill shell.
+
+| `type` | Background | Lead icon | Body |
+|---|---|---|---|
+| `question` | `bg-pear` | `ReflectionIcon` | Numbered list item (question text) |
+| `followUp` | `bg-frost` | `ReflectionIcon` | Bulleted list of follow-up items |
+| `aiSummary` | `bg-frost` | `AiPoweredIcon` | Summary paragraph(s) |
+| `myNotes` | `bg-black-5` | `EditPencilIcon` | `TextInput type="textarea"` |
+
+```jsx
+{/* Small pill — question / followUp only (295px compact row) */}
+<InterviewContentBlock type="question" size="small" number={1} question="…" />
+<InterviewContentBlock type="followUp" size="small" items={[…]} />
+
+{/* Big card (487px) with header + body. Edit / undo toggles header actions */}
+<InterviewContentBlock type="question" size="big" number={1} question="…" edit onEdit={fn} />
+<InterviewContentBlock type="question" size="big" edit undo onEdit={fn} onUndo={fn} />
+
+{/* State flags */}
+<InterviewContentBlock type="question" size="big" loading />
+<InterviewContentBlock type="aiSummary" summary={<>…</>} />
+<InterviewContentBlock type="aiSummary" empty />              {/* "No transcript." */}
+<InterviewContentBlock type="aiSummary" scroll maxHeight={300} summary={<>…</>} />
+<InterviewContentBlock type="myNotes" notes="…" onNotesChange={fn} />
+```
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `type` | `"question"` \| `"followUp"` \| `"aiSummary"` \| `"myNotes"` | `"question"` | |
+| `size` | `"small"` \| `"big"` | `"big"` | Size axis applies to question / followUp only |
+| `number` | number | `1` | Ordered-list number (question) |
+| `question` | string | — | Body text (question) |
+| `items` | string[] | `[]` | Bulleted follow-up lines |
+| `summary` | ReactNode | — | AI-summary body |
+| `empty` | boolean | `false` | AI-summary "no transcript" state |
+| `scroll` | boolean | `false` | AI-summary scroll viewport + overlay `Scrollbar` |
+| `maxHeight` | number | `300` | Scroll viewport height |
+| `notes` / `onNotesChange` | | | myNotes textarea |
+| `edit` | boolean | `false` | Big card — render `Modify` IconActionButton (AiEditIcon) in the header |
+| `undo` | boolean | `false` | Big card — also render `Undo changes` (ResetIcon) before `Modify` |
+| `onEdit` / `onUndo` | function | — | Header action handlers |
+| `loading` | boolean | `false` | Replace body with `LoadSpinner size={40}` |
+| `className` | string | `""` | |
+
+**Atomic composition:** reuses `IconActionButton` (Modify/Undo header buttons — hover lime bg + ocean tooltip), `LoadSpinner size={40}` (loading state — Figma's 80×80 "Load spinner" frame is a bounding box; the inner glyph is ~27px, so 40px matches the visual weight), `TextInput type="textarea"` (myNotes body with the new `width="100%"` prop), and `Scrollbar` (AI-summary scroll overlay). Icons: `ReflectionIcon` / `AiPoweredIcon` / `EditPencilIcon` / `AiEditIcon` / `ResetIcon`.
+
+---
+
+### InterviewPlanBlock
+
+1062px collapsible section card for the Interview-plan page (Figma frame 14376-10010, 28-variant matrix). Slot-based body — compose `InterviewContentBlock` rows and `ScoringRubric` strips inside to cover every type.
+
+**Four orthogonal prop axes:**
+
+- **`type`** — `closed` / `introduction` / `screening` / `screeningWithRubric` / `hiringCriteria` / `closeOut`. Semantic marker; all types share the same shell, the body is slot-based.
+- **`attribute`** — `default` (full edit row + chevron), `noEdit` (interviewer view: hides edit icons + chevron), `assignQuestion` (Edit time only + "Questions asked by:" radio-button selector row), `questionAssigned` (no action icons + "Questions asked by: {name}" inline label).
+- **`collapsed`** — hides the body, leaving the 96px header-only "Closed" view. Controlled (`collapsed` + `onToggle`) or uncontrolled (`defaultCollapsed`).
+- **`isFirst` / `isLast`** — sequence rules. `isFirst` removes the `Move up` action from the DOM; `isLast` removes `Move down`. Hidden actions are dropped (not `opacity-0`) so the flex `gap-[24px]` collapses naturally — no phantom spacing.
+
+**Header actions** — all wrapped in `IconActionButton` (hover lime bg + tooltip):
+
+| Icon | Tooltip |
+|---|---|
+| `ClockIcon` | `Edit time` |
+| `ArrowDownIcon` | `Move down` |
+| `ArrowUpIcon` | `Move up` |
+| `EraseIcon` | `Delete criteria` |
+
+**Chevron** — 40px toggle button, `DropdownArrowDownIcon` / `DropdownArrowUpIcon` sized at **32px** (not the library-default 24px) to match Figma's `inset-[28.33%_13.33%_30%_13.33%]` visible glyph of ~29px inside the 40×40 tap target.
+
+**Border** — 1px black by default. Ocean auto-applies for `attribute="assignQuestion"` / `"questionAssigned"` (Figma highlights those). The `highlighted` prop forces ocean on any attribute.
+
+**Assign-question row** — 14px DemiBold `"Questions asked by:"` label + list of `RadioButton` + name checklist items (24px gap between items, 8px gap between each radio and label). Parent owns selection via `assigneeOptions: string[]` + `selectedAssignee: string | null` + `onAssigneeChange(name)`.
+
+**Question-assigned row** — 14px DemiBold `"Questions asked by:"` + 14px Regular `{name}`, both inline (no avatar, no "Assigned to X" copy). Use `assigneeName: string`.
+
+**Hiring-criteria rule** — one `ScoringRubric` per block, regardless of how many question rows the block contains. Stack the rows via `InterviewPlanBlock.Row`, then end with a single `<ScoringRubric items={rubric} />`.
+
+```jsx
+<InterviewPlanBlock
+  type="hiringCriteria"
+  title="Hiring criteria"
+  duration="30 mins"
+  goal="…"
+>
+  {rows.map((r, i) => (
+    <InterviewPlanBlock.Row key={i}>
+      <InterviewContentBlock type="question"  size="big" number={i+1} question={r.q} edit />
+      <InterviewContentBlock type="followUp" size="big" items={r.follow} edit />
+    </InterviewPlanBlock.Row>
+  ))}
+  <ScoringRubric items={HIRING_CRITERIA_RUBRIC} />
+</InterviewPlanBlock>
+```
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `title` / `duration` / `goal` | string | | Header content |
+| `type` | see list above | `"introduction"` | |
+| `attribute` | `"default"` \| `"noEdit"` \| `"assignQuestion"` \| `"questionAssigned"` | `"default"` | |
+| `collapsed` / `defaultCollapsed` / `onToggle` | | | Controlled / uncontrolled expand |
+| `isFirst` / `isLast` | boolean | `false` | Hide Move up / Move down in a sequence |
+| `highlighted` | boolean | `false` | Force ocean border |
+| `assigneeOptions` / `selectedAssignee` / `onAssigneeChange` | | | assignQuestion row |
+| `assigneeName` | string | — | questionAssigned row |
+| `onEditTime` / `onMoveUp` / `onMoveDown` / `onDelete` | function | — | Header action handlers |
+| `children` | ReactNode | — | Body content (slot) |
+| `className` | string | `""` | |
+
+**Sub-component:** `InterviewPlanBlock.Row` — flex row with 24px gap + 998px inner width for paired Question + Follow-up (2 × 487 + 24 = 998).
+
+**Atomic composition:** `IconActionButton` (header actions), `RadioButton` (assign-question selector), `DropdownArrowDownIcon` / `DropdownArrowUpIcon` (chevron), icons `ClockIcon` / `ArrowUpIcon` / `ArrowDownIcon` / `EraseIcon`. Body content is composed by the parent from `InterviewContentBlock` + `ScoringRubric`.
+
+---
+
 ## Fonts
 
 Custom font: **TT Hoves Pro** — loaded via `@font-face` in `src/index.css` from `src/Fonts/`.
@@ -3881,6 +4021,9 @@ Examples of the pattern in practice:
 | `src/components/ScoringBadge.jsx` | Interview-intelligence — `NpsSmileyButton` (small, 32px) + optional 14px DemiBold count label for the panel variant |
 | `src/components/InterviewPlanTabs.jsx` | Interview-plan round tabs — 193×50 forest/frost pills (2 / 3 / 4 rounds), 1px full-width black underline, controlled or uncontrolled |
 | `src/components/InterviewPlanTopbar.jsx` | Interview-plan 1062px sticky top bar — heading + description + CTA row + `InterviewPlanTabs`; default / role-owner / interviewer variants reuse the `Button` component |
+| `src/components/ScoringRubric.jsx` | 998px rubric row — 14px DemiBold title + horizontal row of `ScoringBadge` cells separated by 1px hairlines, data-driven `items` |
+| `src/components/InterviewContentBlock.jsx` | Interview-plan content pill — `question` / `followUp` / `aiSummary` / `myNotes` types + `small` / `big` size + `loading` / `empty` / `scroll` / `edit` / `undo` state flags (15 Figma variants) |
+| `src/components/InterviewPlanBlock.jsx` | Interview-plan 1062px collapsible section card — 7 types × 4 attributes via `type` + `attribute` props; slot-based body with `InterviewPlanBlock.Row` helper for Question + Follow-up pairs; `isFirst` / `isLast` sequence rules |
 | `src/Icons/svg/other-company-logos/` | Partner logo SVGs (accenture, avanade, cloudnova, equinix, ericsson) |
 | `src/prototype-images/` | Presenter headshots and reference photos used in Figma prototypes (not imported by components — for visual reference and ad-hoc use) |
 | `src/index.css` | Font loading + Tailwind directives |
