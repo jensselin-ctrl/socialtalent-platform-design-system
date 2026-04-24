@@ -3526,6 +3526,10 @@ Default owner-menu options (override via `roleMenuOptions` / `templateMenuOption
 
 **Atomic composition:** `InterviewingIcon` / `UserIcon` / `AiPoweredIcon` / `ArrowRightIcon` / `InfoIcon` from the icon library + `DotsMenu`. The outlined / filled CTA styles are kept as small inline helpers (`OutlineCta`, `FilledCta`) because the canonical `Button variant="secondary"` fills on hover — here we want a plain outlined pill so the row-level bg-hover stays the only animation.
 
+**Viewer-mode right alignment** (Figma spec): when `edit={false}` the right CTA container drops the `DotsMenu` but keeps the same visual end-of-row position as the edit-mode variant. Two extra rules handle this:
+- **Role + viewer** → `pr-[56px]` on the right container (32px `DotsMenu` + 24px preceding gap).
+- **Template + viewer** → right container fixed at `w-[258px]` so `InfoIcon` + "Use this template" pair lands in the same horizontal slot as the edit-mode layout (info + CTA + dots).
+
 ---
 
 ### DotsMenu
@@ -3612,10 +3616,12 @@ const active = TAB_CONFIG[tab]
 | `children` | ReactNode | — | Row content. When empty, empty-state pill renders |
 | `emptyIcon` | ReactNode | `<UserIcon size={20} />` | |
 | `emptyLabel` | string | `"So far there's no roles created by you"` | |
-| `pagination` | `{ currentPage, totalPages, onPageChange }` | — | |
+| `pagination` | `{ currentPage, totalPages, onPageChange, itemsPerPage?, itemsPerPageOptions?, onItemsPerPageChange? }` | — | When `onItemsPerPageChange` is supplied, an `ItemsPerPage` selector renders right-aligned 16px below the last row |
 | `className` | string | `""` | |
 
-**Atomic composition:** `SearchLearningBlock` + `RoleHeader` + `Pagination` + `UserIcon`. The tab pill is inlined as a local `PanelTab` helper — the canonical `TabButton` is text-hugging (pistache hover) whereas this panel needs fixed 194×50 pills with frost/forest colouring specific to the Hire panel.
+**Atomic composition:** `SearchLearningBlock` + `RoleHeader` + `Pagination` + `ItemsPerPage` + `UserIcon`. The tab pill is inlined as a local `PanelTab` helper — the canonical `TabButton` is text-hugging (pistache hover) whereas this panel needs fixed 194×50 pills with frost/forest colouring specific to the Hire panel.
+
+**Footer layout** (Figma "Full" state): the card uses symmetric `p-[32px]` with `gap-[48px]` between the major sections (tabs / search / content / pagination). `ItemsPerPage` lives **inside** the content section — the content column is `flex flex-col gap-[16px] items-end`, with the header + rows stack stretched full-width at the top and the right-aligned `ItemsPerPage` selector 16px below the last row. `Pagination` is its own major section 48px below, centred inside the 1216px column via `flex justify-center`. Mirrors the `InterviewFeedbackBlock` footer pattern so both insights cards share the same shape.
 
 ---
 

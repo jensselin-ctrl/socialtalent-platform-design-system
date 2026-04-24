@@ -209,8 +209,24 @@ export default function RolesBlock({
         )}
       </div>
 
-      {/* Right — CTAs (+ optional 3-dot menu) */}
-      <div className="flex items-center gap-[24px] shrink-0">
+      {/* Right — CTAs (+ optional 3-dot menu).
+          Figma node 12364-13249 uses two extra rules in viewer mode (no
+          3-dot menu) so the CTAs don't slide all the way to the right
+          edge of the row:
+            - Role + viewer    → `pr-[56px]` on the container (≈ width
+              of the 32px DotsMenu + its 24px preceding gap).
+            - Template + viewer → fixed `w-[258px]` so the info icon +
+              "Use this template" pair occupies the same horizontal
+              slot the edit-mode variant uses.
+          Both rules make viewer-mode rows visually align with their
+          edit-mode counterparts. */}
+      <div
+        className={[
+          'flex items-center gap-[24px] shrink-0',
+          isRole && !edit ? 'pr-[56px]' : '',
+          isTemplate && !edit ? 'w-[258px]' : '',
+        ].filter(Boolean).join(' ')}
+      >
         {isRole && (
           <>
             <OutlineCta

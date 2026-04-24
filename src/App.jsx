@@ -4681,6 +4681,7 @@ function HireTab() {
     'Role templates': 1,
   })
   const setActivePage = (p) => setPagePerTab((s) => ({ ...s, [rolesTab]: p }))
+  const [rolesPerPage, setRolesPerPage] = useState(10)
 
   // Per-tab content configuration. Covers the Figma matrix across
   // node 15878-26598 (Roles Full / Interviews Some / Templates Empty)
@@ -4812,7 +4813,7 @@ function HireTab() {
           activeTab="Your roles"
           headerLabel="Your roles"
           searchPlaceholder="Search for roles"
-          pagination={{ currentPage: 1, totalPages: 3, onPageChange: () => {} }}
+          pagination={{ currentPage: 1, totalPages: 3, onPageChange: () => {}, itemsPerPage: 10, onItemsPerPageChange: () => {} }}
         >
           {Array.from({ length: 10 }, (_, i) => (
             <RolesBlock key={i} type="role" colour={i % 2 === 0 ? 'green' : 'grey'} edit width={1216} />
@@ -4845,7 +4846,7 @@ function HireTab() {
           activeTab="Your roles"
           headerLabel="Your templates"
           searchPlaceholder="Search for templates"
-          pagination={{ currentPage: 1, totalPages: 3, onPageChange: () => {} }}
+          pagination={{ currentPage: 1, totalPages: 3, onPageChange: () => {}, itemsPerPage: 10, onItemsPerPageChange: () => {} }}
         >
           {Array.from({ length: 10 }, (_, i) => (
             <RolesBlock key={i} type="template" colour={i % 2 === 0 ? 'green' : 'grey'} edit width={1216} />
@@ -4878,7 +4879,7 @@ function HireTab() {
           activeTab="Assigned interviews"
           headerLabel="Assigned interviews"
           searchPlaceholder="Search for interviews"
-          pagination={{ currentPage: 1, totalPages: 3, onPageChange: () => {} }}
+          pagination={{ currentPage: 1, totalPages: 3, onPageChange: () => {}, itemsPerPage: 10, onItemsPerPageChange: () => {} }}
         >
           {Array.from({ length: 10 }, (_, i) => (
             <RolesBlock key={i} type="role" colour={i % 2 === 0 ? 'green' : 'grey'} edit={false} width={1216} />
@@ -4911,7 +4912,7 @@ function HireTab() {
           activeTab="Role templates"
           headerLabel="Role templates"
           searchPlaceholder="Search for templates"
-          pagination={{ currentPage: 1, totalPages: 3, onPageChange: () => {} }}
+          pagination={{ currentPage: 1, totalPages: 3, onPageChange: () => {}, itemsPerPage: 10, onItemsPerPageChange: () => {} }}
         >
           {Array.from({ length: 10 }, (_, i) => (
             <RolesBlock key={i} type="template" colour={i % 2 === 0 ? 'green' : 'grey'} edit={false} width={1216} />
@@ -4950,6 +4951,8 @@ function HireTab() {
                   currentPage: pagePerTab[rolesTab],
                   totalPages: active.totalPages,
                   onPageChange: setActivePage,
+                  itemsPerPage: rolesPerPage,
+                  onItemsPerPageChange: setRolesPerPage,
                 }
               : undefined
           }

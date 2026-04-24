@@ -60,8 +60,15 @@
  *   emptyIcon         ReactNode                default: <UserIcon size={20} />
  *   emptyLabel        string                   default: "So far there's no roles created by you"
  *
- *   pagination        { currentPage, totalPages, onPageChange, … }
- *                                               Renders a bottom `Pagination` bar.
+ *   pagination        {
+ *                       currentPage, totalPages, onPageChange,
+ *                       itemsPerPage?, itemsPerPageOptions?,
+ *                       onItemsPerPageChange?,
+ *                     }
+ *                                               Renders the Full-variant footer:
+ *                                               centred `Pagination` bar, plus a
+ *                                               right-aligned `ItemsPerPage` selector
+ *                                               when `onItemsPerPageChange` is supplied.
  *
  *   className         string
  */
@@ -70,6 +77,7 @@ import { Children, useState } from 'react'
 import SearchLearningBlock from './SearchLearningBlock'
 import RoleHeader from './RoleHeader'
 import Pagination from './Pagination'
+import ItemsPerPage from './ItemsPerPage'
 import { UserIcon } from '../Icons'
 
 const INNER_WIDTH = 1216
@@ -153,6 +161,12 @@ export default function RolesPanel({
 
   return (
     <div
+      // Figma 15878-26587 spec: symmetric `p-[32px]` with `gap-[48px]`
+      // between the top-level sections (tabs row / search row / content +
+      // ItemsPerPage / Pagination). The 48px gap only applies BETWEEN
+      // major sections — inside the content section we use a tight 16px
+      // sub-gap so ItemsPerPage sits 16px below the last row, matching
+      // the `InterviewFeedbackBlock` pattern.
       className={`w-[1280px] bg-white rounded-[20px] p-[32px] flex flex-col gap-[48px] items-start ${className}`}
     >
       {/* Tab row with 1px black underline beneath the tabs */}
@@ -180,35 +194,50 @@ export default function RolesPanel({
         width={searchWidth}
       />
 
-      {/* Content column */}
+      {/* Content section — header + rows, plus a right-aligned ItemsPerPage
+          bundled inside the same column. The outer 16px gap sets the
+          distance between the last row and the ItemsPerPage selector
+          (Figma "Full" state). `items-end` right-aligns ItemsPerPage while
+          the inner header+rows block stretches full width via `w-full`. */}
       <div
-        className="flex flex-col gap-[8px] items-start"
+        className="flex flex-col gap-[16px] items-end"
         style={{ width: INNER_WIDTH }}
       >
-        {header ?? <RoleHeader label={headerLabel} width={INNER_WIDTH} />}
+        <div className="flex flex-col gap-[8px] items-start w-full">
+          {header ?? <RoleHeader label={headerLabel} width={INNER_WIDTH} />}
 
-        {hasChildren ? (
-          // Row list — a tight 8px gap stack so the column width of each
-          // row exactly matches the 1216px header (pass `width={1216}` or
-          // `className="w-full"` on `RolesBlock` instances).
-          <div className="flex flex-col gap-[8px] items-start w-full">
-            {children}
-          </div>
-        ) : (
-          // Empty state — frost pill, centred icon + label. Matches Figma
-          // "State = Empty" variant for every type.
-          <div className="bg-frost rounded-[10px] p-[20px] flex flex-col gap-[12px] items-center w-full">
-            <span className="inline-flex size-[20px] items-center justify-center text-black shrink-0">
-              {resolvedEmptyIcon}
-            </span>
-            <p className="text-sm-strong font-demibold leading-[18px] text-black text-center">
-              {emptyLabel}
-            </p>
-          </div>
+          {hasChildren ? (
+            // Row list — a tight 8px gap stack so the column width of each
+            // row exactly matches the 1216px header (pass `width={1216}` or
+            // `className="w-full"` on `RolesBlock` instances).
+            <div className="flex flex-col gap-[8px] items-start w-full">
+              {children}
+            </div>
+          ) : (
+            // Empty state — frost pill, centred icon + label. Matches Figma
+            // "State = Empty" variant for every type.
+            <div className="bg-frost rounded-[10px] p-[20px] flex flex-col gap-[12px] items-center w-full">
+              <span className="inline-flex size-[20px] items-center justify-center text-black shrink-0">
+                {resolvedEmptyIcon}
+              </span>
+              <p className="text-sm-strong font-demibold leading-[18px] text-black text-center">
+                {emptyLabel}
+              </p>
+            </div>
+          )}
+        </div>
+
+        {pagination?.onItemsPerPageChange && (
+          <ItemsPerPage
+            value={pagination.itemsPerPage ?? 10}
+            options={pagination.itemsPerPageOptions}
+            onChange={pagination.onItemsPerPageChange}
+          />
         )}
       </div>
 
-      {/* Optional pagination footer (Full variant) */}
+      {/* Centred Pagination footer — 48px below the content section via the
+          outer `gap-[48px]`, matching the Figma "Full" state spacing. */}
       {pagination && (
         <div className="flex justify-center w-full" style={{ width: INNER_WIDTH }}>
           <Pagination
