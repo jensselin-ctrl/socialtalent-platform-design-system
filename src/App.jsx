@@ -8,7 +8,7 @@ import johnnyImg from './prototype-images/JohnnyCampbell.png'
 import EricssonSvg from './Icons/svg/other-company-logos/ericsson.svg?react'
 import AccentureSvg from './Icons/svg/other-company-logos/accenture.svg?react'
 import {
-  Button, RoundFilledButton, NpsSmileyButton, MoveButton, TabButton, FilterButton, Checkbox, RadioButton, CheckItem, SearchTag, AlertBadge, ProgressCircle, ItemsPerPage, Scrollbar, Tooltip, Toggle, ContentFilter, ProgressBadge, Pagination, ProgressBar, InfoBar, BrowserDownloadButton, SurveyOption, LoadSpinner, CarouselDots, IconActionButton, AccessIndicator, PerformanceCard, PresentedByBadge, OnboardingChoice, ContentMetaRow, Avatar, StepIndicator, PresenterImageCircle, FilterApply, Dropdown, DropdownList, UserRow, DropdownMenuItem, DropdownMenu, SearchInput, TextInput, DateInput, CalendarDate, CalendarDayOfWeek, CalendarMonthButton, CalendarYearButton, CalendarDropdownItem, CalendarDropdown, CalendarHeader, Calendar, DatePicker, LoginInput, Popup, Message, DateRangePopup, InterviewMethodBlock, InterviewRoundBlock, InterviewAddCandidateBlock, InterviewCandidateBlock, LaunchInterviewPopup, SidebarOption, SidebarSubOption, SidebarSection, Sidebar, AiChatSidebar, NavbarItem, NavBlock, AskCara, MenuRow, NavbarDropdownItem, NavbarDropdown, Navbar, ViewByToggle, WeeklyGoalBlock, WeeklyGoalCard, SearchLearningBlock, FilterDropdown, FilterBar, PageHeader, OnboardingBackground, LoginFooter, LanguageSelector, LoginSignupPanel, FreeTrialBlock, HomeGreeting, HomeBlock, InterviewMetricsBlock, HiringBlock, ResumeLearning, AssignedLearningBlock, InsightsRow, SortButton, InterviewFeedbackBlock, InterviewPerformanceBlock
+  Button, RoundFilledButton, NpsSmileyButton, MoveButton, TabButton, FilterButton, Checkbox, RadioButton, CheckItem, SearchTag, AlertBadge, ProgressCircle, ItemsPerPage, Scrollbar, Tooltip, Toggle, ContentFilter, ProgressBadge, Pagination, ProgressBar, InfoBar, BrowserDownloadButton, SurveyOption, LoadSpinner, CarouselDots, IconActionButton, AccessIndicator, PerformanceCard, PresentedByBadge, OnboardingChoice, ContentMetaRow, Avatar, StepIndicator, PresenterImageCircle, FilterApply, Dropdown, DropdownList, UserRow, DropdownMenuItem, DropdownMenu, SearchInput, TextInput, DateInput, CalendarDate, CalendarDayOfWeek, CalendarMonthButton, CalendarYearButton, CalendarDropdownItem, CalendarDropdown, CalendarHeader, Calendar, DatePicker, LoginInput, Popup, Message, DateRangePopup, InterviewMethodBlock, InterviewRoundBlock, InterviewAddCandidateBlock, InterviewCandidateBlock, LaunchInterviewPopup, SidebarOption, SidebarSubOption, SidebarSection, Sidebar, AiChatSidebar, NavbarItem, NavBlock, AskCara, MenuRow, NavbarDropdownItem, NavbarDropdown, Navbar, ViewByToggle, WeeklyGoalBlock, WeeklyGoalCard, SearchLearningBlock, FilterDropdown, FilterBar, PageHeader, OnboardingBackground, LoginFooter, LanguageSelector, LoginSignupPanel, FreeTrialBlock, HomeGreeting, HomeBlock, InterviewMetricsBlock, HiringBlock, ResumeLearning, AssignedLearningBlock, InsightsRow, SortButton, InterviewFeedbackBlock, InterviewPerformanceBlock, RoleHeader, RolesBlock, DotsMenu, RolesPanel
 } from './components'
 import {
   StIcon, LogoHorizontal, LogoTextUnder, BetaIcon,
@@ -4667,6 +4667,300 @@ function HomePageTab() {
   )
 }
 
+// ── Hire ───────────────────────────────────────────────────────────────────────
+
+function HireTab() {
+  // Per-tab state for the interactive "Roles panel" demo. Each tab owns
+  // its own page cursor so paginating "Your roles" doesn't reset when you
+  // flip to "Assigned interviews".
+  const [rolesTab, setRolesTab] = useState('Your roles')
+  const [rolesQuery, setRolesQuery] = useState('')
+  const [pagePerTab, setPagePerTab] = useState({
+    'Your roles': 1,
+    'Assigned interviews': 1,
+    'Role templates': 1,
+  })
+  const setActivePage = (p) => setPagePerTab((s) => ({ ...s, [rolesTab]: p }))
+
+  // Per-tab content configuration. Covers the Figma matrix across
+  // node 15878-26598 (Roles Full / Interviews Some / Templates Empty)
+  // so clicking each tab surfaces a different state.
+  const TAB_CONFIG = {
+    'Your roles': {
+      searchPlaceholder: 'Search for roles',
+      headerLabel: 'Your roles',
+      emptyLabel: "So far there's no roles created by you",
+      rows: Array.from({ length: 10 }, (_, i) => (
+        <RolesBlock
+          key={i}
+          type="role"
+          colour={i % 2 === 0 ? 'green' : 'grey'}
+          edit
+          width={1216}
+        />
+      )),
+      totalPages: 3,
+    },
+    'Assigned interviews': {
+      searchPlaceholder: 'Search for interviews',
+      headerLabel: 'Assigned interviews',
+      emptyLabel: "So far there's no interviews assigned to you",
+      rows: Array.from({ length: 3 }, (_, i) => (
+        <RolesBlock
+          key={i}
+          type="role"
+          colour={i % 2 === 0 ? 'green' : 'grey'}
+          edit={false}
+          width={1216}
+        />
+      )),
+      totalPages: 1,
+    },
+    'Role templates': {
+      searchPlaceholder: 'Search for templates',
+      headerLabel: 'Role templates',
+      emptyLabel: "So far there's no templates created by you",
+      rows: [], // empty state
+      totalPages: 0,
+    },
+  }
+  const active = TAB_CONFIG[rolesTab]
+
+  return (
+    <div className="flex flex-col gap-10">
+      <h2 className="text-h3 font-demibold text-black">Role header</h2>
+      <p className="text-xs text-black-75 -mt-6">
+        1280×60 pear pill (Figma node 12364-13244 "RoleHeader") that crowns
+        the Hire-page roles table. Single left-aligned label in 12px DemiBold.
+        Kept as a standalone primitive because the Hire table's geometry
+        differs from the insights table (no sort controls, no action column).
+      </p>
+
+      <section className="flex flex-col gap-[24px] items-start">
+        <RoleHeader />
+      </section>
+
+      <h2 className="text-h3 font-demibold text-black pt-4">Roles block</h2>
+      <p className="text-xs text-black-75 -mt-6">
+        1280px row (Figma node 12364-13249 "RolesBlock") placed below
+        `RoleHeader`. Covers the full Figma matrix — `type` (role /
+        template) × `colour` (green / grey) × `edit` (owner 3-dot menu on
+        /off). Hover states use native CSS `hover:` (frost → pear for green,
+        black-5 → black-10 for grey). Role variants expose Interview plan /
+        Candidates / Practice / Launch interview; template variants show an
+        info icon + Use this template CTA.
+      </p>
+
+      <section className="flex flex-col gap-[8px] items-start">
+        <p className="text-xs font-medium text-black-75 w-[1280px]">Template — edit (owner mode), green / grey</p>
+        <RolesBlock type="template" colour="green" edit />
+        <RolesBlock type="template" colour="grey"  edit />
+
+        <p className="text-xs font-medium text-black-75 w-[1280px] pt-[16px]">Template — viewer mode (no 3-dot menu), green / grey</p>
+        <RolesBlock type="template" colour="green" edit={false} />
+        <RolesBlock type="template" colour="grey"  edit={false} />
+
+        <p className="text-xs font-medium text-black-75 w-[1280px] pt-[16px]">Role — edit (owner mode), green / grey</p>
+        <RolesBlock type="role" colour="green" edit />
+        <RolesBlock type="role" colour="grey"  edit />
+
+        <p className="text-xs font-medium text-black-75 w-[1280px] pt-[16px]">Role — viewer mode, green / grey</p>
+        <RolesBlock type="role" colour="green" edit={false} />
+        <RolesBlock type="role" colour="grey"  edit={false} />
+      </section>
+
+      <h2 className="text-h3 font-demibold text-black pt-4">Roles panel</h2>
+      <p className="text-xs text-black-75 -mt-6">
+        1280px white card (Figma node 15878-26587) wrapping the full roles
+        / interviews / templates overview — fixed-width tab row (forest /
+        frost), `SearchLearningBlock`, `RoleHeader`, row slot or
+        empty-state pill, and an optional `Pagination` footer that mirrors
+        the 868px "Full" variant. Three states driven by data: empty
+        (pass no children), some (pass a few `RolesBlock` rows), full
+        (pass rows + `pagination`).
+      </p>
+
+      {/* ── Static display of all 12 Figma variants (frame 15878-26598) ──
+           4 types × 3 states. Each panel is purely visual — no state
+           wiring — so the user can scan the full matrix. No frost
+           backdrop per user request. */}
+      <section className="flex flex-col gap-[40px] items-start">
+
+        {/* Roles — 2 tabs, "Your roles" active, role-type rows, owner (edit) */}
+        <p className="text-xs font-medium text-black-75 w-[1280px] pt-[8px]">Roles — Empty</p>
+        <RolesPanel
+          tabs={['Your roles', 'Assigned interviews']}
+          activeTab="Your roles"
+          headerLabel="Your roles"
+          searchPlaceholder="Search for roles"
+          emptyLabel="So far there's no roles created by you"
+        />
+        <p className="text-xs font-medium text-black-75 w-[1280px] pt-[8px]">Roles — Some</p>
+        <RolesPanel
+          tabs={['Your roles', 'Assigned interviews']}
+          activeTab="Your roles"
+          headerLabel="Your roles"
+          searchPlaceholder="Search for roles"
+        >
+          {[0, 1].map((i) => (
+            <RolesBlock key={i} type="role" colour={i % 2 === 0 ? 'green' : 'grey'} edit width={1216} />
+          ))}
+        </RolesPanel>
+        <p className="text-xs font-medium text-black-75 w-[1280px] pt-[8px]">Roles — Full</p>
+        <RolesPanel
+          tabs={['Your roles', 'Assigned interviews']}
+          activeTab="Your roles"
+          headerLabel="Your roles"
+          searchPlaceholder="Search for roles"
+          pagination={{ currentPage: 1, totalPages: 3, onPageChange: () => {} }}
+        >
+          {Array.from({ length: 10 }, (_, i) => (
+            <RolesBlock key={i} type="role" colour={i % 2 === 0 ? 'green' : 'grey'} edit width={1216} />
+          ))}
+        </RolesPanel>
+
+        {/* Your templates — template rows owned by the current user (edit) */}
+        <p className="text-xs font-medium text-black-75 w-[1280px] pt-[24px]">Your templates — Empty</p>
+        <RolesPanel
+          tabs={['Your roles', 'Assigned interviews']}
+          activeTab="Your roles"
+          headerLabel="Your templates"
+          searchPlaceholder="Search for templates"
+          emptyLabel="So far there's no templates created by you"
+        />
+        <p className="text-xs font-medium text-black-75 w-[1280px] pt-[8px]">Your templates — Some</p>
+        <RolesPanel
+          tabs={['Your roles', 'Assigned interviews']}
+          activeTab="Your roles"
+          headerLabel="Your templates"
+          searchPlaceholder="Search for templates"
+        >
+          {[0, 1].map((i) => (
+            <RolesBlock key={i} type="template" colour={i % 2 === 0 ? 'green' : 'grey'} edit width={1216} />
+          ))}
+        </RolesPanel>
+        <p className="text-xs font-medium text-black-75 w-[1280px] pt-[8px]">Your templates — Full</p>
+        <RolesPanel
+          tabs={['Your roles', 'Assigned interviews']}
+          activeTab="Your roles"
+          headerLabel="Your templates"
+          searchPlaceholder="Search for templates"
+          pagination={{ currentPage: 1, totalPages: 3, onPageChange: () => {} }}
+        >
+          {Array.from({ length: 10 }, (_, i) => (
+            <RolesBlock key={i} type="template" colour={i % 2 === 0 ? 'green' : 'grey'} edit width={1216} />
+          ))}
+        </RolesPanel>
+
+        {/* Interviews — "Assigned interviews" tab active, role rows viewer-mode */}
+        <p className="text-xs font-medium text-black-75 w-[1280px] pt-[24px]">Interviews — Empty</p>
+        <RolesPanel
+          tabs={['Your roles', 'Assigned interviews']}
+          activeTab="Assigned interviews"
+          headerLabel="Assigned interviews"
+          searchPlaceholder="Search for interviews"
+          emptyLabel="So far there's no interviews assigned to you"
+        />
+        <p className="text-xs font-medium text-black-75 w-[1280px] pt-[8px]">Interviews — Some</p>
+        <RolesPanel
+          tabs={['Your roles', 'Assigned interviews']}
+          activeTab="Assigned interviews"
+          headerLabel="Assigned interviews"
+          searchPlaceholder="Search for interviews"
+        >
+          {[0, 1].map((i) => (
+            <RolesBlock key={i} type="role" colour={i % 2 === 0 ? 'green' : 'grey'} edit={false} width={1216} />
+          ))}
+        </RolesPanel>
+        <p className="text-xs font-medium text-black-75 w-[1280px] pt-[8px]">Interviews — Full</p>
+        <RolesPanel
+          tabs={['Your roles', 'Assigned interviews']}
+          activeTab="Assigned interviews"
+          headerLabel="Assigned interviews"
+          searchPlaceholder="Search for interviews"
+          pagination={{ currentPage: 1, totalPages: 3, onPageChange: () => {} }}
+        >
+          {Array.from({ length: 10 }, (_, i) => (
+            <RolesBlock key={i} type="role" colour={i % 2 === 0 ? 'green' : 'grey'} edit={false} width={1216} />
+          ))}
+        </RolesPanel>
+
+        {/* Company templates — 3 tabs, "Role templates" active, template rows viewer-mode */}
+        <p className="text-xs font-medium text-black-75 w-[1280px] pt-[24px]">Company templates — Empty</p>
+        <RolesPanel
+          tabs={['Your roles', 'Assigned interviews', 'Role templates']}
+          activeTab="Role templates"
+          headerLabel="Role templates"
+          searchPlaceholder="Search for templates"
+          emptyLabel="So far there's no company templates"
+        />
+        <p className="text-xs font-medium text-black-75 w-[1280px] pt-[8px]">Company templates — Some</p>
+        <RolesPanel
+          tabs={['Your roles', 'Assigned interviews', 'Role templates']}
+          activeTab="Role templates"
+          headerLabel="Role templates"
+          searchPlaceholder="Search for templates"
+        >
+          {[0, 1].map((i) => (
+            <RolesBlock key={i} type="template" colour={i % 2 === 0 ? 'green' : 'grey'} edit={false} width={1216} />
+          ))}
+        </RolesPanel>
+        <p className="text-xs font-medium text-black-75 w-[1280px] pt-[8px]">Company templates — Full</p>
+        <RolesPanel
+          tabs={['Your roles', 'Assigned interviews', 'Role templates']}
+          activeTab="Role templates"
+          headerLabel="Role templates"
+          searchPlaceholder="Search for templates"
+          pagination={{ currentPage: 1, totalPages: 3, onPageChange: () => {} }}
+        >
+          {Array.from({ length: 10 }, (_, i) => (
+            <RolesBlock key={i} type="template" colour={i % 2 === 0 ? 'green' : 'grey'} edit={false} width={1216} />
+          ))}
+        </RolesPanel>
+      </section>
+
+      <h2 className="text-h3 font-demibold text-black pt-4">Roles panel — interactive</h2>
+      <p className="text-xs text-black-75 -mt-6">
+        Live tab-navable example composed with a `TAB_CONFIG` map so
+        `RolesPanel` swaps rows, header label, search placeholder,
+        empty message, and pagination together as you click tabs.
+      </p>
+
+      <section className="flex flex-col gap-[24px] bg-frost rounded-[20px] py-[40px] items-center -mx-[20px]">
+        <p className="text-xs font-medium text-black-75 w-[1280px]">
+          Navable — click a tab to switch content. "Your roles" → Full
+          (10 rows + pagination). "Assigned interviews" → Some (3 rows,
+          no pagination). "Role templates" → Empty state. Search
+          placeholder, header label, and empty message update per tab.
+        </p>
+        <RolesPanel
+          tabs={['Your roles', 'Assigned interviews', 'Role templates']}
+          activeTab={rolesTab}
+          onTabChange={(next) => { setRolesTab(next); setRolesQuery('') }}
+          searchValue={rolesQuery}
+          onSearchChange={setRolesQuery}
+          onSearch={() => {}}
+          onSearchClear={() => setRolesQuery('')}
+          searchPlaceholder={active.searchPlaceholder}
+          headerLabel={active.headerLabel}
+          emptyLabel={active.emptyLabel}
+          pagination={
+            active.totalPages > 1
+              ? {
+                  currentPage: pagePerTab[rolesTab],
+                  totalPages: active.totalPages,
+                  onPageChange: setActivePage,
+                }
+              : undefined
+          }
+        >
+          {active.rows}
+        </RolesPanel>
+      </section>
+    </div>
+  )
+}
+
 const TABS = [
   { id: 'colours',    label: 'Colours',          Component: ColoursTab },
   { id: 'fonts',      label: 'Fonts',            Component: FontsTab },
@@ -4682,6 +4976,7 @@ const TABS = [
   { id: 'headers',    label: 'Header blocks',    Component: HeaderBlocksTab },
   { id: 'login',      label: 'Login/Onboarding', Component: LoginOnboardingTab },
   { id: 'home',       label: 'Home/Interview performance', Component: HomePageTab },
+  { id: 'hire',       label: 'Hire',             Component: HireTab },
 ]
 
 export default function App() {

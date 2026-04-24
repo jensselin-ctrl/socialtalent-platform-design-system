@@ -134,7 +134,11 @@ src/
 │   ├── SortButton.jsx                 # Inline table-header sort control — 3 states (none / asc / desc), uses dropdown arrow icons
 │   ├── InsightsRow.jsx                # 1216px feedback-table row — header (SortButton cells) / data (green/grey zebra, View CTA)
 │   ├── InterviewFeedbackBlock.jsx     # 1280px "Your interview feedback" insights table card — empty / list / paginated variants
-│   └── InterviewPerformanceBlock.jsx  # 1280px "Your interview performance" KPI card — header + InterviewMetricsBlock size="long"
+│   ├── InterviewPerformanceBlock.jsx  # 1280px "Your interview performance" KPI card — header + InterviewMetricsBlock size="long"
+│   ├── RoleHeader.jsx                 # Hire-page 1280×60 pear pill — single "Your roles" label
+│   ├── RolesBlock.jsx                 # Hire-page 1280px row — role / template × green / grey × edit (owner) vs viewer; embeds DotsMenu in owner mode
+│   ├── DotsMenu.jsx                   # DotsVertical trigger + right-aligned DropdownMenu panel — hover-open, Escape closes
+│   └── RolesPanel.jsx                 # Hire-page 1280px card — tab row (2 or 3 tabs) + SearchLearningBlock + RoleHeader + row slot / empty-state pill + optional Pagination footer
 ├── Icons/
 │   ├── index.jsx         # Icon library — all icons exported here
 │   └── svg/              # Raw SVG files (import via ?react, not directly)
@@ -270,7 +274,7 @@ All components live in `src/components/` and are exported from `src/components/i
 
 ```jsx
 import { Button, RoundFilledButton, NpsSmileyButton, MoveButton, TabButton, FilterButton,
-  Checkbox, RadioButton, CheckItem, SearchTag, AlertBadge, ProgressCircle, ItemsPerPage, Scrollbar, Tooltip, Toggle, ContentFilter, ProgressBadge, Pagination, ProgressBar, InfoBar, BrowserDownloadButton, SurveyOption, LoadSpinner, CarouselDots, IconActionButton, AccessIndicator, PerformanceCard, PresentedByBadge, OnboardingChoice, ContentMetaRow, Avatar, StepIndicator, PresenterImageCircle, FilterApply, Dropdown, DropdownList, CalendarDate, CalendarDayOfWeek, CalendarMonthButton, CalendarYearButton, CalendarDropdownItem, CalendarDropdown, CalendarHeader, Calendar, DatePicker, LoginInput, Popup, Message, DateRangePopup, InterviewMethodBlock, InterviewRoundBlock, InterviewCandidateBlock, InterviewAddCandidateBlock, LaunchInterviewPopup, SidebarOption, SidebarSubOption, SidebarSection, Sidebar, AiChatSidebar, NavbarItem, NavBlock, AskCara, MenuRow, NavbarDropdownItem, NavbarDropdown, Navbar, ViewByToggle, WeeklyGoalBlock, WeeklyGoalCard, SearchLearningBlock, FilterDropdown, FilterBar, PageHeader, OnboardingBackground, LoginFooter, LanguageSelector, LoginSignupPanel, FreeTrialBlock, HomeGreeting, HomeBlock, InterviewMetricsBlock, HiringBlock, ResumeLearning, AssignedLearningBlock, SortButton, InsightsRow, InterviewFeedbackBlock, InterviewPerformanceBlock } from './components'
+  Checkbox, RadioButton, CheckItem, SearchTag, AlertBadge, ProgressCircle, ItemsPerPage, Scrollbar, Tooltip, Toggle, ContentFilter, ProgressBadge, Pagination, ProgressBar, InfoBar, BrowserDownloadButton, SurveyOption, LoadSpinner, CarouselDots, IconActionButton, AccessIndicator, PerformanceCard, PresentedByBadge, OnboardingChoice, ContentMetaRow, Avatar, StepIndicator, PresenterImageCircle, FilterApply, Dropdown, DropdownList, CalendarDate, CalendarDayOfWeek, CalendarMonthButton, CalendarYearButton, CalendarDropdownItem, CalendarDropdown, CalendarHeader, Calendar, DatePicker, LoginInput, Popup, Message, DateRangePopup, InterviewMethodBlock, InterviewRoundBlock, InterviewCandidateBlock, InterviewAddCandidateBlock, LaunchInterviewPopup, SidebarOption, SidebarSubOption, SidebarSection, Sidebar, AiChatSidebar, NavbarItem, NavBlock, AskCara, MenuRow, NavbarDropdownItem, NavbarDropdown, Navbar, ViewByToggle, WeeklyGoalBlock, WeeklyGoalCard, SearchLearningBlock, FilterDropdown, FilterBar, PageHeader, OnboardingBackground, LoginFooter, LanguageSelector, LoginSignupPanel, FreeTrialBlock, HomeGreeting, HomeBlock, InterviewMetricsBlock, HiringBlock, ResumeLearning, AssignedLearningBlock, SortButton, InsightsRow, InterviewFeedbackBlock, InterviewPerformanceBlock, RoleHeader, RolesBlock, DotsMenu, RolesPanel } from './components'
 ```
 
 ---
@@ -3460,6 +3464,161 @@ Uses `w-full` + `justify-between` so rows always stretch to fill the parent colu
 
 ---
 
+### RoleHeader
+
+1280×60 pear pill (Figma node 12364-13244) that crowns the Hire-page roles table. Single left-aligned label in 12px DemiBold.
+
+```jsx
+<RoleHeader />                                  {/* default — "Your roles" */}
+<RoleHeader label="Role templates" width={1216} />  {/* inside RolesPanel */}
+```
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `label` | string | `"Your roles"` | |
+| `width` | number | `1280` | Pass `1216` when nesting inside a 1280px card with 32px padding |
+| `className` | string | `""` | |
+
+**Appearance:** `h-[60px] bg-pear rounded-[5px] px-[40px] py-[16px] flex items-center`. Label: `text-xs-strong font-demibold leading-[14px] text-black w-[260px]`. Kept as its own primitive (rather than reusing `InsightsRow variant="header"`) because the Hire table has no sort controls and no right-hand action column.
+
+---
+
+### RolesBlock
+
+1280px Hire-page row (Figma node 12364-13249) sitting below `RoleHeader`. Covers the full 16-variant matrix with a single component:
+
+- `type="role"` — Interview plan / Candidates / Practice outlined emerald pills + filled "Launch interview" CTA with trailing `ArrowRightIcon`.
+- `type="template"` — 24px `InfoIcon` + filled "Use this template" CTA.
+- `colour="green"` — `bg-frost` → `bg-pear` on hover. `colour="grey"` — `bg-black-5` → `bg-black-10` on hover. Hover is CSS-only, matching the `HomeBlock` pattern.
+- `edit={true}` — trailing 32px `DotsMenu` (per-type owner options). `edit={false}` — viewer mode (no menu).
+
+Meta line follows the Figma matrix:
+- `role + edit` → single-line "Status: New".
+- `role + !edit` → "Status: New | Assigned interview(s): round 2".
+- `template + edit` → "You created this template | Date: 23 Feb 2026".
+- `template + !edit` → "Created by: Andrew adams | Date: 23 Feb 2026".
+
+Default owner-menu options (override via `roleMenuOptions` / `templateMenuOptions`):
+
+| Type | Default menu |
+|---|---|
+| `role` | Delete this role · Edit role manager(s) · Edit role title · Save interview plan as template |
+| `template` | Delete this template |
+
+```jsx
+<RolesBlock type="role" colour="green" edit width={1216} onLaunchInterview={launch} />
+<RolesBlock type="template" colour="grey" edit={false} width={1216} />
+```
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `type` | `"role"` \| `"template"` | `"template"` | |
+| `colour` | `"green"` \| `"grey"` | `"green"` | |
+| `edit` | boolean | `true` | Owner (3-dot `DotsMenu`) vs viewer mode |
+| `title` | string | `"Product marketing manager"` | |
+| `status` / `assignedLabel` / `createdByLabel` / `ownerLabel` / `dateLabel` | string | Figma defaults | Meta-line overrides |
+| `onInterviewPlan` / `onCandidates` / `onPractice` / `onLaunchInterview` | function | — | Role CTAs |
+| `onInfo` / `onUseTemplate` | function | — | Template CTAs |
+| `roleMenuOptions` / `templateMenuOptions` | string[] | see matrix above | Override owner-menu options |
+| `onMenuSelect` | function(option) | — | Fires when a menu option is clicked |
+| `width` | number | `1280` | Pass `1216` inside `RolesPanel` |
+| `className` | string | `""` | |
+
+**Atomic composition:** `InterviewingIcon` / `UserIcon` / `AiPoweredIcon` / `ArrowRightIcon` / `InfoIcon` from the icon library + `DotsMenu`. The outlined / filled CTA styles are kept as small inline helpers (`OutlineCta`, `FilledCta`) because the canonical `Button variant="secondary"` fills on hover — here we want a plain outlined pill so the row-level bg-hover stays the only animation.
+
+---
+
+### DotsMenu
+
+Vertical 3-dots trigger + right-aligned `DropdownMenu` panel. Atomic composition of `DotsVerticalIcon` + the existing `DropdownMenu`. Used as the contextual action menu on table rows / cards.
+
+```jsx
+<DotsMenu
+  options={['Edit', 'Duplicate', 'Delete this role']}
+  onSelect={(option) => handle(option)}
+  size={32}
+  align="right"
+/>
+```
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `options` | string[] | `[]` | Menu option labels |
+| `onSelect` | function(option) | — | Called when an option is clicked (menu closes automatically) |
+| `size` | number | `32` | Trigger icon size in px |
+| `align` | `"right"` \| `"left"` | `"right"` | Horizontal anchor of the panel |
+| `ariaLabel` | string | `"More options"` | |
+| `className` | string | `""` | |
+| `menuClassName` | string | `""` | Forwarded to the inner `DropdownMenu` |
+
+**Behaviour:** hover-open / leave-close. Keyboard focus on the trigger also opens; blur closes. Escape closes. The absolutely positioned panel is a DOM descendant, so its hover bubbles up and keeps the menu open while the mouse is over it. The 4px visual gap between trigger and panel is `pt-[4px]` on the panel wrapper (not `mt-[4px]`) so the gap itself stays inside the hover hit area.
+
+---
+
+### RolesPanel
+
+1280px white card wrapping the Hire-page roles / interviews / templates overview (Figma frame 15878-26598 "Roles block content", 12 variants = 4 types × 3 states). Composes, top to bottom: tab row → `SearchLearningBlock` → `RoleHeader` → row slot / empty-state pill → optional `Pagination` footer.
+
+```jsx
+const [tab, setTab] = useState('Your roles')
+const [query, setQuery] = useState('')
+const TAB_CONFIG = {
+  'Your roles': {
+    searchPlaceholder: 'Search for roles', headerLabel: 'Your roles',
+    emptyLabel: "So far there's no roles created by you",
+    rows: roles.map(r => <RolesBlock key={r.id} {...r} width={1216} />),
+    totalPages: 3,
+  },
+  'Assigned interviews': { /* … */ },
+  'Role templates':     { /* … */ },
+}
+const active = TAB_CONFIG[tab]
+
+<RolesPanel
+  tabs={Object.keys(TAB_CONFIG)}
+  activeTab={tab}
+  onTabChange={setTab}
+  searchValue={query}
+  onSearchChange={setQuery}
+  onSearch={() => runSearch(query)}
+  onSearchClear={() => setQuery('')}
+  searchPlaceholder={active.searchPlaceholder}
+  headerLabel={active.headerLabel}
+  emptyLabel={active.emptyLabel}
+  pagination={active.totalPages > 1 ? {
+    currentPage: page, totalPages: active.totalPages, onPageChange: setPage,
+  } : undefined}
+>
+  {active.rows}
+</RolesPanel>
+```
+
+**Three states — data-driven, no `variant` enum:**
+- **Empty** — pass no children. The empty-state pill (frost bg, centred 20px `UserIcon` + 14px DemiBold label) auto-renders.
+- **Some** — pass a handful of rows.
+- **Full** — pass rows + a `pagination` prop. Matches Figma's 868px "Full" card which uses pagination rather than an internal scrollbar.
+
+**Tab row:** 2 or 3 fixed 194×50 pills (`rounded-tl-[5px] rounded-tr-[5px] py-[16px]`, `whitespace-nowrap` centred label). Active = `bg-forest text-white`, inactive = `bg-frost text-black-75 hover:bg-pistache hover:text-black`. 1px black underline spans the full 1216px inner content width below the tab row.
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `tabs` | string[] | `['Your roles', 'Assigned interviews']` | Tab labels |
+| `activeTab` / `defaultActiveTab` / `onTabChange` | | | Controlled / uncontrolled tab state |
+| `searchValue` / `onSearchChange` / `onSearch` / `onSearchClear` | | | Forwarded to `SearchLearningBlock` |
+| `searchPlaceholder` | string | `"Search for roles"` | |
+| `searchWidth` | number | `410` | |
+| `header` | ReactNode | `<RoleHeader label={headerLabel} width={1216} />` | Override the column header |
+| `headerLabel` | string | `"Your roles"` | |
+| `children` | ReactNode | — | Row content. When empty, empty-state pill renders |
+| `emptyIcon` | ReactNode | `<UserIcon size={20} />` | |
+| `emptyLabel` | string | `"So far there's no roles created by you"` | |
+| `pagination` | `{ currentPage, totalPages, onPageChange }` | — | |
+| `className` | string | `""` | |
+
+**Atomic composition:** `SearchLearningBlock` + `RoleHeader` + `Pagination` + `UserIcon`. The tab pill is inlined as a local `PanelTab` helper — the canonical `TabButton` is text-hugging (pistache hover) whereas this panel needs fixed 194×50 pills with frost/forest colouring specific to the Hire panel.
+
+---
+
 ## Fonts
 
 Custom font: **TT Hoves Pro** — loaded via `@font-face` in `src/index.css` from `src/Fonts/`.
@@ -3619,6 +3778,10 @@ Examples of the pattern in practice:
 | `src/components/InsightsRow.jsx` | 1216px interview-performance table row — `header` (pear bg + `SortButton` per cell) / `row` (green / grey zebra, native CSS hover, emerald View CTA + `ShowIcon`) |
 | `src/components/InterviewFeedbackBlock.jsx` | 1280px "Your interview feedback" insights table card — empty / list / paginated variants (driven by `rows` + optional `pagination` prop) |
 | `src/components/InterviewPerformanceBlock.jsx` | 1280px "Your interview performance" KPI card — icon + H3 title + description header with `InterviewMetricsBlock size="long"` body |
+| `src/components/RoleHeader.jsx` | Hire-page 1280×60 pear pill — single "Your roles" label, 12px DemiBold, no sort controls |
+| `src/components/RolesBlock.jsx` | Hire-page 1280px row — role / template × green / grey × edit (owner) / viewer, embeds `DotsMenu` in owner mode with per-type default actions |
+| `src/components/DotsMenu.jsx` | `DotsVerticalIcon` trigger + right-aligned `DropdownMenu` panel — hover-open / leave-close, Escape also closes |
+| `src/components/RolesPanel.jsx` | Hire-page 1280px card — tab row (2 or 3 tabs) + `SearchLearningBlock` + `RoleHeader` + row slot / empty-state pill + optional `Pagination` footer; covers all 12 Figma variants via data-driven props |
 | `src/Icons/svg/other-company-logos/` | Partner logo SVGs (accenture, avanade, cloudnova, equinix, ericsson) |
 | `src/prototype-images/` | Presenter headshots and reference photos used in Figma prototypes (not imported by components — for visual reference and ad-hoc use) |
 | `src/index.css` | Font loading + Tailwind directives |
