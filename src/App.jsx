@@ -8,7 +8,7 @@ import johnnyImg from './prototype-images/JohnnyCampbell.png'
 import EricssonSvg from './Icons/svg/other-company-logos/ericsson.svg?react'
 import AccentureSvg from './Icons/svg/other-company-logos/accenture.svg?react'
 import {
-  Button, RoundFilledButton, NpsSmileyButton, MoveButton, TabButton, FilterButton, Checkbox, RadioButton, CheckItem, SearchTag, AlertBadge, ProgressCircle, ItemsPerPage, Scrollbar, Tooltip, Toggle, ContentFilter, ProgressBadge, Pagination, ProgressBar, InfoBar, BrowserDownloadButton, SurveyOption, LoadSpinner, CarouselDots, IconActionButton, AccessIndicator, PerformanceCard, PresentedByBadge, OnboardingChoice, ContentMetaRow, Avatar, StepIndicator, PresenterImageCircle, FilterApply, Dropdown, DropdownList, UserRow, DropdownMenuItem, DropdownMenu, SearchInput, TextInput, DateInput, CalendarDate, CalendarDayOfWeek, CalendarMonthButton, CalendarYearButton, CalendarDropdownItem, CalendarDropdown, CalendarHeader, Calendar, DatePicker, LoginInput, Popup, Message, DateRangePopup, InterviewMethodBlock, InterviewRoundBlock, InterviewAddCandidateBlock, InterviewCandidateBlock, LaunchInterviewPopup, SidebarOption, SidebarSubOption, SidebarSection, Sidebar, AiChatSidebar, NavbarItem, NavBlock, AskCara, MenuRow, NavbarDropdownItem, NavbarDropdown, Navbar, ViewByToggle, WeeklyGoalBlock, WeeklyGoalCard, SearchLearningBlock, FilterDropdown, FilterBar, PageHeader, OnboardingBackground, LoginFooter, LanguageSelector, LoginSignupPanel, FreeTrialBlock, HomeGreeting, HomeBlock, InterviewMetricsBlock, HiringBlock, ResumeLearning, AssignedLearningBlock, InsightsRow, SortButton, InterviewFeedbackBlock, InterviewPerformanceBlock, RoleHeader, RolesBlock, DotsMenu, RolesPanel, CandidateHeader, CandidateBlock, CoPilotHeader, ConsentBlock, CoPilotContentBlock, CoPilotScoringPanel, CoPilotSection, InterviewCompleteButton, ScoringBadge, InterviewPlanTabs, InterviewPlanTopbar, ScoringRubric, InterviewContentBlock, InterviewPlanBlock
+  Button, RoundFilledButton, NpsSmileyButton, MoveButton, TabButton, FilterButton, Checkbox, RadioButton, CheckItem, SearchTag, AlertBadge, ProgressCircle, ItemsPerPage, Scrollbar, Tooltip, Toggle, ContentFilter, ProgressBadge, Pagination, ProgressBar, InfoBar, BrowserDownloadButton, SurveyOption, LoadSpinner, CarouselDots, IconActionButton, AccessIndicator, PerformanceCard, PresentedByBadge, OnboardingChoice, ContentMetaRow, Avatar, StepIndicator, PresenterImageCircle, FilterApply, Dropdown, DropdownList, UserRow, DropdownMenuItem, DropdownMenu, SearchInput, TextInput, DateInput, CalendarDate, CalendarDayOfWeek, CalendarMonthButton, CalendarYearButton, CalendarDropdownItem, CalendarDropdown, CalendarHeader, Calendar, DatePicker, LoginInput, Popup, Message, DateRangePopup, InterviewMethodBlock, InterviewRoundBlock, InterviewAddCandidateBlock, InterviewCandidateBlock, LaunchInterviewPopup, SidebarOption, SidebarSubOption, SidebarSection, Sidebar, AiChatSidebar, NavbarItem, NavBlock, AskCara, MenuRow, NavbarDropdownItem, NavbarDropdown, Navbar, ViewByToggle, WeeklyGoalBlock, WeeklyGoalCard, SearchLearningBlock, FilterDropdown, FilterBar, PageHeader, OnboardingBackground, LoginFooter, LanguageSelector, LoginSignupPanel, FreeTrialBlock, HomeGreeting, HomeBlock, InterviewMetricsBlock, HiringBlock, ResumeLearning, AssignedLearningBlock, InsightsRow, SortButton, InterviewFeedbackBlock, InterviewPerformanceBlock, RoleHeader, RolesBlock, DotsMenu, RolesPanel, CandidateHeader, CandidateBlock, CoPilotHeader, ConsentBlock, CoPilotContentBlock, CoPilotScoringPanel, CoPilotSection, InterviewCompleteButton, TalkingIndicator, RecordingComponent, InPersonInterviewHeader, InPersonHintBlock, InPersonNotes, InPersonInterviewBlock, ScoringBadge, InterviewPlanTabs, InterviewPlanTopbar, ScoringRubric, InterviewContentBlock, InterviewPlanBlock
 } from './components'
 import {
   StIcon, LogoHorizontal, LogoTextUnder, BetaIcon,
@@ -6437,6 +6437,442 @@ function InterviewAssistantDarkTab() {
   )
 }
 
+function InPersonInterviewTab() {
+  return (
+    <div className="flex flex-col gap-[40px]">
+      <p className="text-sm text-black-75 max-w-[760px]">
+        In-person interview — components used when the interviewer
+        runs the interview face-to-face rather than over a video
+        conferencing tool. First component: the <code>TalkingIndicator</code>{' '}
+        voice-activity glyph (Figma node 16333-57926) that shows the
+        microphone is picking up the candidate's voice. Cycles through
+        5 frames automatically; pass <code>animated={'{false}'}</code>{' '}
+        and a <code>frame</code> prop (0–4) to render any single frame
+        statically.
+      </p>
+
+      <Section title="Talking indicator — animated (default)">
+        <div className="inline-flex items-center w-fit">
+          <TalkingIndicator />
+        </div>
+      </Section>
+
+      <Section title="Talking indicator — every frame (static)">
+        <div className="flex flex-wrap gap-[40px] items-start">
+          {[0, 1, 2, 3, 4].map((i) => (
+            <div key={i} className="flex flex-col gap-[8px] items-center">
+              <p className="text-xxs font-medium text-black-50">
+                {i === 0 ? 'Start' : `Talking ${i}`}
+              </p>
+              <TalkingIndicator animated={false} frame={i} />
+            </div>
+          ))}
+        </div>
+      </Section>
+
+      <p className="text-sm text-black-75 max-w-[760px] mt-[8px]">
+        Recording control (Figma node 16333-58033) — label +{' '}
+        <code>TalkingIndicator</code> on the left, 48px{' '}
+        <code>RoundFilledButton</code> on the right. Tapping the button
+        toggles between Paused (Rec disc, indicator at rest) and
+        Recording (Pause disc, indicator animating). Controlled or
+        uncontrolled.
+      </p>
+
+      <Section title="Recording component — interactive">
+        <div className="inline-flex w-fit">
+          <RecordingComponent />
+        </div>
+      </Section>
+
+      <Section title="Recording component — both states (static)">
+        <div className="flex flex-wrap gap-[80px] items-end">
+          <div className="flex flex-col gap-[8px]">
+            <p className="text-xxs font-medium text-black-50">Paused</p>
+            <RecordingComponent recording={false} onChange={() => {}} />
+          </div>
+          <div className="flex flex-col gap-[8px]">
+            <p className="text-xxs font-medium text-black-50">Recording</p>
+            <RecordingComponent recording onChange={() => {}} />
+          </div>
+        </div>
+      </Section>
+
+      <p className="text-sm text-black-75 max-w-[760px] mt-[8px]">
+        In-person interview page header (Figma node 16333-58065) —
+        1062px white shell. Brand row + role + round on top, 24px
+        candidate name below, and a <code>RecordingComponent</code>{' '}
+        toggle on the right. Sits at the top of the in-person
+        interview desktop page.
+      </p>
+
+      <Section title="In-person interview header">
+        <InPersonInterviewHeader />
+      </Section>
+
+      <p className="text-sm text-black-75 max-w-[760px] mt-[8px]">
+        In-person interview section card (Figma frame 16341-58080,
+        16 variants — 8 types × 2 attributes). Sister of{' '}
+        <code>InterviewPlanBlock</code> for the live interview view:
+        no edit-icons in the header, slot-based body composed from{' '}
+        <code>InPersonHintBlock</code> + <code>InPersonNotes</code> +{' '}
+        <code>ScoringRubric</code>. Two attribute variants —{' '}
+        <code>noEdit</code> (black border) and{' '}
+        <code>questionAssigned</code> (ocean border + "Questions
+        asked by:" line above the body).
+      </p>
+
+      <InPersonInterviewBlockShowcase />
+    </div>
+  )
+}
+
+// ── In-person interview block — 16-variant showcase ───────────────────────────
+
+const IN_PERSON_INTRO = {
+  title: 'Introduction',
+  duration: '5 mins',
+  goal: 'Establish a good first impression',
+}
+const IN_PERSON_SCREENING = {
+  title: 'Screening questions',
+  duration: '10 mins',
+  goal: 'Validate core HR and People Partnering experience relevant to the role',
+}
+const IN_PERSON_HIRING = {
+  title: 'Hiring criteria',
+  duration: '15 mins',
+  goal: 'Assess the criteria that this role is hired against',
+}
+const IN_PERSON_CLOSE = {
+  title: 'Close out',
+  duration: '5 mins',
+  goal: 'Outline the next steps in the interview process',
+}
+const IN_PERSON_OVERALL = {
+  title: 'Overall feedback',
+  duration: '- mins',
+  goal: 'Write down your overall impression of the candidate, strength, weakness, motivation ect.',
+}
+
+const SCREENING_QUESTIONS = [
+  'What are your current salary expectations?',
+  'What prompted your interest in this role and our company?',
+  'What is your current notice period or availability?',
+  'Why are you leaving (or why did you leave) your current/most recent role?',
+  'Are you eligible to work in the Country/Region that this role is based in?',
+]
+
+const HIRING_PAIRS = [
+  {
+    question: 'Tell me about a time when you developed or led a go-to-market strategy for a product launch. How did you approach it, what was your biggest challenges and how did you overcome them?',
+    followUps: [
+      'What were your key goals and how did you define them?',
+      'How did you determine target audiences and channels?',
+    ],
+  },
+  {
+    question: 'Describe a moment where you challenged a senior leader\'s decision. What approach did you take and what did you learn?',
+    followUps: [
+      'Who was involved and what was the outcome?',
+      'What would you do differently next time?',
+    ],
+  },
+  {
+    question: 'Walk me through a project where you had to ramp up on a new domain quickly. How did you become effective fast?',
+    followUps: [
+      'What resources did you lean on?',
+      'How did you measure your own progress?',
+    ],
+  },
+]
+
+const HIRING_RUBRIC = [
+  { state: 'nonExisting', description: 'Candidate don’t have this criteria.' },
+  { state: 'sad',         description: 'Generic global messaging.' },
+  { state: 'somewhatSad', description: 'Clear story + one metric.' },
+  { state: 'neutral',     description: 'Clear adaptation + one test.' },
+  { state: 'somewhatHappy', description: 'Multiple refinements based on feedback.' },
+  { state: 'happy',       description: 'Data-driven localization with high engagement.' },
+]
+
+// Outlined checklist circle for screening question hints. The default
+// `ChecklistCircleIcon` ships as a filled emerald disc + white check;
+// we strip the inner fill so only the ring + check render outlined
+// (matches Figma node 16341-58415 "Hire" overlay shape).
+function ScreeningQuestionIcon() {
+  return (
+    <ChecklistCircleIcon
+      size={20}
+      className="[&_circle]:fill-transparent [&_circle]:stroke-black [&_circle]:[stroke-width:2] [&_path]:fill-black"
+    />
+  )
+}
+
+// "Next steps" icon for the Close-out frost pill — outlined circle
+// with an arrow inside. We don't ship a circled-arrow primitive, so
+// we compose it from a 16px `ArrowRightIcon` inside a 20px ring.
+function NextStepsIcon() {
+  return (
+    <span className="inline-flex items-center justify-center size-[20px] rounded-full border border-black">
+      <ArrowRightIcon size={12} />
+    </span>
+  )
+}
+
+function IntroBody({ number = 1 }) {
+  return (
+    <div className="flex flex-col gap-[24px] items-start w-full">
+      <InPersonHintBlock
+        tone="pear"
+        icon={<FaceHappyIcon size={20} />}
+        number={number}
+        title="Welcome candidate"
+        description="Briefly share who you are, your role, and what to expect from the interview. Then invite the candidate to introduce themselves and talk a little about their background."
+      />
+      <InPersonNotes />
+    </div>
+  )
+}
+
+function OverallFeedbackBody() {
+  return (
+    <div className="flex flex-col gap-[24px] items-start w-full">
+      <InPersonNotes />
+    </div>
+  )
+}
+
+// Screening — N (Question pear pill + notes) cells in 2-up flow.
+// Per Figma node 16341-58402 each question gets its OWN notes
+// textarea below it (because each screening answer is short and
+// captured per-question). Optional rubric below.
+function ScreeningBody({ withRubric = false }) {
+  const cells = SCREENING_QUESTIONS.map((q, i) => (
+    <div key={i} className="flex flex-col gap-[8px] items-start w-[487px]">
+      <InPersonHintBlock
+        tone="pear"
+        icon={<ScreeningQuestionIcon />}
+        number={i + 1}
+        title="Question"
+        description={q}
+      />
+      <InPersonNotes width={487} />
+    </div>
+  ))
+  return (
+    <div className="flex flex-col gap-[24px] items-start w-[998px]">
+      <div className="flex flex-wrap gap-[24px] items-start w-[998px]">
+        {cells}
+      </div>
+      {withRubric && <ScoringRubric items={HIRING_RUBRIC} />}
+    </div>
+  )
+}
+
+// Hiring criteria 1/2/3 — N (Question pear pill + Follow-up frost
+// pill) PAIRS, each pair occupying a 998px 2-column row. Single
+// ScoringRubric strip below, single full-width notes textarea at
+// the bottom (matches Figma node 16341-58421 / 437 / 456).
+function HiringCriteriaBody({ count = 1 }) {
+  const pairs = HIRING_PAIRS.slice(0, count).map((p, i) => (
+    <div key={i} className="flex gap-[24px] items-start w-[998px]">
+      <InPersonHintBlock
+        tone="pear"
+        icon={<ReflectionIcon size={20} />}
+        number={i + 1}
+        title="Question"
+        description={p.question}
+        fluid
+      />
+      <InPersonHintBlock
+        tone="frost"
+        icon={<MoreQuestionsIcon size={20} />}
+        title="Follow up questions"
+        bullets={p.followUps}
+        fluid
+      />
+    </div>
+  ))
+  return (
+    <div className="flex flex-col gap-[24px] items-start w-full">
+      {pairs}
+      <ScoringRubric items={HIRING_RUBRIC} />
+      <InPersonNotes />
+    </div>
+  )
+}
+
+// Close out — single (Question pear pill + Next-steps frost pill)
+// pair in a 998px 2-column row, single full-width notes textarea
+// below (matches Figma node 16341-58478).
+function CloseOutBody({ number = 10 }) {
+  return (
+    <div className="flex flex-col gap-[24px] items-start w-full">
+      <div className="flex gap-[24px] items-start w-[998px]">
+        <InPersonHintBlock
+          tone="pear"
+          icon={<ReflectionIcon size={20} />}
+          number={number}
+          title="Question"
+          description="Do you have any questions for us regarding the role or our company?"
+          fluid
+        />
+        <InPersonHintBlock
+          tone="frost"
+          icon={<NextStepsIcon />}
+          title="Next steps"
+          bullets={[
+            'Our next step, if successful, will be a skills and achievements interview.',
+            'We’re aiming to complete this within the next week.',
+          ]}
+          fluid
+        />
+      </div>
+      <InPersonNotes />
+    </div>
+  )
+}
+
+function VariantLabel({ children }) {
+  return (
+    <p className="text-xxs-strong font-demibold uppercase tracking-wider text-black-50">
+      {children}
+    </p>
+  )
+}
+
+function InPersonInterviewBlockShowcase() {
+  return (
+    <div className="flex flex-col gap-[24px]">
+      {/* Closed (collapsed header only) */}
+      <VariantLabel>Closed — No edit</VariantLabel>
+      <InPersonInterviewBlock
+        {...IN_PERSON_INTRO}
+        attribute="noEdit"
+        defaultCollapsed
+      />
+
+      <VariantLabel>Closed — Question assigned</VariantLabel>
+      <InPersonInterviewBlock
+        {...IN_PERSON_INTRO}
+        attribute="questionAssigned"
+        assigneeName="Paula Hatch"
+        defaultCollapsed
+      />
+
+      {/* Introduction */}
+      <VariantLabel>Introduction — No edit</VariantLabel>
+      <InPersonInterviewBlock {...IN_PERSON_INTRO} attribute="noEdit">
+        <IntroBody number={1} />
+      </InPersonInterviewBlock>
+
+      <VariantLabel>Introduction — Question assigned</VariantLabel>
+      <InPersonInterviewBlock
+        {...IN_PERSON_INTRO}
+        attribute="questionAssigned"
+        assigneeName="Paula Hatch"
+      >
+        <IntroBody number={1} />
+      </InPersonInterviewBlock>
+
+      {/* Screening */}
+      <VariantLabel>Screening — No edit</VariantLabel>
+      <InPersonInterviewBlock {...IN_PERSON_SCREENING} attribute="noEdit">
+        <ScreeningBody />
+      </InPersonInterviewBlock>
+
+      <VariantLabel>Screening — Question assigned</VariantLabel>
+      <InPersonInterviewBlock
+        {...IN_PERSON_SCREENING}
+        attribute="questionAssigned"
+        assigneeName="Paula Hatch"
+      >
+        <ScreeningBody />
+      </InPersonInterviewBlock>
+
+      {/* Screening with rubric */}
+      <VariantLabel>Screening with rubric — No edit</VariantLabel>
+      <InPersonInterviewBlock {...IN_PERSON_SCREENING} attribute="noEdit">
+        <ScreeningBody withRubric />
+      </InPersonInterviewBlock>
+
+      <VariantLabel>Screening with rubric — Question assigned</VariantLabel>
+      <InPersonInterviewBlock
+        {...IN_PERSON_SCREENING}
+        attribute="questionAssigned"
+        assigneeName="Paula Hatch"
+      >
+        <ScreeningBody withRubric />
+      </InPersonInterviewBlock>
+
+      {/* Hiring criteria 1 / 2 / 3 */}
+      <VariantLabel>Hiring criteria 1 — No edit</VariantLabel>
+      <InPersonInterviewBlock {...IN_PERSON_HIRING} attribute="noEdit">
+        <HiringCriteriaBody count={1} />
+      </InPersonInterviewBlock>
+
+      <VariantLabel>Hiring criteria 1 — Question assigned</VariantLabel>
+      <InPersonInterviewBlock
+        {...IN_PERSON_HIRING}
+        attribute="questionAssigned"
+        assigneeName="Paula Hatch"
+      >
+        <HiringCriteriaBody count={1} />
+      </InPersonInterviewBlock>
+
+      <VariantLabel>Hiring criteria 2 — No edit</VariantLabel>
+      <InPersonInterviewBlock {...IN_PERSON_HIRING} attribute="noEdit">
+        <HiringCriteriaBody count={2} />
+      </InPersonInterviewBlock>
+
+      <VariantLabel>Hiring criteria 2 — Question assigned</VariantLabel>
+      <InPersonInterviewBlock
+        {...IN_PERSON_HIRING}
+        attribute="questionAssigned"
+        assigneeName="Paula Hatch"
+      >
+        <HiringCriteriaBody count={2} />
+      </InPersonInterviewBlock>
+
+      <VariantLabel>Hiring criteria 3 — No edit</VariantLabel>
+      <InPersonInterviewBlock {...IN_PERSON_HIRING} attribute="noEdit">
+        <HiringCriteriaBody count={3} />
+      </InPersonInterviewBlock>
+
+      <VariantLabel>Hiring criteria 3 — Question assigned</VariantLabel>
+      <InPersonInterviewBlock
+        {...IN_PERSON_HIRING}
+        attribute="questionAssigned"
+        assigneeName="Paula Hatch"
+      >
+        <HiringCriteriaBody count={3} />
+      </InPersonInterviewBlock>
+
+      {/* Close out */}
+      <VariantLabel>Close out — No edit</VariantLabel>
+      <InPersonInterviewBlock {...IN_PERSON_CLOSE} attribute="noEdit">
+        <CloseOutBody />
+      </InPersonInterviewBlock>
+
+      <VariantLabel>Close out — Question assigned</VariantLabel>
+      <InPersonInterviewBlock
+        {...IN_PERSON_CLOSE}
+        attribute="questionAssigned"
+        assigneeName="Paula Hatch"
+      >
+        <CloseOutBody />
+      </InPersonInterviewBlock>
+
+      {/* Overall feedback (Figma only ships the noEdit variant) */}
+      <VariantLabel>Overall feedback — No edit</VariantLabel>
+      <InPersonInterviewBlock {...IN_PERSON_OVERALL} attribute="noEdit">
+        <OverallFeedbackBody />
+      </InPersonInterviewBlock>
+    </div>
+  )
+}
+
 const TABS = [
   { id: 'colours',    label: 'Colours',          Component: ColoursTab },
   { id: 'fonts',      label: 'Fonts',            Component: FontsTab },
@@ -6456,6 +6892,7 @@ const TABS = [
   { id: 'interview-plan', label: 'Interview plan', Component: InterviewIntelligenceTab },
   { id: 'interview-assistant', label: 'Interview assistant', Component: InterviewAssistantTab },
   { id: 'interview-assistant-dark', label: 'Interview assistant darkmode', Component: InterviewAssistantDarkTab },
+  { id: 'in-person-interview', label: 'In person interview', Component: InPersonInterviewTab },
 ]
 
 export default function App() {

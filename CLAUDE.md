@@ -152,7 +152,13 @@ src/
 │   ├── CoPilotContentBlock.jsx        # 295px pear/frost content pill — leading 20px icon + ordered (pear) or bulleted (frost) list
 │   ├── CoPilotScoringPanel.jsx        # 295px row of 6 small NpsSmileyButton — hover tooltips Non existing / Poor / Fair / Good / Great / Excellent
 │   ├── CoPilotSection.jsx             # 327px section card shell for the in-call AI assistant — header + chevron + slot body, all 7 types × 4 states
-│   └── InterviewCompleteButton.jsx    # Footer CTA — pending (outlined emerald `Mark interview as completed`) / completed (read-only label + check)
+│   ├── InterviewCompleteButton.jsx    # Footer CTA — pending (outlined emerald `Mark interview as completed`) / completed (read-only label + check)
+│   ├── TalkingIndicator.jsx           # In-person interview voice-activity indicator — 4 pills × 5 frames (Start + Talking 1–4), auto-animates
+│   ├── RecordingComponent.jsx         # In-person interview recording control — label + TalkingIndicator + 48px RoundFilledButton (Rec/Pause toggle)
+│   ├── InPersonInterviewHeader.jsx    # In-person interview 1062px page header — brand row + role + round + 24px candidate name + RecordingComponent
+│   ├── InPersonHintBlock.jsx          # 487px pear hint pill — leading 20px icon + numbered DemiBold title + Regular description (live in-person body content)
+│   ├── InPersonNotes.jsx              # Bordered white textarea (60px min-height) for in-person interview note-taking — controlled or uncontrolled
+│   └── InPersonInterviewBlock.jsx     # 1062px in-person interview section card — 8 types × 2 attributes, slot-based body, ocean border for Question-assigned
 ├── Icons/
 │   ├── index.jsx         # Icon library — all icons exported here
 │   └── svg/              # Raw SVG files (import via ?react, not directly)
@@ -288,7 +294,7 @@ All components live in `src/components/` and are exported from `src/components/i
 
 ```jsx
 import { Button, RoundFilledButton, NpsSmileyButton, MoveButton, TabButton, FilterButton,
-  Checkbox, RadioButton, CheckItem, SearchTag, AlertBadge, ProgressCircle, ItemsPerPage, Scrollbar, Tooltip, Toggle, ContentFilter, ProgressBadge, Pagination, ProgressBar, InfoBar, BrowserDownloadButton, SurveyOption, LoadSpinner, CarouselDots, IconActionButton, AccessIndicator, PerformanceCard, PresentedByBadge, OnboardingChoice, ContentMetaRow, Avatar, StepIndicator, PresenterImageCircle, FilterApply, Dropdown, DropdownList, CalendarDate, CalendarDayOfWeek, CalendarMonthButton, CalendarYearButton, CalendarDropdownItem, CalendarDropdown, CalendarHeader, Calendar, DatePicker, LoginInput, Popup, Message, DateRangePopup, InterviewMethodBlock, InterviewRoundBlock, InterviewCandidateBlock, InterviewAddCandidateBlock, LaunchInterviewPopup, SidebarOption, SidebarSubOption, SidebarSection, Sidebar, AiChatSidebar, NavbarItem, NavBlock, AskCara, MenuRow, NavbarDropdownItem, NavbarDropdown, Navbar, ViewByToggle, WeeklyGoalBlock, WeeklyGoalCard, SearchLearningBlock, FilterDropdown, FilterBar, PageHeader, OnboardingBackground, LoginFooter, LanguageSelector, LoginSignupPanel, FreeTrialBlock, HomeGreeting, HomeBlock, InterviewMetricsBlock, HiringBlock, ResumeLearning, AssignedLearningBlock, SortButton, InsightsRow, InterviewFeedbackBlock, InterviewPerformanceBlock, RoleHeader, RolesBlock, DotsMenu, RolesPanel, ScoringBadge, InterviewPlanTabs, InterviewPlanTopbar, ScoringRubric, InterviewContentBlock, InterviewPlanBlock, CandidateHeader, CandidateBlock, CoPilotHeader, ConsentBlock, CoPilotContentBlock, CoPilotScoringPanel, CoPilotSection, InterviewCompleteButton } from './components'
+  Checkbox, RadioButton, CheckItem, SearchTag, AlertBadge, ProgressCircle, ItemsPerPage, Scrollbar, Tooltip, Toggle, ContentFilter, ProgressBadge, Pagination, ProgressBar, InfoBar, BrowserDownloadButton, SurveyOption, LoadSpinner, CarouselDots, IconActionButton, AccessIndicator, PerformanceCard, PresentedByBadge, OnboardingChoice, ContentMetaRow, Avatar, StepIndicator, PresenterImageCircle, FilterApply, Dropdown, DropdownList, CalendarDate, CalendarDayOfWeek, CalendarMonthButton, CalendarYearButton, CalendarDropdownItem, CalendarDropdown, CalendarHeader, Calendar, DatePicker, LoginInput, Popup, Message, DateRangePopup, InterviewMethodBlock, InterviewRoundBlock, InterviewCandidateBlock, InterviewAddCandidateBlock, LaunchInterviewPopup, SidebarOption, SidebarSubOption, SidebarSection, Sidebar, AiChatSidebar, NavbarItem, NavBlock, AskCara, MenuRow, NavbarDropdownItem, NavbarDropdown, Navbar, ViewByToggle, WeeklyGoalBlock, WeeklyGoalCard, SearchLearningBlock, FilterDropdown, FilterBar, PageHeader, OnboardingBackground, LoginFooter, LanguageSelector, LoginSignupPanel, FreeTrialBlock, HomeGreeting, HomeBlock, InterviewMetricsBlock, HiringBlock, ResumeLearning, AssignedLearningBlock, SortButton, InsightsRow, InterviewFeedbackBlock, InterviewPerformanceBlock, RoleHeader, RolesBlock, DotsMenu, RolesPanel, ScoringBadge, InterviewPlanTabs, InterviewPlanTopbar, ScoringRubric, InterviewContentBlock, InterviewPlanBlock, CandidateHeader, CandidateBlock, CoPilotHeader, ConsentBlock, CoPilotContentBlock, CoPilotScoringPanel, CoPilotSection, InterviewCompleteButton, TalkingIndicator, RecordingComponent, InPersonInterviewHeader, InPersonHintBlock, InPersonNotes, InPersonInterviewBlock } from './components'
 ```
 
 ---
@@ -4077,6 +4083,262 @@ Footer CTA / state for the in-call assistant (Figma node 15318-20783). Sits at t
 
 ---
 
+### TalkingIndicator
+
+Voice-activity glyph for the in-person interview flow (Figma node 16333-57926 "Talking small no button"). Row of 4 24px-wide pills (`rounded-[12px]`) inside a 40px-tall container, all pills vertically centred. The 5 Figma frames vary per-pill height (24 / 32 / 40) and colour to suggest a wave of speech moving across the row. Frame 0 (**Start**) is the resting state — all pills at 24px. The animation loop cycles **only through Talking 1 → Talking 4**; Start is never part of the cycle, it's just where the indicator sits when nobody's speaking. Pass `animated={false}` and a `frame` index for a static frame in showcases.
+
+```jsx
+<TalkingIndicator />                                {/* auto-animates, ~200ms per frame */}
+<TalkingIndicator animated={false} frame={0} />     {/* Start (resting) */}
+<TalkingIndicator animated={false} frame={2} />     {/* Talking 2 */}
+<TalkingIndicator intervalMs={120} />               {/* faster cycle */}
+```
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `animated` | boolean | `true` | When false, renders the single frame indexed by `frame` |
+| `frame` | 0 \| 1 \| 2 \| 3 \| 4 | `0` | Static frame index. Clamped to the valid range |
+| `intervalMs` | number | `200` | Animation cadence in ms |
+| `ariaLabel` | string | `"Speaking"` | `role="img"` label |
+| `className` | string | `""` | |
+
+**Frame data (per Figma — all pills vertically centred):**
+
+| Frame | Pills (colour × height) | In animation loop? |
+|---|---|---|
+| 0 Start | ocean 24 · lime 24 · moss 24 · leaf 24 | No (resting state) |
+| 1 Talking 1 | leaf 24 · black 32 · lime 40 · moss 24 | Yes |
+| 2 Talking 2 | moss 40 · leaf 24 · black 32 · lime 24 | Yes |
+| 3 Talking 3 | lime 24 · moss 32 · leaf 24 · black 40 | Yes |
+| 4 Talking 4 | black 24 · lime 40 · moss 32 · leaf 24 | Yes |
+
+**Atomic composition:** pure layout primitive — no other components reused, no SVG assets. Pills are coloured `<div>` elements using existing palette tokens (`bg-ocean`, `bg-black`, `bg-lime`, `bg-moss`, `bg-leaf`). Figma calls out moss as `#659A7E`; the design-system `moss` token is `#6B9F83` and is used here so the indicator stays consistent with every other moss-coloured surface in the system.
+
+---
+
+### RecordingComponent
+
+Recording control for the in-person interview flow (Figma node 16333-58033). Label + `TalkingIndicator` stacked vertically on the left, 48px `RoundFilledButton` on the right. Tapping the button toggles between **Paused** ("Recording paused" caption + indicator at rest + green Rec disc) and **Recording** ("Recording" caption + indicator animating + lime Pause disc).
+
+```jsx
+{/* Uncontrolled */}
+<RecordingComponent />
+<RecordingComponent defaultRecording />
+
+{/* Controlled */}
+const [rec, setRec] = useState(false)
+<RecordingComponent recording={rec} onChange={setRec} />
+```
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `recording` | boolean | — | Controlled state |
+| `defaultRecording` | boolean | `false` | Uncontrolled initial state |
+| `onChange` | function | — | `(nextRecording: boolean) => void` |
+| `recordingLabel` | string | `"Recording"` | Caption while recording |
+| `pausedLabel` | string | `"Recording paused"` | Caption while paused |
+| `className` | string | `""` | |
+
+**Atomic composition:** pure assembly — `TalkingIndicator` (animated when recording, static `frame={0}` when paused) + `RoundFilledButton size={48}` (`type="rec"` while paused, `type="pause"` while recording). Same `size` prop pattern that `CalendarHeader` uses to render 44px arrow buttons. No new SVG assets, no inline styling primitives.
+
+**Layout:** `inline-flex items-end gap-[42px]`. Left column: `flex flex-col items-center gap-[8px] w-[108px]` — 12px Medium ocean caption above the centred indicator. Right side: 48px round button.
+
+**Accessibility:** `aria-label` on the button auto-flips between "Pause recording" and "Resume recording" so the toggle is announced correctly to screen readers.
+
+---
+
+### InPersonInterviewHeader
+
+1062px page header for the in-person interview desktop view (Figma node 16333-58065). Sister of `CoPilotHeader` — same brand row + role + round meta line, but rendered on the page itself rather than the conferencing-app side panel: bigger H3 candidate name, `RecordingComponent` on the right (no close button), no fixed background card chrome (just `bg-white` surface + `py-[24px]` rhythm).
+
+```jsx
+{/* Uncontrolled — header manages its own recording state */}
+<InPersonInterviewHeader />
+
+{/* Controlled */}
+const [rec, setRec] = useState(true)
+<InPersonInterviewHeader recording={rec} onRecordingChange={setRec} />
+```
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `brandLabel` | string | `"Hire with SocialTalent"` | 14px DemiBold beside the AI glyph |
+| `role` | string | `"Product marketing manager"` | Pass falsy to drop the `Role: …` cell + divider |
+| `round` | string | `"Round 1"` | Pass falsy to drop the round cell + divider |
+| `name` | string | `"Ethan Sunburst"` | 24px DemiBold H3 candidate name |
+| `recording` | boolean | — | Forwarded to `RecordingComponent` (controlled) |
+| `defaultRecording` | boolean | `true` | Forwarded to `RecordingComponent` (uncontrolled) |
+| `onRecordingChange` | function | — | `(nextRecording: boolean) => void` |
+| `width` | number | `1062` | Outer shell width |
+| `className` | string | `""` | |
+
+**Atomic composition:** `AiPoweredIcon` + `RecordingComponent`. The vertical 14px hairline dividers between the meta cells follow the `CoPilotHeader` `w-px h-[14px] bg-black` pattern — kept inline because there are only two of them and they're load-bearing for the header layout. No new icons, no new SVG assets.
+
+**Layout:** outer `flex items-center justify-between py-[24px]`. Left column (628px) stacks `gap-[16px]` between the meta row and the candidate name; meta row uses `gap-[8px]` between the brand pair, the dividers, and each text cell. Right cluster is the `RecordingComponent`, which already handles its own internal layout (`gap-[42px]` between the labelled indicator column and the 48px round button).
+
+---
+
+### InPersonHintBlock
+
+487px hint pill used inside `InPersonInterviewBlock` body content (Figma nodes 16341-58391 / 16341-58415 / 16341-58491 etc.). Leading 20px icon + a DemiBold title row + body of either a single description paragraph OR a bulleted list. Two tones map to the two surfaces in the in-person interview body:
+
+- `tone="pear"` — primary content (Welcome candidate, Question)
+- `tone="frost"` — supporting content (Follow up questions, Next steps)
+
+```jsx
+{/* Pear — Welcome candidate (Introduction) */}
+<InPersonHintBlock
+  tone="pear"
+  icon={<FaceHappyIcon size={20} />}
+  number={1}
+  title="Welcome candidate"
+  description="Briefly share who you are, your role, and what to expect from the interview…"
+/>
+
+{/* Pear — numbered question (Hiring criteria / Close out) */}
+<InPersonHintBlock
+  tone="pear"
+  icon={<ReflectionIcon size={20} />}
+  number={1}
+  title="Question"
+  description="Tell me about a time when you developed or led a go-to-market strategy…"
+  fluid                                                {/* shares a 998px row */}
+/>
+
+{/* Frost — bulleted Follow-up questions */}
+<InPersonHintBlock
+  tone="frost"
+  icon={<MoreQuestionsIcon size={20} />}
+  title="Follow up questions"
+  bullets={[
+    'What were your key goals and how did you define them?',
+    'How did you determine target audiences and channels?',
+  ]}
+  fluid
+/>
+```
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `tone` | `"pear"` \| `"frost"` | `"pear"` | Pill background |
+| `icon` | ReactNode | — | 20px leading glyph |
+| `number` | number | — | Optional numeric prefix on the title row — renders as `"{N}. {title}"`. Omit for follow-up / next-steps style pills |
+| `title` | string | `""` | 14px DemiBold title (category label or noun-phrase heading) |
+| `description` | string | `""` | 12px Regular paragraph body. Used when `bullets` is empty |
+| `bullets` | string[] | — | 12px Regular bulleted list body (alternative to `description` — used by Follow-up questions / Next steps frost pills) |
+| `width` | number | `487` | Fixed width when `fluid` is false |
+| `fluid` | boolean | `false` | Stretch to `flex-1` inside a parent row instead of using `width`. Used inside Hiring-criteria / Close-out 998px 2-column rows so the pair splits the row evenly |
+| `className` | string | `""` | |
+
+**Different from `CoPilotContentBlock`** (295px, 12px DemiBold list, no description) and **`InterviewContentBlock`** (487px but the body is the question text itself + supports edit / undo header actions). This shape is unique to the live in-person interview view — composed pairs of pear question + frost follow-up share a row, and the title can be either a numbered category label ("1. Question") or a heading ("Follow up questions" / "Next steps").
+
+---
+
+### InPersonNotes
+
+Bordered white textarea (Figma node 16341-61476, repeated across every in-person body type). 60px minimum height, `text-sm font-regular`, `placeholder:text-black-50`, focus border emerald. Width is the caller's responsibility — Overall feedback / Introduction stretch the notes to the full inner column (`width="100%"` default), Screening / Hiring criteria render them at 487px alongside the hint pills.
+
+```jsx
+<InPersonNotes />                                 {/* full-width, uncontrolled */}
+<InPersonNotes width={487} />                     {/* paired with a hint */}
+<InPersonNotes value={notes} onChange={setNotes} />
+```
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `value` | string | — | Controlled value |
+| `defaultValue` | string | `""` | Uncontrolled initial value |
+| `onChange` | function | — | `(nextValue: string) => void` |
+| `placeholder` | string | `"Notes can be entered now or after the interview."` | |
+| `width` | number \| string | `"100%"` | |
+| `minHeight` | number | `60` | |
+| `className` | string | `""` | |
+
+**Inlined here (not `TextInput type="textarea"`)** because `TextInput` is fixed at `w-[628px]` and pairs the textarea with a 16px Medium label/hint slot the in-person spec doesn't use.
+
+---
+
+### InPersonInterviewBlock
+
+1062px in-person interview section card (Figma frame 16341-58080, **16 variants = 8 types × 2 attributes**). Sister of `InterviewPlanBlock` for the live interview view: no edit / move / delete header icons, slot-based body composed from `InPersonHintBlock` + `InPersonNotes` + `ScoringRubric`.
+
+**Two header attributes:**
+- `noEdit` — plain header (title + duration | goal + chevron). Black border.
+- `questionAssigned` — adds a "Questions asked by: {name}" row above the body. Ocean border so assigned blocks visually stand out.
+
+**Eight body types** are reachable via composition (no `type` enum on the component) — recipes documented as the showcase helpers in `App.jsx`:
+
+- `closed` — collapsed (header only, chevron down)
+- `introduction` — single pear hint pill (`FaceHappyIcon` + "1. Welcome candidate" + description) + full-width `InPersonNotes`
+- `screening` — N (pear Question pill + per-question 487px `InPersonNotes`) cells in a 998px 2-up flow. Each screening answer is short, captured per-question. Question icon is an outlined `ChecklistCircleIcon` (fill stripped to ring + check)
+- `screeningWithRubric` — same as Screening + `ScoringRubric` strip below
+- `hiringCriteria1/2/3` — 1 / 2 / 3 (Question pear + Follow-up frost) **pairs** in 998px rows + a single `ScoringRubric` strip + a single full-width `InPersonNotes` at the bottom. Question icon is `ReflectionIcon`, follow-up icon is `MoreQuestionsIcon`
+- `closeOut` — single (Question pear + Next-steps frost) pair in a 998px row + a single full-width `InPersonNotes`. Question icon is `ReflectionIcon`, next-steps icon is a circled `ArrowRightIcon` (composed inline — no dedicated SVG yet)
+- `overallFeedback` — full-width `InPersonNotes` only
+
+```jsx
+{/* Closed */}
+<InPersonInterviewBlock title="Introduction" duration="5 mins" goal="…" defaultCollapsed />
+
+{/* Introduction (No edit) */}
+<InPersonInterviewBlock title="Introduction" duration="5 mins" goal="Establish a good first impression">
+  <div className="flex flex-col gap-[24px] w-full">
+    <InPersonHintBlock icon={<FaceHappyIcon size={20} />} number={1} title="Welcome candidate" description="…" />
+    <InPersonNotes />
+  </div>
+</InPersonInterviewBlock>
+
+{/* Screening (Question assigned) */}
+<InPersonInterviewBlock
+  title="Screening questions"
+  duration="10 mins"
+  goal="Validate core HR and People Partnering experience…"
+  attribute="questionAssigned"
+  assigneeName="Paula Hatch"
+>
+  <div className="flex flex-wrap gap-[24px] w-[998px]">
+    {questions.map((q, i) => (
+      <div key={i} className="flex flex-col gap-[8px] w-[487px]">
+        <InPersonHintBlock icon={<HintIcon />} number={i + 1} title="Question" description={q} />
+        <InPersonNotes width={487} />
+      </div>
+    ))}
+  </div>
+</InPersonInterviewBlock>
+
+{/* Hiring criteria — Question assigned + rubric */}
+<InPersonInterviewBlock
+  title="Hiring criteria"
+  duration="15 mins"
+  goal="Assess the criteria that this role is hired against"
+  attribute="questionAssigned"
+  assigneeName="Paula Hatch"
+>
+  <div className="flex flex-col gap-[24px] w-[998px]">
+    {/* hint+notes pairs */}
+    <ScoringRubric items={HIRING_RUBRIC} />
+  </div>
+</InPersonInterviewBlock>
+```
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `title` | string | `"Section title"` | 18px DemiBold H4 |
+| `duration` | string | `"5 mins"` | Left half of the meta row |
+| `goal` | string | `""` | Right half — prefixed with "Goal: " automatically. Pass empty for sections without a goal |
+| `attribute` | `"noEdit"` \| `"questionAssigned"` | `"noEdit"` | Drives border colour + assignee row |
+| `assigneeName` | string | `"[User name]"` | Used only when `attribute="questionAssigned"` |
+| `collapsed` / `defaultCollapsed` / `onToggle` | | | Controlled / uncontrolled collapse |
+| `width` | number | `1062` | |
+| `children` | ReactNode | — | Body slot — composed from `InPersonHintBlock` + `InPersonNotes` + `ScoringRubric` |
+| `className` | string | `""` | |
+
+**Atomic composition:** chevron uses `DropdownArrowDownIcon` / `DropdownArrowUpIcon` (32px glyph inside a 40px tap target — matching the existing `InterviewPlanBlock` chevron geometry). Border colour flips ocean for `questionAssigned` per Figma spec. No header action icons (no `IconActionButton`s) — that's the whole point of the "No edit" attribute name in Figma. Body is fully slot-based, so Overall-feedback (just notes) and Hiring-criteria-3 (3 question pairs + rubric) reuse the same shell.
+
+**Closed-state header layout:** when `isCollapsed` is true the outer flex switches to `gap-0` so the card collapses to its 96px header-only height per Figma — the header itself stays the same; the only change is the chevron flips from up to down and the body is removed.
+
+---
+
 ### Interview-assistant dark mode — palette swap convention
 
 The in-call AI assistant lives inside the host conferencing tool's side panel — Microsoft Teams or Zoom. When the host runs in dark mode, the components flip their palette to read on a near-black surface. **Dark mode is implemented as a `darkMode` prop on every existing component, never as a duplicate "Dark" component.** Same shape, same layout, same composition — only the colours change.
@@ -4280,6 +4542,12 @@ Examples of the pattern in practice:
 | `src/components/CoPilotScoringPanel.jsx` | 295px row of 6 small `NpsSmileyButton` — single-select via `value` / `onChange`, hover tooltips Non existing / Poor / Fair / Good / Great / Excellent |
 | `src/components/CoPilotSection.jsx` | 327px section card shell for the in-call AI assistant — header (title + optional assignee subtitle + duration + chevron + completed check) + slot body, all 7 Figma types × 4 states reachable via composition |
 | `src/components/InterviewCompleteButton.jsx` | Footer CTA — pending (outlined emerald `Button` "Mark interview as completed") / completed (read-only "Interview completed" label + 24px check) |
+| `src/components/TalkingIndicator.jsx` | In-person interview voice-activity indicator — 4 pills × 5 frames (Start + Talking 1–4), auto-animates with configurable `intervalMs`; static rendering via `animated={false}` + `frame` |
+| `src/components/RecordingComponent.jsx` | In-person interview recording control — label + `TalkingIndicator` + 48px `RoundFilledButton`, toggles between Paused (Rec disc + resting indicator) and Recording (Pause disc + animating indicator) |
+| `src/components/InPersonInterviewHeader.jsx` | In-person interview 1062px page header — `AiPoweredIcon` + brand row + role + round + 24px H3 candidate name + `RecordingComponent` on the right |
+| `src/components/InPersonHintBlock.jsx` | 487px pear hint pill — 20px icon + numbered DemiBold title + Regular description paragraph; used inside `InPersonInterviewBlock` body content |
+| `src/components/InPersonNotes.jsx` | Bordered white textarea (60px min-height) for in-person interview note-taking — controlled or uncontrolled, full-width by default |
+| `src/components/InPersonInterviewBlock.jsx` | 1062px in-person interview section card — 8 types × 2 attributes (No edit / Question assigned), slot-based body, ocean border for assigned variants |
 | `src/Icons/svg/more-questions.svg` | Speech-bubble + plus glyph used by `CoPilotContentBlock` follow-up frost variant — sibling of `reflection.svg` (which uses a `?` glyph) |
 | `src/Icons/svg/other-company-logos/` | Partner logo SVGs (accenture, avanade, cloudnova, equinix, ericsson) |
 | `src/prototype-images/` | Presenter headshots and reference photos used in Figma prototypes (not imported by components — for visual reference and ad-hoc use) |
