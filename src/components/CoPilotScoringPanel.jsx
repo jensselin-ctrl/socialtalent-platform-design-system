@@ -39,6 +39,7 @@ export default function CoPilotScoringPanel({
   value,
   onChange,
   width = 295,
+  darkMode = false,
   className = '',
 }) {
   return (
@@ -66,13 +67,14 @@ export default function CoPilotScoringPanel({
             <NpsSmileyButton
               state={state}
               size="small"
+              darkMode={darkMode}
               selected={value === state}
               onClick={() => onChange?.(state)}
             />
             <div
               className={`score-tip pointer-events-none absolute bottom-[calc(100%-6px)] ${tipAnchor} opacity-0 group-hover:opacity-100 transition-opacity`}
             >
-              <Tooltip text={label} size="Small" align={align} />
+              <Tooltip text={label} size="Small" align={align} darkMode={darkMode} />
             </div>
           </div>
         )

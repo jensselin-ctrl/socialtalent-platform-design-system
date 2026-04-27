@@ -65,6 +65,7 @@ export default function CoPilotSection({
   onToggle,
   completed = false,
   width = 327,
+  darkMode = false,
   children,
   className = '',
 }) {
@@ -80,15 +81,27 @@ export default function CoPilotSection({
   // `titleWidth`; otherwise it defaults to 200px.
   const titleColWidth = titleWidth ?? 200
 
+  // Dark-mode swap (Figma frame 16974-36980 "Co pilot sections
+  // Darkmode"): card surface goes transparent (sits on whatever the
+  // host conferencing chrome provides), border drops from black to
+  // black-25, and every text element flips to white. Body slot
+  // contents (CoPilotContentBlock / CoPilotScoringPanel / ConsentBlock
+  // / notes textarea) handle their own dark variants — this shell
+  // only retints the chrome.
+  const surfaceClass = darkMode
+    ? 'bg-transparent border-black-25'
+    : 'bg-white border-black'
+  const textClass = darkMode ? 'text-white' : 'text-black'
+
   return (
     <div
-      className={`bg-white border border-black rounded-[4px] p-[16px] flex flex-col items-start ${isCollapsed ? 'gap-0' : 'gap-[16px]'} ${className}`}
+      className={`border rounded-[4px] p-[16px] flex flex-col items-start ${surfaceClass} ${isCollapsed ? 'gap-0' : 'gap-[16px]'} ${className}`}
       style={{ width }}
     >
       {/* Header */}
       <div className="flex items-center justify-between w-full">
         <div
-          className="flex flex-col gap-[4px] items-start text-black"
+          className={`flex flex-col gap-[4px] items-start ${textClass}`}
           style={{ width: titleColWidth }}
         >
           <p className="text-sm-strong font-demibold leading-[18px] w-full">
@@ -109,7 +122,7 @@ export default function CoPilotSection({
             />
           )}
           {duration && (
-            <p className="text-xs font-regular leading-[14px] text-black whitespace-nowrap">
+            <p className={`text-xs font-regular leading-[14px] whitespace-nowrap ${textClass}`}>
               {duration}
             </p>
           )}
@@ -118,7 +131,7 @@ export default function CoPilotSection({
             onClick={handleToggle}
             aria-label={isCollapsed ? 'Expand section' : 'Collapse section'}
             aria-expanded={!isCollapsed}
-            className="size-[20px] inline-flex items-center justify-center text-black"
+            className={`size-[20px] inline-flex items-center justify-center ${textClass}`}
           >
             {isCollapsed ? (
               <DropdownArrowDownIcon size={20} />

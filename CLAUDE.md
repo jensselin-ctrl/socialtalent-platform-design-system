@@ -4073,6 +4073,34 @@ Footer CTA / state for the in-call assistant (Figma node 15318-20783). Sits at t
 
 **Atomic composition:** the pending state is the canonical `Button` `variant="secondary"` (outlined emerald) with a trailing `ChecklistCircleIcon`. Icon recolours via `[&_circle]:fill-emerald [&_path:last-child]:fill-white` — same recolour pattern `AccessIndicator`, `ConsentBlock`, and `Message` use to override hardcoded SVG fills.
 
+**`darkMode` prop (Figma 16974-37525):** dark variant — pending flips to `Button variant="primary"` (filled emerald + white text) so the CTA reads on the black panel; completed label flips black → white. Status check disc stays emerald.
+
+---
+
+### Interview-assistant dark mode — palette swap convention
+
+The in-call AI assistant lives inside the host conferencing tool's side panel — Microsoft Teams or Zoom. When the host runs in dark mode, the components flip their palette to read on a near-black surface. **Dark mode is implemented as a `darkMode` prop on every existing component, never as a duplicate "Dark" component.** Same shape, same layout, same composition — only the colours change.
+
+The Figma frame for the dark family is **16974-36980 "Co pilot sections Darkmode"** plus the sibling nodes for header / consent / SSO / smiley / tooltip / completion CTA.
+
+**Components that take a `darkMode` prop:**
+
+| Component | Light → Dark colour swap |
+|---|---|
+| `NpsSmileyButton` | nonExisting blue → black-25 (light grey); neutral forest → white; somewhatHappy emerald → lime; happy / sad / somewhatSad keep their stop / warning / leaf colours. Filled face glyph picks per-state colour so light discs (white neutral, lime somewhatHappy) don't lose their face SVG to a white glyph |
+| `Tooltip` | bubble + caret `bg-ocean` + white text → `bg-lime` + black text |
+| `BrowserDownloadButton` | `bg-white` + `border-black` + black text + frost hover → `bg-transparent` + `border-black-25` + white text + ocean hover |
+| `CoPilotHeader` | `bg-white` + black text → `bg-black` + white text + white hairline divider |
+| `ConsentBlock` | `bg-frost` + black body → `bg-ocean` + white body. Yes / No outlined CTAs keep their white bg + red / emerald text (still readable on ocean). Filled emerald Yes is already correct. Status icons keep their emerald / stop disc. Cancel ghost button still uses the platform-wide ghost convention (`hover:bg-pear` + black text on hover) — in dark mode the resting label is white but flips to black on hover so the pear pill reads with dark text |
+| `CoPilotSection` | card surface `bg-white` + `border-black` → `bg-transparent` + `border-black-25`; title / duration / chevron text → white. Body slot contents handle their own dark variants |
+| `CoPilotContentBlock` | pear pill `bg-pear` → `bg-forest`; frost pill `bg-frost` → `bg-ocean`; icon + body text → white |
+| `CoPilotScoringPanel` | forwards `darkMode` to each `NpsSmileyButton` and the per-smiley hover `Tooltip` so the lime bubble + black text matches the dark theme |
+| `InterviewCompleteButton` | pending `Button variant="secondary"` (outlined) → `variant="primary"` (filled emerald + white text); completed label flips black → white. Status check disc stays emerald |
+
+**Notes textarea (`CoPilotNotes` helper in `App.jsx`):** the notes field is inlined in the showcase rather than reusing `TextInput`, so the dark swap is local to that helper — `bg-white` + `border-black` → `bg-black` + `border-black-25`; placeholder `text-black-50` → `text-black-25`; filled note + caret colour follows the surface.
+
+**Showcase backdrop:** dark Co-pilot sections render on `bg-black` panels (not `bg-ocean`). The frost follow-up pill flips to `bg-ocean` in dark mode, so the surrounding chrome must be a different shade — `bg-black` (#1D1D1B) — for the ocean follow-up to read against the panel. The `Interview assistant darkmode` tab sits at the end of the sidebar nav.
+
 ---
 
 ## Fonts

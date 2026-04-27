@@ -5641,24 +5641,35 @@ function CoPilotNotes({
   state = 'default',
   placeholder = 'Notes can be entered now or after the interview on the SocialTalent platform.',
   value,
+  darkMode = false,
 }) {
   const tall = state !== 'default'
   const minH = tall ? 'min-h-[120px]' : 'min-h-[60px]'
 
+  // Dark-mode swap (Figma frame 16974-36980): textarea bg flips to
+  // black (#1D1D1B), border to black-25, placeholder to black-25, the
+  // filled note copy stays white, and the blink caret flips white.
+  const surface = darkMode
+    ? 'bg-black border-black-25'
+    : 'bg-white border-black'
+  const filledText = darkMode ? 'text-white' : 'text-black'
+  const placeholderText = darkMode ? 'text-black-25' : 'text-black-50'
+  const caret = darkMode ? 'bg-white' : 'bg-black'
+
   return (
     <div className="w-[295px] flex flex-col gap-[8px] items-start">
       <div
-        className={`bg-white border border-black rounded-[8px] px-[12px] py-[8px] flex items-start ${minH} w-full overflow-hidden shadow-[0_1px_2px_0_rgba(16,24,40,0.05)]`}
+        className={`border rounded-[8px] px-[12px] py-[8px] flex items-start ${surface} ${minH} w-full overflow-hidden shadow-[0_1px_2px_0_rgba(16,24,40,0.05)]`}
       >
         {state === 'note start' && (
-          <span className="inline-block w-px h-[18px] bg-black animate-pulse" />
+          <span className={`inline-block w-px h-[18px] animate-pulse ${caret}`} />
         )}
         {state === 'note' && value ? (
-          <p className="flex-1 text-sm font-regular leading-[18px] text-black m-0">
+          <p className={`flex-1 text-sm font-regular leading-[18px] m-0 ${filledText}`}>
             {value}
           </p>
         ) : state === 'default' ? (
-          <p className="flex-1 text-sm font-regular leading-[18px] text-black-50 m-0">
+          <p className={`flex-1 text-sm font-regular leading-[18px] m-0 ${placeholderText}`}>
             {placeholder}
           </p>
         ) : null}
@@ -6080,6 +6091,352 @@ function InterviewAssistantTab() {
   )
 }
 
+// ── Interview assistant — Dark mode ────────────────────────────────────────────
+
+function InterviewAssistantDarkTab() {
+  const STATES = ['nonExisting', 'sad', 'somewhatSad', 'neutral', 'somewhatHappy', 'happy']
+
+  return (
+    <div className="flex flex-col gap-[40px]">
+      <p className="text-sm text-black-75">
+        Dark-mode variants of the in-call AI assistant components — for
+        when the host conferencing app (Teams / Zoom) renders the side
+        panel in dark mode. Showcased on a black backdrop to reflect
+        the surrounding chrome.
+      </p>
+
+      <h2 className="text-h3 font-demibold text-black">NPS smiley — dark mode</h2>
+      <p className="text-xs text-black-75 -mt-6">
+        Dark-mode palette for `NpsSmileyButton` (Figma node 16982-40985):
+        <code> nonExisting</code> → black-25, <code>neutral</code> → white,
+        <code> somewhatHappy</code> → lime, <code>happy</code> → leaf.
+        Sad / somewhatSad keep their stop / warning colours. Toggle via
+        the new <code>darkMode</code> prop on the existing component —
+        no duplicate component.
+      </p>
+
+      <section className="bg-black rounded-[20px] p-[40px] flex flex-col gap-[24px] items-start">
+        <p className="text-xxs font-medium text-white/70">Big · Outlined</p>
+        <div className="flex items-center gap-[24px]">
+          {STATES.map((s) => (
+            <NpsSmileyButton key={s} darkMode state={s} size="big" />
+          ))}
+        </div>
+
+        <p className="text-xxs font-medium text-white/70 pt-[16px]">Big · Filled</p>
+        <div className="flex items-center gap-[24px]">
+          {STATES.map((s) => (
+            <NpsSmileyButton key={s} darkMode state={s} size="big" selected />
+          ))}
+        </div>
+
+        <p className="text-xxs font-medium text-white/70 pt-[16px]">Small · Outlined</p>
+        <div className="flex items-center gap-[24px]">
+          {STATES.map((s) => (
+            <NpsSmileyButton key={s} darkMode state={s} size="small" />
+          ))}
+        </div>
+
+        <p className="text-xxs font-medium text-white/70 pt-[16px]">Small · Filled</p>
+        <div className="flex items-center gap-[24px]">
+          {STATES.map((s) => (
+            <NpsSmileyButton key={s} darkMode state={s} size="small" selected />
+          ))}
+        </div>
+      </section>
+
+      <h2 className="text-h3 font-demibold text-black pt-2">Co-pilot header — dark mode</h2>
+      <p className="text-xs text-black-75 -mt-6">
+        Dark variant of <code>CoPilotHeader</code> (Figma node
+        16974-37450). Reuses the same component with a new
+        <code> darkMode</code> prop — palette flips to
+        <code> bg-black</code> + white text + white hairline divider.
+        Layout is unchanged (375px, justify-between).
+      </p>
+      <section className="bg-black rounded-[20px] p-[40px] flex">
+        <CoPilotHeader darkMode />
+      </section>
+
+      <h2 className="text-h3 font-demibold text-black pt-2">Consent block — dark mode</h2>
+      <p className="text-xs text-black-75 -mt-6">
+        Dark variant of <code>ConsentBlock</code> (Figma node
+        16974-37532). Reuses the same component with a new
+        <code> darkMode</code> prop — card surface flips
+        <code> bg-frost</code> → <code>bg-ocean</code>, body copy
+        flips black → white. Inner CTAs stay legible: outlined No / Yes
+        keep their white bg + red / emerald text, filled Yes stays
+        emerald, status icons (check / X) keep their emerald / stop
+        disc.
+      </p>
+      <section className="bg-black rounded-[20px] p-[40px] flex flex-col gap-[16px] items-start">
+        <ConsentBlock darkMode state="ask" />
+        <ConsentBlock darkMode state="confirmOff" />
+        <ConsentBlock darkMode state="allowed" />
+        <ConsentBlock darkMode state="denied" />
+      </section>
+
+      <h2 className="text-h3 font-demibold text-black pt-2">Co-pilot section — dark mode</h2>
+      <p className="text-xs text-black-75 -mt-6">
+        Dark variant of <code>CoPilotSection</code> + body primitives
+        (Figma frame 16974-36980, same 7 types × 4 states matrix as
+        light mode). Each component takes the same <code>darkMode</code>
+        prop — no duplicate components. Palette swaps:
+        <code> bg-white</code> card → transparent + black-25 border,
+        all text → white, pear pill → forest, frost pill → ocean,
+        notes textarea → black bg + black-25 border + black-25
+        placeholder. Smileys / consent / header all wired up.
+      </p>
+
+      {/* Closed states */}
+      <h3 className="text-accent font-demibold text-black pt-2">Closed</h3>
+      <section className="bg-black rounded-[20px] p-[40px] flex flex-wrap gap-[24px] items-start">
+        <div className="flex flex-col gap-[8px]">
+          <p className="text-xxs font-medium text-white/70">Closed · Default · Panel = No</p>
+          <CoPilotSection darkMode title="Introduction" duration="5 min" defaultCollapsed />
+        </div>
+        <div className="flex flex-col gap-[8px]">
+          <p className="text-xxs font-medium text-white/70">Closed · Completed · Panel = No</p>
+          <CoPilotSection darkMode title="Introduction" duration={null} defaultCollapsed completed />
+        </div>
+        <div className="flex flex-col gap-[8px]">
+          <p className="text-xxs font-medium text-white/70">Closed · Default · Panel = Yes</p>
+          <CoPilotSection darkMode title="Introduction" subtitle="Paula Hatch (me)" duration="5 min" defaultCollapsed />
+        </div>
+        <div className="flex flex-col gap-[8px]">
+          <p className="text-xxs font-medium text-white/70">Closed · Completed · Panel = Yes</p>
+          <CoPilotSection darkMode title="Introduction" subtitle="Paula Hatch (me)" duration={null} defaultCollapsed completed />
+        </div>
+        <div className="flex flex-col gap-[8px]">
+          <p className="text-xxs font-medium text-white/70">Closed overall · Default</p>
+          <CoPilotSection darkMode title="Overall feedback" titleWidth={148} duration="After interview" defaultCollapsed />
+        </div>
+        <div className="flex flex-col gap-[8px]">
+          <p className="text-xxs font-medium text-white/70">Closed overall · Completed</p>
+          <CoPilotSection darkMode title="Overall feedback" titleWidth={148} duration={null} defaultCollapsed completed />
+        </div>
+      </section>
+
+      {/* Instruction section */}
+      <h3 className="text-accent font-demibold text-black pt-2">Instruction section</h3>
+      <section className="bg-black rounded-[20px] p-[40px] flex flex-wrap gap-[24px] items-start">
+        {[
+          { state: 'default', subtitle: undefined, label: 'Default · Panel = No' },
+          { state: 'note start', subtitle: undefined, label: 'Note start · Panel = No' },
+          { state: 'note', subtitle: undefined, label: 'Note · Panel = No' },
+          { state: 'default', subtitle: 'Paula Hatch (me)', label: 'Default · Panel = Yes' },
+          { state: 'note start', subtitle: 'Paula Hatch (me)', label: 'Note start · Panel = Yes' },
+          { state: 'note', subtitle: 'Paula Hatch (me)', label: 'Note · Panel = Yes' },
+        ].map(({ state, subtitle, label }) => (
+          <div key={label} className="flex flex-col gap-[8px]">
+            <p className="text-xxs font-medium text-white/70">{label}</p>
+            <CoPilotSection darkMode title="Introduction" subtitle={subtitle} duration="5 min">
+              <CoPilotContentBlock darkMode tone="pear" icon={<FaceHappyIcon size={20} />} items={[CO_PILOT_COPY.introQuestion]} />
+              <ConsentBlock darkMode state="ask" />
+              <CoPilotNotes darkMode state={state} value={state === 'note' ? CO_PILOT_COPY.introNote : undefined} />
+            </CoPilotSection>
+          </div>
+        ))}
+      </section>
+
+      {/* Criteria 1 */}
+      <h3 className="text-accent font-demibold text-black pt-2">Criteria 1</h3>
+      <section className="bg-black rounded-[20px] p-[40px] flex flex-wrap gap-[24px] items-start">
+        {[
+          { state: 'default', subtitle: undefined, label: 'Default · Panel = No' },
+          { state: 'note start', subtitle: undefined, label: 'Note start · Panel = No' },
+          { state: 'note', subtitle: undefined, label: 'Note · Panel = No' },
+          { state: 'default', subtitle: 'Paula Hatch (me)', label: 'Default · Panel = Yes' },
+          { state: 'note start', subtitle: 'Paula Hatch (me)', label: 'Note start · Panel = Yes' },
+          { state: 'note', subtitle: 'Paula Hatch (me)', label: 'Note · Panel = Yes' },
+        ].map(({ state, subtitle, label }) => (
+          <div key={label} className="flex flex-col gap-[8px]">
+            <p className="text-xxs font-medium text-white/70">{label}</p>
+            <CoPilotSection darkMode title="Go-to-Market Strategy Development" subtitle={subtitle} duration="10 min">
+              <div className="flex flex-col gap-[8px] items-start w-full">
+                <CoPilotContentBlock darkMode tone="pear" icon={<ReflectionIcon size={20} />} items={[CO_PILOT_COPY.goToMarketQ]} />
+                <CoPilotContentBlock darkMode tone="frost" icon={<MoreQuestionsIcon size={20} />} items={CO_PILOT_COPY.goToMarketFollow} />
+              </div>
+              <CoPilotScoringPanel darkMode value={state === 'note' ? 'happy' : undefined} />
+              <CoPilotNotes darkMode state={state} value={state === 'note' ? CO_PILOT_COPY.goToMarketNote : undefined} />
+            </CoPilotSection>
+          </div>
+        ))}
+      </section>
+
+      {/* Criteria 2 */}
+      <h3 className="text-accent font-demibold text-black pt-2">Criteria 2</h3>
+      <section className="bg-black rounded-[20px] p-[40px] flex flex-wrap gap-[24px] items-start">
+        {[
+          { state: 'default', subtitle: undefined, label: 'Default · Panel = No' },
+          { state: 'note start', subtitle: undefined, label: '2 note start · Panel = No' },
+          { state: 'note', subtitle: undefined, label: '2 note · Panel = No' },
+          { state: 'default', subtitle: 'Paula Hatch (me)', label: 'Default · Panel = Yes' },
+          { state: 'note start', subtitle: 'Paula Hatch (me)', label: '2 note start · Panel = Yes' },
+          { state: 'note', subtitle: 'Paula Hatch (me)', label: '2 note · Panel = Yes' },
+        ].map(({ state, subtitle, label }) => (
+          <div key={label} className="flex flex-col gap-[8px]">
+            <p className="text-xxs font-medium text-white/70">{label}</p>
+            <CoPilotSection darkMode title="Go-to-Market Strategy Development" subtitle={subtitle} duration="10 min">
+              {[1, 2].map((i) => (
+                <div key={i} className="flex flex-col gap-[8px] items-start w-full">
+                  <CoPilotContentBlock darkMode tone="pear" icon={<ReflectionIcon size={20} />} items={[CO_PILOT_COPY.goToMarketQ]} start={i} />
+                  <CoPilotContentBlock darkMode tone="frost" icon={<MoreQuestionsIcon size={20} />} items={CO_PILOT_COPY.goToMarketFollow} />
+                </div>
+              ))}
+              <CoPilotScoringPanel darkMode value={state === 'note' ? 'somewhatHappy' : undefined} />
+              <CoPilotNotes darkMode state={state} value={state === 'note' ? CO_PILOT_COPY.goToMarketNote : undefined} />
+            </CoPilotSection>
+          </div>
+        ))}
+      </section>
+
+      {/* Close out */}
+      <h3 className="text-accent font-demibold text-black pt-2">Close out</h3>
+      <section className="bg-black rounded-[20px] p-[40px] flex flex-wrap gap-[24px] items-start">
+        {[
+          { state: 'default', subtitle: undefined, label: 'Default · Panel = No' },
+          { state: 'note start', subtitle: undefined, label: 'Note start · Panel = No' },
+          { state: 'note', subtitle: undefined, label: 'Note · Panel = No' },
+          { state: 'default', subtitle: 'Paula Hatch (me)', label: 'Default · Panel = Yes' },
+          { state: 'note start', subtitle: 'Paula Hatch (me)', label: 'Note start · Panel = Yes' },
+          { state: 'note', subtitle: 'Paula Hatch (me)', label: 'Note · Panel = Yes' },
+        ].map(({ state, subtitle, label }) => (
+          <div key={label} className="flex flex-col gap-[8px]">
+            <p className="text-xxs font-medium text-white/70">{label}</p>
+            <CoPilotSection darkMode title="Close out" subtitle={subtitle} duration="5 min">
+              <div className="flex flex-col gap-[8px] items-start w-full">
+                <CoPilotContentBlock darkMode tone="pear" icon={<ReflectionIcon size={20} />} items={[CO_PILOT_COPY.goToMarketQ]} />
+                <CoPilotContentBlock darkMode tone="frost" icon={<MoreQuestionsIcon size={20} />} items={CO_PILOT_COPY.closeOutFollow} />
+              </div>
+              <CoPilotNotes darkMode state={state} value={state === 'note' ? CO_PILOT_COPY.goToMarketNote : undefined} />
+            </CoPilotSection>
+          </div>
+        ))}
+      </section>
+
+      {/* Checklist Questions */}
+      <h3 className="text-accent font-demibold text-black pt-2">Checklist questions (Screening)</h3>
+      <section className="bg-black rounded-[20px] p-[40px] flex flex-wrap gap-[24px] items-start">
+        {[
+          { state: 'default', label: 'Default · Panel = No', filled: false },
+          { state: 'note start', label: 'Note start · Panel = No', filled: false },
+          { state: 'note', label: 'Completed · Panel = No', filled: true },
+        ].map(({ state, label, filled }) => (
+          <div key={label} className="flex flex-col gap-[8px]">
+            <p className="text-xxs font-medium text-white/70">{label}</p>
+            <CoPilotSection darkMode title="Screening questions" duration="5 min">
+              {CO_PILOT_COPY.screening.map((q, i) => (
+                <div key={i} className="flex flex-col gap-[8px] items-start w-full">
+                  <CoPilotContentBlock darkMode tone="pear" icon={<ReflectionIcon size={20} />} items={[q]} start={i + 1} />
+                  <CoPilotNotes darkMode state={state} value={filled ? CO_PILOT_COPY.screeningNotes[i] : undefined} />
+                </div>
+              ))}
+            </CoPilotSection>
+          </div>
+        ))}
+      </section>
+
+      {/* First round */}
+      <h3 className="text-accent font-demibold text-black pt-2">First round questions</h3>
+      <section className="bg-black rounded-[20px] p-[40px] flex flex-wrap gap-[24px] items-start">
+        {[
+          { state: 'default', label: 'Default · Panel = No' },
+          { state: 'note start', label: 'Note start · Panel = No' },
+          { state: 'note', label: 'Completed · Panel = No' },
+        ].map(({ state, label }) => (
+          <div key={label} className="flex flex-col gap-[8px]">
+            <p className="text-xxs font-medium text-white/70">{label}</p>
+            <CoPilotSection darkMode title="Experience & Skill Validation" duration="10 min">
+              {CO_PILOT_COPY.firstRound.map((q, i) => (
+                <CoPilotContentBlock
+                  key={i}
+                  darkMode
+                  tone="pear"
+                  icon={<ReflectionIcon size={20} />}
+                  items={[q]}
+                  start={i + 1}
+                />
+              ))}
+              <CoPilotScoringPanel darkMode value={state === 'note' ? 'happy' : undefined} />
+              <CoPilotNotes darkMode state={state} value={state === 'note' ? CO_PILOT_COPY.goToMarketNote : undefined} />
+            </CoPilotSection>
+          </div>
+        ))}
+      </section>
+
+      {/* Overall feedback */}
+      <h3 className="text-accent font-demibold text-black pt-2">Overall feedback</h3>
+      <section className="bg-black rounded-[20px] p-[40px] flex flex-wrap gap-[24px] items-start">
+        {[
+          { state: 'default', label: 'Default · Panel = No' },
+          { state: 'note start', label: 'Note start · Panel = No' },
+          { state: 'note', label: 'Note · Panel = No' },
+        ].map(({ state, label }) => (
+          <div key={label} className="flex flex-col gap-[8px]">
+            <p className="text-xxs font-medium text-white/70">{label}</p>
+            <CoPilotSection darkMode title="Overall feedback" titleWidth={148} duration="After interview">
+              <CoPilotNotes
+                darkMode
+                state={state}
+                placeholder={CO_PILOT_COPY.overallPlaceholder}
+                value={state === 'note' ? CO_PILOT_COPY.introNote : undefined}
+              />
+            </CoPilotSection>
+          </div>
+        ))}
+      </section>
+
+      <h2 className="text-h3 font-demibold text-black pt-2">SSO sign-in — dark mode</h2>
+      <p className="text-xs text-black-75 -mt-6">
+        "Continue with Microsoft" SSO row (Figma node 16987-38867).
+        Reuses the existing <code>BrowserDownloadButton</code> with a
+        new <code>darkMode</code> prop — same shape, only the palette
+        flips: <code>border-black</code> → <code>border-black-25</code>,
+        <code> bg-white</code> → <code>bg-transparent</code>,
+        <code> hover:bg-frost</code> → <code>hover:bg-ocean</code>,
+        text → white. 350px width via the existing className override.
+      </p>
+      <section className="bg-black rounded-[20px] p-[40px] flex flex-col gap-[24px] items-start">
+        <p className="text-xxs font-medium text-white/70">Default · hover bg = ocean</p>
+        <BrowserDownloadButton
+          darkMode
+          label="Continue with Microsoft"
+          icon={<MicrosoftLogo size={24} />}
+          rightIcon={null}
+          className="w-[350px]"
+        />
+        <p className="text-xxs font-medium text-white/70 pt-[16px]">Other SSO providers — same dark treatment</p>
+        <BrowserDownloadButton
+          darkMode
+          label="Continue with Google"
+          icon={<GoogleLogo size={24} />}
+          rightIcon={null}
+          className="w-[350px]"
+        />
+      </section>
+
+      <h2 className="text-h3 font-demibold text-black pt-2">Interview complete CTA — dark mode</h2>
+      <p className="text-xs text-black-75 -mt-6">
+        Dark variant of <code>InterviewCompleteButton</code> (Figma
+        node 16974-37525). Same component, new <code>darkMode</code>
+        prop — pending flips from outlined secondary to filled
+        emerald primary so the CTA reads on the black panel; completed
+        label flips black → white. Status check disc stays emerald.
+      </p>
+      <section className="bg-black rounded-[20px] p-[40px] flex flex-wrap gap-[40px] items-start">
+        <div className="flex flex-col gap-[8px]">
+          <p className="text-xxs font-medium text-white/70">Pending</p>
+          <InterviewCompleteButton darkMode state="pending" />
+        </div>
+        <div className="flex flex-col gap-[8px]">
+          <p className="text-xxs font-medium text-white/70">Completed</p>
+          <InterviewCompleteButton darkMode state="completed" />
+        </div>
+      </section>
+    </div>
+  )
+}
+
 const TABS = [
   { id: 'colours',    label: 'Colours',          Component: ColoursTab },
   { id: 'fonts',      label: 'Fonts',            Component: FontsTab },
@@ -6098,6 +6455,7 @@ const TABS = [
   { id: 'hire',       label: 'Hire',             Component: HireTab },
   { id: 'interview-plan', label: 'Interview plan', Component: InterviewIntelligenceTab },
   { id: 'interview-assistant', label: 'Interview assistant', Component: InterviewAssistantTab },
+  { id: 'interview-assistant-dark', label: 'Interview assistant darkmode', Component: InterviewAssistantDarkTab },
 ]
 
 export default function App() {

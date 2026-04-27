@@ -79,12 +79,20 @@ function YesOutlineButton({ onClick }) {
   )
 }
 
-function CancelButton({ onClick, label = 'Cancel' }) {
+function CancelButton({ onClick, label = 'Cancel', darkMode = false }) {
+  // Ghost / transparent CTA — follows the platform-wide ghost-button
+  // convention: always `bg-pear` + black text on hover, regardless of
+  // surface. In dark mode the resting label is white (against the
+  // ocean card) but the hover state explicitly flips to black so the
+  // pear pill reads correctly with dark text.
+  const text = darkMode
+    ? 'text-white hover:text-black'
+    : 'text-black'
   return (
     <button
       type="button"
       onClick={onClick}
-      className="rounded-[4px] px-[16px] py-[8px] text-xs-strong font-demibold leading-[14px] text-black hover:bg-pastel transition-colors"
+      className={`rounded-[4px] px-[16px] py-[8px] text-xs-strong font-demibold leading-[14px] transition-colors hover:bg-pear ${text}`}
     >
       {label}
     </button>
@@ -114,6 +122,7 @@ export default function ConsentBlock({
   onCancel,
   onConfirm,
   width = 295,
+  darkMode = false,
   className = '',
 }) {
   const isStatus = state === 'allowed' || state === 'denied'
@@ -134,7 +143,7 @@ export default function ConsentBlock({
     body = confirmLabel
     action = (
       <div className="flex gap-[24px] items-center">
-        <CancelButton onClick={onCancel} />
+        <CancelButton onClick={onCancel} darkMode={darkMode} />
         <YesPrimaryButton onClick={onConfirm} />
       </div>
     )
@@ -146,13 +155,22 @@ export default function ConsentBlock({
     action = <StatusIcon tone="negative" />
   }
 
+  // Dark-mode swap (Figma node 16974-37532): the card surface flips
+  // from frost → ocean and the body copy flips from black → white.
+  // Yes / No outlined CTAs keep their white background + red / emerald
+  // text — they need to stay legible against the ocean card too — and
+  // the Yes filled CTA is already emerald + white. Status icons
+  // (allowed check / denied X) keep their emerald / stop disc.
+  const surface = darkMode ? 'bg-ocean' : 'bg-frost'
+  const bodyText = darkMode ? 'text-white' : 'text-black'
+
   return (
     <div
-      className={`bg-frost rounded-[5px] p-[16px] flex gap-[16px] items-center ${layout} ${className}`}
+      className={`${surface} rounded-[5px] p-[16px] flex gap-[16px] items-center ${layout} ${className}`}
       style={{ width }}
     >
       <p
-        className={`text-xs font-medium leading-[14px] text-black text-center whitespace-pre-line ${isStatus ? '' : 'w-full'}`}
+        className={`text-xs font-medium leading-[14px] text-center whitespace-pre-line ${bodyText} ${isStatus ? '' : 'w-full'}`}
       >
         {body}
       </p>

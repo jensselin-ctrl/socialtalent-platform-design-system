@@ -31,10 +31,21 @@ export default function CoPilotContentBlock({
   items = [],
   start = 1,
   width = 295,
+  darkMode = false,
   className = '',
 }) {
   const isPear = tone === 'pear'
-  const bg = isPear ? 'bg-pear' : 'bg-frost'
+  // Dark-mode palette (Figma frame 16974-36980): the pear primary
+  // tile becomes forest (#124035) and the frost follow-up tile becomes
+  // ocean (#02271F). Text flips to white. Same icon, same padding /
+  // typography — only the colours change.
+  let bg
+  if (darkMode) {
+    bg = isPear ? 'bg-forest' : 'bg-ocean'
+  } else {
+    bg = isPear ? 'bg-pear' : 'bg-frost'
+  }
+  const text = darkMode ? 'text-white' : 'text-black'
   const padding = isPear ? 'px-[12px] py-[16px]' : 'p-[12px]'
 
   return (
@@ -42,11 +53,11 @@ export default function CoPilotContentBlock({
       className={`${bg} ${padding} rounded-[5px] flex gap-[8px] items-start justify-center ${className}`}
       style={{ width }}
     >
-      {icon && <div className="size-[20px] shrink-0">{icon}</div>}
+      {icon && <div className={`size-[20px] shrink-0 ${text}`}>{icon}</div>}
       <div className="flex-1 min-w-0">
         {isPear ? (
           <ol
-            className="list-decimal text-xs font-demibold leading-[14px] text-black"
+            className={`list-decimal text-xs font-demibold leading-[14px] ${text}`}
             start={start}
           >
             {items.map((item, i) => (
@@ -56,7 +67,7 @@ export default function CoPilotContentBlock({
             ))}
           </ol>
         ) : (
-          <ul className="list-disc text-xs font-regular leading-[14px] text-black">
+          <ul className={`list-disc text-xs font-regular leading-[14px] ${text}`}>
             {items.map((item, i) => (
               <li
                 key={i}

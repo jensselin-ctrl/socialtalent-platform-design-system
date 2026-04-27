@@ -62,6 +62,7 @@ export default function BrowserDownloadButton({
   icon,
   rightIcon = DEFAULT_RIGHT_ICON,
   onClick,
+  darkMode = false,
   className = '',
 }) {
   const hasLeading = Boolean(icon)
@@ -77,14 +78,26 @@ export default function BrowserDownloadButton({
       ? (hasLeading ? 'w-[258px]' : 'w-[214px]')
       : ''
 
+  // Dark-mode swap (Figma node 16987-38867 "Continue with Microsoft"
+  // sign-in for the dark interview-assistant theme). The shape stays
+  // the same — only the colour palette flips:
+  //   border-black     → border-black-25
+  //   bg-white         → bg-transparent
+  //   hover:bg-frost   → hover:bg-ocean
+  //   text-black       → text-white
+  const surfaceClasses = darkMode
+    ? 'border-black-25 bg-transparent hover:bg-ocean'
+    : 'border-black bg-white hover:bg-frost'
+  const labelClass = darkMode ? 'text-white' : 'text-black'
+
   return (
     <button
       type="button"
       onClick={onClick}
       className={[
         'flex items-center px-[20px] py-[16px]',
-        'border border-black rounded-[5px]',
-        'bg-white hover:bg-frost transition-colors',
+        'border rounded-[5px] transition-colors',
+        surfaceClasses,
         // Only justify-between when a trailing icon exists; otherwise
         // the button hugs its content (leading gap handles spacing).
         hasTrailing ? 'justify-between' : '',
@@ -95,7 +108,7 @@ export default function BrowserDownloadButton({
       {/* Leading slot — logo + label */}
       <span className={['flex items-center shrink-0', hasLeading ? 'gap-[20px]' : ''].filter(Boolean).join(' ')}>
         {icon}
-        <span className="text-sm-strong font-demibold text-black leading-[18px] whitespace-nowrap">
+        <span className={`text-sm-strong font-demibold leading-[18px] whitespace-nowrap ${labelClass}`}>
           {label}
         </span>
       </span>
