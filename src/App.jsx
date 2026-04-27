@@ -8,7 +8,7 @@ import johnnyImg from './prototype-images/JohnnyCampbell.png'
 import EricssonSvg from './Icons/svg/other-company-logos/ericsson.svg?react'
 import AccentureSvg from './Icons/svg/other-company-logos/accenture.svg?react'
 import {
-  Button, RoundFilledButton, NpsSmileyButton, MoveButton, TabButton, FilterButton, Checkbox, RadioButton, CheckItem, SearchTag, AlertBadge, ProgressCircle, ItemsPerPage, Scrollbar, Tooltip, Toggle, ContentFilter, ProgressBadge, Pagination, ProgressBar, InfoBar, BrowserDownloadButton, SurveyOption, LoadSpinner, CarouselDots, IconActionButton, AccessIndicator, PerformanceCard, PresentedByBadge, OnboardingChoice, ContentMetaRow, Avatar, StepIndicator, PresenterImageCircle, FilterApply, Dropdown, DropdownList, UserRow, DropdownMenuItem, DropdownMenu, SearchInput, TextInput, DateInput, CalendarDate, CalendarDayOfWeek, CalendarMonthButton, CalendarYearButton, CalendarDropdownItem, CalendarDropdown, CalendarHeader, Calendar, DatePicker, LoginInput, Popup, Message, DateRangePopup, InterviewMethodBlock, InterviewRoundBlock, InterviewAddCandidateBlock, InterviewCandidateBlock, LaunchInterviewPopup, SidebarOption, SidebarSubOption, SidebarSection, Sidebar, AiChatSidebar, NavbarItem, NavBlock, AskCara, MenuRow, NavbarDropdownItem, NavbarDropdown, Navbar, ViewByToggle, WeeklyGoalBlock, WeeklyGoalCard, SearchLearningBlock, FilterDropdown, FilterBar, PageHeader, OnboardingBackground, LoginFooter, LanguageSelector, LoginSignupPanel, FreeTrialBlock, HomeGreeting, HomeBlock, InterviewMetricsBlock, HiringBlock, ResumeLearning, AssignedLearningBlock, InsightsRow, SortButton, InterviewFeedbackBlock, InterviewPerformanceBlock, RoleHeader, RolesBlock, DotsMenu, RolesPanel, ScoringBadge, InterviewPlanTabs, InterviewPlanTopbar, ScoringRubric, InterviewContentBlock, InterviewPlanBlock
+  Button, RoundFilledButton, NpsSmileyButton, MoveButton, TabButton, FilterButton, Checkbox, RadioButton, CheckItem, SearchTag, AlertBadge, ProgressCircle, ItemsPerPage, Scrollbar, Tooltip, Toggle, ContentFilter, ProgressBadge, Pagination, ProgressBar, InfoBar, BrowserDownloadButton, SurveyOption, LoadSpinner, CarouselDots, IconActionButton, AccessIndicator, PerformanceCard, PresentedByBadge, OnboardingChoice, ContentMetaRow, Avatar, StepIndicator, PresenterImageCircle, FilterApply, Dropdown, DropdownList, UserRow, DropdownMenuItem, DropdownMenu, SearchInput, TextInput, DateInput, CalendarDate, CalendarDayOfWeek, CalendarMonthButton, CalendarYearButton, CalendarDropdownItem, CalendarDropdown, CalendarHeader, Calendar, DatePicker, LoginInput, Popup, Message, DateRangePopup, InterviewMethodBlock, InterviewRoundBlock, InterviewAddCandidateBlock, InterviewCandidateBlock, LaunchInterviewPopup, SidebarOption, SidebarSubOption, SidebarSection, Sidebar, AiChatSidebar, NavbarItem, NavBlock, AskCara, MenuRow, NavbarDropdownItem, NavbarDropdown, Navbar, ViewByToggle, WeeklyGoalBlock, WeeklyGoalCard, SearchLearningBlock, FilterDropdown, FilterBar, PageHeader, OnboardingBackground, LoginFooter, LanguageSelector, LoginSignupPanel, FreeTrialBlock, HomeGreeting, HomeBlock, InterviewMetricsBlock, HiringBlock, ResumeLearning, AssignedLearningBlock, InsightsRow, SortButton, InterviewFeedbackBlock, InterviewPerformanceBlock, RoleHeader, RolesBlock, DotsMenu, RolesPanel, CandidateHeader, CandidateBlock, CoPilotHeader, ConsentBlock, CoPilotContentBlock, CoPilotScoringPanel, CoPilotSection, InterviewCompleteButton, ScoringBadge, InterviewPlanTabs, InterviewPlanTopbar, ScoringRubric, InterviewContentBlock, InterviewPlanBlock
 } from './components'
 import {
   StIcon, LogoHorizontal, LogoTextUnder, BetaIcon,
@@ -32,7 +32,7 @@ import {
   LoadSpinIcon, AiPoweredIcon, AiEditIcon, SoundOnIcon, SoundOffIcon,
   ExpandIcon, MinimizeIcon, CcOnIcon, CcOffIcon, UserIcon, AccessKeyIcon,
   LanguagesIcon, IntegrationsIcon, InternetConnectedIcon, InternetNotConnectedIcon,
-  VoiceExperienceIcon, ReflectionIcon, CoachStIcon, HelpCentreIcon, PlatformIcon, TagIcon,
+  VoiceExperienceIcon, ReflectionIcon, MoreQuestionsIcon, CoachStIcon, HelpCentreIcon, PlatformIcon, TagIcon,
   HeartFilledIcon, SaveFilledIcon, InfoFilledIcon, ChecklistCircleIcon,
   PlayFilledIcon, FailFilledIcon, StarFilledIcon, RetiringContentIcon, LinkCopiedIcon,
   CertifiedIcon, PauseFilledIcon, RecFilledIcon,
@@ -4965,11 +4965,44 @@ function HireTab() {
           {active.rows}
         </RolesPanel>
       </section>
+
+      <h2 className="text-h3 font-demibold text-black pt-4">Candidate header</h2>
+      <p className="text-xs text-black-75 -mt-6">
+        40px initials avatar + name block (Figma node 12727-1136
+        "CandidateHeader"). Two variants: <code>default</code> shows
+        "Role: …" beneath the name, <code>link</code> shows a small
+        "Link to ATS profile, CV, Linkedin profile:" row with a blue
+        underlined URL.
+      </p>
+
+      <section className="flex flex-col gap-[24px] bg-white rounded-[20px] p-[40px]">
+        <CandidateHeader name="Ethan Sunburst" role="Product marketing manager" />
+        <CandidateHeader
+          variant="link"
+          name="Ethan Sunburst"
+          linkHref="https://www.linkedin.com/Ethan_Sunburst/"
+        />
+      </section>
+
+      <h2 className="text-h3 font-demibold text-black pt-4">Candidate block</h2>
+      <p className="text-xs text-black-75 -mt-6">
+        1062px Hire-page candidate row (Figma node 12827-2587). Composes
+        <code> CandidateHeader</code> (link variant) + primary "Review
+        interviews" CTA. Owner mode (<code>edit</code>) trails a 3-dots
+        <code> DotsMenu</code> with "Edit candidate" / "Delete this
+        candidate" options; interviewer mode (<code>edit={'{'}false{'}'}</code>)
+        drops the menu.
+      </p>
+
+      <section className="flex flex-col gap-[16px] bg-white rounded-[20px] p-[40px]">
+        <CandidateBlock />
+        <CandidateBlock edit={false} />
+      </section>
     </div>
   )
 }
 
-// ── Interview intelligence ─────────────────────────────────────────────────────
+// ── Interview plan ─────────────────────────────────────────────────────────────
 
 // Rubric copy for the Hiring-criteria demo — verbatim from Figma
 // node 14376-10055 "Hiring criteria 1 / Default". There's always
@@ -5061,12 +5094,12 @@ function InterviewIntelligenceTab() {
       <p className="text-xs text-black-75 -mt-6">
         NPS sentiment smiley + optional count label (Figma node
         12767-1491 "ScoringComponent"). Two layout variants: default
-        (smiley only) and panel (smiley + 4px gap + 14px DemiBold count
-        to the right). Reuses the existing `NpsSmileyButton` (size
-        "small" = 32px) — all six sentiment states (`nonExisting` /
-        `sad` / `somewhatSad` / `neutral` / `somewhatHappy` / `happy`)
-        are forwarded via `state`, with `selected` toggling outlined vs
-        filled.
+        (smiley only — outlined or filled) and panel (smiley + 4px gap
+        + 14px DemiBold count to the right). The panel variant only
+        exists in the filled state — a count of raters implies at
+        least one user has scored, so the badge is always shown
+        filled. Hover any panel badge to see a small ocean tooltip
+        listing the rater names.
       </p>
 
       <section className="flex flex-col gap-[24px] items-start">
@@ -5090,24 +5123,31 @@ function InterviewIntelligenceTab() {
           <ScoringBadge state="happy" selected />
         </div>
 
-        <p className="text-xs font-medium text-black-75 pt-[16px]">Panel — smiley + count, outlined</p>
+        <p className="text-xs font-medium text-black-75 pt-[16px]">Default — outlined with single rater tooltip (hover)</p>
         <div className="flex items-center gap-[24px]">
-          <ScoringBadge state="nonExisting" count={2} />
-          <ScoringBadge state="sad" count={1} />
-          <ScoringBadge state="somewhatSad" count={3} />
-          <ScoringBadge state="neutral" count={5} />
-          <ScoringBadge state="somewhatHappy" count={7} />
-          <ScoringBadge state="happy" count={12} />
+          <ScoringBadge state="sad" users={['Anna Brightlight']} />
+          <ScoringBadge state="somewhatSad" users={['Marcus Lake']} />
+          <ScoringBadge state="neutral" users={['Priya Singh']} />
+          <ScoringBadge state="somewhatHappy" users={['Tomás Rivera']} />
+          <ScoringBadge state="happy" users={['Yuki Tanaka']} />
         </div>
 
-        <p className="text-xs font-medium text-black-75 pt-[16px]">Panel — smiley + count, selected (filled)</p>
+        <p className="text-xs font-medium text-black-75 pt-[16px]">Default — selected with single rater tooltip (hover)</p>
         <div className="flex items-center gap-[24px]">
-          <ScoringBadge state="nonExisting" selected count={2} />
-          <ScoringBadge state="sad" selected count={1} />
-          <ScoringBadge state="somewhatSad" selected count={3} />
-          <ScoringBadge state="neutral" selected count={5} />
-          <ScoringBadge state="somewhatHappy" selected count={7} />
-          <ScoringBadge state="happy" selected count={12} />
+          <ScoringBadge state="sad" selected users={['Anna Brightlight']} />
+          <ScoringBadge state="somewhatSad" selected users={['Marcus Lake']} />
+          <ScoringBadge state="neutral" selected users={['Priya Singh']} />
+          <ScoringBadge state="somewhatHappy" selected users={['Tomás Rivera']} />
+          <ScoringBadge state="happy" selected users={['Yuki Tanaka']} />
+        </div>
+
+        <p className="text-xs font-medium text-black-75 pt-[16px]">Panel — smiley + count (min 2), hover for rater names</p>
+        <div className="flex items-center gap-[24px]">
+          <ScoringBadge state="sad" count={2} users={['Anna Brightlight', 'Marcus Lake']} />
+          <ScoringBadge state="somewhatSad" count={2} users={['Marcus Lake', 'Priya Singh']} />
+          <ScoringBadge state="neutral" count={3} users={['Marcus Lake', 'Priya Singh', 'Tomás Rivera']} />
+          <ScoringBadge state="somewhatHappy" count={4} users={['Marcus Lake', 'Priya Singh', 'Tomás Rivera', 'Yuki Tanaka']} />
+          <ScoringBadge state="happy" count={5} users={['Marcus Lake', 'Priya Singh', 'Tomás Rivera', 'Yuki Tanaka', 'Hassan El-Sayed']} />
         </div>
       </section>
 
@@ -5588,6 +5628,458 @@ function InterviewIntelligenceTab() {
   )
 }
 
+// ── Interview assistant ────────────────────────────────────────────────────────
+
+// ── Co-pilot section helpers + showcase data ──────────────────────────────────
+
+// Notes textarea — Figma shows 60px min-height in the Default
+// (placeholder) state and 120px when the user has focused / typed.
+// Inlined here (rather than reusing `TextInput`) so we can vary the
+// height per state without adding TextInput-specific minHeight props
+// to every showcase line.
+function CoPilotNotes({
+  state = 'default',
+  placeholder = 'Notes can be entered now or after the interview on the SocialTalent platform.',
+  value,
+}) {
+  const tall = state !== 'default'
+  const minH = tall ? 'min-h-[120px]' : 'min-h-[60px]'
+
+  return (
+    <div className="w-[295px] flex flex-col gap-[8px] items-start">
+      <div
+        className={`bg-white border border-black rounded-[8px] px-[12px] py-[8px] flex items-start ${minH} w-full overflow-hidden shadow-[0_1px_2px_0_rgba(16,24,40,0.05)]`}
+      >
+        {state === 'note start' && (
+          <span className="inline-block w-px h-[18px] bg-black animate-pulse" />
+        )}
+        {state === 'note' && value ? (
+          <p className="flex-1 text-sm font-regular leading-[18px] text-black m-0">
+            {value}
+          </p>
+        ) : state === 'default' ? (
+          <p className="flex-1 text-sm font-regular leading-[18px] text-black-50 m-0">
+            {placeholder}
+          </p>
+        ) : null}
+      </div>
+    </div>
+  )
+}
+
+// Centralised copy / icons for the Figma variants — one source of
+// truth so each showcase row stays a single line of JSX.
+const CO_PILOT_COPY = {
+  introQuestion:
+    'Welcome to the [Candidate name] - [Type of interview title]. Ask for consent for [Cara] to listen in on the call.a Then explain the agenda to them.',
+  introNote:
+    'The candidate was enthusiastic about the role and actively participated in the discussion.',
+  goToMarketQ:
+    'Tell me about a time when you developed or led a go-to-market strategy for a product launch. How did you approach it, what was your biggest challenges and how did you overcome them?',
+  goToMarketFollow: [
+    'What were your key goals and how did you define them?',
+    'How did you determine target audiences and channels?',
+  ],
+  goToMarketNote:
+    'Candidate described leading a SaaS launch — defined OKRs, segmented target accounts, and ran a 90-day GTM with marketing + sales alignment.',
+  closeOutFollow: [
+    'What were your key goals and how did you define them?',
+    'How did you determine target audiences and channels?',
+  ],
+  closeOutPlaceholder:
+    'Notes can be entered now or after the interview on the SocialTalent platform.',
+  overallPlaceholder:
+    'Your overall impression of [Candidate name] can be entered now or after the interview on the SocialTalent platform.',
+  screening: [
+    'What are your current salary expectations?',
+    'What is your current notice period or availability?',
+    'Are you eligible to work in the Country/Region that this role is based in?',
+    'What prompted your interest in this role and our company?',
+    'Why are you leaving (or why did you leave) your current/most recent role?',
+  ],
+  screeningNotes: [
+    'Candidate feels comfortable within 80 000 -110 000€',
+    'Candidate can start within 2 months notice from it’s current employer.',
+    'Candidate is a EU resident currently living in Dublin.',
+    'Candidate is looking for a more challenging role. To expand and grow as a Product marketing manager within the tech sector.',
+    'Candidate was looking for a better opportunity. Has been working for 4 years in current company.',
+  ],
+  firstRound: [
+    'Can you walk me through your recent experience as an HR professional, particularly in handling employee relations or people partnering?',
+    'How have you applied your knowledge of Indian labour laws and HR policies in your current or previous roles?',
+    'Performance management and disciplinary processes are part of this role. Can you tell me about a time you supported or facilitated one of these processes?',
+    'This role involves supporting line managers with complex employee matters. Can you share an example where you guided a manager through a sensitive or challenging situation?',
+    'In your experience, how have you used HR systems or digital platforms (such as HRIS, knowledge hubs, or case management tools) to resolve employee queries or improve processes?',
+  ],
+}
+
+function ConsentBlockDemo() {
+  // Functional consent flow:
+  //   ask         → Yes  → allowed
+  //                 No   → denied
+  //   allowed     → "Turn off recording" → confirmOff
+  //   confirmOff  → Yes    → denied
+  //                 Cancel → allowed
+  //   denied      → "Reset" → ask
+  const [state, setState] = useState('ask')
+
+  return (
+    <div className="flex flex-col gap-[12px] items-start">
+      <ConsentBlock
+        state={state}
+        onYes={() => setState('allowed')}
+        onNo={() => setState('denied')}
+        onConfirm={() => setState('denied')}
+        onCancel={() => setState('allowed')}
+      />
+
+      {/* Tiny secondary controls so the demo can travel through every
+          state without leaving the page. */}
+      <div className="flex gap-[8px] items-center">
+        {state === 'allowed' && (
+          <button
+            type="button"
+            onClick={() => setState('confirmOff')}
+            className="text-xxs font-medium text-link underline"
+          >
+            Turn off recording
+          </button>
+        )}
+        {(state === 'allowed' || state === 'denied') && (
+          <button
+            type="button"
+            onClick={() => setState('ask')}
+            className="text-xxs font-medium text-black-75 underline"
+          >
+            Reset demo
+          </button>
+        )}
+        <span className="text-xxs font-regular text-black-50 ml-auto">
+          state: <code className="text-black">{state}</code>
+        </span>
+      </div>
+    </div>
+  )
+}
+
+function InterviewAssistantTab() {
+  return (
+    <div className="flex flex-col gap-[40px]">
+      <h2 className="text-h3 font-demibold text-black">Co-pilot header</h2>
+      <p className="text-xs text-black-75 -mt-6">
+        375px white header card for the AI assistant side panel that
+        lives inside the MS Teams / Zoom marketplace app during a video
+        call (Figma node 12591-9767). 20px `AiPoweredIcon` + brand
+        label, candidate name, and "Role | Round" meta line, with a
+        20px close button right-aligned via `justify-between`. Shown on
+        a neutral grey to mimic the host conferencing chrome.
+      </p>
+
+      <section className="bg-black-5 rounded-[20px] p-[40px] flex">
+        <CoPilotHeader />
+      </section>
+
+      <h2 className="text-h3 font-demibold text-black pt-4">Consent block</h2>
+      <p className="text-xs text-black-75 -mt-6">
+        295px frost card asking — and confirming — whether the candidate
+        consents to recording (Figma node 15323-20788, 4 variants):
+        <code> ask</code>, <code>confirmOff</code>, <code>allowed</code>,
+        <code> denied</code>. Reuses <code>ChecklistCircleIcon</code>
+        and <code>FailFilledIcon</code> with `[&_circle]:fill-*`
+        recolouring.
+      </p>
+
+      <section className="bg-black-5 rounded-[20px] p-[40px] flex flex-col gap-[16px] items-start">
+        <ConsentBlock state="ask" />
+        <ConsentBlock state="confirmOff" />
+        <ConsentBlock state="allowed" />
+        <ConsentBlock state="denied" />
+      </section>
+
+      <h2 className="text-h3 font-demibold text-black pt-4">Consent block — functional</h2>
+      <p className="text-xs text-black-75 -mt-6">
+        Live state machine wiring up the four variants:
+        Yes → <code>allowed</code>, No → <code>denied</code>,
+        "Turn off recording" → <code>confirmOff</code>, Cancel → back
+        to <code>allowed</code>, Yes (in confirm) → <code>denied</code>.
+        Click around to trace the full flow.
+      </p>
+
+      <section className="bg-black-5 rounded-[20px] p-[40px] flex">
+        <ConsentBlockDemo />
+      </section>
+
+      {/* ─── Co-pilot section ─────────────────────────────────────────── */}
+
+      <h2 className="text-h3 font-demibold text-black pt-4">Co-pilot section</h2>
+      <p className="text-xs text-black-75 -mt-6">
+        327px section card that runs the in-call AI assistant. Figma
+        frame 12586-8121 covers 7 section types × 4 states (Default /
+        Note start / Note / Completed) × Panel No/Yes (assignee
+        subtitle). Each variant below is composed from <code>CoPilotSection</code>
+        + <code>CoPilotContentBlock</code> + <code>CoPilotScoringPanel</code>
+        + <code>ConsentBlock</code> + a notes textarea slot.
+      </p>
+
+      {/* ── Closed states ─────────────────────────────── */}
+      <h3 className="text-accent font-demibold text-black pt-2">Closed</h3>
+      <section className="bg-black-5 rounded-[20px] p-[40px] flex flex-wrap gap-[24px] items-start">
+        <div className="flex flex-col gap-[8px]">
+          <p className="text-xxs font-medium text-black-75">Closed · Default · Panel = No</p>
+          <CoPilotSection title="Introduction" duration="5 min" defaultCollapsed />
+        </div>
+        <div className="flex flex-col gap-[8px]">
+          <p className="text-xxs font-medium text-black-75">Closed · Completed · Panel = No</p>
+          <CoPilotSection title="Introduction" duration={null} defaultCollapsed completed />
+        </div>
+        <div className="flex flex-col gap-[8px]">
+          <p className="text-xxs font-medium text-black-75">Closed · Default · Panel = Yes</p>
+          <CoPilotSection title="Introduction" subtitle="Paula Hatch (me)" duration="5 min" defaultCollapsed />
+        </div>
+        <div className="flex flex-col gap-[8px]">
+          <p className="text-xxs font-medium text-black-75">Closed · Completed · Panel = Yes</p>
+          <CoPilotSection title="Introduction" subtitle="Paula Hatch (me)" duration={null} defaultCollapsed completed />
+        </div>
+        <div className="flex flex-col gap-[8px]">
+          <p className="text-xxs font-medium text-black-75">Closed overall · Default</p>
+          <CoPilotSection title="Overall feedback" titleWidth={148} duration="After interview" defaultCollapsed />
+        </div>
+        <div className="flex flex-col gap-[8px]">
+          <p className="text-xxs font-medium text-black-75">Closed overall · Completed</p>
+          <CoPilotSection title="Overall feedback" titleWidth={148} duration={null} defaultCollapsed completed />
+        </div>
+      </section>
+
+      {/* ── Instruction section ───────────────────────── */}
+      <h3 className="text-accent font-demibold text-black pt-2">Instruction section</h3>
+      <section className="bg-black-5 rounded-[20px] p-[40px] flex flex-wrap gap-[24px] items-start">
+        <div className="flex flex-col gap-[8px]">
+          <p className="text-xxs font-medium text-black-75">Default · Panel = No</p>
+          <CoPilotSection title="Introduction" duration="5 min">
+            <CoPilotContentBlock tone="pear" icon={<FaceHappyIcon size={20} />} items={[CO_PILOT_COPY.introQuestion]} />
+            <ConsentBlock state="ask" />
+            <CoPilotNotes state="default" />
+          </CoPilotSection>
+        </div>
+        <div className="flex flex-col gap-[8px]">
+          <p className="text-xxs font-medium text-black-75">Note start · Panel = No</p>
+          <CoPilotSection title="Introduction" duration="5 min">
+            <CoPilotContentBlock tone="pear" icon={<FaceHappyIcon size={20} />} items={[CO_PILOT_COPY.introQuestion]} />
+            <ConsentBlock state="ask" />
+            <CoPilotNotes state="note start" />
+          </CoPilotSection>
+        </div>
+        <div className="flex flex-col gap-[8px]">
+          <p className="text-xxs font-medium text-black-75">Note · Panel = No</p>
+          <CoPilotSection title="Introduction" duration="5 min">
+            <CoPilotContentBlock tone="pear" icon={<FaceHappyIcon size={20} />} items={[CO_PILOT_COPY.introQuestion]} />
+            <ConsentBlock state="ask" />
+            <CoPilotNotes state="note" value={CO_PILOT_COPY.introNote} />
+          </CoPilotSection>
+        </div>
+        <div className="flex flex-col gap-[8px]">
+          <p className="text-xxs font-medium text-black-75">Default · Panel = Yes</p>
+          <CoPilotSection title="Introduction" subtitle="Paula Hatch (me)" duration="5 min">
+            <CoPilotContentBlock tone="pear" icon={<FaceHappyIcon size={20} />} items={[CO_PILOT_COPY.introQuestion]} />
+            <ConsentBlock state="ask" />
+            <CoPilotNotes state="default" />
+          </CoPilotSection>
+        </div>
+        <div className="flex flex-col gap-[8px]">
+          <p className="text-xxs font-medium text-black-75">Note start · Panel = Yes</p>
+          <CoPilotSection title="Introduction" subtitle="Paula Hatch (me)" duration="5 min">
+            <CoPilotContentBlock tone="pear" icon={<FaceHappyIcon size={20} />} items={[CO_PILOT_COPY.introQuestion]} />
+            <ConsentBlock state="ask" />
+            <CoPilotNotes state="note start" />
+          </CoPilotSection>
+        </div>
+        <div className="flex flex-col gap-[8px]">
+          <p className="text-xxs font-medium text-black-75">Note · Panel = Yes</p>
+          <CoPilotSection title="Introduction" subtitle="Paula Hatch (me)" duration="5 min">
+            <CoPilotContentBlock tone="pear" icon={<FaceHappyIcon size={20} />} items={[CO_PILOT_COPY.introQuestion]} />
+            <ConsentBlock state="ask" />
+            <CoPilotNotes state="note" value={CO_PILOT_COPY.introNote} />
+          </CoPilotSection>
+        </div>
+      </section>
+
+      {/* ── Criteria 1 (single question + follow-up) ──── */}
+      <h3 className="text-accent font-demibold text-black pt-2">Criteria 1</h3>
+      <section className="bg-black-5 rounded-[20px] p-[40px] flex flex-wrap gap-[24px] items-start">
+        {[
+          { state: 'default', subtitle: undefined, label: 'Default · Panel = No' },
+          { state: 'note start', subtitle: undefined, label: 'Note start · Panel = No' },
+          { state: 'note', subtitle: undefined, label: 'Note · Panel = No' },
+          { state: 'default', subtitle: 'Paula Hatch (me)', label: 'Default · Panel = Yes' },
+          { state: 'note start', subtitle: 'Paula Hatch (me)', label: 'Note start · Panel = Yes' },
+          { state: 'note', subtitle: 'Paula Hatch (me)', label: 'Note · Panel = Yes' },
+        ].map(({ state, subtitle, label }) => (
+          <div key={label} className="flex flex-col gap-[8px]">
+            <p className="text-xxs font-medium text-black-75">{label}</p>
+            <CoPilotSection title="Go-to-Market Strategy Development" subtitle={subtitle} duration="10 min">
+              <div className="flex flex-col gap-[8px] items-start w-full">
+                <CoPilotContentBlock tone="pear" icon={<ReflectionIcon size={20} />} items={[CO_PILOT_COPY.goToMarketQ]} />
+                <CoPilotContentBlock tone="frost" icon={<MoreQuestionsIcon size={20} />} items={CO_PILOT_COPY.goToMarketFollow} />
+              </div>
+              <CoPilotScoringPanel value={state === 'note' ? 'happy' : undefined} />
+              <CoPilotNotes state={state} value={state === 'note' ? CO_PILOT_COPY.goToMarketNote : undefined} />
+            </CoPilotSection>
+          </div>
+        ))}
+      </section>
+
+      {/* ── Criteria 2 (two questions + scoring) ──────── */}
+      <h3 className="text-accent font-demibold text-black pt-2">Criteria 2</h3>
+      <section className="bg-black-5 rounded-[20px] p-[40px] flex flex-wrap gap-[24px] items-start">
+        {[
+          { state: 'default', subtitle: undefined, label: 'Default · Panel = No' },
+          { state: 'note start', subtitle: undefined, label: '2 note start · Panel = No' },
+          { state: 'note', subtitle: undefined, label: '2 note · Panel = No' },
+          { state: 'default', subtitle: 'Paula Hatch (me)', label: 'Default · Panel = Yes' },
+          { state: 'note start', subtitle: 'Paula Hatch (me)', label: '2 note start · Panel = Yes' },
+          { state: 'note', subtitle: 'Paula Hatch (me)', label: '2 note · Panel = Yes' },
+        ].map(({ state, subtitle, label }) => (
+          <div key={label} className="flex flex-col gap-[8px]">
+            <p className="text-xxs font-medium text-black-75">{label}</p>
+            <CoPilotSection title="Go-to-Market Strategy Development" subtitle={subtitle} duration="10 min">
+              {[1, 2].map((i) => (
+                <div key={i} className="flex flex-col gap-[8px] items-start w-full">
+                  <CoPilotContentBlock tone="pear" icon={<ReflectionIcon size={20} />} items={[CO_PILOT_COPY.goToMarketQ]} start={i} />
+                  <CoPilotContentBlock tone="frost" icon={<MoreQuestionsIcon size={20} />} items={CO_PILOT_COPY.goToMarketFollow} />
+                </div>
+              ))}
+              <CoPilotScoringPanel value={state === 'note' ? 'somewhatHappy' : undefined} />
+              <CoPilotNotes state={state} value={state === 'note' ? CO_PILOT_COPY.goToMarketNote : undefined} />
+            </CoPilotSection>
+          </div>
+        ))}
+      </section>
+
+      {/* ── Close out (pear + frost next-step + notes) ── */}
+      <h3 className="text-accent font-demibold text-black pt-2">Close out</h3>
+      <section className="bg-black-5 rounded-[20px] p-[40px] flex flex-wrap gap-[24px] items-start">
+        {[
+          { state: 'default', subtitle: undefined, label: 'Default · Panel = No' },
+          { state: 'note start', subtitle: undefined, label: 'Note start · Panel = No' },
+          { state: 'note', subtitle: undefined, label: 'Note · Panel = No' },
+          { state: 'default', subtitle: 'Paula Hatch (me)', label: 'Default · Panel = Yes' },
+          { state: 'note start', subtitle: 'Paula Hatch (me)', label: 'Note start · Panel = Yes' },
+          { state: 'note', subtitle: 'Paula Hatch (me)', label: 'Note · Panel = Yes' },
+        ].map(({ state, subtitle, label }) => (
+          <div key={label} className="flex flex-col gap-[8px]">
+            <p className="text-xxs font-medium text-black-75">{label}</p>
+            <CoPilotSection title="Close out" subtitle={subtitle} duration="5 min">
+              <div className="flex flex-col gap-[8px] items-start w-full">
+                <CoPilotContentBlock tone="pear" icon={<ReflectionIcon size={20} />} items={[CO_PILOT_COPY.goToMarketQ]} />
+                <CoPilotContentBlock tone="frost" icon={<MoreQuestionsIcon size={20} />} items={CO_PILOT_COPY.closeOutFollow} />
+              </div>
+              <CoPilotNotes state={state} value={state === 'note' ? CO_PILOT_COPY.goToMarketNote : undefined} />
+            </CoPilotSection>
+          </div>
+        ))}
+      </section>
+
+      {/* ── Checklist Questions ───────────────────────── */}
+      <h3 className="text-accent font-demibold text-black pt-2">Checklist questions (Screening)</h3>
+      <section className="bg-black-5 rounded-[20px] p-[40px] flex flex-wrap gap-[24px] items-start">
+        {[
+          { state: 'default', label: 'Default · Panel = No', filled: false },
+          { state: 'note start', label: 'Note start · Panel = No', filled: false },
+          { state: 'note', label: 'Completed · Panel = No', filled: true },
+        ].map(({ state, label, filled }) => (
+          <div key={label} className="flex flex-col gap-[8px]">
+            <p className="text-xxs font-medium text-black-75">{label}</p>
+            <CoPilotSection title="Screening questions" duration="5 min">
+              {CO_PILOT_COPY.screening.map((q, i) => (
+                <div key={i} className="flex flex-col gap-[8px] items-start w-full">
+                  <CoPilotContentBlock tone="pear" icon={<ReflectionIcon size={20} />} items={[q]} start={i + 1} />
+                  <CoPilotNotes
+                    state={state}
+                    value={filled ? CO_PILOT_COPY.screeningNotes[i] : undefined}
+                  />
+                </div>
+              ))}
+            </CoPilotSection>
+          </div>
+        ))}
+      </section>
+
+      {/* ── First round ───────────────────────────────── */}
+      <h3 className="text-accent font-demibold text-black pt-2">First round questions</h3>
+      <section className="bg-black-5 rounded-[20px] p-[40px] flex flex-wrap gap-[24px] items-start">
+        {[
+          { state: 'default', label: 'Default · Panel = No' },
+          { state: 'note start', label: 'Note start · Panel = No' },
+          { state: 'note', label: 'Completed · Panel = No' },
+        ].map(({ state, label }) => (
+          <div key={label} className="flex flex-col gap-[8px]">
+            <p className="text-xxs font-medium text-black-75">{label}</p>
+            <CoPilotSection title="Experience & Skill Validation" duration="10 min">
+              {CO_PILOT_COPY.firstRound.map((q, i) => (
+                <CoPilotContentBlock
+                  key={i}
+                  tone="pear"
+                  icon={<ReflectionIcon size={20} />}
+                  items={[q]}
+                  start={i + 1}
+                />
+              ))}
+              <CoPilotScoringPanel value={state === 'note' ? 'happy' : undefined} />
+              <CoPilotNotes state={state} value={state === 'note' ? CO_PILOT_COPY.goToMarketNote : undefined} />
+            </CoPilotSection>
+          </div>
+        ))}
+      </section>
+
+      {/* ── Overall feedback ──────────────────────────── */}
+      <h3 className="text-accent font-demibold text-black pt-2">Overall feedback</h3>
+      <section className="bg-black-5 rounded-[20px] p-[40px] flex flex-wrap gap-[24px] items-start">
+        {[
+          { state: 'default', label: 'Default · Panel = No' },
+          { state: 'note start', label: 'Note start · Panel = No' },
+          { state: 'note', label: 'Note · Panel = No' },
+        ].map(({ state, label }) => (
+          <div key={label} className="flex flex-col gap-[8px]">
+            <p className="text-xxs font-medium text-black-75">{label}</p>
+            <CoPilotSection
+              title="Overall feedback"
+              titleWidth={148}
+              duration="After interview"
+            >
+              <CoPilotNotes
+                state={state}
+                placeholder={CO_PILOT_COPY.overallPlaceholder}
+                value={state === 'note' ? CO_PILOT_COPY.introNote : undefined}
+              />
+            </CoPilotSection>
+          </div>
+        ))}
+      </section>
+
+      {/* ── Interview complete CTA (final footer state) ─ */}
+      <h3 className="text-accent font-demibold text-black pt-2">Interview complete CTA</h3>
+      <p className="text-xs text-black-75 -mt-6">
+        Footer CTA / state for the in-call assistant (Figma node
+        15318-20783) — sits at the very bottom of the side panel.
+        Two states: <code>pending</code> (outlined emerald secondary
+        `Button` with a 16px filled checklist circle) and
+        <code> completed</code> (read-only "Interview completed" label
+        + 24px filled checklist circle).
+      </p>
+      <section className="bg-black-5 rounded-[20px] p-[40px] flex flex-wrap gap-[40px] items-start">
+        <div className="flex flex-col gap-[8px]">
+          <p className="text-xxs font-medium text-black-75">Pending</p>
+          <InterviewCompleteButton state="pending" />
+        </div>
+        <div className="flex flex-col gap-[8px]">
+          <p className="text-xxs font-medium text-black-75">Completed</p>
+          <InterviewCompleteButton state="completed" />
+        </div>
+      </section>
+    </div>
+  )
+}
+
 const TABS = [
   { id: 'colours',    label: 'Colours',          Component: ColoursTab },
   { id: 'fonts',      label: 'Fonts',            Component: FontsTab },
@@ -5604,7 +6096,8 @@ const TABS = [
   { id: 'login',      label: 'Login/Onboarding', Component: LoginOnboardingTab },
   { id: 'home',       label: 'Home/Interview performance', Component: HomePageTab },
   { id: 'hire',       label: 'Hire',             Component: HireTab },
-  { id: 'interview-intelligence', label: 'Interview intelligence', Component: InterviewIntelligenceTab },
+  { id: 'interview-plan', label: 'Interview plan', Component: InterviewIntelligenceTab },
+  { id: 'interview-assistant', label: 'Interview assistant', Component: InterviewAssistantTab },
 ]
 
 export default function App() {

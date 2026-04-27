@@ -144,7 +144,15 @@ src/
 │   ├── InterviewPlanTopbar.jsx        # Interview-plan 1062px sticky top bar — heading + CTAs + InterviewPlanTabs (default / role-owner / interviewer variants)
 │   ├── ScoringRubric.jsx              # 998px rubric row — title + horizontal scoring criteria, data-driven items
 │   ├── InterviewContentBlock.jsx      # Interview-plan content pill — question / follow-up / AI summary / my notes (15 variants)
-│   └── InterviewPlanBlock.jsx         # Interview-plan 1062px collapsible section card — 7 types × 4 attributes, slot-based body
+│   ├── InterviewPlanBlock.jsx         # Interview-plan 1062px collapsible section card — 7 types × 4 attributes, slot-based body
+│   ├── CandidateHeader.jsx            # Hire-page 40px initials avatar + name (default "Role: …" / link "Link to ATS profile…") row
+│   ├── CandidateBlock.jsx             # Hire-page 1062px candidate row — CandidateHeader + Review-interviews CTA + optional DotsMenu
+│   ├── CoPilotHeader.jsx              # 375px white header for the AI assistant side panel inside MS Teams / Zoom marketplace apps
+│   ├── ConsentBlock.jsx               # 295px frost recording-consent card — ask / confirmOff / allowed / denied
+│   ├── CoPilotContentBlock.jsx        # 295px pear/frost content pill — leading 20px icon + ordered (pear) or bulleted (frost) list
+│   ├── CoPilotScoringPanel.jsx        # 295px row of 6 small NpsSmileyButton — hover tooltips Non existing / Poor / Fair / Good / Great / Excellent
+│   ├── CoPilotSection.jsx             # 327px section card shell for the in-call AI assistant — header + chevron + slot body, all 7 types × 4 states
+│   └── InterviewCompleteButton.jsx    # Footer CTA — pending (outlined emerald `Mark interview as completed`) / completed (read-only label + check)
 ├── Icons/
 │   ├── index.jsx         # Icon library — all icons exported here
 │   └── svg/              # Raw SVG files (import via ?react, not directly)
@@ -280,7 +288,7 @@ All components live in `src/components/` and are exported from `src/components/i
 
 ```jsx
 import { Button, RoundFilledButton, NpsSmileyButton, MoveButton, TabButton, FilterButton,
-  Checkbox, RadioButton, CheckItem, SearchTag, AlertBadge, ProgressCircle, ItemsPerPage, Scrollbar, Tooltip, Toggle, ContentFilter, ProgressBadge, Pagination, ProgressBar, InfoBar, BrowserDownloadButton, SurveyOption, LoadSpinner, CarouselDots, IconActionButton, AccessIndicator, PerformanceCard, PresentedByBadge, OnboardingChoice, ContentMetaRow, Avatar, StepIndicator, PresenterImageCircle, FilterApply, Dropdown, DropdownList, CalendarDate, CalendarDayOfWeek, CalendarMonthButton, CalendarYearButton, CalendarDropdownItem, CalendarDropdown, CalendarHeader, Calendar, DatePicker, LoginInput, Popup, Message, DateRangePopup, InterviewMethodBlock, InterviewRoundBlock, InterviewCandidateBlock, InterviewAddCandidateBlock, LaunchInterviewPopup, SidebarOption, SidebarSubOption, SidebarSection, Sidebar, AiChatSidebar, NavbarItem, NavBlock, AskCara, MenuRow, NavbarDropdownItem, NavbarDropdown, Navbar, ViewByToggle, WeeklyGoalBlock, WeeklyGoalCard, SearchLearningBlock, FilterDropdown, FilterBar, PageHeader, OnboardingBackground, LoginFooter, LanguageSelector, LoginSignupPanel, FreeTrialBlock, HomeGreeting, HomeBlock, InterviewMetricsBlock, HiringBlock, ResumeLearning, AssignedLearningBlock, SortButton, InsightsRow, InterviewFeedbackBlock, InterviewPerformanceBlock, RoleHeader, RolesBlock, DotsMenu, RolesPanel, ScoringBadge, InterviewPlanTabs, InterviewPlanTopbar, ScoringRubric, InterviewContentBlock, InterviewPlanBlock } from './components'
+  Checkbox, RadioButton, CheckItem, SearchTag, AlertBadge, ProgressCircle, ItemsPerPage, Scrollbar, Tooltip, Toggle, ContentFilter, ProgressBadge, Pagination, ProgressBar, InfoBar, BrowserDownloadButton, SurveyOption, LoadSpinner, CarouselDots, IconActionButton, AccessIndicator, PerformanceCard, PresentedByBadge, OnboardingChoice, ContentMetaRow, Avatar, StepIndicator, PresenterImageCircle, FilterApply, Dropdown, DropdownList, CalendarDate, CalendarDayOfWeek, CalendarMonthButton, CalendarYearButton, CalendarDropdownItem, CalendarDropdown, CalendarHeader, Calendar, DatePicker, LoginInput, Popup, Message, DateRangePopup, InterviewMethodBlock, InterviewRoundBlock, InterviewCandidateBlock, InterviewAddCandidateBlock, LaunchInterviewPopup, SidebarOption, SidebarSubOption, SidebarSection, Sidebar, AiChatSidebar, NavbarItem, NavBlock, AskCara, MenuRow, NavbarDropdownItem, NavbarDropdown, Navbar, ViewByToggle, WeeklyGoalBlock, WeeklyGoalCard, SearchLearningBlock, FilterDropdown, FilterBar, PageHeader, OnboardingBackground, LoginFooter, LanguageSelector, LoginSignupPanel, FreeTrialBlock, HomeGreeting, HomeBlock, InterviewMetricsBlock, HiringBlock, ResumeLearning, AssignedLearningBlock, SortButton, InsightsRow, InterviewFeedbackBlock, InterviewPerformanceBlock, RoleHeader, RolesBlock, DotsMenu, RolesPanel, ScoringBadge, InterviewPlanTabs, InterviewPlanTopbar, ScoringRubric, InterviewContentBlock, InterviewPlanBlock, CandidateHeader, CandidateBlock, CoPilotHeader, ConsentBlock, CoPilotContentBlock, CoPilotScoringPanel, CoPilotSection, InterviewCompleteButton } from './components'
 ```
 
 ---
@@ -3649,12 +3657,15 @@ NPS sentiment smiley + optional count label (Figma node 12767-1491 "ScoringCompo
 | `state` | `"nonExisting"` \| `"sad"` \| `"somewhatSad"` \| `"neutral"` \| `"somewhatHappy"` \| `"happy"` | `"nonExisting"` | Forwarded to `NpsSmileyButton.state` |
 | `selected` | boolean | `false` | Outlined (false) vs filled (true) |
 | `size` | `"small"` \| `"big"` | `"small"` | Forwarded to `NpsSmileyButton.size` |
-| `count` | number \| string \| null | — | When supplied, renders the panel variant: smiley + 4px gap + 14px DemiBold label |
+| `count` | number \| string \| null | — | Panel variant trigger. **Minimum displayable count is 2** — anything below silently falls back to the smiley-only default (a single rater is conceptually a Default badge with `users`, not a panel). When valid, renders the panel: smiley + 4px gap + 14px DemiBold label. Panel is always shown filled — outlined panel does not exist |
+| `users` | string[] | — | Optional rater names. When present, the badge surfaces a small ocean `Tooltip` (size `"Small"`) above on hover/keyboard focus listing the names joined by ", ". Works on **both** Default and Panel variants — passing `users` to a Default badge surfaces the single rater on hover even when the count would be too low to show as a panel |
 | `onClick` | function | — | |
 | `ariaLabel` | string | — | |
 | `className` | string | `""` | |
 
-**Atomic composition:** reuses `NpsSmileyButton` (size `"small"` = 32px) rather than re-implementing the smiley SVGs. Default state is `nonExisting` — blue outlined ring with diagonal bar — the "no rating" placeholder used in empty insights cells.
+**Atomic composition:** reuses `NpsSmileyButton` (size `"small"` = 32px) and `Tooltip` size `"Small"` for the rater-name reveal. Default state is `nonExisting` — blue outlined ring with diagonal bar — the "no rating" placeholder used in empty insights cells.
+
+**Tooltip position (Figma node 15135-29106 "PanelScoresColsedBlock"):** centred over the 32px smiley regardless of variant — the trailing count label, when present, doesn't pull the tooltip off-axis. Caret-to-badge gap is **4px** via `bottom-[calc(100%-6px)]` (the `Tooltip` primitive bakes in its own `pb-[10px]` above the caret tip; we overlap the badge top by 6px to land at 4px). The 6px overlap also bridges the cursor gap so moving from badge → tooltip stays inside the hover hit area.
 
 ---
 
@@ -3855,6 +3866,215 @@ Content pill for the interview-plan page (Figma node 12574-11296 "ContentBlocksH
 
 ---
 
+### CandidateHeader
+
+40px initials avatar + name block (Figma node 12727-1136). Two variants:
+
+```jsx
+<CandidateHeader name="Ethan Sunburst" role="Product marketing manager" />
+<CandidateHeader variant="link" name="Ethan Sunburst" linkHref="https://www.linkedin.com/Ethan_Sunburst/" />
+```
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `variant` | `"default"` \| `"link"` | `"default"` | `default` → 18px DemiBold name + 14px Regular `Role: …` line. `link` → 18px name + 12px row "Link to ATS profile, CV, Linkedin profile:" + blue underlined URL |
+| `name` | string | `"Ethan Sunburst"` | |
+| `initials` | string | derived from name | |
+| `role` | string | `"Product marketing manager"` | Default variant |
+| `linkLabel` / `linkHref` / `linkText` | string | Figma defaults | Link variant |
+| `className` | string | `""` | |
+
+**Atomic composition:** reuses `Avatar variant="big"` (40px black-75 disc, 16px Medium initials). The link target opens in a new tab with `rel="noopener noreferrer"`.
+
+---
+
+### CandidateBlock
+
+1062px Hire-page candidate row (Figma node 12827-2587). Composes `CandidateHeader` (link variant) on the left + primary "Review interviews" `Button` on the right. Owner mode (`edit`) trails a 32px `DotsMenu` (hover-open) with default options "Edit candidate" / "Delete this candidate".
+
+```jsx
+<CandidateBlock onReview={open} onMenuSelect={(opt) => …} />
+<CandidateBlock edit={false} onReview={open} />  {/* viewer */}
+```
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `name` / `initials` / `linkLabel` / `linkHref` / `linkText` | | Figma defaults | Forwarded to `CandidateHeader` |
+| `ctaLabel` | string | `"Review interviews"` | Primary CTA |
+| `onReview` | function | — | |
+| `edit` | boolean | `true` | Owner (with DotsMenu) vs viewer |
+| `menuOptions` | string[] | `['Edit candidate', 'Delete this candidate']` | |
+| `onMenuSelect` | function | — | |
+| `width` | number | `1062` | |
+| `className` | string | `""` | |
+
+**Atomic composition:** `CandidateHeader` + `Button` (default emerald primary, `ArrowRightIcon`) + `DotsMenu`.
+
+---
+
+### CoPilotHeader
+
+375px white header card crowning the in-call AI assistant side panel (Figma node 12591-9767). Brand row (`AiPoweredIcon` + "Hire with SocialTalent") + candidate name + "Role | Round" meta line, with a 20px close button right-aligned via `justify-between`. The card lives inside a Microsoft Teams / Zoom marketplace app — its background sits on whatever chrome the host conferencing tool provides, so showcase examples render on a neutral grey panel rather than `bg-frost`.
+
+```jsx
+<CoPilotHeader
+  name="Ethan Sunburst"
+  role="Product marketing manager"
+  round="Round 1"
+  onClose={close}
+/>
+```
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `brandLabel` | string | `"Hire with SocialTalent"` | 14px DemiBold beside the AI glyph |
+| `name` | string | `"Ethan Sunburst"` | 16px DemiBold candidate name |
+| `role` / `round` | string | Figma defaults | 10px Regular meta row, separated by a 1px hairline. Pass `round` falsy to drop the divider + round label |
+| `onClose` | function | — | |
+| `closeAriaLabel` | string | `"Close"` | |
+| `width` | number | `375` | |
+| `className` | string | `""` | |
+
+**Atomic composition:** `AiPoweredIcon` + `XIcon`. The close button is inlined (not `IconActionButton`) because Figma doesn't show a lime hover bg or tooltip here.
+
+---
+
+### ConsentBlock
+
+295px frost recording-consent card (Figma node 15323-20788, 4 variants). Asks — and confirms — whether the candidate consents to recording.
+
+```jsx
+<ConsentBlock state="ask" onYes={allow} onNo={deny} />
+<ConsentBlock state="confirmOff" onCancel={cancel} onConfirm={turnOff} />
+<ConsentBlock state="allowed" />
+<ConsentBlock state="denied" />
+```
+
+| `state` | Layout | Body | Action |
+|---|---|---|---|
+| `ask` | column | "Does the candidate give consent to be recorded?" | No (red outline) / Yes (emerald outline) |
+| `confirmOff` | column | "Are you sure? This will turn off recording." | Cancel (text) / Yes (emerald primary) |
+| `allowed` | row, justify-center | "Candidate approved recording." | 20px emerald `ChecklistCircleIcon` |
+| `denied` | row, justify-center | "Recording has been turned off." | 20px red `FailFilledIcon` |
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `state` | see above | `"ask"` | |
+| `question` / `confirmLabel` / `allowedLabel` / `deniedLabel` | string | Figma defaults | Per-state copy override |
+| `onYes` / `onNo` / `onCancel` / `onConfirm` | function | — | |
+| `width` | number | `295` | |
+| `className` | string | `""` | |
+
+**Atomic composition:** reuses `ChecklistCircleIcon` and `FailFilledIcon` with `[&_circle]:fill-emerald` / `[&_circle]:fill-stop` recolouring (same pattern `AccessIndicator` and `Message` use). The Yes/No/Cancel CTAs are inlined as compact 12px DemiBold pills (16/8 padding) — narrower than the canonical `Button size="small"`.
+
+---
+
+### CoPilotContentBlock
+
+295px content pill used inside `CoPilotSection` (Figma node 12586-8121 family). Two visual tones:
+
+```jsx
+<CoPilotContentBlock tone="pear" icon={<ReflectionIcon size={20} />} items={[question]} />
+<CoPilotContentBlock tone="frost" icon={<MoreQuestionsIcon size={20} />} items={followUps} />
+```
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `tone` | `"pear"` \| `"frost"` | `"pear"` | `pear` (#E2FFDC) → primary content (instruction / main question / hire prompt / next-step). 12px DemiBold ordered list, `px-[12px] py-[16px]`. `frost` (#EBF5EB) → follow-up bullets, 12px Regular bulleted list, `p-[12px]` |
+| `icon` | ReactNode | — | 20px leading icon — typically `ReflectionIcon` (questions) / `MoreQuestionsIcon` (follow-ups) / `FaceHappyIcon` (intro instruction) |
+| `items` | string[] | `[]` | List items |
+| `start` | number | `1` | Pear ordered-list start number — pass `2`, `3` … to keep numbering continuous across multiple blocks (Criteria 2 stacks two question blocks numbered 1 and 2) |
+| `width` | number | `295` | |
+| `className` | string | `""` | |
+
+**Atomic composition:** pure layout primitive. Consumer supplies the icon and items. `MoreQuestionsIcon` is a new icon (speech bubble + plus) added to the icon library specifically for the follow-up frost variant — `reflection.svg` had the question-mark glyph, this one swaps the dot+stem for a `+`.
+
+---
+
+### CoPilotScoringPanel
+
+295px row of six small (32px) outlined `NpsSmileyButton` instances (Figma node 12688-10332 / 12688-10347). Single-select via `value` / `onChange`. Each smiley reveals a small ocean tooltip on hover or keyboard focus.
+
+```jsx
+const [score, setScore] = useState(null)
+<CoPilotScoringPanel value={score} onChange={setScore} />
+```
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `value` | `"nonExisting"` \| `"sad"` \| `"somewhatSad"` \| `"neutral"` \| `"somewhatHappy"` \| `"happy"` \| undefined | — | Currently selected smiley (filled appearance) |
+| `onChange` | function | — | `(state) => void` |
+| `width` | number | `295` | |
+| `className` | string | `""` | |
+
+**Hover tooltip mapping:** nonExisting → "None existing" (align Left), sad → "Poor", somewhatSad → "Fair", neutral → "Good", somewhatHappy → "Great", happy → "Excellent" (align Right). Edge tooltips anchor to the smiley's outer edge so the bubble doesn't clip the row — only the caret position shifts via `Tooltip align`.
+
+**Atomic composition:** reuses `NpsSmileyButton` size `"small"` and `Tooltip` size `"Small"`. Differs from `ScoringRubric` in two ways: no description text, and a fixed 295px row (not the 998px rubric strip).
+
+---
+
+### CoPilotSection
+
+327px section card shell for the in-call AI assistant (Figma frame 12586-8121, 7 types × 4 states × Panel No/Yes). White card with a 1px black border, 16px padding. Two visual modes — collapsed (52px header-only) and expanded (header + slot body).
+
+Body is fully slot-based. Compose the four primitives that ship alongside this shell — `CoPilotContentBlock`, `CoPilotScoringPanel`, `ConsentBlock`, and a notes textarea — to produce every Figma section type:
+
+```jsx
+<CoPilotSection title="Go-to-Market Strategy Development" subtitle="Paula Hatch (me)" duration="10 min">
+  <div className="flex flex-col gap-[8px] items-start w-full">
+    <CoPilotContentBlock tone="pear" icon={<ReflectionIcon size={20} />} items={[question]} />
+    <CoPilotContentBlock tone="frost" icon={<MoreQuestionsIcon size={20} />} items={followUps} />
+  </div>
+  <CoPilotScoringPanel value={score} onChange={setScore} />
+  {/* notes textarea — small inline helper or `TextInput type="textarea"` */}
+</CoPilotSection>
+
+<CoPilotSection title="Introduction" duration="5 min" defaultCollapsed completed />
+<CoPilotSection title="Overall feedback" titleWidth={148} duration="After interview" />
+```
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `title` | string | `"Section title"` | 14px DemiBold, 200px column |
+| `subtitle` | string | — | 12px Regular line under the title — used for Panel = Yes (assignee name e.g. "Paula Hatch (me)") |
+| `duration` | string | `"5 min"` | Right-cluster timestamp ("5 min" / "10 min" / "After interview"). Pass `null` to hide |
+| `titleWidth` | number | `200` | Override the title column width — Figma's "Closet overall" Overall-feedback closed pill uses 148px |
+| `collapsed` | boolean | — | Controlled collapse state |
+| `defaultCollapsed` | boolean | `false` | Uncontrolled initial state |
+| `onToggle` | function | — | `(nextCollapsed: boolean) => void` |
+| `completed` | boolean | `false` | When `collapsed && completed`, a 20px emerald `ChecklistCircleIcon` renders before the chevron |
+| `width` | number | `327` | |
+| `children` | ReactNode | — | Body slot — only rendered when expanded |
+| `className` | string | `""` | |
+
+**Header anatomy:** title block on the left (column with optional subtitle, fixed `titleWidth`), `gap-[24px]` right cluster on the right holding (a) optional 20px green `ChecklistCircleIcon` for the completed-collapsed state, (b) duration text, (c) chevron toggle. Chevron uses `DropdownArrowDownIcon` / `DropdownArrowUpIcon` at 20px (matches Figma's `inset-[28.33%_13.33%]` visible glyph).
+
+**Card spacing:** collapsed → `gap-0` (single header row in a 52px frame). Expanded → `gap-[16px]` between header and body, with the body itself a `flex-col gap-[20px] items-end w-full` so multi-part bodies (instruction + consent + notes) breathe at the Figma cadence.
+
+**Notes textarea:** the showcase uses a small inline `CoPilotNotes` helper because Figma shows two heights — 60px when empty (placeholder only) and 120px once the user has focused / typed. `TextInput type="textarea"` works too if you pass `width="100%"` and `minHeight={60}`.
+
+---
+
+### InterviewCompleteButton
+
+Footer CTA / state for the in-call assistant (Figma node 15318-20783). Sits at the very bottom of the assistant side panel.
+
+```jsx
+<InterviewCompleteButton state="pending" onClick={complete} />
+<InterviewCompleteButton state="completed" />
+```
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `state` | `"pending"` \| `"completed"` | `"pending"` | `pending` → outlined emerald `Button variant="secondary"` "Mark interview as completed" + 16px filled checklist circle. `completed` → read-only label + 24px filled checklist circle (rendered as `role="status"`, not a button) |
+| `pendingLabel` / `completedLabel` | string | Figma defaults | |
+| `onClick` | function | — | Pending only |
+| `className` | string | `""` | |
+
+**Atomic composition:** the pending state is the canonical `Button` `variant="secondary"` (outlined emerald) with a trailing `ChecklistCircleIcon`. Icon recolours via `[&_circle]:fill-emerald [&_path:last-child]:fill-white` — same recolour pattern `AccessIndicator`, `ConsentBlock`, and `Message` use to override hardcoded SVG fills.
+
+---
+
 ## Fonts
 
 Custom font: **TT Hoves Pro** — loaded via `@font-face` in `src/index.css` from `src/Fonts/`.
@@ -4024,6 +4244,15 @@ Examples of the pattern in practice:
 | `src/components/ScoringRubric.jsx` | 998px rubric row — 14px DemiBold title + horizontal row of `ScoringBadge` cells separated by 1px hairlines, data-driven `items` |
 | `src/components/InterviewContentBlock.jsx` | Interview-plan content pill — `question` / `followUp` / `aiSummary` / `myNotes` types + `small` / `big` size + `loading` / `empty` / `scroll` / `edit` / `undo` state flags (15 Figma variants) |
 | `src/components/InterviewPlanBlock.jsx` | Interview-plan 1062px collapsible section card — 7 types × 4 attributes via `type` + `attribute` props; slot-based body with `InterviewPlanBlock.Row` helper for Question + Follow-up pairs; `isFirst` / `isLast` sequence rules |
+| `src/components/CandidateHeader.jsx` | Hire-page 40px initials avatar + name block — default ("Role: …") / link ("Link to ATS profile, CV, Linkedin profile: …") variants |
+| `src/components/CandidateBlock.jsx` | Hire-page 1062px candidate row — `CandidateHeader` (link) + Review-interviews CTA + optional `DotsMenu` (Edit candidate / Delete this candidate) |
+| `src/components/CoPilotHeader.jsx` | 375px white header for the AI assistant side panel inside MS Teams / Zoom marketplace apps — brand row + candidate name + Role \| Round meta + 20px close |
+| `src/components/ConsentBlock.jsx` | 295px frost recording-consent card — ask / confirmOff / allowed / denied; reuses `ChecklistCircleIcon` and `FailFilledIcon` with `[&_circle]:fill-*` recolouring |
+| `src/components/CoPilotContentBlock.jsx` | 295px pear/frost content pill — leading 20px icon + ordered (pear) or bulleted (frost) list, configurable `start` for continuous numbering |
+| `src/components/CoPilotScoringPanel.jsx` | 295px row of 6 small `NpsSmileyButton` — single-select via `value` / `onChange`, hover tooltips Non existing / Poor / Fair / Good / Great / Excellent |
+| `src/components/CoPilotSection.jsx` | 327px section card shell for the in-call AI assistant — header (title + optional assignee subtitle + duration + chevron + completed check) + slot body, all 7 Figma types × 4 states reachable via composition |
+| `src/components/InterviewCompleteButton.jsx` | Footer CTA — pending (outlined emerald `Button` "Mark interview as completed") / completed (read-only "Interview completed" label + 24px check) |
+| `src/Icons/svg/more-questions.svg` | Speech-bubble + plus glyph used by `CoPilotContentBlock` follow-up frost variant — sibling of `reflection.svg` (which uses a `?` glyph) |
 | `src/Icons/svg/other-company-logos/` | Partner logo SVGs (accenture, avanade, cloudnova, equinix, ericsson) |
 | `src/prototype-images/` | Presenter headshots and reference photos used in Figma prototypes (not imported by components — for visual reference and ad-hoc use) |
 | `src/index.css` | Font loading + Tailwind directives |
