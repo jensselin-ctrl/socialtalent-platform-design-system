@@ -162,7 +162,14 @@ src/
 │   ├── CandidateNavRow.jsx            # Compact 16px-disc + 14px-DemiBold-name pill for navigating between candidates being reviewed (default / hover / Selected states)
 │   ├── SpiderChartBlock.jsx           # 1061px hiring-criteria radar chart card — 10-axis A–J spider, 5 ring scale, 1+ candidate polygons, optional legend + summary, supports `selectedSeries` for compare-mode highlight
 │   ├── PostReviewBlock.jsx            # 1062px post-interview review section card — 6 types × 2 panel attributes, slot-based body + closedSummary slot (score/no-score/panel-scores), Overall feedback variant has H3 round header
-│   └── ReviewQACard.jsx               # 314px black-5 read-only screening Q/A card — EditPencil + question + bordered answer frame; flex-grow answer box for equal-height grid rows
+│   ├── ReviewQACard.jsx               # 314px black-5 read-only screening Q/A card — EditPencil + question + bordered answer frame; flex-grow answer box for equal-height grid rows
+│   ├── ThinkingIndicator.jsx          # Cara reply-pending loader — 5 × 24px circles with rotating complementary palette (pear / pistache / moss / forest / ocean) producing a soft wave; auto-animates, `animated={false}` + `frame` for static showcases
+│   ├── CaraChatMessage.jsx            # Cara chat thread row — 6 variants (response / user / loading / error / template / criteria); response variant accepts `paragraphs` + `typing` for streaming with `CaraTypewriter`
+│   ├── CaraTypewriter.jsx             # Streaming-text animation for Cara replies — characters reveal at `cps` chars/sec inside `animate-cara-fade-in` spans (black-25 → black with blur + drift) so a soft grey→black gradient slides along the leading edge of typing text; default 79 cps
+│   ├── CaraChatInput.jsx              # 628px Cara chat input pill — 5 Figma variants reachable via `mic` / `speaking` / `value` props (Start / Writing / speaking / Start no mic / Writing no mic); composes `TalkingIndicator` for the speaking state
+│   ├── AiPoweredActivity.jsx          # "Ai powered activity" badge — `AiPoweredIcon` + 2-line 12px DemiBold label, optional `BetaIcon` chip
+│   ├── TalkingBlock.jsx               # Hero voice / thinking block — 18 Figma variants collapsed into 4 states (start / ready / talking / thinking); talking auto-cycles 4 wave frames, thinking auto-pulses vertical↔horizontal capsule inside a fixed-height bounding box
+│   └── VoiceBackgroundAnimation.jsx   # 400×400 ambient backdrop for the voice experience — soft blurred pastel-green bloom orbiting clockwise (top → right → bottom → left); 1.5× oversized rotating layer + pixel-pinned radial mask guarantee no edge cutoff at any frame
 ├── Icons/
 │   ├── index.jsx         # Icon library — all icons exported here
 │   └── svg/              # Raw SVG files (import via ?react, not directly)
@@ -298,7 +305,7 @@ All components live in `src/components/` and are exported from `src/components/i
 
 ```jsx
 import { Button, RoundFilledButton, NpsSmileyButton, MoveButton, TabButton, FilterButton,
-  Checkbox, RadioButton, CheckItem, SearchTag, AlertBadge, ProgressCircle, ItemsPerPage, Scrollbar, Tooltip, Toggle, ContentFilter, ProgressBadge, Pagination, ProgressBar, InfoBar, BrowserDownloadButton, SurveyOption, LoadSpinner, CarouselDots, IconActionButton, AccessIndicator, PerformanceCard, PresentedByBadge, OnboardingChoice, ContentMetaRow, Avatar, StepIndicator, PresenterImageCircle, FilterApply, Dropdown, DropdownList, CalendarDate, CalendarDayOfWeek, CalendarMonthButton, CalendarYearButton, CalendarDropdownItem, CalendarDropdown, CalendarHeader, Calendar, DatePicker, LoginInput, Popup, Message, DateRangePopup, InterviewMethodBlock, InterviewRoundBlock, InterviewCandidateBlock, InterviewAddCandidateBlock, LaunchInterviewPopup, SidebarOption, SidebarSubOption, SidebarSection, Sidebar, AiChatSidebar, NavbarItem, NavBlock, AskCara, MenuRow, NavbarDropdownItem, NavbarDropdown, Navbar, ViewByToggle, WeeklyGoalBlock, WeeklyGoalCard, SearchLearningBlock, FilterDropdown, FilterBar, PageHeader, OnboardingBackground, LoginFooter, LanguageSelector, LoginSignupPanel, FreeTrialBlock, HomeGreeting, HomeBlock, InterviewMetricsBlock, HiringBlock, ResumeLearning, AssignedLearningBlock, SortButton, InsightsRow, InterviewFeedbackBlock, InterviewPerformanceBlock, RoleHeader, RolesBlock, DotsMenu, RolesPanel, ScoringBadge, InterviewPlanTabs, InterviewPlanTopbar, ScoringRubric, InterviewContentBlock, InterviewPlanBlock, CandidateHeader, CandidateBlock, CoPilotHeader, ConsentBlock, CoPilotContentBlock, CoPilotScoringPanel, CoPilotSection, InterviewCompleteButton, TalkingIndicator, RecordingComponent, InPersonInterviewHeader, InPersonHintBlock, InPersonNotes, InPersonInterviewBlock, CandidateNavRow, SpiderChartBlock, PostReviewBlock, ReviewQACard } from './components'
+  Checkbox, RadioButton, CheckItem, SearchTag, AlertBadge, ProgressCircle, ItemsPerPage, Scrollbar, Tooltip, Toggle, ContentFilter, ProgressBadge, Pagination, ProgressBar, InfoBar, BrowserDownloadButton, SurveyOption, LoadSpinner, CarouselDots, IconActionButton, AccessIndicator, PerformanceCard, PresentedByBadge, OnboardingChoice, ContentMetaRow, Avatar, StepIndicator, PresenterImageCircle, FilterApply, Dropdown, DropdownList, CalendarDate, CalendarDayOfWeek, CalendarMonthButton, CalendarYearButton, CalendarDropdownItem, CalendarDropdown, CalendarHeader, Calendar, DatePicker, LoginInput, Popup, Message, DateRangePopup, InterviewMethodBlock, InterviewRoundBlock, InterviewCandidateBlock, InterviewAddCandidateBlock, LaunchInterviewPopup, SidebarOption, SidebarSubOption, SidebarSection, Sidebar, AiChatSidebar, NavbarItem, NavBlock, AskCara, MenuRow, NavbarDropdownItem, NavbarDropdown, Navbar, ViewByToggle, WeeklyGoalBlock, WeeklyGoalCard, SearchLearningBlock, FilterDropdown, FilterBar, PageHeader, OnboardingBackground, LoginFooter, LanguageSelector, LoginSignupPanel, FreeTrialBlock, HomeGreeting, HomeBlock, InterviewMetricsBlock, HiringBlock, ResumeLearning, AssignedLearningBlock, SortButton, InsightsRow, InterviewFeedbackBlock, InterviewPerformanceBlock, RoleHeader, RolesBlock, DotsMenu, RolesPanel, ScoringBadge, InterviewPlanTabs, InterviewPlanTopbar, ScoringRubric, InterviewContentBlock, InterviewPlanBlock, CandidateHeader, CandidateBlock, CoPilotHeader, ConsentBlock, CoPilotContentBlock, CoPilotScoringPanel, CoPilotSection, InterviewCompleteButton, TalkingIndicator, RecordingComponent, InPersonInterviewHeader, InPersonHintBlock, InPersonNotes, InPersonInterviewBlock, CandidateNavRow, SpiderChartBlock, PostReviewBlock, ReviewQACard, ThinkingIndicator, CaraChatMessage, CaraTypewriter, CaraChatInput, AiPoweredActivity, TalkingBlock, VoiceBackgroundAnimation } from './components'
 ```
 
 ---
@@ -349,12 +356,14 @@ Circular filled media-control button. The SVG provides its own circle — the bu
 <RoundFilledButton type="rec" />
 <RoundFilledButton type="moveLeft" />
 <RoundFilledButton type="moveRight" />
+<RoundFilledButton type="send" />       {/* up arrow — Cara chat / Send */}
+<RoundFilledButton type="speaking" />   {/* microphone — Cara chat / Speaking */}
 <RoundFilledButton type="moveLeft" size={44} />  {/* calendar header */}
 ```
 
 | Prop | Type | Default | Notes |
 |---|---|---|---|
-| `type` | `"pause"` \| `"play"` \| `"rec"` \| `"moveLeft"` \| `"moveRight"` | `"pause"` | |
+| `type` | `"pause"` \| `"play"` \| `"rec"` \| `"moveLeft"` \| `"moveRight"` \| `"send"` \| `"speaking"` | `"pause"` | `send` (up arrow) + `speaking` (microphone) reuse the same lime-on-hover-ocean palette as the other media types |
 | `size` | number | `60` | Diameter in px — scales both button and SVG |
 | `ariaLabel` | string | — | Overrides default label (Pause/Play/Record/Previous/Next) |
 | `disabled` | boolean | `false` | Applies `opacity-40 pointer-events-none` |
@@ -4595,6 +4604,210 @@ The Figma frame for the dark family is **16974-36980 "Co pilot sections Darkmode
 
 ---
 
+### Cara chat surface — components added
+
+Components for Cara, the AI assistant chat surface (Figma family 2027 / 2042 / 2023 / 6092). Lifecycle order in the showcase: **Thinking** → **Loading** (loading variant) → **Animation** (typewriter streaming) → **Responded** (static reply) → **Error** → remaining variants → input → AI-powered activity badge → TalkingBlock → VoiceBackgroundAnimation.
+
+#### ThinkingIndicator
+
+5 × 24px circles with an 8px gap; complementary-palette colours rotate right one position per frame (pear → pistache → moss → forest → ocean), producing a soft wave. Auto-animates at 200ms/frame; pass `animated={false}` + `frame` (0–4) for static showcases. Sister of `TalkingIndicator` (in-person voice glyph) and `LoadSpinner` (generic spinner).
+
+```jsx
+<ThinkingIndicator />
+<ThinkingIndicator animated={false} frame={2} />
+```
+
+#### CaraChatMessage
+
+Cara chat thread row (Figma node 2042-1515, 6 variants):
+- `response` — 40px Cara avatar + name + sound toggle + multi-paragraph body (children slot)
+- `user` — pear pill on the right with the user's question
+- `loading` — Cara avatar + name + sound + 5-dot `ThinkingIndicator` underneath
+- `error` — Cara avatar + name + error caption + emerald "Try again" CTA centred at 628px
+- `template` — 568px frost pill: bold title + InfoIcon + small "Review template" emerald CTA
+- `criteria` — 568px frost pill: numbered list item + × remove icon
+
+Sound toggle is controlled (`muted` + `onSoundToggle`) or uncontrolled (`defaultMuted`); reuses `IconActionButton` for the platform lime-hover + ocean tooltip behaviour. Cara's avatar is `Avatar variant="photo-chat"` (40px chat-row photo).
+
+**Streaming reply (added):** the `response` variant now also accepts `paragraphs: string[]` + `typing: boolean` (+ `cps`, `onTypingDone`). When `typing` is set, the children are replaced with a `CaraTypewriter` so the reply types out with a soft gradient fade-in.
+
+```jsx
+<CaraChatMessage variant="response" src={caraImg}>
+  <p>Multi-paragraph static reply…</p>
+  <p>Second paragraph.</p>
+</CaraChatMessage>
+
+{/* Streaming */}
+<CaraChatMessage
+  variant="response"
+  src={caraImg}
+  typing
+  paragraphs={['First line…', 'Second line…']}
+  onTypingDone={() => setReady(true)}
+/>
+```
+
+#### CaraTypewriter
+
+Streaming-text animation primitive. Reveals an array of paragraph strings character-by-character at `cps` characters/second (default 79). Every character mounts inside a `<span>` running the `animate-cara-fade-in` Tailwind keyframe — `black-25 → black-50 → black` with a 2px upward drift and a tiny `blur(2px) → 0` fade. With ~12.7 ms per character and a 330 ms per-char animation, the trailing ~26 characters are mid-fade at any moment, so a soft grey→black gradient slides along the leading edge of the text as it streams.
+
+Once a paragraph finishes, all its characters' animations have already settled to `text-black` so older paragraphs render as plain static text — no permanent fade tints, no permanent compositing cost (`both` fill mode holds the resting state).
+
+```jsx
+<CaraTypewriter
+  paragraphs={['Great, your task is to…', 'Communication: …']}
+  cps={79}
+  onDone={() => setLoading(false)}
+/>
+```
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `paragraphs` | string[] | `[]` | Paragraphs to type out, in order |
+| `cps` | number | `79` | Characters per second |
+| `onDone` | function | — | Fires once when streaming completes |
+| `className` | string | `""` | |
+
+#### CaraChatInput
+
+628px Cara chat input pill (Figma node 2027-934, 5 variants reachable via composition — no `variant` enum):
+- **Start** — `mic={true}` + empty value → outlined mic + placeholder + grey disabled Send
+- **Writing** — `mic={true}` + non-empty value → mic + text + emerald active Send
+- **speaking** — `speaking={true}` → ocean × cancel + `TalkingIndicator` (centred) + active Send
+- **Start no mic** — `mic={false}` + empty → placeholder + grey Send
+- **Writing no mic** — `mic={false}` + text → text + emerald Send
+
+Auto-grows the textarea up to 120 px (so the 20 px top + 20 px bottom outer padding keeps the pill under Figma's 160 px cap). Enter sends, Shift+Enter inserts a newline.
+
+```jsx
+<CaraChatInput
+  value={text}
+  onChange={setText}
+  speaking={speaking}
+  onMicClick={() => setSpeaking(true)}
+  onCancelSpeaking={() => setSpeaking(false)}
+  onSend={(value) => submit(value)}
+/>
+
+{/* No-mic flavour */}
+<CaraChatInput mic={false} value={text} onChange={setText} onSend={submit} />
+```
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `value` / `defaultValue` / `onChange` | string / string / function | — / `""` / — | Controlled or uncontrolled |
+| `placeholder` | string | `"Answer coach ST"` | |
+| `mic` | boolean | `true` | Render the leading mic toggle |
+| `onMicClick` | function | — | Mic clicked — caller flips `speaking` to true |
+| `speaking` | boolean | `false` | Replaces the field with `TalkingIndicator` + an ocean × cancel button |
+| `onCancelSpeaking` | function | — | × clicked while speaking |
+| `onSend` | function | — | `(value \| null) => void` — fires with `null` when sending while speaking |
+| `disabled` | boolean | `false` | |
+| `className` | string | `""` | |
+
+**Atomic composition:** reuses `TalkingIndicator` (speaking glyph) + `PodcastIcon` / `XIcon` / `ArrowUpIcon`. The mic, X, and Send pills are inlined 13/13-padded squares per Figma — `IconActionButton` would add lime-hover + tooltip chrome the spec doesn't use here.
+
+#### AiPoweredActivity
+
+"Ai powered activity" badge (Figma node 4794-8028, 2 variants — Default / beta). 32 px `AiPoweredIcon` + a stacked 12 px DemiBold "Ai powered / activity" label, with an optional `BetaIcon` chip on the right.
+
+```jsx
+<AiPoweredActivity />        {/* default */}
+<AiPoweredActivity beta />   {/* with BETA chip */}
+```
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `beta` | boolean | `false` | Renders the trailing `BetaIcon` |
+| `label` | string | `"Ai powered\nactivity"` | Use `\n` to split into two stacked lines |
+| `iconSize` | number | `32` | |
+| `className` | string | `""` | |
+
+#### TalkingBlock
+
+Coach ST hero voice / thinking block (Figma node 6092-107 "Talking blk", 18 variants). Big sister of `TalkingIndicator`. Same building blocks (rounded emerald pills) but at hero scale, with extra states for the AI assistant's conversational lifecycle:
+
+- `start` — single 80 × 80 emerald disc (4 stacked 80 × 80 pills collapse into one visible circle in Figma; we render one disc)
+- `ready` — 4 × 80 × 120 emerald capsules in a 368 px row with 16 px gaps
+- `talking` — animated. Auto-cycles 4 wave frames at 280 ms each (one pill peaks at 200 px, trailing 160 px, travelling left → right). `transition-[height]` smooths the height transitions.
+- `thinking` — animated. Pulses between a vertical 80 × 100 capsule and a horizontal 100 × 80 capsule at 520 ms (Figma's 12 thinking frames are alternating pairs of these two shapes; the visible motion is identical). The wrapper is locked to a fixed `100 × 100` bounding box (`size-[100px]`) so the surrounding layout never reflows as the inner capsule morphs.
+
+Static frames for showcases via `animated={false}` + `frame` (talking 0–3, thinking 0–1) — same convention as `TalkingIndicator` / `ThinkingIndicator`.
+
+```jsx
+<TalkingBlock state="start" />
+<TalkingBlock state="ready" />
+<TalkingBlock state="talking" />
+<TalkingBlock state="thinking" />
+<TalkingBlock state="talking" animated={false} frame={2} />
+```
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `state` | `"start"` \| `"ready"` \| `"talking"` \| `"thinking"` | `"ready"` | |
+| `animated` | boolean | `true` | |
+| `frame` | number | `0` | Static-frame index when `animated={false}` |
+| `intervalMs` | number | — | Override the per-state cadence (defaults: 280 ms talking, 520 ms thinking) |
+| `ariaLabel` | string | — | |
+| `className` | string | `""` | |
+
+**Atomic composition:** pure layout primitive — coloured `<div>` pills using `bg-emerald`. No SVG assets.
+
+#### VoiceBackgroundAnimation
+
+400×400 ambient backdrop for the voice experience (Figma node 6092-133, 4 variants — Start / 90 / 180 / 270). A single soft, blurred pastel-green bloom orbits the square's centre clockwise: top → right → bottom → left. Designed to sit behind the `TalkingBlock` thinking state.
+
+In code we collapse the four Figma frames into one continuous rotation: `animated={true}` (default) keeps the bloom layer rotating at 16 s/turn; pass `animated={false}` and an `angle` (0 / 90 / 180 / 270) for any static frame.
+
+**No-cutoff geometry (key implementation note):**
+1. The bloom layer is rendered at **1.5× the container size** (`-inset-[size/4]`), centred. That oversize is enough that the layer's inscribed area always covers the full visible square at every rotation — no corner gaps when the layer rotates between cardinal angles.
+2. The layer carries a **pixel-pinned radial mask** anchored exactly at the visible square's edge: `radial-gradient(circle ${size/2}px at 50% 50%, black 60%, transparent 100%)`. The inner 60 % stays fully opaque; the outer 40 % feathers smoothly to fully transparent right at the container edge. Combined with `overflow-hidden` on the white square, the bloom always fades cleanly to `alpha 0` at the visible edge regardless of where the hot-spot has rotated to.
+3. The bloom itself is a soft `radial-gradient(circle 360px at 50% calc(50% - 80px), …)` with stops feathering out to fully transparent at 95 %, plus `filter: blur(48px)` so the hot-spot reads as a Gaussian-blurred circle (matching the Figma asset, which is a blurred shape rather than a hard-stop gradient).
+
+```jsx
+<div className="relative size-[400px]">
+  <VoiceBackgroundAnimation className="absolute inset-0" />
+  <div className="absolute inset-0 flex items-center justify-center">
+    <TalkingBlock state="thinking" />
+  </div>
+</div>
+
+{/* Static showcase frames */}
+<VoiceBackgroundAnimation animated={false} angle={90} size={180} />
+```
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `size` | number | `400` | Outer square diameter in px |
+| `animated` | boolean | `true` | |
+| `angle` | 0 \| 90 \| 180 \| 270 | `0` | Static-frame angle when `animated={false}` |
+| `className` | string | `""` | |
+
+**Atomic composition:** pure layout primitive. The `voice-bg` keyframe lives in `tailwind.config.js` (`animate-voice-bg`) so the motion can be reused on any voice-experience surface without re-declaring it.
+
+---
+
+### Tailwind keyframes / animation tokens
+
+Beyond the original `spin-color` (LoadSpinner) and `onboarding-bg` (OnboardingBackground), two more keyframes were added in this Cara family:
+
+| Token | Where | What |
+|---|---|---|
+| `animate-cara-fade-in` | `CaraTypewriter` | 0.33 s `cubic-bezier(0.22, 1, 0.36, 1)` per-character fade — opacity 0 + black-25 + `blur(2px)` + 2 px drift → opacity 1 + black-50 + no blur → resting `text-black`. `both` fill mode so finished spans hold the resting state. |
+| `animate-voice-bg` | `VoiceBackgroundAnimation` | 16 s linear infinite rotation, `0deg → 360deg`. Same direction-of-spin convention as `spin-color`. |
+
+When adding new streaming / ambient motion, prefer extending these keyframes (or composing existing ones) over defining brand-new ones — the repeating "soft drift / soft fade-in" feel of the AI surfaces is part of the design language.
+
+---
+
+### Talking indicator — fixed-height bounding box (refresh)
+
+`TalkingIndicator` (in-person voice glyph) was tightened so its row height never fluctuates as the per-pill heights animate between 24 / 32 / 40 px. Outer row uses `flex h-[40px] min-h-[40px] max-h-[40px] shrink-0 items-center leading-none`; inner pill row also locks to `h-[40px]`. Per-pill `transition-[height]` (not `transition-all`) restricts the animation to height only, so the row's bounding box stays a stable 40 px regardless of which frame is active. The same pattern applies in the Recording component / In-person interview header.
+
+The component now lives in the **Small components** tab (with the other status indicators — Load spinner, Carousel dots) rather than under In-person interview, so visual indicators stay in one place.
+
+---
+
 ## Fonts
 
 Custom font: **TT Hoves Pro** — loaded via `@font-face` in `src/index.css` from `src/Fonts/`.
@@ -4782,6 +4995,15 @@ Examples of the pattern in practice:
 | `src/components/SpiderChartBlock.jsx` | 1061px hiring-criteria radar chart card — 10-axis A–J spider with 5-ring scale; 1+ candidate polygons (filled or stroked), optional legend (`CandidateNavRow` chips with per-series coloured discs) + summary; supports `selectedSeries` + `onSeriesSelect` for compare-mode highlight + interactive selection |
 | `src/components/PostReviewBlock.jsx` | 1062px post-interview review section card — 6 types × 2 panel attributes (12 Figma variants); slot-based body + `closedSummary` slot for score smileys / panel scores / "no score yet" caption; `overallFeedback` variant uses an H3 round-name header with description \| duration \| Interviewer meta row |
 | `src/components/ReviewQACard.jsx` | 314px black-5 read-only screening Q/A card — `EditPencilIcon` + question + bordered white answer frame; the answer frame `flex-1` so 3-up CSS-grid rows equalise card heights to the tallest neighbour without baked-in pixel heights |
+| `src/components/ThinkingIndicator.jsx` | Cara reply-pending loader — 5 × 24px circles with rotating complementary palette; auto-animates, `animated={false}` + `frame` for static showcases |
+| `src/components/CaraChatMessage.jsx` | Cara chat thread row (Figma 2042-1515) — 6 variants (response / user / loading / error / template / criteria); response variant supports streaming via `paragraphs` + `typing` props (renders `CaraTypewriter`) |
+| `src/components/CaraTypewriter.jsx` | Streaming-text animation primitive — characters reveal at `cps` chars/sec inside `animate-cara-fade-in` spans (black-25 → black with blur + drift) so a soft grey→black gradient slides along the leading edge of streaming text; default 79 cps |
+| `src/components/CaraChatInput.jsx` | 628px Cara chat input pill (Figma 2027-934) — 5 variants reachable via `mic` / `speaking` / `value` props (Start / Writing / speaking / Start no mic / Writing no mic); composes `TalkingIndicator` for the speaking state |
+| `src/components/AiPoweredActivity.jsx` | "Ai powered activity" badge (Figma 4794-8028) — `AiPoweredIcon` + 2-line 12px DemiBold label + optional `BetaIcon` chip |
+| `src/components/TalkingBlock.jsx` | Hero voice / thinking block (Figma 6092-107, 18 variants) — 4 states (start / ready / talking / thinking); talking auto-cycles 4 wave frames, thinking pulses vertical↔horizontal capsule inside a fixed-height bounding box |
+| `src/components/VoiceBackgroundAnimation.jsx` | 400×400 voice-experience backdrop (Figma 6092-133) — soft blurred pastel-green bloom orbiting clockwise on a 1.5×-oversized rotating layer + pixel-pinned radial mask, so the bloom never has a visible cutoff at any frame |
+| `src/Icons/svg/Sendfilled.svg` | Up-arrow filled circle SVG used by `RoundFilledButton` `type="send"` (Cara chat / Send pill) |
+| `src/Icons/svg/Speakingfilled.svg` | Microphone filled circle SVG used by `RoundFilledButton` `type="speaking"` (Cara chat / Speaking pill) |
 | `src/Icons/svg/more-questions.svg` | Speech-bubble + plus glyph used by `CoPilotContentBlock` follow-up frost variant — sibling of `reflection.svg` (which uses a `?` glyph) |
 | `src/Icons/svg/other-company-logos/` | Partner logo SVGs (accenture, avanade, cloudnova, equinix, ericsson) |
 | `src/prototype-images/` | Presenter headshots and reference photos used in Figma prototypes (not imported by components — for visual reference and ad-hoc use) |

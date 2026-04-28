@@ -8,7 +8,7 @@ import johnnyImg from './prototype-images/JohnnyCampbell.png'
 import EricssonSvg from './Icons/svg/other-company-logos/ericsson.svg?react'
 import AccentureSvg from './Icons/svg/other-company-logos/accenture.svg?react'
 import {
-  Button, RoundFilledButton, NpsSmileyButton, MoveButton, TabButton, FilterButton, Checkbox, RadioButton, CheckItem, SearchTag, AlertBadge, ProgressCircle, ItemsPerPage, Scrollbar, Tooltip, Toggle, ContentFilter, ProgressBadge, Pagination, ProgressBar, InfoBar, BrowserDownloadButton, SurveyOption, LoadSpinner, CarouselDots, IconActionButton, AccessIndicator, PerformanceCard, PresentedByBadge, OnboardingChoice, ContentMetaRow, Avatar, StepIndicator, PresenterImageCircle, FilterApply, Dropdown, DropdownList, UserRow, DropdownMenuItem, DropdownMenu, SearchInput, TextInput, DateInput, CalendarDate, CalendarDayOfWeek, CalendarMonthButton, CalendarYearButton, CalendarDropdownItem, CalendarDropdown, CalendarHeader, Calendar, DatePicker, LoginInput, Popup, Message, DateRangePopup, InterviewMethodBlock, InterviewRoundBlock, InterviewAddCandidateBlock, InterviewCandidateBlock, LaunchInterviewPopup, SidebarOption, SidebarSubOption, SidebarSection, Sidebar, AiChatSidebar, NavbarItem, NavBlock, AskCara, MenuRow, NavbarDropdownItem, NavbarDropdown, Navbar, ViewByToggle, WeeklyGoalBlock, WeeklyGoalCard, SearchLearningBlock, FilterDropdown, FilterBar, PageHeader, OnboardingBackground, LoginFooter, LanguageSelector, LoginSignupPanel, FreeTrialBlock, HomeGreeting, HomeBlock, InterviewMetricsBlock, HiringBlock, ResumeLearning, AssignedLearningBlock, InsightsRow, SortButton, InterviewFeedbackBlock, InterviewPerformanceBlock, RoleHeader, RolesBlock, DotsMenu, RolesPanel, CandidateHeader, CandidateBlock, CoPilotHeader, ConsentBlock, CoPilotContentBlock, CoPilotScoringPanel, CoPilotSection, InterviewCompleteButton, TalkingIndicator, RecordingComponent, InPersonInterviewHeader, InPersonHintBlock, InPersonNotes, InPersonInterviewBlock, CandidateNavRow, SpiderChartBlock, PostReviewBlock, ReviewQACard, ScoringBadge, InterviewPlanTabs, InterviewPlanTopbar, ScoringRubric, InterviewContentBlock, InterviewPlanBlock
+  Button, RoundFilledButton, NpsSmileyButton, MoveButton, TabButton, FilterButton, Checkbox, RadioButton, CheckItem, SearchTag, AlertBadge, ProgressCircle, ItemsPerPage, Scrollbar, Tooltip, Toggle, ContentFilter, ProgressBadge, Pagination, ProgressBar, InfoBar, BrowserDownloadButton, SurveyOption, LoadSpinner, CarouselDots, IconActionButton, AccessIndicator, PerformanceCard, PresentedByBadge, OnboardingChoice, ContentMetaRow, Avatar, StepIndicator, PresenterImageCircle, FilterApply, Dropdown, DropdownList, UserRow, DropdownMenuItem, DropdownMenu, SearchInput, TextInput, DateInput, CalendarDate, CalendarDayOfWeek, CalendarMonthButton, CalendarYearButton, CalendarDropdownItem, CalendarDropdown, CalendarHeader, Calendar, DatePicker, LoginInput, Popup, Message, DateRangePopup, InterviewMethodBlock, InterviewRoundBlock, InterviewAddCandidateBlock, InterviewCandidateBlock, LaunchInterviewPopup, SidebarOption, SidebarSubOption, SidebarSection, Sidebar, AiChatSidebar, NavbarItem, NavBlock, AskCara, MenuRow, NavbarDropdownItem, NavbarDropdown, Navbar, ViewByToggle, WeeklyGoalBlock, WeeklyGoalCard, SearchLearningBlock, FilterDropdown, FilterBar, PageHeader, OnboardingBackground, LoginFooter, LanguageSelector, LoginSignupPanel, FreeTrialBlock, HomeGreeting, HomeBlock, InterviewMetricsBlock, HiringBlock, ResumeLearning, AssignedLearningBlock, InsightsRow, SortButton, InterviewFeedbackBlock, InterviewPerformanceBlock, RoleHeader, RolesBlock, DotsMenu, RolesPanel, CandidateHeader, CandidateBlock, CoPilotHeader, ConsentBlock, CoPilotContentBlock, CoPilotScoringPanel, CoPilotSection, InterviewCompleteButton, TalkingIndicator, RecordingComponent, InPersonInterviewHeader, InPersonHintBlock, InPersonNotes, InPersonInterviewBlock, CandidateNavRow, SpiderChartBlock, PostReviewBlock, ReviewQACard, ThinkingIndicator, CaraChatMessage, CaraChatInput, AiPoweredActivity, TalkingBlock, VoiceBackgroundAnimation, ScoringBadge, InterviewPlanTabs, InterviewPlanTopbar, ScoringRubric, InterviewContentBlock, InterviewPlanBlock
 } from './components'
 import {
   StIcon, LogoHorizontal, LogoTextUnder, BetaIcon,
@@ -608,6 +608,8 @@ function ButtonsTab() {
             <RoundFilledButton type="rec" />
             <RoundFilledButton type="moveLeft" />
             <RoundFilledButton type="moveRight" />
+            <RoundFilledButton type="send" />
+            <RoundFilledButton type="speaking" />
           </div>
         </div>
       </Section>
@@ -1048,6 +1050,32 @@ function SmallComponentsTab() {
             <LoadSpinner size={40} />
             <LoadSpinner size={48} />
             <LoadSpinner size={64} />
+          </div>
+        </div>
+      </Section>
+
+      <Section title="Talking indicator">
+        <div className="flex flex-col gap-6">
+          <div>
+            <Label>Animated (default) — cycles Talking 1 → 4</Label>
+            <div className="flex h-[40px] items-center w-fit mt-4">
+              <TalkingIndicator />
+            </div>
+          </div>
+          <div>
+            <Label>Every frame (static)</Label>
+            <div className="flex flex-wrap gap-10 items-start mt-4">
+              {[0, 1, 2, 3, 4].map((i) => (
+                <div key={i} className="flex flex-col gap-2 items-center">
+                  <p className="text-xxs font-medium text-black-50 leading-[14px]">
+                    {i === 0 ? 'Start' : `Talking ${i}`}
+                  </p>
+                  <div className="flex h-[40px] items-center">
+                    <TalkingIndicator animated={false} frame={i} />
+                  </div>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </Section>
@@ -6443,32 +6471,10 @@ function InPersonInterviewTab() {
       <p className="text-sm text-black-75 max-w-[760px]">
         In-person interview — components used when the interviewer
         runs the interview face-to-face rather than over a video
-        conferencing tool. First component: the <code>TalkingIndicator</code>{' '}
-        voice-activity glyph (Figma node 16333-57926) that shows the
-        microphone is picking up the candidate's voice. Cycles through
-        5 frames automatically; pass <code>animated={'{false}'}</code>{' '}
-        and a <code>frame</code> prop (0–4) to render any single frame
-        statically.
+        conferencing tool. The <code>TalkingIndicator</code>{' '}
+        voice-activity glyph used inside the recording control lives
+        in the Small components tab.
       </p>
-
-      <Section title="Talking indicator — animated (default)">
-        <div className="inline-flex items-center w-fit">
-          <TalkingIndicator />
-        </div>
-      </Section>
-
-      <Section title="Talking indicator — every frame (static)">
-        <div className="flex flex-wrap gap-[40px] items-start">
-          {[0, 1, 2, 3, 4].map((i) => (
-            <div key={i} className="flex flex-col gap-[8px] items-center">
-              <p className="text-xxs font-medium text-black-50">
-                {i === 0 ? 'Start' : `Talking ${i}`}
-              </p>
-              <TalkingIndicator animated={false} frame={i} />
-            </div>
-          ))}
-        </div>
-      </Section>
 
       <p className="text-sm text-black-75 max-w-[760px] mt-[8px]">
         Recording control (Figma node 16333-58033) — label +{' '}
@@ -7361,6 +7367,279 @@ function InteractiveCompare({ compareAll, summaryAll, summaryFor }) {
   )
 }
 
+function CaraChatTab() {
+  return (
+    <div className="flex flex-col gap-[40px]">
+      <p className="text-sm text-black-75 max-w-[760px]">
+        Cara chat — components for the AI assistant chat surface. First
+        component: <code>ThinkingIndicator</code> (Figma node 2023-875){' '}
+        — Cara's reply-pending loader. Five 24px circles whose
+        complementary-palette colours rotate right one position per
+        frame, producing a soft wave across the row. Cycles 5 frames
+        automatically; pass <code>animated={'{false}'}</code> and a{' '}
+        <code>frame</code> prop (0–4) to render any single frame statically.
+      </p>
+
+      <Section title="Thinking indicator — animated (default)">
+        <div className="inline-flex items-center w-fit">
+          <ThinkingIndicator />
+        </div>
+      </Section>
+
+      <Section title="Thinking indicator — five static frames">
+        <div className="flex flex-col gap-[12px]">
+          {[0, 1, 2, 3, 4].map((f) => (
+            <div key={f} className="flex items-center gap-[16px]">
+              <span className="text-xs font-medium text-black-75 w-[80px]">
+                Frame {String(f + 1).padStart(2, '0')}
+              </span>
+              <ThinkingIndicator animated={false} frame={f} />
+            </div>
+          ))}
+        </div>
+      </Section>
+
+      <Section title="Cara ST loading — Thinking indicator under name row">
+        <CaraChatMessage variant="loading" src={caraImg} />
+      </Section>
+
+      <CaraChatStreamingShowcase />
+
+      <CaraChatMessageShowcase />
+
+      <CaraChatInputShowcase />
+
+      <Section title="AI powered activity badge — Default & beta">
+        <div className="flex flex-col gap-[24px]">
+          <AiPoweredActivity />
+          <AiPoweredActivity beta />
+        </div>
+      </Section>
+
+      <Section title="Talking block — hero voice / thinking states">
+        <div className="flex flex-col gap-[40px]">
+          <div className="flex flex-col gap-[16px]">
+            <VariantLabel>Start — single 80px disc (resting pre-state)</VariantLabel>
+            <TalkingBlock state="start" />
+          </div>
+
+          <div className="flex flex-col gap-[16px]">
+            <VariantLabel>Ready — 4 capsules in a 368px row</VariantLabel>
+            <TalkingBlock state="ready" />
+          </div>
+
+          <div className="flex flex-col gap-[16px]">
+            <VariantLabel>Talking — animated wave (cycles Talking 1 → 4)</VariantLabel>
+            <TalkingBlock state="talking" />
+          </div>
+
+          <div className="flex flex-col gap-[16px]">
+            <VariantLabel>Talking — every static frame</VariantLabel>
+            <div className="flex flex-wrap gap-[40px] items-end">
+              {[0, 1, 2, 3].map((f) => (
+                <div key={f} className="flex flex-col gap-[8px] items-center">
+                  <p className="text-xxs font-medium text-black-50">Talking {f + 1}</p>
+                  <TalkingBlock state="talking" animated={false} frame={f} />
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="flex flex-col gap-[16px]">
+            <VariantLabel>Thinking — capsule pulse on rotating voice backdrop</VariantLabel>
+            <div className="relative size-[400px]">
+              <VoiceBackgroundAnimation className="absolute inset-0" />
+              <div className="absolute inset-0 flex items-center justify-center">
+                <TalkingBlock state="thinking" />
+              </div>
+            </div>
+          </div>
+
+          <div className="flex flex-col gap-[16px]">
+            <VariantLabel>Thinking — both static frames (no backdrop)</VariantLabel>
+            <div className="flex gap-[40px] items-center">
+              <div className="flex flex-col gap-[8px] items-center">
+                <p className="text-xxs font-medium text-black-50">Vertical</p>
+                <TalkingBlock state="thinking" animated={false} frame={0} />
+              </div>
+              <div className="flex flex-col gap-[8px] items-center">
+                <p className="text-xxs font-medium text-black-50">Horizontal</p>
+                <TalkingBlock state="thinking" animated={false} frame={1} />
+              </div>
+            </div>
+          </div>
+
+          <div className="flex flex-col gap-[16px]">
+            <VariantLabel>Voice background animation — 4 static rotation frames</VariantLabel>
+            <div className="flex flex-wrap gap-[24px]">
+              {[0, 90, 180, 270].map((a) => (
+                <div key={a} className="flex flex-col gap-[8px] items-center">
+                  <p className="text-xxs font-medium text-black-50">{a}°</p>
+                  <VoiceBackgroundAnimation size={180} animated={false} angle={a} />
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </Section>
+    </div>
+  )
+}
+
+const CARA_STREAM_PARAGRAPHS = [
+  'Great, your task is to create a good behavioral interview question for this skill:',
+  'Communication: The ability to effectively communicate and actively listen to clients and team members, adapting to various communication styles, delivering clear, persuasive messages, and accurately interpreting client feedback and needs.',
+  'What would you ask a candidate to assess their communication skills?',
+]
+
+function CaraChatStreamingShowcase() {
+  const [runId, setRunId] = useState(0)
+  const [done, setDone] = useState(false)
+  return (
+    <Section title="Coach ST responding — streaming with gradient fade-in">
+      <div className="flex flex-col gap-[16px]">
+        <p className="text-xs font-medium text-black-75 max-w-[760px]">
+          The same response variant typed out at 79 cps. Each
+          freshly-streamed character runs the <code>cara-fade-in</code>{' '}
+          keyframe (black-25 → black with a 2px upward drift + tiny
+          blur), so a soft grey→black gradient slides along the leading
+          edge of the text as it appears.
+        </p>
+        <CaraChatMessage
+          key={runId}
+          variant="response"
+          src={caraImg}
+          typing
+          paragraphs={CARA_STREAM_PARAGRAPHS}
+          onTypingDone={() => setDone(true)}
+        />
+        <div className="flex items-center gap-[16px]">
+          <Button
+            size="small"
+            iconRight={<ResetIcon size={12} className="-scale-x-100" />}
+            onClick={() => { setDone(false); setRunId((n) => n + 1) }}
+          >
+            Replay
+          </Button>
+          <span className="text-xs font-medium text-black-50">
+            {done ? 'Streaming complete.' : 'Streaming…'}
+          </span>
+        </div>
+      </div>
+    </Section>
+  )
+}
+
+function CaraChatInputShowcase() {
+  const [textMic, setTextMic] = useState('')
+  const [textNoMic, setTextNoMic] = useState('')
+  const [speaking, setSpeaking] = useState(false)
+  return (
+    <Section title="Cara chat input — all 5 variants">
+      <div className="flex flex-col gap-[32px]">
+        <VariantLabel>Start — mic + placeholder + disabled (grey) Send</VariantLabel>
+        <CaraChatInput
+          value=""
+          onChange={() => {}}
+          onSend={() => {}}
+        />
+
+        <VariantLabel>Writing — mic + text + active (emerald) Send</VariantLabel>
+        <CaraChatInput
+          value="Would you say you have been an effective communicator in your past jobs?"
+          onChange={() => {}}
+          onSend={() => {}}
+        />
+
+        <VariantLabel>Speaking — ocean × close + TalkingIndicator + active Send</VariantLabel>
+        <CaraChatInput
+          speaking
+          onCancelSpeaking={() => {}}
+          onSend={() => {}}
+        />
+
+        <VariantLabel>Start no mic — placeholder + disabled Send</VariantLabel>
+        <CaraChatInput
+          mic={false}
+          value=""
+          onChange={() => {}}
+          onSend={() => {}}
+        />
+
+        <VariantLabel>Writing no mic — text + active Send</VariantLabel>
+        <CaraChatInput
+          mic={false}
+          value="Would you say you have been an effective communicator in your past jobs?"
+          onChange={() => {}}
+          onSend={() => {}}
+        />
+
+        <VariantLabel>Interactive — type to flip Send active; click mic to toggle Speaking</VariantLabel>
+        <CaraChatInput
+          value={speaking ? '' : textMic}
+          onChange={setTextMic}
+          speaking={speaking}
+          onMicClick={() => setSpeaking(true)}
+          onCancelSpeaking={() => setSpeaking(false)}
+          onSend={() => { setSpeaking(false); setTextMic('') }}
+        />
+
+        <VariantLabel>Interactive — no mic</VariantLabel>
+        <CaraChatInput
+          mic={false}
+          value={textNoMic}
+          onChange={setTextNoMic}
+          onSend={() => setTextNoMic('')}
+        />
+      </div>
+    </Section>
+  )
+}
+
+function CaraChatMessageShowcase() {
+  return (
+    <Section title="Cara chat message — remaining variants">
+      <div className="flex flex-col gap-[32px]">
+        <VariantLabel>Coach ST responding — multi-paragraph reply</VariantLabel>
+        <CaraChatMessage variant="response" src={caraImg}>
+          <p>Great, your task is to create a good behavioral interview question for this skill:</p>
+          <p>
+            Communication: The ability to effectively communicate and actively listen to clients
+            and team members, adapting to various communication styles, delivering clear,
+            persuasive messages, and accurately interpreting client feedback and needs.
+          </p>
+          <p>What would you ask a candidate to assess their communication skills?</p>
+        </CaraChatMessage>
+
+        <VariantLabel>Error blocked — error caption + Try again CTA</VariantLabel>
+        <CaraChatMessage variant="error" src={caraImg} onTryAgain={() => {}} />
+
+        <VariantLabel>User asking — pear pill (left)</VariantLabel>
+        <CaraChatMessage
+          variant="user"
+          message="How would you describe your communication style?"
+        />
+
+        <VariantLabel>Template block (green) — frost pill with Review template CTA</VariantLabel>
+        <CaraChatMessage
+          variant="template"
+          title="Product manager"
+          onInfo={() => {}}
+          onReviewTemplate={() => {}}
+        />
+
+        <VariantLabel>Criteria block — frost numbered item with × remove button</VariantLabel>
+        <CaraChatMessage
+          variant="criteria"
+          number={1}
+          text="Demonstrated experience managing the lifecycle of a product (from ideation to launch and iteration)"
+          onRemove={() => {}}
+        />
+      </div>
+    </Section>
+  )
+}
+
 const TABS = [
   { id: 'colours',    label: 'Colours',          Component: ColoursTab },
   { id: 'fonts',      label: 'Fonts',            Component: FontsTab },
@@ -7375,6 +7654,7 @@ const TABS = [
   { id: 'navbar',     label: 'Nav bar',          Component: NavBarTab },
   { id: 'headers',    label: 'Header blocks',    Component: HeaderBlocksTab },
   { id: 'login',      label: 'Login/Onboarding', Component: LoginOnboardingTab },
+  { id: 'cara-chat',  label: 'Cara chat',         Component: CaraChatTab },
   { id: 'home',       label: 'Home/Interview performance', Component: HomePageTab },
   { id: 'hire',       label: 'Hire',             Component: HireTab },
   { id: 'interview-plan', label: 'Interview plan', Component: InterviewIntelligenceTab },

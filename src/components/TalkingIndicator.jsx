@@ -98,13 +98,13 @@ export default function TalkingIndicator({
     <div
       role="img"
       aria-label={ariaLabel}
-      className={`inline-flex h-[40px] items-center ${className}`}
+      className={`flex h-[40px] min-h-[40px] max-h-[40px] shrink-0 items-center leading-none ${className}`}
     >
-      <div className="flex items-center gap-[4px]">
+      <div className="flex h-[40px] items-center gap-[4px]">
         {pills.map((p, i) => (
           <div
             key={i}
-            className={`w-[24px] rounded-[12px] ${p.bg} transition-all duration-150 ease-linear`}
+            className={`w-[24px] rounded-[12px] ${p.bg} transition-[height] duration-150 ease-linear`}
             style={{ height: p.h }}
           />
         ))}

@@ -92,6 +92,16 @@ module.exports = {
         // so the pastel hot-spot drifts across the viewport without
         // any rotation artefacts / visible seams.
         'onboarding-bg': 'onboarding-bg 30s ease-in-out infinite',
+        // Cara typewriter — each freshly-streamed character fades from
+        // black-25 → black with a tiny upward drift so a soft gradient
+        // appears at the leading edge of streaming AI replies.
+        'cara-fade-in': 'cara-fade-in 0.33s cubic-bezier(0.22, 1, 0.36, 1) both',
+        // Voice-experience hero background — a soft pastel→lime
+        // radial bloom slowly orbiting behind the `TalkingBlock`
+        // thinking state. Same direction-of-spin convention as
+        // `spin-color`; 16s makes the motion calm enough that the
+        // hot-spot drift reads as ambient rather than active.
+        'voice-bg': 'voice-bg 16s linear infinite',
       },
       keyframes: {
         'spin-color': {
@@ -105,6 +115,15 @@ module.exports = {
           '0%':   { backgroundPosition:   '0% 50%' },
           '50%':  { backgroundPosition: '100% 50%' },
           '100%': { backgroundPosition:   '0% 50%' },
+        },
+        'cara-fade-in': {
+          '0%':   { opacity: '0', color: '#C1C1C1', filter: 'blur(2px)', transform: 'translateY(2px)' },
+          '60%':  { opacity: '1', color: '#8A8A89', filter: 'blur(0)',   transform: 'translateY(0)' },
+          '100%': { opacity: '1', color: '#1D1D1B', filter: 'blur(0)',   transform: 'translateY(0)' },
+        },
+        'voice-bg': {
+          '0%':   { transform: 'rotate(0deg)' },
+          '100%': { transform: 'rotate(360deg)' },
         },
       },
     },
