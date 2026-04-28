@@ -8,7 +8,7 @@ import johnnyImg from './prototype-images/JohnnyCampbell.png'
 import EricssonSvg from './Icons/svg/other-company-logos/ericsson.svg?react'
 import AccentureSvg from './Icons/svg/other-company-logos/accenture.svg?react'
 import {
-  Button, RoundFilledButton, NpsSmileyButton, MoveButton, TabButton, FilterButton, Checkbox, RadioButton, CheckItem, SearchTag, AlertBadge, ProgressCircle, ItemsPerPage, Scrollbar, Tooltip, Toggle, ContentFilter, ProgressBadge, Pagination, ProgressBar, InfoBar, BrowserDownloadButton, SurveyOption, LoadSpinner, CarouselDots, IconActionButton, AccessIndicator, PerformanceCard, PresentedByBadge, OnboardingChoice, ContentMetaRow, Avatar, StepIndicator, PresenterImageCircle, FilterApply, Dropdown, DropdownList, UserRow, DropdownMenuItem, DropdownMenu, SearchInput, TextInput, DateInput, CalendarDate, CalendarDayOfWeek, CalendarMonthButton, CalendarYearButton, CalendarDropdownItem, CalendarDropdown, CalendarHeader, Calendar, DatePicker, LoginInput, Popup, Message, DateRangePopup, InterviewMethodBlock, InterviewRoundBlock, InterviewAddCandidateBlock, InterviewCandidateBlock, LaunchInterviewPopup, SidebarOption, SidebarSubOption, SidebarSection, Sidebar, AiChatSidebar, NavbarItem, NavBlock, AskCara, MenuRow, NavbarDropdownItem, NavbarDropdown, Navbar, ViewByToggle, WeeklyGoalBlock, WeeklyGoalCard, SearchLearningBlock, FilterDropdown, FilterBar, PageHeader, OnboardingBackground, LoginFooter, LanguageSelector, LoginSignupPanel, FreeTrialBlock, HomeGreeting, HomeBlock, InterviewMetricsBlock, HiringBlock, ResumeLearning, AssignedLearningBlock, InsightsRow, SortButton, InterviewFeedbackBlock, InterviewPerformanceBlock, RoleHeader, RolesBlock, DotsMenu, RolesPanel, CandidateHeader, CandidateBlock, CoPilotHeader, ConsentBlock, CoPilotContentBlock, CoPilotScoringPanel, CoPilotSection, InterviewCompleteButton, TalkingIndicator, RecordingComponent, InPersonInterviewHeader, InPersonHintBlock, InPersonNotes, InPersonInterviewBlock, ScoringBadge, InterviewPlanTabs, InterviewPlanTopbar, ScoringRubric, InterviewContentBlock, InterviewPlanBlock
+  Button, RoundFilledButton, NpsSmileyButton, MoveButton, TabButton, FilterButton, Checkbox, RadioButton, CheckItem, SearchTag, AlertBadge, ProgressCircle, ItemsPerPage, Scrollbar, Tooltip, Toggle, ContentFilter, ProgressBadge, Pagination, ProgressBar, InfoBar, BrowserDownloadButton, SurveyOption, LoadSpinner, CarouselDots, IconActionButton, AccessIndicator, PerformanceCard, PresentedByBadge, OnboardingChoice, ContentMetaRow, Avatar, StepIndicator, PresenterImageCircle, FilterApply, Dropdown, DropdownList, UserRow, DropdownMenuItem, DropdownMenu, SearchInput, TextInput, DateInput, CalendarDate, CalendarDayOfWeek, CalendarMonthButton, CalendarYearButton, CalendarDropdownItem, CalendarDropdown, CalendarHeader, Calendar, DatePicker, LoginInput, Popup, Message, DateRangePopup, InterviewMethodBlock, InterviewRoundBlock, InterviewAddCandidateBlock, InterviewCandidateBlock, LaunchInterviewPopup, SidebarOption, SidebarSubOption, SidebarSection, Sidebar, AiChatSidebar, NavbarItem, NavBlock, AskCara, MenuRow, NavbarDropdownItem, NavbarDropdown, Navbar, ViewByToggle, WeeklyGoalBlock, WeeklyGoalCard, SearchLearningBlock, FilterDropdown, FilterBar, PageHeader, OnboardingBackground, LoginFooter, LanguageSelector, LoginSignupPanel, FreeTrialBlock, HomeGreeting, HomeBlock, InterviewMetricsBlock, HiringBlock, ResumeLearning, AssignedLearningBlock, InsightsRow, SortButton, InterviewFeedbackBlock, InterviewPerformanceBlock, RoleHeader, RolesBlock, DotsMenu, RolesPanel, CandidateHeader, CandidateBlock, CoPilotHeader, ConsentBlock, CoPilotContentBlock, CoPilotScoringPanel, CoPilotSection, InterviewCompleteButton, TalkingIndicator, RecordingComponent, InPersonInterviewHeader, InPersonHintBlock, InPersonNotes, InPersonInterviewBlock, CandidateNavRow, SpiderChartBlock, PostReviewBlock, ReviewQACard, ScoringBadge, InterviewPlanTabs, InterviewPlanTopbar, ScoringRubric, InterviewContentBlock, InterviewPlanBlock
 } from './components'
 import {
   StIcon, LogoHorizontal, LogoTextUnder, BetaIcon,
@@ -6873,6 +6873,494 @@ function InPersonInterviewBlockShowcase() {
   )
 }
 
+function PostInterviewReviewTab() {
+  const [selected, setSelected] = useState('ethan')
+  const candidates = [
+    { id: 'ethan',  name: 'Ethan Sunburst' },
+    { id: 'amelia', name: 'Amelia Brightwater' },
+    { id: 'jonas',  name: 'Jonas Riverstone' },
+    { id: 'maya',   name: 'Maya Moonbeam' },
+  ]
+
+  return (
+    <div className="flex flex-col gap-[40px]">
+      <p className="text-sm text-black-75 max-w-[760px]">
+        Post interview review — components used after the interview when
+        the reviewer is going through the captured notes and scoring. First
+        component: <code>CandidateNavRow</code> (Figma node 13608-9176) —
+        the compact 16px-avatar + 14px-DemiBold-name pill used to navigate
+        between candidates being reviewed. Three states: default, hover
+        (CSS only), and Selected.
+      </p>
+
+      <Section title="States">
+        <div className="flex flex-col items-start gap-[8px]">
+          <CandidateNavRow name="Ethan Sunburst" />
+          <CandidateNavRow name="Ethan Sunburst" className="bg-pear" />
+          <CandidateNavRow name="Ethan Sunburst" selected />
+        </div>
+      </Section>
+
+      <Section title="Interactive list — pick a candidate to review">
+        <div className="flex flex-col items-start gap-[8px]">
+          {candidates.map((c) => (
+            <CandidateNavRow
+              key={c.id}
+              name={c.name}
+              selected={selected === c.id}
+              onClick={() => setSelected(c.id)}
+            />
+          ))}
+        </div>
+      </Section>
+
+      <SpiderChartBlockShowcase />
+
+      <PostReviewBlockShowcase />
+    </div>
+  )
+}
+
+const SPIDER_DEFAULT_CRITERIA = [
+  { letter: 'A', label: 'Skills and Motivation' },
+  { letter: 'B', label: 'Strategic Thinking for Positioning and Messaging' },
+  { letter: 'C', label: 'Content Creation Across Various Channels' },
+  { letter: 'D', label: 'Data and Metrics-Driven Decision-Making' },
+  { letter: 'E', label: 'Demonstrated Success in Go-to-Market Strategies' },
+  { letter: 'F', label: 'Proven Track Record of Driving High Product Adoption' },
+  { letter: 'G', label: 'Communication Skills' },
+  { letter: 'H', label: 'Teamwork' },
+  { letter: 'I', label: 'Fit with the Broader Team' },
+  { letter: 'J', label: 'Motivation' },
+]
+
+function checkOnly(letters) {
+  const set = new Set(letters)
+  return SPIDER_DEFAULT_CRITERIA.map((c) => ({ ...c, checked: set.has(c.letter) }))
+}
+
+function SpiderChartBlockShowcase() {
+  // Round 01 — only A assessed (skills + motivation), partial filled polygon
+  const round1 = {
+    criteria: checkOnly(['A']),
+    series: [{ name: 'Ethan Sunburst', color: '#147D5C', scores: [4, 0, 0, 0, 0, 0, 0, 0, 0, 0], filled: true }],
+  }
+  // Round 02 — A,B,I assessed
+  const round2 = {
+    criteria: checkOnly(['A', 'B', 'I']),
+    series: [{ name: 'Ethan Sunburst', color: '#147D5C', scores: [4, 3, 0, 0, 0, 0, 0, 0, 4, 0], filled: true }],
+  }
+  // Round 03 — all assessed, full polygon
+  const round3 = {
+    criteria: checkOnly(['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J']),
+    series: [{ name: 'Ethan Sunburst', color: '#147D5C', scores: [4, 4, 5, 4, 4, 4, 4, 4, 4, 4], filled: true }],
+  }
+
+  // Compare scenarios — multi-candidate stroked-only overlays
+  const ETHAN  = { name: 'Ethan Sunburst',  color: '#02271F' } // ocean
+  const MAYA   = { name: 'Maya Moonbeam',   color: '#97F881' } // lime
+  const LIAM   = { name: 'Liam Starshine',  color: '#147D5C' } // emerald
+
+  const compareCriteria = checkOnly(['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J'])
+
+  const compareAll = {
+    criteria: compareCriteria,
+    series: [
+      { ...ETHAN, scores: [5, 4, 4, 3, 4, 3, 4, 5, 4, 3] },
+      { ...MAYA,  scores: [4, 3, 3, 4, 5, 5, 3, 4, 3, 4] },
+      { ...LIAM,  scores: [4, 5, 5, 4, 4, 4, 3, 3, 3, 3] },
+    ],
+  }
+
+  const summaryAll = (
+    <>
+      <p>
+        When comparing candidates, <strong className="font-demibold">Maya Moonbeam</strong> and{' '}
+        <strong className="font-demibold">Liam Starshine</strong> both demonstrated relevant
+        experience with cross-functional teams, but feedback suggests that each focused on different
+        aspects — <strong className="font-demibold">Maya Moonbeam</strong> on influence, and{' '}
+        <strong className="font-demibold">Liam Starshine</strong> on delivery execution.
+      </p>
+      <p className="mt-[18px]">
+        Only <strong className="font-demibold">Ethan Sunburst</strong> received strong ratings from
+        all interviewers on stakeholder alignment, which may be an important area for further
+        discussion depending on team priorities. Some overlap exists in scoring between{' '}
+        <strong className="font-demibold">Ethan Sunburst</strong> and{' '}
+        <strong className="font-demibold">Maya Moonbeam</strong> on leadership potential, though
+        there was divergence in how their responses were interpreted.
+      </p>
+    </>
+  )
+
+  const summaryFor = (name, focus) => (
+    <>
+      <p>
+        Only <strong className="font-demibold">{name}</strong> received strong ratings from all
+        interviewers on stakeholder alignment, which may be an important area for further
+        discussion depending on team priorities.
+      </p>
+      <p className="mt-[18px]">
+        Interviewers noted consistent scoring for <strong className="font-demibold">{name}</strong>{' '}
+        in the area of {focus}, particularly in responses to scenario-based questions. Multiple
+        interviewers provided additional commentary highlighting how{' '}
+        <strong className="font-demibold">{name}</strong> structured their examples.
+      </p>
+    </>
+  )
+
+  return (
+    <Section title="Spider chart block — all 8 Figma variants">
+      <div className="flex flex-col gap-[24px]">
+        <VariantLabel>round 0 — no criteria assessed yet (empty radar)</VariantLabel>
+        <SpiderChartBlock criteria={checkOnly([])} series={[]} />
+
+        <VariantLabel>Round 01 — only criterion A assessed</VariantLabel>
+        <SpiderChartBlock {...round1} />
+
+        <VariantLabel>Round 02 — A, B, I assessed</VariantLabel>
+        <SpiderChartBlock {...round2} />
+
+        <VariantLabel>Round 03 — all criteria assessed (full polygon)</VariantLabel>
+        <SpiderChartBlock {...round3} />
+
+        <VariantLabel>
+          Compare completed candidates — all 3 stroked overlays, no selection, summary covers
+          everyone
+        </VariantLabel>
+        <SpiderChartBlock
+          title="Candidate performance overview"
+          {...compareAll}
+          summaryTitle="Interview summary: All candidates"
+          summary={summaryAll}
+        />
+
+        <VariantLabel>
+          Compare completed candidates 1 — Ethan Sunburst selected (filled polygon + frost legend
+          chip + per-candidate summary)
+        </VariantLabel>
+        <SpiderChartBlock
+          title="Candidate performance overview"
+          {...compareAll}
+          selectedSeries="Ethan Sunburst"
+          summaryTitle="Interview summary: Ethan Sunburst"
+          summary={summaryFor('Ethan Sunburst', 'stakeholder communication')}
+        />
+
+        <VariantLabel>Compare completed candidates 2 — Maya Moonbeam selected</VariantLabel>
+        <SpiderChartBlock
+          title="Candidate performance overview"
+          {...compareAll}
+          selectedSeries="Maya Moonbeam"
+          summaryTitle="Interview summary: Maya Moonbeam"
+          summary={summaryFor('Maya Moonbeam', 'cross-functional influence')}
+        />
+
+        <VariantLabel>Compare completed candidates 3 — Liam Starshine selected</VariantLabel>
+        <SpiderChartBlock
+          title="Candidate performance overview"
+          {...compareAll}
+          selectedSeries="Liam Starshine"
+          summaryTitle="Interview summary: Liam Starshine"
+          summary={summaryFor('Liam Starshine', 'delivery execution')}
+        />
+
+        <VariantLabel>
+          Bonus — interactive: click a candidate in the legend to swap which one's filled.
+          Clicking the same candidate again deselects and returns to the all-stroked / all-candidates view.
+        </VariantLabel>
+        <InteractiveCompare
+          compareAll={compareAll}
+          summaryAll={summaryAll}
+          summaryFor={summaryFor}
+        />
+      </div>
+    </Section>
+  )
+}
+
+/* ─── Post review block showcase ─────────────────────────────────── */
+
+const POST_REVIEW_SUMMARY =
+  'The candidate shared their background in product marketing, highlighting experience with messaging strategy, cross-functional collaboration, and a strong interest in joining a product-led company.'
+
+const POST_REVIEW_NOTES =
+  'The candidate was enthusiastic about the role and actively participated in the discussion.'
+
+const POST_REVIEW_OVERALL =
+  'The candidate demonstrated a strong understanding of product positioning, messaging, and go-to-market strategies. Communication skills are clear and confident, with the ability to articulate value propositions effectively. Experience collaborating cross-functionally with product, sales, and marketing teams was evident.'
+
+const POST_REVIEW_HIRING_RUBRIC = [
+  { state: 'nonExisting',  description: "Candidate don't have this criteria." },
+  { state: 'sad',          description: 'Generic global messaging.' },
+  { state: 'somewhatSad',  description: 'Clear story + one metric.' },
+  { state: 'neutral',      description: 'Clear adaptation + one test.' },
+  { state: 'somewhatHappy', description: 'Multiple refinements based on feedback.' },
+  { state: 'happy',        description: 'Data-driven localization with high engagement.' },
+]
+
+const POST_REVIEW_SCREENING_QS = [
+  'What are your current salary expectations?',
+  'What is your current notice period or availability?',
+  'Are you eligible to work in the Country/Region that this role is based in?',
+  'What prompted your interest in this role and our company?',
+  'Why are you leaving (or why did you leave) your current/most recent role?',
+]
+
+const POST_REVIEW_PANEL_FEEDBACK = [
+  {
+    name: 'Maria Smith',
+    feedback:
+      'The candidate shows strong expertise in product positioning, messaging, and go-to-market strategies. Communication is clear and confident, with an ability to articulate value propositions effectively. They also demonstrate solid experience collaborating with product, sales, and marketing teams. This is very important for continuing growing as a leader.',
+  },
+  {
+    name: 'Jordan Lee',
+    feedback:
+      'The candidate demonstrates a deep understanding of product positioning, messaging, and go-to-market planning. They communicate with confidence and clarity, effectively highlighting value propositions. Their background reflects meaningful collaboration across product, sales, and marketing functions.',
+  },
+]
+
+function PanelFeedbackRow() {
+  return (
+    <div className="flex gap-[24px] items-start w-[998px]">
+      {POST_REVIEW_PANEL_FEEDBACK.map((p) => (
+        <InPersonHintBlock
+          key={p.name}
+          tone="pear"
+          icon={<ArticleIcon size={20} />}
+          title={`General feedback from ${p.name}`}
+          description={p.feedback}
+          fluid
+        />
+      ))}
+    </div>
+  )
+}
+
+function ReviewIntroBody() {
+  return (
+    <div className="flex gap-[24px] items-stretch">
+      <InterviewContentBlock type="aiSummary" summary={POST_REVIEW_SUMMARY} />
+      <InterviewContentBlock type="myNotes" notes={POST_REVIEW_NOTES} />
+    </div>
+  )
+}
+
+function ReviewScreeningBody() {
+  // CSS Grid: 3 fixed-width 314px columns + auto rows. Items in the
+  // same row inherit the row's max height, so cards line up to the
+  // tallest neighbour exactly like Figma — without us having to
+  // hardcode `h-[212px]` per Figma frame.
+  return (
+    <>
+      <InterviewContentBlock type="aiSummary" summary={POST_REVIEW_SUMMARY} />
+      <div className="grid grid-cols-[repeat(3,314px)] gap-[24px] w-full">
+        {POST_REVIEW_SCREENING_QS.map((q) => (
+          <ReviewQACard
+            key={q}
+            question={q}
+            answer={POST_REVIEW_NOTES}
+            fluid
+            className="h-full"
+          />
+        ))}
+      </div>
+    </>
+  )
+}
+
+function ReviewCriteriaBody() {
+  return (
+    <>
+      <div className="flex gap-[24px] items-stretch">
+        <InterviewContentBlock type="aiSummary" summary={POST_REVIEW_SUMMARY} />
+        <InterviewContentBlock type="myNotes" notes={POST_REVIEW_NOTES} />
+      </div>
+      <ScoringRubric items={POST_REVIEW_HIRING_RUBRIC} />
+    </>
+  )
+}
+
+function FullWidthOverallNotes() {
+  // Black-5 wrapper card whose body is a bordered "Overall feedback"
+  // textarea. Mirrors the InterviewContentBlock myNotes shape but
+  // stretched to the card's full inner width (998px) instead of 487px.
+  return (
+    <div className="bg-black-5 rounded-[5px] px-[24px] py-[16px] flex flex-col gap-[6px] items-start w-full">
+      <div className="flex gap-[8px] items-center">
+        <span className="inline-flex shrink-0 size-[20px] text-black">
+          <EditPencilIcon size={20} />
+        </span>
+        <p className="text-sm-strong font-demibold leading-[18px] text-black">
+          Overall feedback
+        </p>
+      </div>
+      <div className="bg-white border border-black rounded-[8px] px-[12px] py-[8px] min-h-[120px] w-full shadow-[0px_1px_2px_0px_rgba(16,24,40,0.05)]">
+        <p className="text-sm font-regular leading-[18px] text-black">
+          {POST_REVIEW_OVERALL}
+        </p>
+      </div>
+    </div>
+  )
+}
+
+const POST_REVIEW_INTRO_HEADER = {
+  title: 'Introduction',
+  duration: '5 mins',
+  goal: 'Establish a good first impression',
+}
+
+const POST_REVIEW_SCREENING_HEADER = {
+  title: 'Practical & Logistics',
+  duration: '10 mins',
+  goal: 'Confirm non-negotiables early to avoid misalignment',
+}
+
+const POST_REVIEW_OVERALL_HEADER = {
+  variant: 'overallFeedback',
+  title: 'Screening Interview',
+  description: 'Confirm basic qualifications, align on initial skills, and understand motivation.',
+  duration: '30 mins',
+  interviewer: 'Maria Smith',
+}
+
+function PostReviewBlockShowcase() {
+  return (
+    <Section title="Post review block — all 12 Figma variants (6 types × 2 panel attributes)">
+      <div className="flex flex-col gap-[24px]">
+        {/* Closed states — header only */}
+        <VariantLabel>Intro/closeout — Closed (Panel No)</VariantLabel>
+        <PostReviewBlock {...POST_REVIEW_INTRO_HEADER} defaultCollapsed />
+
+        <VariantLabel>No score yet — Closed (Panel No)</VariantLabel>
+        <PostReviewBlock
+          {...POST_REVIEW_INTRO_HEADER}
+          defaultCollapsed
+          closedSummary={
+            <span className="text-sm font-regular leading-[18px] text-black whitespace-nowrap">
+              Criteria has not been scored yet
+            </span>
+          }
+        />
+
+        <VariantLabel>Score — Closed (Panel No)</VariantLabel>
+        <PostReviewBlock
+          {...POST_REVIEW_INTRO_HEADER}
+          defaultCollapsed
+          closedSummary={
+            <ScoringBadge
+              state="somewhatHappy"
+              selected
+              users={['Maria Smith']}
+            />
+          }
+        />
+
+        <VariantLabel>
+          Score — Closed (Panel Yes — 3 panelists with counts; hover any
+          smiley to see who voted)
+        </VariantLabel>
+        <PostReviewBlock
+          {...POST_REVIEW_INTRO_HEADER}
+          defaultCollapsed
+          closedSummary={
+            <div className="flex gap-[40px] items-center">
+              <ScoringBadge
+                state="neutral"
+                selected
+                count={2}
+                users={['Maria Smith', 'Jordan Lee']}
+              />
+              <ScoringBadge
+                state="somewhatHappy"
+                selected
+                count={2}
+                users={['Priya Patel', 'Tom Reyes']}
+              />
+              <ScoringBadge
+                state="happy"
+                selected
+                count={2}
+                users={['Anika Rao', 'Chris Mendez']}
+              />
+            </div>
+          }
+        />
+
+        {/* Intro/closeout open — Panel No / Yes */}
+        <VariantLabel>Intro/closeout — Open (Panel No)</VariantLabel>
+        <PostReviewBlock {...POST_REVIEW_INTRO_HEADER}>
+          <ReviewIntroBody />
+        </PostReviewBlock>
+
+        <VariantLabel>Intro/closeout — Open (Panel Yes)</VariantLabel>
+        <PostReviewBlock {...POST_REVIEW_INTRO_HEADER}>
+          <ReviewIntroBody />
+          <PanelFeedbackRow />
+        </PostReviewBlock>
+
+        {/* Screening open — Panel No / Yes */}
+        <VariantLabel>Screening — Open (Panel No)</VariantLabel>
+        <PostReviewBlock {...POST_REVIEW_SCREENING_HEADER}>
+          <ReviewScreeningBody />
+        </PostReviewBlock>
+
+        <VariantLabel>Screening — Open (Panel Yes)</VariantLabel>
+        <PostReviewBlock {...POST_REVIEW_SCREENING_HEADER}>
+          <ReviewScreeningBody />
+          <PanelFeedbackRow />
+        </PostReviewBlock>
+
+        {/* Criteria open — Panel No / Yes */}
+        <VariantLabel>Criteria — Open (Panel No)</VariantLabel>
+        <PostReviewBlock {...POST_REVIEW_INTRO_HEADER}>
+          <ReviewCriteriaBody />
+        </PostReviewBlock>
+
+        <VariantLabel>Criteria — Open (Panel Yes)</VariantLabel>
+        <PostReviewBlock {...POST_REVIEW_INTRO_HEADER}>
+          <ReviewCriteriaBody />
+          <PanelFeedbackRow />
+        </PostReviewBlock>
+
+        {/* Overall feedback — Panel No / Yes */}
+        <VariantLabel>Overall feedback — Open (Panel No)</VariantLabel>
+        <PostReviewBlock {...POST_REVIEW_OVERALL_HEADER}>
+          <FullWidthOverallNotes />
+        </PostReviewBlock>
+
+        <VariantLabel>Overall feedback — Open (Panel Yes)</VariantLabel>
+        <PostReviewBlock {...POST_REVIEW_OVERALL_HEADER}>
+          <FullWidthOverallNotes />
+          <PanelFeedbackRow />
+        </PostReviewBlock>
+      </div>
+    </Section>
+  )
+}
+
+function InteractiveCompare({ compareAll, summaryAll, summaryFor }) {
+  const [picked, setPicked] = useState(null)
+  const focusByName = {
+    'Ethan Sunburst': 'stakeholder communication',
+    'Maya Moonbeam':  'cross-functional influence',
+    'Liam Starshine': 'delivery execution',
+  }
+  // Click the currently-selected chip again → deselect → fall back to the
+  // all-stroked / "All candidates" summary state.
+  const handleSelect = (name) => setPicked((prev) => (prev === name ? null : name))
+
+  return (
+    <SpiderChartBlock
+      title="Candidate performance overview"
+      {...compareAll}
+      selectedSeries={picked ?? undefined}
+      onSeriesSelect={handleSelect}
+      summaryTitle={picked ? `Interview summary: ${picked}` : 'Interview summary: All candidates'}
+      summary={picked ? summaryFor(picked, focusByName[picked]) : summaryAll}
+    />
+  )
+}
+
 const TABS = [
   { id: 'colours',    label: 'Colours',          Component: ColoursTab },
   { id: 'fonts',      label: 'Fonts',            Component: FontsTab },
@@ -6893,6 +7381,7 @@ const TABS = [
   { id: 'interview-assistant', label: 'Interview assistant', Component: InterviewAssistantTab },
   { id: 'interview-assistant-dark', label: 'Interview assistant darkmode', Component: InterviewAssistantDarkTab },
   { id: 'in-person-interview', label: 'In person interview', Component: InPersonInterviewTab },
+  { id: 'post-interview-review', label: 'Post interview review', Component: PostInterviewReviewTab },
 ]
 
 export default function App() {

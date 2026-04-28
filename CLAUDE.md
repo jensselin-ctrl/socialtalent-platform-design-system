@@ -158,7 +158,11 @@ src/
 │   ├── InPersonInterviewHeader.jsx    # In-person interview 1062px page header — brand row + role + round + 24px candidate name + RecordingComponent
 │   ├── InPersonHintBlock.jsx          # 487px pear hint pill — leading 20px icon + numbered DemiBold title + Regular description (live in-person body content)
 │   ├── InPersonNotes.jsx              # Bordered white textarea (60px min-height) for in-person interview note-taking — controlled or uncontrolled
-│   └── InPersonInterviewBlock.jsx     # 1062px in-person interview section card — 8 types × 2 attributes, slot-based body, ocean border for Question-assigned
+│   ├── InPersonInterviewBlock.jsx     # 1062px in-person interview section card — 8 types × 2 attributes, slot-based body, ocean border for Question-assigned
+│   ├── CandidateNavRow.jsx            # Compact 16px-disc + 14px-DemiBold-name pill for navigating between candidates being reviewed (default / hover / Selected states)
+│   ├── SpiderChartBlock.jsx           # 1061px hiring-criteria radar chart card — 10-axis A–J spider, 5 ring scale, 1+ candidate polygons, optional legend + summary, supports `selectedSeries` for compare-mode highlight
+│   ├── PostReviewBlock.jsx            # 1062px post-interview review section card — 6 types × 2 panel attributes, slot-based body + closedSummary slot (score/no-score/panel-scores), Overall feedback variant has H3 round header
+│   └── ReviewQACard.jsx               # 314px black-5 read-only screening Q/A card — EditPencil + question + bordered answer frame; flex-grow answer box for equal-height grid rows
 ├── Icons/
 │   ├── index.jsx         # Icon library — all icons exported here
 │   └── svg/              # Raw SVG files (import via ?react, not directly)
@@ -294,7 +298,7 @@ All components live in `src/components/` and are exported from `src/components/i
 
 ```jsx
 import { Button, RoundFilledButton, NpsSmileyButton, MoveButton, TabButton, FilterButton,
-  Checkbox, RadioButton, CheckItem, SearchTag, AlertBadge, ProgressCircle, ItemsPerPage, Scrollbar, Tooltip, Toggle, ContentFilter, ProgressBadge, Pagination, ProgressBar, InfoBar, BrowserDownloadButton, SurveyOption, LoadSpinner, CarouselDots, IconActionButton, AccessIndicator, PerformanceCard, PresentedByBadge, OnboardingChoice, ContentMetaRow, Avatar, StepIndicator, PresenterImageCircle, FilterApply, Dropdown, DropdownList, CalendarDate, CalendarDayOfWeek, CalendarMonthButton, CalendarYearButton, CalendarDropdownItem, CalendarDropdown, CalendarHeader, Calendar, DatePicker, LoginInput, Popup, Message, DateRangePopup, InterviewMethodBlock, InterviewRoundBlock, InterviewCandidateBlock, InterviewAddCandidateBlock, LaunchInterviewPopup, SidebarOption, SidebarSubOption, SidebarSection, Sidebar, AiChatSidebar, NavbarItem, NavBlock, AskCara, MenuRow, NavbarDropdownItem, NavbarDropdown, Navbar, ViewByToggle, WeeklyGoalBlock, WeeklyGoalCard, SearchLearningBlock, FilterDropdown, FilterBar, PageHeader, OnboardingBackground, LoginFooter, LanguageSelector, LoginSignupPanel, FreeTrialBlock, HomeGreeting, HomeBlock, InterviewMetricsBlock, HiringBlock, ResumeLearning, AssignedLearningBlock, SortButton, InsightsRow, InterviewFeedbackBlock, InterviewPerformanceBlock, RoleHeader, RolesBlock, DotsMenu, RolesPanel, ScoringBadge, InterviewPlanTabs, InterviewPlanTopbar, ScoringRubric, InterviewContentBlock, InterviewPlanBlock, CandidateHeader, CandidateBlock, CoPilotHeader, ConsentBlock, CoPilotContentBlock, CoPilotScoringPanel, CoPilotSection, InterviewCompleteButton, TalkingIndicator, RecordingComponent, InPersonInterviewHeader, InPersonHintBlock, InPersonNotes, InPersonInterviewBlock } from './components'
+  Checkbox, RadioButton, CheckItem, SearchTag, AlertBadge, ProgressCircle, ItemsPerPage, Scrollbar, Tooltip, Toggle, ContentFilter, ProgressBadge, Pagination, ProgressBar, InfoBar, BrowserDownloadButton, SurveyOption, LoadSpinner, CarouselDots, IconActionButton, AccessIndicator, PerformanceCard, PresentedByBadge, OnboardingChoice, ContentMetaRow, Avatar, StepIndicator, PresenterImageCircle, FilterApply, Dropdown, DropdownList, CalendarDate, CalendarDayOfWeek, CalendarMonthButton, CalendarYearButton, CalendarDropdownItem, CalendarDropdown, CalendarHeader, Calendar, DatePicker, LoginInput, Popup, Message, DateRangePopup, InterviewMethodBlock, InterviewRoundBlock, InterviewCandidateBlock, InterviewAddCandidateBlock, LaunchInterviewPopup, SidebarOption, SidebarSubOption, SidebarSection, Sidebar, AiChatSidebar, NavbarItem, NavBlock, AskCara, MenuRow, NavbarDropdownItem, NavbarDropdown, Navbar, ViewByToggle, WeeklyGoalBlock, WeeklyGoalCard, SearchLearningBlock, FilterDropdown, FilterBar, PageHeader, OnboardingBackground, LoginFooter, LanguageSelector, LoginSignupPanel, FreeTrialBlock, HomeGreeting, HomeBlock, InterviewMetricsBlock, HiringBlock, ResumeLearning, AssignedLearningBlock, SortButton, InsightsRow, InterviewFeedbackBlock, InterviewPerformanceBlock, RoleHeader, RolesBlock, DotsMenu, RolesPanel, ScoringBadge, InterviewPlanTabs, InterviewPlanTopbar, ScoringRubric, InterviewContentBlock, InterviewPlanBlock, CandidateHeader, CandidateBlock, CoPilotHeader, ConsentBlock, CoPilotContentBlock, CoPilotScoringPanel, CoPilotSection, InterviewCompleteButton, TalkingIndicator, RecordingComponent, InPersonInterviewHeader, InPersonHintBlock, InPersonNotes, InPersonInterviewBlock, CandidateNavRow, SpiderChartBlock, PostReviewBlock, ReviewQACard } from './components'
 ```
 
 ---
@@ -4339,6 +4343,232 @@ Bordered white textarea (Figma node 16341-61476, repeated across every in-person
 
 ---
 
+### CandidateNavRow
+
+Compact candidate selector pill (Figma node 13608-9176, 3 states: default / hover / Selected). 16px round avatar/disc + 14px DemiBold name in a 10px-rounded pill, used in the post-interview review flow to navigate between candidates being reviewed.
+
+```jsx
+<CandidateNavRow name="Ethan Sunburst" />
+<CandidateNavRow name="Ethan Sunburst" selected />
+<CandidateNavRow name="Ethan Sunburst" onClick={() => pick('ethan')} />
+
+{/* Custom-coloured disc (e.g. SpiderChartBlock legend) */}
+<CandidateNavRow
+  name="Ethan Sunburst"
+  avatar={<span className="size-[16px] rounded-full" style={{ backgroundColor: '#02271F' }} />}
+/>
+```
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `name` | string | `"Ethan Sunburst"` | Label |
+| `avatar` | ReactNode | — | Override slot for the 16px leading element. When omitted, defaults to a `bg-forest` 16px disc. Pass any 16px node (initials, photo, coloured dot for chart legends) |
+| `selected` | boolean | `false` | Frost-bg "current row" state |
+| `onClick` | function | — | When set, renders as `<button>` with `aria-pressed`; CSS hover (pear bg) becomes interactive |
+| `className` | string | `""` | |
+
+**States:** `default` → `bg-white`. `hover` → `bg-pear` (#E2FFDC, CSS hover only when interactive and not selected). `selected` → `bg-frost` (#EBF5EB, the lighter "current" tone).
+
+**Atomic composition:** pure layout primitive. The `avatar` slot is fully replaceable — when supplied it renders as-is (no nested wrapper), so `SpiderChartBlock`'s legend can drop in a per-series coloured 16px disc without fighting a hardcoded `bg-forest`.
+
+---
+
+### SpiderChartBlock
+
+1061px hiring-criteria radar chart card (Figma frame 13346-7761, 8 variants: round 0 / Round 01 / Round 02 / Round 03 / Compare completed candidates [+ 1 / 2 / 3 selection states]). Two-column body: left 478px column with the A–J criteria list (each row reserves a 16px slot for the emerald checklist circle so labels stay aligned whether the criterion is checked or not) + right 360×360 inline SVG radar.
+
+The radar has 5 concentric grey rings, 10 spokes, scale numbers 1–5 along the A axis, axis letters A–J around the perimeter (with 20px viewBox padding so the labels never clip), and one or more candidate polygons.
+
+```jsx
+{/* Empty round (round 0) — no criteria checked, no series */}
+<SpiderChartBlock criteria={[…uncheckedAtoJ…]} series={[]} />
+
+{/* Single candidate (Round 01/02/03) — partial filled emerald polygon */}
+<SpiderChartBlock
+  criteria={onlyAChecked}
+  series={[{ name: 'Ethan Sunburst', color: '#147D5C', scores: [4,0,0,0,0,0,0,0,0,0], filled: true }]}
+/>
+
+{/* Compare — multi-candidate stroked-only overlays + legend + summary */}
+<SpiderChartBlock
+  title="Candidate performance overview"
+  criteria={allChecked}
+  series={[
+    { name: 'Ethan Sunburst', color: '#02271F', scores: [5,4,4,3,4,3,4,5,4,3] },
+    { name: 'Maya Moonbeam',  color: '#97F881', scores: [4,3,3,4,5,5,3,4,3,4] },
+    { name: 'Liam Starshine', color: '#147D5C', scores: [4,5,5,4,4,4,3,3,3,3] },
+  ]}
+  summaryTitle="Interview summary: All candidates"
+  summary={<>…paragraphs…</>}
+/>
+
+{/* Compare with one candidate selected (Compare 1/2/3) */}
+<SpiderChartBlock
+  title="Candidate performance overview"
+  criteria={allChecked}
+  series={…}
+  selectedSeries="Ethan Sunburst"      // filled polygon + frost legend chip
+  onSeriesSelect={setPicked}            // makes legend chips clickable
+  summaryTitle="Interview summary: Ethan Sunburst"
+  summary={<>…</>}
+/>
+```
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `title` | string | — | Optional H4 title above the criteria list (compare mode) |
+| `criteriaTitle` | string | `"Hiring criteria"` | 16px DemiBold subhead |
+| `criteria` | `{ letter, label, checked? }[]` | A–J defaults | Each row reserves a 16px slot for the emerald `ChecklistCircleIcon` when `checked` is true |
+| `series` | `Series[]` | `[]` | `{ name, color, scores: number[10], filled? }` — `scores` 0–5 in axis order (A=0..J=9). Missing/zero values collapse to the centre |
+| `legend` | boolean | `false` | Force-render the legend even with one series. `series.length > 1` auto-shows it |
+| `selectedSeries` | string | — | Series name. When set: that series flips to filled, the rest stroke-only, and the matching legend chip renders in `selected` (frost) state |
+| `onSeriesSelect` | function | — | `(name) => void`. When supplied, legend chips become clickable. Pair with parent toggle logic (`prev === name ? null : name`) for click-to-deselect |
+| `summaryTitle` / `summary` | string / ReactNode | — | Optional summary block under the chart (compare mode). Wrapped in a 600px column |
+| `width` | number | `1061` | |
+| `className` | string | `""` | |
+
+**Atomic composition:** pure inline SVG (no charting library) for the radar — geometry is fully data-driven. Reuses `ChecklistCircleIcon` (criteria checks) + `CandidateNavRow` (legend chips, with the per-series colour passed via the `avatar` slot).
+
+**SVG layout:** center (200, 200) inside a viewBox of `-20 -20 440 440`. Max chart radius 180 (5 rings × 36). Axis 0 (A) at the top; indices increase clockwise (B upper-right, C right, D lower-right, E lower, F bottom, G lower-left, H left, I upper-left, J upper-left). Letter labels sit at radius 198, scale numbers (1–5) sit on the A axis at radii 36–180 with an 8px right offset. The 20px viewBox padding ensures the top "A" letter doesn't clip against the SVG edge.
+
+---
+
+### PostReviewBlock
+
+1062px post-interview review section card (Figma frame 15130-15968 "Post review blocks", 12 variants = 6 types × 2 panel attributes). Read-only counterpart to `InPersonInterviewBlock` and `InterviewPlanBlock` — used during the review flow to display every section captured during the live interview.
+
+**Two header variants:**
+- `default` — H4 title + duration | Goal: … row, 40px chevron toggle on the right
+- `overallFeedback` — H3 round-name + a single-line meta row of `description | duration | Interviewer: {name}` (no chevron — the Overall feedback block is always shown)
+
+**Six body types** (reachable via `children` slot composition):
+- `closed` — header only
+- `intro/closeout` — `InterviewContentBlock type="aiSummary"` + `type="myNotes"` (487px × 2)
+- `screening` — AI Summary + 3-up CSS-grid of `ReviewQACard`s (314px columns; rows auto-equalise heights)
+- `criteria` — AI Summary + My notes + interactive `ScoringRubric`
+- `overallFeedback` — full-width "Overall feedback" notes block (uses the Overall feedback header variant)
+- `score` / `no score yet` — header-only with a `closedSummary` slot before the chevron (smiley score / panel score row / "Criteria has not been scored yet" caption)
+
+**Two panel attributes** (per body type):
+- `panel="no"` — single interviewer
+- `panel="yes"` — multi-interviewer panel: closed-state score variant surfaces N `ScoringBadge`s with counts (one per panelist) — each badge takes the existing `users` prop so hover/keyboard focus reveals the rater names; open-state body adds a row of pear "General feedback from {name}" cards (one per panelist) below the main body content. The pear cards reuse `InPersonHintBlock tone="pear"` with `fluid` so they split the 998px row evenly.
+
+**Border colour:** ocean when expanded + non-`overallFeedback`; black for closed and Overall feedback (always — Overall feedback has its own permanent shape and never flips ocean).
+
+```jsx
+{/* Closed — header only */}
+<PostReviewBlock title="Introduction" duration="5 mins" goal="…" defaultCollapsed />
+
+{/* Closed score (Panel No) — single rater */}
+<PostReviewBlock
+  title="Introduction" duration="5 mins" goal="…" defaultCollapsed
+  closedSummary={<ScoringBadge state="somewhatHappy" selected users={['Maria Smith']} />}
+/>
+
+{/* Closed score (Panel Yes) — 3 panelists with counts and rater tooltips */}
+<PostReviewBlock
+  title="Introduction" duration="5 mins" goal="…" defaultCollapsed
+  closedSummary={
+    <div className="flex gap-[40px] items-center">
+      <ScoringBadge state="neutral"       selected count={2} users={['Maria Smith', 'Jordan Lee']} />
+      <ScoringBadge state="somewhatHappy" selected count={2} users={['Priya Patel', 'Tom Reyes']} />
+      <ScoringBadge state="happy"         selected count={2} users={['Anika Rao', 'Chris Mendez']} />
+    </div>
+  }
+/>
+
+{/* Open Criteria — AI Summary + My notes + interactive ScoringRubric */}
+<PostReviewBlock title="Introduction" duration="5 mins" goal="…">
+  <div className="flex gap-[24px] items-stretch">
+    <InterviewContentBlock type="aiSummary" summary={summary} />
+    <InterviewContentBlock type="myNotes" notes={notes} />
+  </div>
+  <ScoringRubric items={hiringRubric} />
+</PostReviewBlock>
+
+{/* Open Overall feedback (Panel Yes) — round header + full-width notes + 2 pear panelist cards */}
+<PostReviewBlock
+  variant="overallFeedback"
+  title="Screening Interview"
+  description="Confirm basic qualifications, align on initial skills, and understand motivation."
+  duration="30 mins"
+  interviewer="Maria Smith"
+>
+  <FullWidthOverallNotes>{overallText}</FullWidthOverallNotes>
+  <PanelFeedbackRow panelists={[…]} />
+</PostReviewBlock>
+```
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `variant` | `"default"` \| `"overallFeedback"` | `"default"` | Drives the header shape (and disables the chevron for Overall feedback) |
+| `title` / `duration` / `goal` | string | Figma defaults | Default header content |
+| `description` / `interviewer` | string | — | Overall feedback header — show description + Interviewer: {name} alongside duration |
+| `closedSummary` | ReactNode | — | Right-cluster slot rendered before the chevron when collapsed (score smiley, "Criteria has not been scored yet" caption, panel-score row). Visible whether collapsed or expanded |
+| `collapsed` / `defaultCollapsed` / `onToggle` | | | Controlled / uncontrolled collapse |
+| `highlighted` | boolean | `false` | Force ocean border |
+| `width` | number | `1062` | |
+| `children` | ReactNode | — | Body slot — rendered only when expanded |
+| `className` | string | `""` | |
+
+**Atomic composition:** chevron uses `DropdownArrowDownIcon` / `DropdownArrowUpIcon` at 32px in a 40px tap target — same geometry as `InPersonInterviewBlock` and `InterviewPlanBlock`. Body is fully slot-based — no embedded variant logic or `type` enum on the shell. Body contents reuse `InterviewContentBlock` (aiSummary + myNotes), `ScoringRubric` (criteria scoring, now interactive), `ReviewQACard` (screening Q/A grid), and `InPersonHintBlock tone="pear"` (panelist feedback cards).
+
+---
+
+### ReviewQACard
+
+314px black-5 read-only screening Q/A card (Figma node 15257-26617). Used inside `PostReviewBlock`'s Screening body in a 3-column CSS Grid.
+
+```jsx
+<ReviewQACard question="What are your salary expectations?" answer="…" />
+
+{/* Inside a 3-up CSS grid — fluid + h-full make rows equalise heights to the tallest card */}
+<div className="grid grid-cols-[repeat(3,314px)] gap-[24px]">
+  {questions.map((q) => (
+    <ReviewQACard key={q} question={q} answer={notes} fluid className="h-full" />
+  ))}
+</div>
+```
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `question` | string | `"Question"` | DemiBold title row alongside `EditPencilIcon` |
+| `answer` | string | `""` | Body shown inside the bordered white answer frame |
+| `width` | number | `314` | Used when `fluid={false}` |
+| `fluid` | boolean | `false` | When true: `flex-1 min-w-0` instead of fixed width — for grid/flex-row use |
+| `className` | string | `""` | |
+
+**Equal-height rows:** the bordered answer frame uses `min-h-[120px] flex-1`, so when the parent grid stretches a card (via `h-full`) to match the row's tallest neighbour, the answer box flex-grows to fill the extra height. This matches Figma's "all cards in a row have equal height" pattern without baking per-card pixel heights.
+
+---
+
+### Scoring rubric — interactive selection (added)
+
+`ScoringRubric` now supports clickable smileys for the post-review Criteria flow (Figma post-review-block Criteria variant). The rubric still works as a pure legend on the prep-stage `InterviewPlanBlock` — pass `interactive={false}` to keep that behaviour.
+
+```jsx
+{/* Uncontrolled — internal state */}
+<ScoringRubric items={hiringRubric} />
+
+{/* Controlled */}
+const [score, setScore] = useState(null)
+<ScoringRubric items={hiringRubric} value={score} onChange={setScore} />
+
+{/* Display-only (legend mode) */}
+<ScoringRubric items={hiringRubric} interactive={false} />
+```
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `value` | string | — | Controlled selected `state` (e.g. `"happy"`) |
+| `defaultValue` | string \| null | `null` | Uncontrolled initial selection |
+| `onChange` | function | — | `(state \| null) => void` — fires with `null` when the currently-selected smiley is clicked again (toggle off) |
+| `interactive` | boolean | `true` | Pass `false` for legend mode (no click handlers, no selection visuals) |
+
+Selection forwards `selected` + `onClick` to each underlying `ScoringBadge`, so the matching badge fills with its per-state colour and the rest stay outlined. Clicking the same badge again toggles selection off; clicking another swaps it.
+
+---
+
 ### Interview-assistant dark mode — palette swap convention
 
 The in-call AI assistant lives inside the host conferencing tool's side panel — Microsoft Teams or Zoom. When the host runs in dark mode, the components flip their palette to read on a near-black surface. **Dark mode is implemented as a `darkMode` prop on every existing component, never as a duplicate "Dark" component.** Same shape, same layout, same composition — only the colours change.
@@ -4548,6 +4778,10 @@ Examples of the pattern in practice:
 | `src/components/InPersonHintBlock.jsx` | 487px pear hint pill — 20px icon + numbered DemiBold title + Regular description paragraph; used inside `InPersonInterviewBlock` body content |
 | `src/components/InPersonNotes.jsx` | Bordered white textarea (60px min-height) for in-person interview note-taking — controlled or uncontrolled, full-width by default |
 | `src/components/InPersonInterviewBlock.jsx` | 1062px in-person interview section card — 8 types × 2 attributes (No edit / Question assigned), slot-based body, ocean border for assigned variants |
+| `src/components/CandidateNavRow.jsx` | Compact candidate selector pill — 16px round avatar/disc slot + 14px DemiBold name in a 10px-rounded pill; 3 states (default white / hover pear / Selected frost). Avatar slot is fully replaceable for chart-legend dot recolouring |
+| `src/components/SpiderChartBlock.jsx` | 1061px hiring-criteria radar chart card — 10-axis A–J spider with 5-ring scale; 1+ candidate polygons (filled or stroked), optional legend (`CandidateNavRow` chips with per-series coloured discs) + summary; supports `selectedSeries` + `onSeriesSelect` for compare-mode highlight + interactive selection |
+| `src/components/PostReviewBlock.jsx` | 1062px post-interview review section card — 6 types × 2 panel attributes (12 Figma variants); slot-based body + `closedSummary` slot for score smileys / panel scores / "no score yet" caption; `overallFeedback` variant uses an H3 round-name header with description \| duration \| Interviewer meta row |
+| `src/components/ReviewQACard.jsx` | 314px black-5 read-only screening Q/A card — `EditPencilIcon` + question + bordered white answer frame; the answer frame `flex-1` so 3-up CSS-grid rows equalise card heights to the tallest neighbour without baked-in pixel heights |
 | `src/Icons/svg/more-questions.svg` | Speech-bubble + plus glyph used by `CoPilotContentBlock` follow-up frost variant — sibling of `reflection.svg` (which uses a `?` glyph) |
 | `src/Icons/svg/other-company-logos/` | Partner logo SVGs (accenture, avanade, cloudnova, equinix, ericsson) |
 | `src/prototype-images/` | Presenter headshots and reference photos used in Figma prototypes (not imported by components — for visual reference and ad-hoc use) |

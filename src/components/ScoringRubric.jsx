@@ -30,6 +30,7 @@
  *   className   string
  */
 
+import { useState } from 'react'
 import ScoringBadge from './ScoringBadge'
 
 const DEFAULT_ITEMS = [
@@ -44,9 +45,30 @@ const DEFAULT_ITEMS = [
 export default function ScoringRubric({
   title = 'Scoring Rubric',
   items = DEFAULT_ITEMS,
+  // Selection — controlled (`value` + `onChange`) or uncontrolled
+  // (`defaultValue`). When any selection prop is in play, every badge
+  // becomes clickable: the matching one renders filled, the rest
+  // outlined. Clicking the currently-selected badge again toggles it
+  // off (returns to no selection). Pass `interactive={false}` to keep
+  // the rubric purely informational (legend mode).
+  value,
+  defaultValue = null,
+  onChange,
+  interactive = true,
   width = 998,
   className = '',
 }) {
+  const isControlled = value !== undefined
+  const [internal, setInternal] = useState(defaultValue)
+  const selected = isControlled ? value : internal
+
+  const handleSelect = (state) => {
+    if (!interactive) return
+    const next = selected === state ? null : state
+    if (!isControlled) setInternal(next)
+    onChange?.(next)
+  }
+
   return (
     <div
       className={`flex flex-col gap-[20px] items-start ${className}`}
@@ -71,6 +93,8 @@ export default function ScoringRubric({
             state={state}
             description={description}
             showDivider={i > 0}
+            selected={selected === state}
+            onClick={interactive ? () => handleSelect(state) : undefined}
           />
         ))}
       </div>
@@ -82,14 +106,14 @@ export default function ScoringRubric({
 // Keeping the divider inside the item keeps the flex row in sync —
 // separate <Divider /> nodes would break the `justify-between`
 // spacing because Tailwind would count them as extra siblings.
-function RubricItem({ state, description, showDivider }) {
+function RubricItem({ state, description, showDivider, selected, onClick }) {
   return (
     <>
       {showDivider && (
         <div className="w-px self-stretch bg-black-10 shrink-0" aria-hidden="true" />
       )}
       <div className="flex flex-col gap-[12px] items-start justify-center shrink-0">
-        <ScoringBadge state={state} />
+        <ScoringBadge state={state} selected={selected} onClick={onClick} />
         <p className="text-xs font-regular leading-[14px] text-black w-[136px]">
           {description}
         </p>
