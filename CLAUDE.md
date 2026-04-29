@@ -4912,8 +4912,9 @@ Beyond the original `spin-color` (LoadSpinner) and `onboarding-bg` (OnboardingBa
 | `animate-cara-fade-in` | `CaraTypewriter` | 0.33 s `cubic-bezier(0.22, 1, 0.36, 1)` per-character fade — opacity 0 + black-25 + `blur(2px)` + 2 px drift → opacity 1 + black-50 + no blur → resting `text-black`. `both` fill mode so finished spans hold the resting state. |
 | `animate-voice-bg` | `VoiceBackgroundAnimation` | 16 s linear infinite rotation, `0deg → 360deg`. Same direction-of-spin convention as `spin-color`. |
 | `animate-fade-bg` | `FadeBackground` | 16 s linear infinite rotation around the container centre — keeps the `translate(-50%, -50%)` centring intact while it rotates so the layer never drifts off-axis. Paired cadence with `voice-bg`. |
+| `animate-block-reveal` | **Standard page-block reveal** — Practice hub, list views, tabbed content, anything that renders a stack of cards / rows | 0.55 s `cubic-bezier(0.34, 1.56, 0.64, 1)` (soft back-out bounce). Each block fades up from `opacity 0 + translateY(12px)`, overshoots its resting position by ~4 px, then settles. `both` fill mode so pre-delay items stay invisible until their turn. Pair with an inline `style={{ animationDelay: ${i * 120}ms }}` per index for the staggered "blank → one-by-one" cascade — combined with a `key={tab}` (or any other identity) on the wrapping container to force remount on tab/data switches. |
 
-When adding new streaming / ambient motion, prefer extending these keyframes (or composing existing ones) over defining brand-new ones — the repeating "soft drift / soft fade-in" feel of the AI surfaces is part of the design language.
+When adding new streaming / ambient motion, prefer extending these keyframes (or composing existing ones) over defining brand-new ones — the repeating "soft drift / soft fade-in" feel of the AI surfaces is part of the design language. **For new page sections that present a list of cards / rows, always reuse `animate-block-reveal` with the 120 ms stagger** so the entry motion is consistent across the platform — don't reimplement per-page entry animations.
 
 ---
 

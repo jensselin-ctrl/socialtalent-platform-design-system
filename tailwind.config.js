@@ -107,6 +107,16 @@ module.exports = {
         // backdrop's 4 corners (TL → TR → BR → BL). Same 16s/turn
         // cadence as `voice-bg` so the two motions feel related.
         'fade-bg': 'fade-bg 16s linear infinite',
+        // Standard page-block reveal — generic staggered entry for
+        // any page section that renders a stack of cards / rows
+        // (Practice hub, list views, tabbed content, etc.). Each
+        // block fades up from opacity 0 + 12px down with a soft
+        // back-out bounce that overshoots its resting position by
+        // ~4px before settling. Pair with an inline
+        // `animation-delay` per index (e.g. `${i * 120}ms`) for the
+        // "blank → one-by-one" cascade. `both` fill mode keeps
+        // pre-delay items invisible until their turn.
+        'block-reveal': 'block-reveal 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) both',
       },
       keyframes: {
         'spin-color': {
@@ -137,6 +147,10 @@ module.exports = {
         'fade-bg': {
           'from': { transform: 'translate(-50%, -50%) rotate(0deg)' },
           'to':   { transform: 'translate(-50%, -50%) rotate(360deg)' },
+        },
+        'block-reveal': {
+          '0%':   { opacity: '0', transform: 'translateY(12px)' },
+          '100%': { opacity: '1', transform: 'translateY(0)' },
         },
       },
     },

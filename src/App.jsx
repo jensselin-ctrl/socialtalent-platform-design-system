@@ -5,10 +5,25 @@ import debbieImg from './assets/debbie.png'
 import aimeeImg from './prototype-images/AimeeBateman.png'
 import edImg from './prototype-images/EdNathanson.png'
 import johnnyImg from './prototype-images/JohnnyCampbell.png'
+import practiceImg from './prototype-images/Extra 1 1.png'
+import recruitingImg1 from './prototype-images/Recruiting 1 1.png'
+import recruitingImg2 from './prototype-images/Recruiting 2 1.png'
+import recruitingImg3 from './prototype-images/Recruiting 3 1.png'
+import recruitingImg4 from './prototype-images/Recruiting 4 1.png'
+import recruitingImg5 from './prototype-images/Recruiting 5 1.png'
+import recruitingImg6 from './prototype-images/Recruiting 6 1.png'
+import recruitingImg7 from './prototype-images/Recruiting 7.png'
+import hiringImg1 from './prototype-images/Hiring 1.png'
+import hiringImg2 from './prototype-images/Hiring 2 1.png'
+import hiringImg3 from './prototype-images/Hiring 3 1.png'
+import hiringImg4 from './prototype-images/Hiring 4 1.png'
+import hiringImg5 from './prototype-images/Hiring 5 1.png'
+import hiringImg6 from './prototype-images/Hiring 6 1.png'
+import hiringImg7 from './prototype-images/Hiring 7 1.png'
 import EricssonSvg from './Icons/svg/other-company-logos/ericsson.svg?react'
 import AccentureSvg from './Icons/svg/other-company-logos/accenture.svg?react'
 import {
-  Button, RoundFilledButton, NpsSmileyButton, MoveButton, TabButton, FilterButton, Checkbox, RadioButton, CheckItem, SearchTag, AlertBadge, ProgressCircle, ItemsPerPage, Scrollbar, Tooltip, Toggle, ContentFilter, ProgressBadge, Pagination, ProgressBar, InfoBar, BrowserDownloadButton, SurveyOption, LoadSpinner, CarouselDots, IconActionButton, AccessIndicator, PerformanceCard, PresentedByBadge, OnboardingChoice, ContentMetaRow, Avatar, StepIndicator, PresenterImageCircle, FilterApply, Dropdown, DropdownList, UserRow, DropdownMenuItem, DropdownMenu, SearchInput, TextInput, DateInput, CalendarDate, CalendarDayOfWeek, CalendarMonthButton, CalendarYearButton, CalendarDropdownItem, CalendarDropdown, CalendarHeader, Calendar, DatePicker, LoginInput, Popup, Message, DateRangePopup, InterviewMethodBlock, InterviewRoundBlock, InterviewAddCandidateBlock, InterviewCandidateBlock, LaunchInterviewPopup, SidebarOption, SidebarSubOption, SidebarSection, Sidebar, AiChatSidebar, NavbarItem, NavBlock, AskCara, MenuRow, NavbarDropdownItem, NavbarDropdown, Navbar, ViewByToggle, WeeklyGoalBlock, WeeklyGoalCard, SearchLearningBlock, FilterDropdown, FilterBar, PageHeader, OnboardingBackground, LoginFooter, LanguageSelector, LoginSignupPanel, FreeTrialBlock, HomeGreeting, HomeBlock, InterviewMetricsBlock, HiringBlock, ResumeLearning, AssignedLearningBlock, InsightsRow, SortButton, InterviewFeedbackBlock, InterviewPerformanceBlock, RoleHeader, RolesBlock, DotsMenu, RolesPanel, CandidateHeader, CandidateBlock, CoPilotHeader, ConsentBlock, CoPilotContentBlock, CoPilotScoringPanel, CoPilotSection, InterviewCompleteButton, TalkingIndicator, RecordingComponent, InPersonInterviewHeader, InPersonHintBlock, InPersonNotes, InPersonInterviewBlock, CandidateNavRow, SpiderChartBlock, PostReviewBlock, ReviewQACard, ThinkingIndicator, CaraChatMessage, CaraChatInput, AiPoweredActivity, TalkingBlock, VoiceBackgroundAnimation, TalkingToCara, ContentMetaTitle, NewContentBlock, FadeBackground, ScoringBadge, InterviewPlanTabs, InterviewPlanTopbar, ScoringRubric, InterviewContentBlock, InterviewPlanBlock
+  Button, RoundFilledButton, NpsSmileyButton, MoveButton, TabButton, FilterButton, Checkbox, RadioButton, CheckItem, SearchTag, AlertBadge, ProgressCircle, ItemsPerPage, Scrollbar, Tooltip, Toggle, ContentFilter, ProgressBadge, Pagination, ProgressBar, InfoBar, BrowserDownloadButton, SurveyOption, LoadSpinner, CarouselDots, IconActionButton, AccessIndicator, PerformanceCard, PresentedByBadge, OnboardingChoice, ContentMetaRow, Avatar, StepIndicator, PresenterImageCircle, FilterApply, Dropdown, DropdownList, UserRow, DropdownMenuItem, DropdownMenu, SearchInput, TextInput, DateInput, CalendarDate, CalendarDayOfWeek, CalendarMonthButton, CalendarYearButton, CalendarDropdownItem, CalendarDropdown, CalendarHeader, Calendar, DatePicker, LoginInput, Popup, Message, DateRangePopup, InterviewMethodBlock, InterviewRoundBlock, InterviewAddCandidateBlock, InterviewCandidateBlock, LaunchInterviewPopup, SidebarOption, SidebarSubOption, SidebarSection, Sidebar, AiChatSidebar, NavbarItem, NavBlock, AskCara, MenuRow, NavbarDropdownItem, NavbarDropdown, Navbar, ViewByToggle, WeeklyGoalBlock, WeeklyGoalCard, SearchLearningBlock, FilterDropdown, FilterBar, PageHeader, OnboardingBackground, LoginFooter, LanguageSelector, LoginSignupPanel, FreeTrialBlock, HomeGreeting, HomeBlock, InterviewMetricsBlock, HiringBlock, ResumeLearning, AssignedLearningBlock, InsightsRow, SortButton, InterviewFeedbackBlock, InterviewPerformanceBlock, RoleHeader, RolesBlock, DotsMenu, RolesPanel, CandidateHeader, CandidateBlock, CoPilotHeader, ConsentBlock, CoPilotContentBlock, CoPilotScoringPanel, CoPilotSection, InterviewCompleteButton, TalkingIndicator, RecordingComponent, InPersonInterviewHeader, InPersonHintBlock, InPersonNotes, InPersonInterviewBlock, CandidateNavRow, SpiderChartBlock, PostReviewBlock, ReviewQACard, ThinkingIndicator, CaraChatMessage, CaraChatInput, AiPoweredActivity, TalkingBlock, VoiceBackgroundAnimation, TalkingToCara, ContentMetaTitle, NewContentBlock, FadeBackground, PracticeBlock, ActivityBlock, PracticeHubTabBlock, ScoringBadge, InterviewPlanTabs, InterviewPlanTopbar, ScoringRubric, InterviewContentBlock, InterviewPlanBlock
 } from './components'
 import {
   StIcon, LogoHorizontal, LogoTextUnder, BetaIcon,
@@ -7748,6 +7763,216 @@ function CaraChatMessageShowcase() {
   )
 }
 
+const RECRUITING_ITEMS = [
+  {
+    image: recruitingImg1,
+    title: 'Aligning with the Hiring Manager',
+    paragraphs: [
+      'Drive alignment from the start.',
+      'Practice leading strategic conversations with hiring managers to build trust, set expectations, and align on roles and timelines. Learn to confidently navigate every phase of a successful strategy meeting - from prep to follow-up - so you can lead with clarity and prevent misalignment down the line.',
+    ],
+  },
+  {
+    image: recruitingImg2,
+    title: 'Sourcing Candidates',
+    paragraphs: [
+      'Source smarter, not harder.',
+      'Master the art and science of advanced search with hands-on practice in Boolean, x-ray, and semantic techniques that help you uncover top talent faster. From writing powerful search strings to uncovering hidden candidates, this journey gives you the tools and confidence to find the right people with precision and speed.',
+    ],
+  },
+  {
+    image: recruitingImg3,
+    title: 'Engaging Passive Candidates',
+    paragraphs: [
+      'Turn cold outreach into real connections.',
+      'Learn how to craft outreach messages that capture attention and spark interest using proven behavioral and neuroscience techniques. Practice writing compelling emails with real-time feedback so you can confidently engage passive candidates and boost your response rates.',
+    ],
+  },
+  {
+    image: recruitingImg4,
+    title: 'Screening Candidates',
+    paragraphs: [
+      'Screen with confidence and clarity.',
+      "Learn how to gather the right insights and ask focused questions to define job-relevant screening criteria—even for unfamiliar roles. You'll get to put your skills to the test in a realistic simulation that helps you qualify candidates with precision and purpose.",
+    ],
+  },
+  {
+    image: recruitingImg5,
+    title: 'Coordinating the Interviewing Process',
+    paragraphs: [
+      'Orchestrate interviews that lead to better hires.',
+      "Practice guiding your hiring team through structured, evidence-based debriefs and ensure every voice is heard and every insight counts. From designing strong interview questions to uncovering what truly drives candidates, you'll be ready to run a smooth, strategic interview process from start to finish.",
+    ],
+  },
+  {
+    image: recruitingImg6,
+    title: 'Facilitating Hiring Decisions',
+    paragraphs: [
+      'Lead debriefs that drive decisive outcomes.',
+      'Sharpen your ability to facilitate high-stakes hiring conversations, reduce bias, and keep your team aligned when it matters most. Practice navigating real-world challenges in the moment so you can turn confusion into clarity and guide your team to confident, evidence-based decisions.',
+    ],
+  },
+  {
+    image: recruitingImg7,
+    title: 'Closing Candidates and Coordinating Offers',
+    paragraphs: [
+      'Close with confidence and impact.',
+      'Practice realistic closing conversations that help you influence candidate decisions, manage risk, and secure stronger commitments. Learn how to assess offer acceptance likelihood and guide candidates toward a confident "yes."',
+    ],
+  },
+]
+
+const HIRING_ITEMS = [
+  {
+    image: hiringImg1,
+    title: 'Identify your hiring needs',
+    paragraphs: [
+      'Uncover what your team really needs to thrive.',
+      "Dive deep into your team's dynamics and business goals. In this step, you'll learn to spot gaps, prioritise roles, and pinpoint the skills that will take your team to the next level. With immersive scenarios, you'll become a strategic hiring detective.",
+    ],
+  },
+  {
+    image: hiringImg2,
+    title: 'Opening a job requisition',
+    paragraphs: [
+      'Create job postings that wow and attract the best talent.',
+      'Bring job requisitions to life! Practice crafting descriptions that stand out, communicate your mission, and draw the perfect candidates. Say goodbye to boring, cookie-cutter postings - your talent search just got a major upgrade.',
+    ],
+  },
+  {
+    image: hiringImg3,
+    title: 'Preparing for an interview',
+    paragraphs: [
+      'Plan interviews that get you real insights.',
+      "Get ready to crush the prep work! Learn to design interviews that cut through the noise and focus on what really matters. You'll practice creating sharp, targeted questions and discover how to set the stage for success—for you and your candidates.",
+    ],
+  },
+  {
+    image: hiringImg4,
+    title: 'Interviewing a candidate',
+    paragraphs: [
+      'Nail the interview and uncover the perfect fit.',
+      "Step into realistic, high-energy simulations where you'll practice asking powerful questions, navigating tricky conversations, and staying sharp under pressure. By the end, you'll know exactly how to spot a top performer—and keep them engaged.",
+    ],
+  },
+  {
+    image: hiringImg5,
+    title: 'Final interview/closing a candidate',
+    paragraphs: [
+      'Seal the deal with confidence and class.',
+      "The final stretch is where champions are made! Master the art of the close by delivering standout final interviews and crafting offers candidates can't refuse. You'll practice handling objections like a pro and ensuring every candidate leaves impressed, no matter the outcome.",
+    ],
+  },
+  {
+    image: hiringImg6,
+    title: 'How to make hiring decisions after an interview',
+    paragraphs: [
+      'Turn feedback into winning decisions.',
+      "It's time to put it all together. Learn how to sift through feedback, analyze performance, and collaborate with your team to make hiring decisions you can stand behind. Practice turning interviews into insights and ensure you always hire with clarity and purpose.",
+    ],
+  },
+  {
+    image: hiringImg7,
+    title: 'Giving feedback to candidates',
+    paragraphs: [
+      'Better feedback. Better hires. Better business.',
+      'Learn how to gather, craft, and deliver meaningful candidate feedback that improves hiring decisions, elevates candidate experience, and strengthens your recruitment process - without adding extra work.',
+    ],
+  },
+]
+
+function buildBody(paragraphs) {
+  return (
+    <>
+      {paragraphs.map((p, i) => (
+        <p key={i} className={`leading-[18px] ${i < paragraphs.length - 1 ? 'mb-[18px]' : ''}`}>
+          {p}
+        </p>
+      ))}
+    </>
+  )
+}
+
+function PracticeHubShowcase({ items, tabs, defaultActiveTab, getItems }) {
+  const [tab, setTab] = useState(defaultActiveTab ?? (tabs ? tabs[0] : null))
+  const list = getItems ? getItems(tab) : items
+  return (
+    <PracticeHubTabBlock tabs={tabs} activeTab={tab} onTabChange={setTab}>
+      {/* Keying the row stack by tab forces every `PracticeBlock`
+          to fully unmount + remount on tab change. Each block then
+          plays the standard `block-reveal` keyframe with a staggered
+          inline `animation-delay`, so the new tab starts blank and
+          reveals one card at a time in a smooth top-down sequence. */}
+      <div key={tab ?? 'untabbed'} className="flex flex-col gap-[24px] w-full">
+        {list.map((item, i) => (
+          <div
+            key={item.title}
+            className="animate-block-reveal"
+            style={{ animationDelay: `${i * 120}ms` }}
+          >
+            <PracticeBlock
+              image={item.image}
+              imageAlt={item.title}
+              title={item.title}
+              description={buildBody(item.paragraphs)}
+              onCta={() => {}}
+            />
+          </div>
+        ))}
+      </div>
+    </PracticeHubTabBlock>
+  )
+}
+
+function PracticeTab() {
+  return (
+    <div className="flex flex-col gap-12">
+      <Section title="Activity block (Figma 10534-18276)">
+        <VariantLabel>Default — Start activity CTA</VariantLabel>
+        <ActivityBlock onStart={() => {}} />
+
+        <VariantLabel>Continue — resume an in-progress activity</VariantLabel>
+        <ActivityBlock state="continue" onContinue={() => {}} />
+
+        <VariantLabel>Completed — Review last attempt + Repeat activity</VariantLabel>
+        <ActivityBlock state="completed" onReview={() => {}} onRepeat={() => {}} />
+      </Section>
+
+      <Section title="Practice block — Type of training (Figma 6335-1054)">
+        <VariantLabel>Default — hero image + AI-powered title + 3-paragraph body + View activities CTA</VariantLabel>
+        <div className="bg-frost rounded-[20px] p-[24px]">
+          <PracticeBlock
+            image={practiceImg}
+            imageAlt="Hiring team aligned"
+            title="Getting Aligned with the Hiring Team"
+            description={buildBody([
+              'Turn feedback into winning decisions.',
+              "It's time to put it all together. Learn how to sift through feedback, analyze performance, and collaborate with your team to make hiring decisions you can stand behind. Practice turning interviews into insights and ensure you always hire with clarity and purpose.",
+            ])}
+            onCta={() => {}}
+          />
+        </div>
+      </Section>
+
+      <Section title="Practice hub tab block (Figma 16039-2549)">
+        <VariantLabel>Recruiting / Hiring tabs — switch between curated tracks</VariantLabel>
+        <div className="bg-frost rounded-[20px] p-[40px] -mx-[20px]">
+          <PracticeHubShowcase
+            tabs={['Recruiting', 'Hiring']}
+            defaultActiveTab="Recruiting"
+            getItems={(tab) => (tab === 'Hiring' ? HIRING_ITEMS : RECRUITING_ITEMS)}
+          />
+        </div>
+
+        <VariantLabel>Variant3 — no tab row, just stacked rows (uses Hiring images)</VariantLabel>
+        <div className="bg-frost rounded-[20px] p-[40px] -mx-[20px]">
+          <PracticeHubShowcase items={HIRING_ITEMS} />
+        </div>
+      </Section>
+    </div>
+  )
+}
+
 const TABS = [
   { id: 'colours',    label: 'Colours',          Component: ColoursTab },
   { id: 'fonts',      label: 'Fonts',            Component: FontsTab },
@@ -7770,6 +7995,7 @@ const TABS = [
   { id: 'interview-assistant-dark', label: 'Interview assistant darkmode', Component: InterviewAssistantDarkTab },
   { id: 'in-person-interview', label: 'In person interview', Component: InPersonInterviewTab },
   { id: 'post-interview-review', label: 'Post interview review', Component: PostInterviewReviewTab },
+  { id: 'practice',   label: 'Practice',         Component: PracticeTab },
 ]
 
 export default function App() {
