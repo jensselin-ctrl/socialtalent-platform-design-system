@@ -102,6 +102,11 @@ module.exports = {
         // `spin-color`; 16s makes the motion calm enough that the
         // hot-spot drift reads as ambient rather than active.
         'voice-bg': 'voice-bg 16s linear infinite',
+        // Cara hero — emerald → ocean linear-gradient layer slowly
+        // rotating so the bright emerald hot-spot orbits the
+        // backdrop's 4 corners (TL → TR → BR → BL). Same 16s/turn
+        // cadence as `voice-bg` so the two motions feel related.
+        'fade-bg': 'fade-bg 16s linear infinite',
       },
       keyframes: {
         'spin-color': {
@@ -124,6 +129,14 @@ module.exports = {
         'voice-bg': {
           '0%':   { transform: 'rotate(0deg)' },
           '100%': { transform: 'rotate(360deg)' },
+        },
+        // Combined transform — keep the translate centring intact
+        // as the layer rotates (otherwise Tailwind's `top-1/2
+        // left-1/2 -translate-1/2` centring is overwritten by the
+        // animation's transform property).
+        'fade-bg': {
+          'from': { transform: 'translate(-50%, -50%) rotate(0deg)' },
+          'to':   { transform: 'translate(-50%, -50%) rotate(360deg)' },
         },
       },
     },

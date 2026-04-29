@@ -8,7 +8,7 @@ import johnnyImg from './prototype-images/JohnnyCampbell.png'
 import EricssonSvg from './Icons/svg/other-company-logos/ericsson.svg?react'
 import AccentureSvg from './Icons/svg/other-company-logos/accenture.svg?react'
 import {
-  Button, RoundFilledButton, NpsSmileyButton, MoveButton, TabButton, FilterButton, Checkbox, RadioButton, CheckItem, SearchTag, AlertBadge, ProgressCircle, ItemsPerPage, Scrollbar, Tooltip, Toggle, ContentFilter, ProgressBadge, Pagination, ProgressBar, InfoBar, BrowserDownloadButton, SurveyOption, LoadSpinner, CarouselDots, IconActionButton, AccessIndicator, PerformanceCard, PresentedByBadge, OnboardingChoice, ContentMetaRow, Avatar, StepIndicator, PresenterImageCircle, FilterApply, Dropdown, DropdownList, UserRow, DropdownMenuItem, DropdownMenu, SearchInput, TextInput, DateInput, CalendarDate, CalendarDayOfWeek, CalendarMonthButton, CalendarYearButton, CalendarDropdownItem, CalendarDropdown, CalendarHeader, Calendar, DatePicker, LoginInput, Popup, Message, DateRangePopup, InterviewMethodBlock, InterviewRoundBlock, InterviewAddCandidateBlock, InterviewCandidateBlock, LaunchInterviewPopup, SidebarOption, SidebarSubOption, SidebarSection, Sidebar, AiChatSidebar, NavbarItem, NavBlock, AskCara, MenuRow, NavbarDropdownItem, NavbarDropdown, Navbar, ViewByToggle, WeeklyGoalBlock, WeeklyGoalCard, SearchLearningBlock, FilterDropdown, FilterBar, PageHeader, OnboardingBackground, LoginFooter, LanguageSelector, LoginSignupPanel, FreeTrialBlock, HomeGreeting, HomeBlock, InterviewMetricsBlock, HiringBlock, ResumeLearning, AssignedLearningBlock, InsightsRow, SortButton, InterviewFeedbackBlock, InterviewPerformanceBlock, RoleHeader, RolesBlock, DotsMenu, RolesPanel, CandidateHeader, CandidateBlock, CoPilotHeader, ConsentBlock, CoPilotContentBlock, CoPilotScoringPanel, CoPilotSection, InterviewCompleteButton, TalkingIndicator, RecordingComponent, InPersonInterviewHeader, InPersonHintBlock, InPersonNotes, InPersonInterviewBlock, CandidateNavRow, SpiderChartBlock, PostReviewBlock, ReviewQACard, ThinkingIndicator, CaraChatMessage, CaraChatInput, AiPoweredActivity, TalkingBlock, VoiceBackgroundAnimation, ScoringBadge, InterviewPlanTabs, InterviewPlanTopbar, ScoringRubric, InterviewContentBlock, InterviewPlanBlock
+  Button, RoundFilledButton, NpsSmileyButton, MoveButton, TabButton, FilterButton, Checkbox, RadioButton, CheckItem, SearchTag, AlertBadge, ProgressCircle, ItemsPerPage, Scrollbar, Tooltip, Toggle, ContentFilter, ProgressBadge, Pagination, ProgressBar, InfoBar, BrowserDownloadButton, SurveyOption, LoadSpinner, CarouselDots, IconActionButton, AccessIndicator, PerformanceCard, PresentedByBadge, OnboardingChoice, ContentMetaRow, Avatar, StepIndicator, PresenterImageCircle, FilterApply, Dropdown, DropdownList, UserRow, DropdownMenuItem, DropdownMenu, SearchInput, TextInput, DateInput, CalendarDate, CalendarDayOfWeek, CalendarMonthButton, CalendarYearButton, CalendarDropdownItem, CalendarDropdown, CalendarHeader, Calendar, DatePicker, LoginInput, Popup, Message, DateRangePopup, InterviewMethodBlock, InterviewRoundBlock, InterviewAddCandidateBlock, InterviewCandidateBlock, LaunchInterviewPopup, SidebarOption, SidebarSubOption, SidebarSection, Sidebar, AiChatSidebar, NavbarItem, NavBlock, AskCara, MenuRow, NavbarDropdownItem, NavbarDropdown, Navbar, ViewByToggle, WeeklyGoalBlock, WeeklyGoalCard, SearchLearningBlock, FilterDropdown, FilterBar, PageHeader, OnboardingBackground, LoginFooter, LanguageSelector, LoginSignupPanel, FreeTrialBlock, HomeGreeting, HomeBlock, InterviewMetricsBlock, HiringBlock, ResumeLearning, AssignedLearningBlock, InsightsRow, SortButton, InterviewFeedbackBlock, InterviewPerformanceBlock, RoleHeader, RolesBlock, DotsMenu, RolesPanel, CandidateHeader, CandidateBlock, CoPilotHeader, ConsentBlock, CoPilotContentBlock, CoPilotScoringPanel, CoPilotSection, InterviewCompleteButton, TalkingIndicator, RecordingComponent, InPersonInterviewHeader, InPersonHintBlock, InPersonNotes, InPersonInterviewBlock, CandidateNavRow, SpiderChartBlock, PostReviewBlock, ReviewQACard, ThinkingIndicator, CaraChatMessage, CaraChatInput, AiPoweredActivity, TalkingBlock, VoiceBackgroundAnimation, TalkingToCara, ContentMetaTitle, NewContentBlock, FadeBackground, ScoringBadge, InterviewPlanTabs, InterviewPlanTopbar, ScoringRubric, InterviewContentBlock, InterviewPlanBlock
 } from './components'
 import {
   StIcon, LogoHorizontal, LogoTextUnder, BetaIcon,
@@ -1080,6 +1080,29 @@ function SmallComponentsTab() {
         </div>
       </Section>
 
+      <Section title="Talking to Cara">
+        <div className="flex flex-col gap-6">
+          <div>
+            <Label>Paused — indicator at rest, mic button</Label>
+            <div className="mt-4">
+              <TalkingToCara recording={false} onChange={() => {}} onSend={() => {}} />
+            </div>
+          </div>
+          <div>
+            <Label>Recording — indicator animates, button flips to Send</Label>
+            <div className="mt-4">
+              <TalkingToCara recording onChange={() => {}} onSend={() => {}} />
+            </div>
+          </div>
+          <div>
+            <Label>Interactive — tap mic to start, tap Send to submit</Label>
+            <div className="mt-4">
+              <TalkingToCara onSend={() => {}} />
+            </div>
+          </div>
+        </div>
+      </Section>
+
       <Section title="Carousel dots">
         <div className="flex flex-col gap-4">
           <div>
@@ -1190,6 +1213,32 @@ function SmallComponentsTab() {
           <ContentMetaRow type="learning-path" duration="6 hr 35 mins" count={7} badge="ai" activities={6} />
           <ContentMetaRow type="mission" duration="1 hr 45 mins" count={5} points={660} badge="ai" activities={4} />
           <ContentMetaRow type="course" duration="30 mins" points={90} badge="ai" activities={2} />
+        </div>
+      </Section>
+
+      <h2 className="text-h3 font-demibold text-black pt-4">Content Meta Title (stacked)</h2>
+
+      <Section title="Default — type label + duration + sub-content">
+        <div className="flex flex-wrap gap-[24px]">
+          <ContentMetaTitle type="learning-path" duration="1 hr 35 mins" count={2} />
+          <ContentMetaTitle type="mission" duration="45 mins" count={4} />
+          <ContentMetaTitle type="course" duration="15 mins" points={80} />
+        </div>
+      </Section>
+
+      <Section title="BETA badge — replaces the trailing sub-content">
+        <div className="flex flex-wrap gap-[24px]">
+          <ContentMetaTitle type="learning-path" duration="1 hr 35 mins" badge="beta" />
+          <ContentMetaTitle type="mission" duration="45 mins" badge="beta" />
+          <ContentMetaTitle type="course" duration="15 mins" badge="beta" />
+        </div>
+      </Section>
+
+      <Section title="AI activities — AI icon + Activities label">
+        <div className="flex flex-wrap gap-[24px]">
+          <ContentMetaTitle type="learning-path" duration="1 hr 35 mins" badge="ai" />
+          <ContentMetaTitle type="mission" duration="45 mins" badge="ai" />
+          <ContentMetaTitle type="course" duration="15 mins" badge="ai" />
         </div>
       </Section>
 
@@ -7409,10 +7458,69 @@ function CaraChatTab() {
 
       <CaraChatInputShowcase />
 
+      <Section title="Newest content block — Default / New tag / Co branding">
+        <div className="flex flex-wrap gap-[24px] items-start">
+          <div className="flex flex-col gap-[8px]">
+            <VariantLabel>Default</VariantLabel>
+            <NewContentBlock
+              image={edImg}
+              imageAlt="Ed Nathanson"
+              imagePosition="50% 30%"
+            />
+          </div>
+          <div className="flex flex-col gap-[8px]">
+            <VariantLabel>New tag — forest InfoBar overlay (top-left)</VariantLabel>
+            <NewContentBlock
+              image={edImg}
+              imageAlt="Ed Nathanson"
+              imagePosition="50% 30%"
+              newBadge
+            />
+          </div>
+          <div className="flex flex-col gap-[8px]">
+            <VariantLabel>Co branding — PresentedByBadge overlay (bottom-left)</VariantLabel>
+            <NewContentBlock
+              image={edImg}
+              imageAlt="Ed Nathanson"
+              imagePosition="50% 30%"
+              brand="ericsson"
+            />
+          </div>
+        </div>
+      </Section>
+
       <Section title="AI powered activity badge — Default & beta">
         <div className="flex flex-col gap-[24px]">
           <AiPoweredActivity />
           <AiPoweredActivity beta />
+        </div>
+      </Section>
+
+      <Section title="Fade background — animated emerald hero backdrop">
+        <div className="flex flex-col gap-[16px]">
+          <VariantLabel>Animated — bright emerald hot-spot orbits clockwise (TL → TR → BR → BL)</VariantLabel>
+          <FadeBackground width={720} height={416} className="rounded-[10px]" />
+
+          <VariantLabel>Static — 4 Figma frames (TL · TR · BR · BL)</VariantLabel>
+          <div className="flex flex-wrap gap-[16px]">
+            {[
+              { frame: 0, label: 'TL (Rectangle 1567)' },
+              { frame: 1, label: 'TR (Rectangle 1568)' },
+              { frame: 2, label: 'BR (Rectangle 1570)' },
+              { frame: 3, label: 'BL (Rectangle 1569)' },
+            ].map((f) => (
+              <div key={f.frame} className="flex flex-col gap-[8px] items-start">
+                <p className="text-xxs font-medium text-black-50">{f.label}</p>
+                <FadeBackground
+                  width={320}
+                  height={184}
+                  animated={false}
+                  frame={f.frame}
+                  className="rounded-[10px]"
+                />
+              </div>
+            ))}
+          </div>
         </div>
       </Section>
 

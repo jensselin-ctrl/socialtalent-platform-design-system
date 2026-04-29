@@ -169,7 +169,11 @@ src/
 │   ├── CaraChatInput.jsx              # 628px Cara chat input pill — 5 Figma variants reachable via `mic` / `speaking` / `value` props (Start / Writing / speaking / Start no mic / Writing no mic); composes `TalkingIndicator` for the speaking state
 │   ├── AiPoweredActivity.jsx          # "Ai powered activity" badge — `AiPoweredIcon` + 2-line 12px DemiBold label, optional `BetaIcon` chip
 │   ├── TalkingBlock.jsx               # Hero voice / thinking block — 18 Figma variants collapsed into 4 states (start / ready / talking / thinking); talking auto-cycles 4 wave frames, thinking auto-pulses vertical↔horizontal capsule inside a fixed-height bounding box
-│   └── VoiceBackgroundAnimation.jsx   # 400×400 ambient backdrop for the voice experience — soft blurred pastel-green bloom orbiting clockwise (top → right → bottom → left); 1.5× oversized rotating layer + pixel-pinned radial mask guarantee no edge cutoff at any frame
+│   ├── VoiceBackgroundAnimation.jsx   # 400×400 ambient backdrop for the voice experience — soft blurred pastel-green bloom orbiting clockwise (top → right → bottom → left); 1.5× oversized rotating layer + pixel-pinned radial mask guarantee no edge cutoff at any frame
+│   ├── TalkingToCara.jsx              # Cara chat voice-input control — composes `TalkingIndicator` + 48px `RoundFilledButton` (mic ↔ send), controlled or uncontrolled; Paused / Recording states. Lives in the Small components tab next to TalkingIndicator
+│   ├── ContentMetaTitle.jsx           # Stacked 2-line content type-title + meta block (Figma 7684-9844) — 16px type icon + 14px DemiBold label on top, indented 24px duration/divider/(count·points·BETA·AI activities) below; reuses the same icon mapping as ContentMetaRow
+│   ├── NewContentBlock.jsx            # 302px vertical "Newest content" card (Figma 10298-5232, 3 variants: Default / New tag / Co branding) — composes `ContentMetaTitle` + image + optional `InfoBar type="new"` overlay (top-left) + optional `PresentedByBadge` overlay (bottom-left) + 18px DemiBold title + emerald "Learn more" `Button`. Card radius 20px with `overflow-hidden` so the full-bleed image follows the rounded corners
+│   └── FadeBackground.jsx             # 1440×831 Cara hero emerald→ocean backdrop (Figma 14003-19229, 4 variants) — square gradient layer sized to the container's diagonal rotates 360°/16s so the bright emerald hot-spot orbits the 4 corners (TL→TR→BR→BL); sister motion of `VoiceBackgroundAnimation`
 ├── Icons/
 │   ├── index.jsx         # Icon library — all icons exported here
 │   └── svg/              # Raw SVG files (import via ?react, not directly)
@@ -305,7 +309,7 @@ All components live in `src/components/` and are exported from `src/components/i
 
 ```jsx
 import { Button, RoundFilledButton, NpsSmileyButton, MoveButton, TabButton, FilterButton,
-  Checkbox, RadioButton, CheckItem, SearchTag, AlertBadge, ProgressCircle, ItemsPerPage, Scrollbar, Tooltip, Toggle, ContentFilter, ProgressBadge, Pagination, ProgressBar, InfoBar, BrowserDownloadButton, SurveyOption, LoadSpinner, CarouselDots, IconActionButton, AccessIndicator, PerformanceCard, PresentedByBadge, OnboardingChoice, ContentMetaRow, Avatar, StepIndicator, PresenterImageCircle, FilterApply, Dropdown, DropdownList, CalendarDate, CalendarDayOfWeek, CalendarMonthButton, CalendarYearButton, CalendarDropdownItem, CalendarDropdown, CalendarHeader, Calendar, DatePicker, LoginInput, Popup, Message, DateRangePopup, InterviewMethodBlock, InterviewRoundBlock, InterviewCandidateBlock, InterviewAddCandidateBlock, LaunchInterviewPopup, SidebarOption, SidebarSubOption, SidebarSection, Sidebar, AiChatSidebar, NavbarItem, NavBlock, AskCara, MenuRow, NavbarDropdownItem, NavbarDropdown, Navbar, ViewByToggle, WeeklyGoalBlock, WeeklyGoalCard, SearchLearningBlock, FilterDropdown, FilterBar, PageHeader, OnboardingBackground, LoginFooter, LanguageSelector, LoginSignupPanel, FreeTrialBlock, HomeGreeting, HomeBlock, InterviewMetricsBlock, HiringBlock, ResumeLearning, AssignedLearningBlock, SortButton, InsightsRow, InterviewFeedbackBlock, InterviewPerformanceBlock, RoleHeader, RolesBlock, DotsMenu, RolesPanel, ScoringBadge, InterviewPlanTabs, InterviewPlanTopbar, ScoringRubric, InterviewContentBlock, InterviewPlanBlock, CandidateHeader, CandidateBlock, CoPilotHeader, ConsentBlock, CoPilotContentBlock, CoPilotScoringPanel, CoPilotSection, InterviewCompleteButton, TalkingIndicator, RecordingComponent, InPersonInterviewHeader, InPersonHintBlock, InPersonNotes, InPersonInterviewBlock, CandidateNavRow, SpiderChartBlock, PostReviewBlock, ReviewQACard, ThinkingIndicator, CaraChatMessage, CaraTypewriter, CaraChatInput, AiPoweredActivity, TalkingBlock, VoiceBackgroundAnimation } from './components'
+  Checkbox, RadioButton, CheckItem, SearchTag, AlertBadge, ProgressCircle, ItemsPerPage, Scrollbar, Tooltip, Toggle, ContentFilter, ProgressBadge, Pagination, ProgressBar, InfoBar, BrowserDownloadButton, SurveyOption, LoadSpinner, CarouselDots, IconActionButton, AccessIndicator, PerformanceCard, PresentedByBadge, OnboardingChoice, ContentMetaRow, Avatar, StepIndicator, PresenterImageCircle, FilterApply, Dropdown, DropdownList, CalendarDate, CalendarDayOfWeek, CalendarMonthButton, CalendarYearButton, CalendarDropdownItem, CalendarDropdown, CalendarHeader, Calendar, DatePicker, LoginInput, Popup, Message, DateRangePopup, InterviewMethodBlock, InterviewRoundBlock, InterviewCandidateBlock, InterviewAddCandidateBlock, LaunchInterviewPopup, SidebarOption, SidebarSubOption, SidebarSection, Sidebar, AiChatSidebar, NavbarItem, NavBlock, AskCara, MenuRow, NavbarDropdownItem, NavbarDropdown, Navbar, ViewByToggle, WeeklyGoalBlock, WeeklyGoalCard, SearchLearningBlock, FilterDropdown, FilterBar, PageHeader, OnboardingBackground, LoginFooter, LanguageSelector, LoginSignupPanel, FreeTrialBlock, HomeGreeting, HomeBlock, InterviewMetricsBlock, HiringBlock, ResumeLearning, AssignedLearningBlock, SortButton, InsightsRow, InterviewFeedbackBlock, InterviewPerformanceBlock, RoleHeader, RolesBlock, DotsMenu, RolesPanel, ScoringBadge, InterviewPlanTabs, InterviewPlanTopbar, ScoringRubric, InterviewContentBlock, InterviewPlanBlock, CandidateHeader, CandidateBlock, CoPilotHeader, ConsentBlock, CoPilotContentBlock, CoPilotScoringPanel, CoPilotSection, InterviewCompleteButton, TalkingIndicator, RecordingComponent, InPersonInterviewHeader, InPersonHintBlock, InPersonNotes, InPersonInterviewBlock, CandidateNavRow, SpiderChartBlock, PostReviewBlock, ReviewQACard, ThinkingIndicator, CaraChatMessage, CaraTypewriter, CaraChatInput, AiPoweredActivity, TalkingBlock, VoiceBackgroundAnimation, TalkingToCara, ContentMetaTitle, NewContentBlock, FadeBackground } from './components'
 ```
 
 ---
@@ -4785,16 +4789,129 @@ In code we collapse the four Figma frames into one continuous rotation: `animate
 
 **Atomic composition:** pure layout primitive. The `voice-bg` keyframe lives in `tailwind.config.js` (`animate-voice-bg`) so the motion can be reused on any voice-experience surface without re-declaring it.
 
+#### TalkingToCara
+
+Cara chat voice-input control (Figma node 17331-40618). Sister of `RecordingComponent` for the in-person flow. Two states:
+
+- `recording={false}` (Paused) — `TalkingIndicator` resting (frame 0) + 48 px `RoundFilledButton type="speaking"` (mic). Tap mic to start.
+- `recording={true}` (Recording) — indicator animating (cycles Talking 1 → 4) + 48 px `RoundFilledButton type="send"` (up arrow). Tap to fire `onSend` and drop back to paused.
+
+```jsx
+{/* Uncontrolled — internal state */}
+<TalkingToCara onSend={() => submit()} />
+
+{/* Controlled */}
+<TalkingToCara recording={rec} onChange={setRec} onSend={() => submit()} />
+```
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `recording` / `defaultRecording` | boolean | — / `false` | Controlled or uncontrolled |
+| `onChange` | function | — | Fires when the recording state flips |
+| `onSend` | function | — | Fires when Send is tapped while recording |
+| `pausedAriaLabel` | string | `"Start recording"` | |
+| `recordingAriaLabel` | string | `"Send recording"` | |
+| `className` | string | `""` | |
+
+Pure assembly of existing primitives — no new SVG assets, no inline styling. Lives in the **Small components** tab next to `TalkingIndicator`.
+
+#### ContentMetaTitle
+
+Stacked 2-line content type-title + meta block (Figma node 7684-9844, 9 variants — 3 types × 3 trailing variants). Used on content cards (e.g. the home-page "Newest released content" widget):
+
+- Row 1: 16 px content-type icon + 14 px DemiBold black-75 type label ("Learning path" / "Mission" / "Course")
+- Row 2: indented 24 px (so it lines up under the start of the type label, not the leading icon). Holds duration with a 10 px clock, a 1 px hairline, then one of three trailing variants:
+  - **Default** — sub-content count or points (per type: `{count} missions` / `{count} Courses` / `{points} Points`)
+  - **`badge="beta"`** — `BetaIcon` chip
+  - **`badge="ai"`** — 12 px `AiPoweredIcon` + "Activities" text
+
+```jsx
+<ContentMetaTitle type="learning-path" duration="1 hr 35 mins" count={2} />
+<ContentMetaTitle type="course" duration="15 mins" badge="beta" />
+<ContentMetaTitle type="mission" duration="45 mins" badge="ai" />
+```
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `type` | `"learning-path"` \| `"mission"` \| `"course"` | `"learning-path"` | |
+| `duration` | string | `""` | |
+| `count` | number | — | Sub-content count (LP shows missions, Mission shows courses) |
+| `points` | number | — | Course-only — replaces sub-icon with "{points} Points" |
+| `badge` | `"none"` \| `"beta"` \| `"ai"` | `"none"` | Beta / AI variants replace the trailing element |
+| `activitiesLabel` | string | `"Activities"` | Override the AI-variant label |
+| `width` | number | `261` | |
+| `className` | string | `""` | |
+
+**Atomic composition:** reuses the same icon mapping as `ContentMetaRow` (`LearningPathIcon` / `MissionBadgeIcon` / `CourseIcon` / `ClockIcon` / `AiPoweredIcon` / `BetaIcon`) so the inline (one-line) and stacked (two-line) presentations stay visually in sync whenever a card swaps between them.
+
+#### NewContentBlock
+
+302 px vertical "Newest content" card (Figma node 10298-5232, 3 variants — Default / New tag / Co branding). White card, 20 px corner radius, 10 px ambient shadow. Layout: `ContentMetaTitle` → 302×173 hero image → 18 px DemiBold title → emerald primary "Learn more" `Button` with `ArrowRightIcon`. The image is full-bleed with `overflow-hidden` on the card so the rounded corners follow the silhouette.
+
+Two flag props compose the 3 Figma variants (no `variant` enum):
+
+- `newBadge={true}` — `InfoBar type="new"` overlays 10 px from the image's top-left
+- `brand="ericsson"` — any `PresentedByBadge` logo value overlays 5 px from the image's bottom-left
+
+Both can be combined freely (Figma doesn't ship that combo but the API supports it).
+
+```jsx
+<NewContentBlock image={presenterImg} title="Optimizing Sourcing Strategies" />
+<NewContentBlock image={img} newBadge />
+<NewContentBlock image={img} brand="accenture" />
+```
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `type` / `duration` / `count` / `points` / `badge` | | Forwarded to `ContentMetaTitle` (default `type="learning-path"`, `duration="1 hr 35 mins"`, `badge="ai"`) |
+| `image` / `imageAlt` / `imagePosition` | string / string / string | — / `""` / `"center"` | Hero image; `imagePosition` maps to `object-position` |
+| `newBadge` | boolean | `false` | Overlay forest "New" `InfoBar` |
+| `brand` | `"ericsson"` \| `"accenture"` \| `"avanade"` \| `"cloudnova"` \| `"equinix"` | `null` | Overlay `PresentedByBadge` |
+| `title` | string | `"Optimizing Sourcing Strategies"` | |
+| `ctaLabel` / `onCta` | string / function | `"Learn more"` / — | |
+| `width` | number | `302` | |
+| `className` | string | `""` | |
+
+**Atomic composition:** every visible part is an existing primitive — `ContentMetaTitle` / `InfoBar` / `PresentedByBadge` / `Button` / `ArrowRightIcon`. No new SVG assets.
+
+#### FadeBackground
+
+1440×831 immersive emerald hero backdrop (Figma node 14003-19229, 4 variants: Rectangle 1567 / 1568 / 1569 / 1570). A 150° emerald → ocean linear gradient on a square layer that rotates around the container's centre so the bright emerald hot-spot orbits the 4 corners (TL → TR → BR → BL) over a 16 s loop. Sister motion of `VoiceBackgroundAnimation` (the light pastel bloom backdrop) — same 16 s cadence so the two animations feel related when stacked.
+
+The 4 Figma variants collapse into 4 static rotation snapshots, accessible via `animated={false}` + `frame`:
+- `frame=0` (Rectangle 1567 "TL") → 0°
+- `frame=1` (Rectangle 1568 "TR") → 60°
+- `frame=2` (Rectangle 1570 "BR") → 180°
+- `frame=3` (Rectangle 1569 "BL") → 240°
+
+```jsx
+<FadeBackground />                                  {/* default 1440×831, animated */}
+<FadeBackground width={1280} height={720} />
+<FadeBackground animated={false} frame={2} />       {/* static BR */}
+```
+
+**No-cutoff geometry:** the inner gradient layer is sized to the container's diagonal (`√(width² + height²)`) so any rotation fully inscribes the rectangular outer container — no empty corners exposed at any angle. `overflow-hidden` clips the layer's spillover.
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `width` / `height` | number | `1440` / `831` | |
+| `animated` | boolean | `true` | |
+| `frame` | 0–3 | `0` | Static-frame index when `animated={false}` |
+| `className` | string | `""` | Forwarded to the outer wrapper — use to set `rounded-*` etc. |
+
+**Atomic composition:** pure layout primitive — no other components reused. The `fade-bg` keyframe lives in `tailwind.config.js` (`animate-fade-bg`) so the motion can be reused on any hero surface without re-declaring it.
+
 ---
 
 ### Tailwind keyframes / animation tokens
 
-Beyond the original `spin-color` (LoadSpinner) and `onboarding-bg` (OnboardingBackground), two more keyframes were added in this Cara family:
+Beyond the original `spin-color` (LoadSpinner) and `onboarding-bg` (OnboardingBackground), three more keyframes were added in this Cara family:
 
 | Token | Where | What |
 |---|---|---|
 | `animate-cara-fade-in` | `CaraTypewriter` | 0.33 s `cubic-bezier(0.22, 1, 0.36, 1)` per-character fade — opacity 0 + black-25 + `blur(2px)` + 2 px drift → opacity 1 + black-50 + no blur → resting `text-black`. `both` fill mode so finished spans hold the resting state. |
 | `animate-voice-bg` | `VoiceBackgroundAnimation` | 16 s linear infinite rotation, `0deg → 360deg`. Same direction-of-spin convention as `spin-color`. |
+| `animate-fade-bg` | `FadeBackground` | 16 s linear infinite rotation around the container centre — keeps the `translate(-50%, -50%)` centring intact while it rotates so the layer never drifts off-axis. Paired cadence with `voice-bg`. |
 
 When adding new streaming / ambient motion, prefer extending these keyframes (or composing existing ones) over defining brand-new ones — the repeating "soft drift / soft fade-in" feel of the AI surfaces is part of the design language.
 
@@ -5002,6 +5119,10 @@ Examples of the pattern in practice:
 | `src/components/AiPoweredActivity.jsx` | "Ai powered activity" badge (Figma 4794-8028) — `AiPoweredIcon` + 2-line 12px DemiBold label + optional `BetaIcon` chip |
 | `src/components/TalkingBlock.jsx` | Hero voice / thinking block (Figma 6092-107, 18 variants) — 4 states (start / ready / talking / thinking); talking auto-cycles 4 wave frames, thinking pulses vertical↔horizontal capsule inside a fixed-height bounding box |
 | `src/components/VoiceBackgroundAnimation.jsx` | 400×400 voice-experience backdrop (Figma 6092-133) — soft blurred pastel-green bloom orbiting clockwise on a 1.5×-oversized rotating layer + pixel-pinned radial mask, so the bloom never has a visible cutoff at any frame |
+| `src/components/TalkingToCara.jsx` | Cara chat voice-input control (Figma 17331-40618) — `TalkingIndicator` + 48px `RoundFilledButton` (mic ↔ send), Paused / Recording states, controlled or uncontrolled. Lives in the Small components tab next to `TalkingIndicator` |
+| `src/components/ContentMetaTitle.jsx` | Stacked 2-line content type-title + meta block (Figma 7684-9844) — type icon + 14px DemiBold label on top, indented 24px duration / divider / sub-content (count·points·BETA·AI activities) below; reuses the same icon mapping as `ContentMetaRow` |
+| `src/components/NewContentBlock.jsx` | 302px vertical "Newest content" card (Figma 10298-5232, 3 variants Default / New tag / Co branding) — composes `ContentMetaTitle` + image (with optional `InfoBar type="new"` and `PresentedByBadge` overlays) + 18px DemiBold title + emerald "Learn more" `Button`; 20px corner radius + `overflow-hidden` so the full-bleed image follows the rounded corners |
+| `src/components/FadeBackground.jsx` | 1440×831 Cara hero backdrop (Figma 14003-19229) — 150° emerald → ocean linear gradient on a diagonal-sized square layer rotating 360°/16s so the bright hot-spot orbits the 4 corners; 4 static frames via `animated={false}` + `frame` (TL / TR / BR / BL) |
 | `src/Icons/svg/Sendfilled.svg` | Up-arrow filled circle SVG used by `RoundFilledButton` `type="send"` (Cara chat / Send pill) |
 | `src/Icons/svg/Speakingfilled.svg` | Microphone filled circle SVG used by `RoundFilledButton` `type="speaking"` (Cara chat / Speaking pill) |
 | `src/Icons/svg/more-questions.svg` | Speech-bubble + plus glyph used by `CoPilotContentBlock` follow-up frost variant — sibling of `reflection.svg` (which uses a `?` glyph) |
