@@ -1,7 +1,9 @@
 /**
- * ResumeLearning — 564×317 home-page learning card (Figma node 15718-2127,
- * "ResumeLearning"). Drives the "Resume your learning" / "Start learning" /
- * "Quiz" / "Challenge" / "Activity" / "Next LP locked" surfaces.
+ * ResumeLearning — home-page / Learn-Explore learning card.
+ *   Figma 15718-2127 (`size="home"` — 564×317, default)
+ *   Figma 16474-10414 (`size="learn"` — 596×335)
+ * Drives the "Resume your learning" / "Start learning" /
+ * "Quiz" / "Challenge" / "Activity" / "Next LP locked" / "completed" surfaces.
  *
  * Six Figma variants covered by two shape families:
  *
@@ -23,8 +25,10 @@
  * Activity variant uses a round portrait of Cara) or any custom content.
  *
  * Props:
- *   variant    "start" | "continue" | "quiz" | "challenge" | "activity" | "locked"
+ *   variant    "start" | "continue" | "quiz" | "challenge" | "activity" | "locked" | "completed"
  *              default: "start"
+ *
+ *   size       "home" (564×317, default) | "learn" (596×335)
  *
  *   // Hero variants
  *   image         string         — background image URL (start / continue)
@@ -49,7 +53,7 @@
  *   className     string
  */
 
-import { ArrowRightIcon, QuizIcon, AchievementIcon, LockIcon, FaceHappyIcon } from '../Icons'
+import { ArrowRightIcon, QuizIcon, AchievementIcon, LockIcon, FaceHappyIcon, CertificateIcon } from '../Icons'
 import PlayFilledSvg from '../Icons/svg/play-filled.svg?react'
 
 // Hero CTA play icon — white circle + emerald triangle on rest, leaf triangle
@@ -91,6 +95,7 @@ const DEFAULT_CENTER = {
   challenge: <AchievementIcon size={60} />,
   locked:    <LockIcon size={60} />,
   activity:  <FaceHappyIcon size={60} color="#FFFFFF" />,
+  completed: <CertificateIcon size={60} />,
 }
 
 // Emerald pill CTA (12px DemiBold white on emerald, 5px radius). Hero uses a
@@ -118,6 +123,7 @@ function ResumeCta({ label, onClick, icon }) {
 
 export default function ResumeLearning({
   variant = 'start',
+  size = 'home',
 
   image,
   imageAlt = '',
@@ -139,10 +145,14 @@ export default function ResumeLearning({
   const isHero   = variant === 'start' || variant === 'continue'
   const isLocked = variant === 'locked'
   const isActivity = variant === 'activity'
+  const isCompleted = variant === 'completed'
 
-  // Shared outer frame — 564×317 rounded card. `overflow-hidden` clips the
-  // hero image + gradient layers to the border radius.
-  const frame = `relative w-[564px] h-[317px] rounded-[5px] overflow-hidden ${className}`
+  // Shared outer frame. Two presets:
+  //   `home`  — 564×317 (Figma node 15718-2127, home-page card)
+  //   `learn` — 596×335 (Figma node 16474-10414, Learn/Explore card)
+  // `overflow-hidden` clips the hero image + gradient layers to the radius.
+  const frameSize = size === 'learn' ? 'w-[596px] h-[335px]' : 'w-[564px] h-[317px]'
+  const frame = `relative ${frameSize} rounded-[5px] overflow-hidden ${className}`
 
   // ── Hero (start / continue) ──────────────────────────────────────
   if (isHero) {
@@ -178,13 +188,16 @@ export default function ResumeLearning({
   const resolvedCenter = centerSlot ?? DEFAULT_CENTER[variant]
   const resolvedIcon = ctaIcon ?? <ArrowRightIcon size={12} className="rotate-0" />
 
-  // Activity defaults: 16px DemiBold hero line + 12px Regular description.
+  // Activity / completed defaults: 16px DemiBold hero line + 12px Regular description.
   // Quiz/Challenge/Locked defaults: 12px Regular eyebrow + 16px DemiBold title.
+  const isHeroLayout = isActivity || isCompleted
+
   const defaultEyebrow =
     variant === 'quiz' ? 'Quiz' :
     variant === 'challenge' ? 'Challenge' :
     variant === 'locked' ? 'Next learning path in your program' :
     isActivity ? 'Ready to put your learning into action?' :
+    isCompleted ? 'Congratulations!' :
     ''
   const defaultTitle =
     (variant === 'quiz' || variant === 'challenge' || variant === 'locked')
@@ -199,6 +212,7 @@ export default function ResumeLearning({
     (variant === 'quiz' ? 'Start quiz' :
      variant === 'challenge' ? 'Start challenge' :
      isActivity ? 'Start activity' :
+     isCompleted ? 'Explore more content' :
      null)
 
   return (
@@ -212,7 +226,7 @@ export default function ResumeLearning({
 
       <div className={`absolute inset-0 p-[40px] flex flex-col items-end justify-between ${textColor}`}>
         <div className="flex flex-col items-start w-full">
-          {isActivity ? (
+          {isHeroLayout ? (
             <>
               {resolvedEyebrow && (
                 <p className="text-accent font-demibold leading-[20px] w-full">{resolvedEyebrow}</p>

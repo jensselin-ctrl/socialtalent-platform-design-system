@@ -5,6 +5,12 @@ import debbieImg from './assets/debbie.png'
 import aimeeImg from './prototype-images/AimeeBateman.png'
 import edImg from './prototype-images/EdNathanson.png'
 import johnnyImg from './prototype-images/JohnnyCampbell.png'
+import glenImg from './prototype-images/GlenCathey 1.png'
+import hollyImg from './prototype-images/HollyFawcett.png'
+import joannaImg from './prototype-images/JoannaAbeyie.png'
+import jasonImg from './prototype-images/JasonLauritsen.png'
+import lianneImg from './prototype-images/LianneWeaver.png'
+import joanneImg from './prototype-images/JoanneLockwood.png'
 import practiceImg from './prototype-images/Extra 1 1.png'
 import recruitingImg1 from './prototype-images/Recruiting 1 1.png'
 import recruitingImg2 from './prototype-images/Recruiting 2 1.png'
@@ -23,7 +29,7 @@ import hiringImg7 from './prototype-images/Hiring 7 1.png'
 import EricssonSvg from './Icons/svg/other-company-logos/ericsson.svg?react'
 import AccentureSvg from './Icons/svg/other-company-logos/accenture.svg?react'
 import {
-  Button, RoundFilledButton, NpsSmileyButton, MoveButton, TabButton, FilterButton, Checkbox, RadioButton, CheckItem, SearchTag, AlertBadge, ProgressCircle, ItemsPerPage, Scrollbar, Tooltip, Toggle, ContentFilter, ProgressBadge, Pagination, ProgressBar, InfoBar, BrowserDownloadButton, SurveyOption, LoadSpinner, CarouselDots, IconActionButton, AccessIndicator, PerformanceCard, PresentedByBadge, OnboardingChoice, ContentMetaRow, Avatar, StepIndicator, PresenterImageCircle, FilterApply, Dropdown, DropdownList, UserRow, DropdownMenuItem, DropdownMenu, SearchInput, TextInput, DateInput, CalendarDate, CalendarDayOfWeek, CalendarMonthButton, CalendarYearButton, CalendarDropdownItem, CalendarDropdown, CalendarHeader, Calendar, DatePicker, LoginInput, Popup, Message, DateRangePopup, InterviewMethodBlock, InterviewRoundBlock, InterviewAddCandidateBlock, InterviewCandidateBlock, LaunchInterviewPopup, SidebarOption, SidebarSubOption, SidebarSection, Sidebar, AiChatSidebar, NavbarItem, NavBlock, AskCara, MenuRow, NavbarDropdownItem, NavbarDropdown, Navbar, ViewByToggle, WeeklyGoalBlock, WeeklyGoalCard, SearchLearningBlock, FilterDropdown, FilterBar, PageHeader, OnboardingBackground, LoginFooter, LanguageSelector, LoginSignupPanel, FreeTrialBlock, HomeGreeting, HomeBlock, InterviewMetricsBlock, HiringBlock, ResumeLearning, AssignedLearningBlock, InsightsRow, SortButton, InterviewFeedbackBlock, InterviewPerformanceBlock, RoleHeader, RolesBlock, DotsMenu, RolesPanel, CandidateHeader, CandidateBlock, CoPilotHeader, ConsentBlock, CoPilotContentBlock, CoPilotScoringPanel, CoPilotSection, InterviewCompleteButton, TalkingIndicator, RecordingComponent, InPersonInterviewHeader, InPersonHintBlock, InPersonNotes, InPersonInterviewBlock, CandidateNavRow, SpiderChartBlock, PostReviewBlock, ReviewQACard, ThinkingIndicator, CaraChatMessage, CaraChatInput, AiPoweredActivity, TalkingBlock, VoiceBackgroundAnimation, TalkingToCara, ContentMetaTitle, NewContentBlock, FadeBackground, PracticeBlock, ActivityBlock, PracticeHubTabBlock, ScoringBadge, InterviewPlanTabs, InterviewPlanTopbar, ScoringRubric, InterviewContentBlock, InterviewPlanBlock
+  Button, RoundFilledButton, NpsSmileyButton, MoveButton, TabButton, FilterButton, Checkbox, RadioButton, CheckItem, SearchTag, AlertBadge, ProgressCircle, ItemsPerPage, Scrollbar, Tooltip, Toggle, ContentFilter, ProgressBadge, Pagination, ProgressBar, InfoBar, BrowserDownloadButton, SurveyOption, LoadSpinner, CarouselDots, IconActionButton, AccessIndicator, PerformanceCard, PresentedByBadge, OnboardingChoice, ContentMetaRow, Avatar, StepIndicator, PresenterImageCircle, FilterApply, Dropdown, DropdownList, UserRow, DropdownMenuItem, DropdownMenu, SearchInput, TextInput, DateInput, CalendarDate, CalendarDayOfWeek, CalendarMonthButton, CalendarYearButton, CalendarDropdownItem, CalendarDropdown, CalendarHeader, Calendar, DatePicker, LoginInput, Popup, Message, DateRangePopup, InterviewMethodBlock, InterviewRoundBlock, InterviewAddCandidateBlock, InterviewCandidateBlock, LaunchInterviewPopup, SidebarOption, SidebarSubOption, SidebarSection, Sidebar, AiChatSidebar, NavbarItem, NavBlock, AskCara, MenuRow, NavbarDropdownItem, NavbarDropdown, Navbar, ViewByToggle, WeeklyGoalBlock, WeeklyGoalCard, SearchLearningBlock, FilterDropdown, FilterBar, PageHeader, OnboardingBackground, LoginFooter, LanguageSelector, LoginSignupPanel, FreeTrialBlock, HomeGreeting, HomeBlock, InterviewMetricsBlock, HiringBlock, ResumeLearning, AssignedLearningBlock, LearnAssignedBlock, ResumeContentBlock, NewestContentCarousel, InsightsRow, SortButton, InterviewFeedbackBlock, InterviewPerformanceBlock, RoleHeader, RolesBlock, DotsMenu, RolesPanel, CandidateHeader, CandidateBlock, CoPilotHeader, ConsentBlock, CoPilotContentBlock, CoPilotScoringPanel, CoPilotSection, InterviewCompleteButton, TalkingIndicator, RecordingComponent, InPersonInterviewHeader, InPersonHintBlock, InPersonNotes, InPersonInterviewBlock, CandidateNavRow, SpiderChartBlock, PostReviewBlock, ReviewQACard, ThinkingIndicator, CaraChatMessage, CaraChatInput, AiPoweredActivity, TalkingBlock, VoiceBackgroundAnimation, TalkingToCara, ContentMetaTitle, NewContentBlock, FadeBackground, PracticeBlock, ActivityBlock, PracticeHubTabBlock, ScoringBadge, InterviewPlanTabs, InterviewPlanTopbar, ScoringRubric, InterviewContentBlock, InterviewPlanBlock
 } from './components'
 import {
   StIcon, LogoHorizontal, LogoTextUnder, BetaIcon,
@@ -7973,6 +7979,377 @@ function PracticeTab() {
   )
 }
 
+// Newest released content — 8 cards driving the carousel demo. Mix of types
+// (learning-path / mission / course) so the meta row varies card to card,
+// and presenter images so the row reads as a real content stream.
+const NEWEST_CONTENT_ITEMS = [
+  { image: johnnyImg,  type: 'learning-path', duration: '1 hr 35 mins', count: 2,  badge: 'none', title: 'Understanding the Principles of Strategic Sourcing' },
+  { image: glenImg,    type: 'mission',       duration: '45 mins',      count: 4,  badge: 'none', title: 'Introduction to Strategic Sourcing' },
+  { image: joannaImg,  type: 'learning-path', duration: '1 hr 35 mins', count: 2,  badge: 'none', title: 'Introduction to Strategic Sourcing' },
+  { image: hollyImg,   type: 'course',        duration: '15 mins',      points: 80, badge: 'none', title: 'Introduction to Strategic Sourcing' },
+  { image: aimeeImg,   type: 'learning-path', duration: '1 hr 35 mins', count: 2,  badge: 'none', title: 'Introduction to Strategic Sourcing' },
+  { image: jasonImg,   type: 'mission',       duration: '45 mins',      count: 4,  badge: 'none', title: 'Introduction to Strategic Sourcing' },
+  { image: lianneImg,  type: 'learning-path', duration: '1 hr 35 mins', count: 2,  badge: 'none', title: 'Introduction to Strategic Sourcing' },
+  { image: joanneImg,  type: 'course',        duration: '15 mins',      points: 80, badge: 'none', title: 'Introduction to Strategic Sourcing' },
+]
+
+const NEWEST_CONTENT_DESCRIPTION =
+  'Find out why the key to a thriving team is to develop a cultivation mindset, and how you can elevate the mindset of all your team members. Creating a ...'
+
+// Highest rated content — 8 in-progress course rows. Different
+// progress / time / presenter mix so this carousel reads as a
+// distinct content stream from Continue watching.
+const HIGHEST_RATED_ITEMS = [
+  { image: aimeeImg,   eyebrow: '7 / 9 in Mission title', progress: 88, time: '8:14 / 9:20' },
+  { image: lianneImg,  eyebrow: '4 / 6 in Mission title', progress: 67, time: '5:00 / 7:30' },
+  { image: johnnyImg,  eyebrow: '2 / 5 in Mission title', progress: 40, time: '2:48 / 7:00' },
+  { image: hollyImg,   eyebrow: '6 / 8 in Mission title', progress: 75, time: '6:30 / 8:40' },
+  { image: glenImg,    eyebrow: '3 / 7 in Mission title', progress: 43, time: '3:12 / 7:25' },
+  { image: jasonImg,   eyebrow: '5 / 6 in Mission title', progress: 83, time: '7:45 / 9:10' },
+  { image: joannaImg,  eyebrow: '1 / 5 in Mission title', progress: 20, time: '1:05 / 5:30' },
+  { image: joanneImg,  eyebrow: '4 / 7 in Mission title', progress: 57, time: '4:22 / 7:48' },
+]
+
+// Continue watching — 8 in-progress course rows. Mix of presenters +
+// progress percentages so the carousel visibly varies card-to-card.
+const CONTINUE_WATCHING_ITEMS = [
+  { image: johnnyImg,  eyebrow: '3 / 8 in Mission title', progress: 69, time: '5:38 / 8:52' },
+  { image: glenImg,    eyebrow: '2 / 6 in Mission title', progress: 33, time: '2:14 / 6:40' },
+  { image: hollyImg,   eyebrow: '5 / 7 in Mission title', progress: 71, time: '7:02 / 9:55' },
+  { image: joannaImg,  eyebrow: '1 / 4 in Mission title', progress: 25, time: '1:30 / 6:00' },
+  { image: aimeeImg,   eyebrow: '4 / 9 in Mission title', progress: 44, time: '3:48 / 8:30' },
+  { image: jasonImg,   eyebrow: '6 / 8 in Mission title', progress: 75, time: '6:10 / 8:15' },
+  { image: lianneImg,  eyebrow: '2 / 5 in Mission title', progress: 40, time: '2:24 / 6:00' },
+  { image: joanneImg,  eyebrow: '3 / 6 in Mission title', progress: 50, time: '4:00 / 8:00' },
+]
+
+function LearnExploreTab() {
+  return (
+    <div className="flex flex-col gap-12">
+      <Section title="Learn / Explore card (Figma 16474-10414) — 596×335">
+        <p className="text-sm font-regular text-black-75 mb-4">
+          Same shape family as the home-page <code>ResumeLearning</code> card,
+          rendered at the larger Learn/Explore dimensions via <code>size="learn"</code>.
+          Adds the new <code>completed</code> variant (certificate glyph + emerald
+          "Explore more content" CTA) on top of the original six.
+        </p>
+
+        <div className="bg-frost rounded-[20px] p-[40px] -mx-[20px]">
+          <div className="grid grid-cols-2 gap-[24px] w-fit mx-auto">
+            {[
+              { variant: 'start',     image: johnnyImg },
+              { variant: 'continue',  image: johnnyImg },
+              { variant: 'quiz' },
+              { variant: 'challenge' },
+              { variant: 'locked' },
+              {
+                variant: 'activity',
+                description: (
+                  <>
+                    <p className="leading-[14px] mb-0">Make the most of what you’ve learned by jumping into this activity with Cara.</p>
+                    <p className="leading-[14px]">It’ll only take 10 minutes!</p>
+                  </>
+                ),
+                centerSlot: (
+                  <div className="size-[60px] rounded-full overflow-hidden ring-2 ring-white">
+                    <img src={caraImg} alt="Cara" className="w-full h-full object-cover" />
+                  </div>
+                ),
+              },
+              {
+                variant: 'completed',
+                description: (
+                  <>
+                    <p className="leading-[14px] mb-0">You’ve passed your final challenge, and completed your Learning Path:</p>
+                    <p className="leading-[14px]">How to Support Women in Your Workplace as a Leader</p>
+                  </>
+                ),
+              },
+            ].map((props, i) => (
+              <div
+                key={props.variant}
+                className="animate-block-reveal"
+                style={{ animationDelay: `${i * 120}ms` }}
+              >
+                <ResumeLearning size="learn" onCta={() => {}} {...props} />
+              </div>
+            ))}
+          </div>
+        </div>
+      </Section>
+
+      <Section title="Assigned learning path — 1280px (Figma 16044-27956)">
+        <p className="text-sm font-regular text-black-75 mb-4">
+          Sister of the 628px home-page <code>AssignedLearningBlock</code> at the
+          full Learn/Explore page width. Header + horizontal two-column body:
+          596×335 <code>ResumeLearning size="learn"</code> hero on the left, H3
+          title + description + due date + two-up progress row on the right.
+          Three states drive the hero variant + progress values.
+        </p>
+
+        {/* Frost backdrop extended into the page padding (`-mx-[56px]`)
+            so the panel aligns visually with the carousel section —
+            both share the 1392 px outer frost width, with the 1280 px
+            content (1280 LearnAssigned block / 1280 carousel row)
+            centred inside. */}
+        <div className="bg-frost rounded-[20px] p-[40px] -mx-[56px]">
+          <div className="flex flex-col gap-[24px] w-fit mx-auto">
+            {[
+              { variant: 'start',     image: johnnyImg },
+              { variant: 'progress',  image: johnnyImg },
+              { variant: 'completed' },
+            ].map((props, i) => (
+              <div
+                key={props.variant}
+                className="animate-block-reveal"
+                style={{ animationDelay: `${i * 120}ms` }}
+              >
+                <LearnAssignedBlock onCta={() => {}} onMoreInfo={() => {}} {...props} />
+              </div>
+            ))}
+          </div>
+        </div>
+      </Section>
+
+      <Section title="Resume learning — in-progress course card (Figma 1727-1139)">
+        <p className="text-sm font-regular text-black-75 mb-4">
+          Sister of <code>NewContentBlock</code> for the in-progress
+          course-resume row. Shares the overlay flags
+          (<code>newBadge</code> / <code>brand</code> / <code>playOverlay</code>)
+          but the body is a course-progress layout: 7.675px primary-green
+          progress bar flush under the image, eyebrow + 12px course title +
+          14px description, then a clock + "X:XX / X:XX" time row.
+        </p>
+
+        <div className="bg-frost rounded-[20px] p-[40px] -mx-[20px]">
+          <div className="flex gap-[24px] flex-wrap justify-center">
+            {[
+              { key: 'default', props: {} },
+              { key: 'co-branding', props: { brand: 'ericsson' } },
+              { key: 'new-tag', props: { newBadge: true } },
+            ].map(({ key, props }, i) => (
+              <div
+                key={key}
+                className="animate-block-reveal"
+                style={{ animationDelay: `${i * 120}ms` }}
+              >
+                <ResumeContentBlock
+                  image={johnnyImg}
+                  imageAlt="Johnny Campbell"
+                  onPlay={() => {}}
+                  {...props}
+                />
+              </div>
+            ))}
+          </div>
+        </div>
+      </Section>
+
+      <Section title="Newest content — play card (Figma 1728-1947)">
+        <p className="text-sm font-regular text-black-75 mb-4">
+          Sister of the home-page <code>NewContentBlock</code> — same 302px
+          shell + meta-title + image, but the bottom row swaps the "Learn more"
+          CTA for a 14px Regular description, and the image gains a 40px lime
+          Play overlay anchored bottom-right. Three variants (Default / Co
+          branding / New tag) compose via the existing <code>newBadge</code> /
+          <code>brand</code> overlay flags.
+        </p>
+
+        <div className="bg-frost rounded-[20px] p-[40px] -mx-[20px]">
+          <div className="flex gap-[24px] flex-wrap justify-center">
+            {[
+              { key: 'default', props: {} },
+              { key: 'co-branding', props: { brand: 'ericsson' } },
+              { key: 'new-tag', props: { newBadge: true } },
+            ].map(({ key, props }, i) => (
+              <div
+                key={key}
+                className="animate-block-reveal"
+                style={{ animationDelay: `${i * 120}ms` }}
+              >
+                <NewContentBlock
+                  type="learning-path"
+                  duration="1 hr 35 mins"
+                  count={2}
+                  badge="none"
+                  image={johnnyImg}
+                  imageAlt="Johnny Campbell"
+                  title="Introduction to Strategic Sourcing"
+                  description="Find out why the key to a thriving team is to develop a cultivation mindset, and how you can elevate the mindset of all your team members. Creating a ..."
+                  ctaLabel={null}
+                  playOverlay
+                  onPlay={() => {}}
+                  {...props}
+                />
+              </div>
+            ))}
+          </div>
+        </div>
+      </Section>
+
+      <Section title="Newest released content carousel (Figma 7723-6704)">
+        <p className="text-sm font-regular text-black-75 mb-4">
+          Section organism wrapping a horizontal scroll row of
+          <code> NewContentBlock</code> cards. 32px circular prev / next
+          arrows fade in/out based on scroll position so the two Figma
+          variants (start vs. mid-scroll) emerge automatically.
+        </p>
+
+        {/* Frost backdrop. Extended via `-mx-[56px]` (negative margin)
+            so the panel breaks out of the page's 1280 px content
+            column into the 80 px page padding on each side, giving
+            the carousel the full 1392 px (1280 row + 2 × 56 gutter)
+            it needs to render the move-left / move-right arrows
+            outboard, in line with Figma node 7723-6704. The page
+            wrapper is `max-w-[1440px] px-[80px]`, so 56 px on each
+            side stays inside the page bounds with 24 px to spare. */}
+        <div className="bg-frost rounded-[20px] py-[32px] -mx-[56px]">
+          <NewestContentCarousel>
+            {NEWEST_CONTENT_ITEMS.map((item, i) => (
+              <NewContentBlock
+                key={i}
+                type={item.type}
+                duration={item.duration}
+                count={item.count}
+                points={item.points}
+                badge={item.badge}
+                image={item.image}
+                imageAlt={item.title}
+                title={item.title}
+                description={NEWEST_CONTENT_DESCRIPTION}
+                ctaLabel={null}
+                playOverlay
+                onPlay={() => {}}
+                className="shrink-0 self-stretch"
+              />
+            ))}
+          </NewestContentCarousel>
+        </div>
+      </Section>
+
+      <Section title="Continue watching carousel (Figma 7723-7336)">
+        <p className="text-sm font-regular text-black-75 mb-4">
+          Same <code>NewestContentCarousel</code> shell — only the title
+          and the children change. Cards inside are
+          <code> ResumeContentBlock</code> instances (in-progress course
+          rows with progress bar + time stamp). Reuses the same 1280 px
+          row + outboard 32 px arrows + 4-card scroll step + responsive
+          arrows-below fallback.
+        </p>
+
+        <div className="bg-frost rounded-[20px] py-[32px] -mx-[56px]">
+          <NewestContentCarousel title="Continue watching">
+            {CONTINUE_WATCHING_ITEMS.map((item, i) => (
+              <ResumeContentBlock
+                key={i}
+                image={item.image}
+                imageAlt={item.eyebrow}
+                eyebrow={item.eyebrow}
+                progress={item.progress}
+                time={item.time}
+                onPlay={() => {}}
+                className="shrink-0 self-stretch"
+              />
+            ))}
+          </NewestContentCarousel>
+        </div>
+      </Section>
+
+      <Section title="Highest rated content carousel (Figma 7723-8078)">
+        <p className="text-sm font-regular text-black-75 mb-4">
+          Same <code>NewestContentCarousel</code> shell as Continue
+          watching — only the title and the data change. Cards inside
+          are <code>ResumeContentBlock</code> instances with a different
+          presenter / progress / time mix so the row reads as its own
+          stream.
+        </p>
+
+        <div className="bg-frost rounded-[20px] py-[32px] -mx-[56px]">
+          <NewestContentCarousel title="Highest rated content">
+            {HIGHEST_RATED_ITEMS.map((item, i) => (
+              <ResumeContentBlock
+                key={i}
+                image={item.image}
+                imageAlt={item.eyebrow}
+                eyebrow={item.eyebrow}
+                progress={item.progress}
+                time={item.time}
+                onPlay={() => {}}
+                className="shrink-0 self-stretch"
+              />
+            ))}
+          </NewestContentCarousel>
+        </div>
+      </Section>
+
+      <Section title="Content suggestion — combined view (Figma 7728-6898)">
+        <p className="text-sm font-regular text-black-75 mb-4">
+          The "More content block" Figma frame stacks the three
+          carousels (Continue watching, Newest released content,
+          Highest rated content) inside a single 1392×n container
+          to show how they read as one content-suggestion stream.
+          Pure composition — no new wrapper component needed; the
+          carousel reuses are stacked with a 40 px gap inside one
+          shared frost backdrop.
+        </p>
+
+        <div className="bg-frost rounded-[20px] py-[40px] -mx-[56px] flex flex-col gap-[40px]">
+          <NewestContentCarousel title="Continue watching">
+            {CONTINUE_WATCHING_ITEMS.map((item, i) => (
+              <ResumeContentBlock
+                key={i}
+                image={item.image}
+                imageAlt={item.eyebrow}
+                eyebrow={item.eyebrow}
+                progress={item.progress}
+                time={item.time}
+                onPlay={() => {}}
+                className="shrink-0 self-stretch"
+              />
+            ))}
+          </NewestContentCarousel>
+
+          <NewestContentCarousel>
+            {NEWEST_CONTENT_ITEMS.map((item, i) => (
+              <NewContentBlock
+                key={i}
+                type={item.type}
+                duration={item.duration}
+                count={item.count}
+                points={item.points}
+                badge={item.badge}
+                image={item.image}
+                imageAlt={item.title}
+                title={item.title}
+                description={NEWEST_CONTENT_DESCRIPTION}
+                ctaLabel={null}
+                playOverlay
+                onPlay={() => {}}
+                className="shrink-0 self-stretch"
+              />
+            ))}
+          </NewestContentCarousel>
+
+          <NewestContentCarousel title="Highest rated content">
+            {HIGHEST_RATED_ITEMS.map((item, i) => (
+              <ResumeContentBlock
+                key={i}
+                image={item.image}
+                imageAlt={item.eyebrow}
+                eyebrow={item.eyebrow}
+                progress={item.progress}
+                time={item.time}
+                onPlay={() => {}}
+                className="shrink-0 self-stretch"
+              />
+            ))}
+          </NewestContentCarousel>
+        </div>
+      </Section>
+    </div>
+  )
+}
+
 const TABS = [
   { id: 'colours',    label: 'Colours',          Component: ColoursTab },
   { id: 'fonts',      label: 'Fonts',            Component: FontsTab },
@@ -7996,6 +8373,7 @@ const TABS = [
   { id: 'in-person-interview', label: 'In person interview', Component: InPersonInterviewTab },
   { id: 'post-interview-review', label: 'Post interview review', Component: PostInterviewReviewTab },
   { id: 'practice',   label: 'Practice',         Component: PracticeTab },
+  { id: 'learn-explore', label: 'Learn / Explore', Component: LearnExploreTab },
 ]
 
 export default function App() {

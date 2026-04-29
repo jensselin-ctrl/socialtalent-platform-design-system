@@ -48,6 +48,7 @@
 
 import { ArrowRightIcon } from '../Icons'
 import Button from './Button'
+import RoundFilledButton from './RoundFilledButton'
 import ContentMetaTitle from './ContentMetaTitle'
 import InfoBar from './InfoBar'
 import PresentedByBadge from './PresentedByBadge'
@@ -73,17 +74,32 @@ export default function NewContentBlock({
 
   // Body
   title = 'Optimizing Sourcing Strategies',
+  // Optional 14px Regular description paragraph below the title.
+  // When supplied, the bottom of the card becomes title + description
+  // (matches Figma node 1728-1947 — the Learn/Explore "Newest content"
+  // play card). When omitted, the bottom is title + Learn-more CTA
+  // (matches Figma 10298-5232, the original home-page card).
+  description,
 
-  // CTA
+  // CTA — pass `ctaLabel={null}` to hide the Learn more button (e.g.
+  // when the card is itself the play-target via `playOverlay`).
   ctaLabel = 'Learn more',
   onCta,
+
+  // Optional 40px lime Play overlay anchored to the image's bottom-right
+  // corner. Used by the Learn/Explore play-card variant. Click handler
+  // falls back to `onCta` so consumers don't have to pass two callbacks
+  // when the card is play-only.
+  playOverlay = false,
+  onPlay,
 
   width = 302,
   className = '',
 }) {
+  const showCta = ctaLabel != null && !playOverlay
   return (
     <div
-      className={`bg-white rounded-[20px] overflow-hidden shadow-[0_0_10px_0_rgba(29,29,27,0.13)] flex flex-col gap-[23px] items-center pt-[12px] pb-[24px] ${className}`}
+      className={`bg-white rounded-[20px] overflow-hidden flex flex-col gap-[23px] items-center pt-[12px] pb-[24px] ${className}`}
       style={{ width }}
     >
       {/* Top — meta title + hero image (with optional overlays) */}
@@ -127,20 +143,51 @@ export default function NewContentBlock({
               <PresentedByBadge logo={brand} />
             </div>
           )}
+
+          {/* 40px lime Play overlay — Learn/Explore play-card variant.
+              Anchored to the image's bottom-right. Reuses the canonical
+              `RoundFilledButton type="play"` so the lime/ocean two-tone
+              theming + hover swap come for free. */}
+          {playOverlay && (
+            <div className="absolute bottom-[20px] right-[20px]">
+              <RoundFilledButton
+                type="play"
+                size={40}
+                onClick={onPlay ?? onCta}
+              />
+            </div>
+          )}
         </div>
       </div>
 
-      {/* Bottom — title + CTA, both right-aligned to the 261px column. */}
-      <div className="flex flex-col gap-[24px] items-end">
-        <p className="text-h4 font-demibold leading-[21.9px] text-black w-[261px]">
-          {title}
-        </p>
-        <Button
-          iconRight={<ArrowRightIcon size={16} />}
-          onClick={onCta}
-        >
-          {ctaLabel}
-        </Button>
+      {/* Bottom — title (+ optional description) + optional CTA. The
+          stack is right-aligned via `items-end` so the title column's
+          right edge lines up with the meta block above (when no
+          description) or simply hugs the 261px content column (with
+          description). `flex-1` lets the section absorb extra height
+          when the card is stretched to a row height (e.g. inside an
+          `items-stretch` carousel row), so a row of cards with
+          mixed-length descriptions equalises height without
+          stretching the title text or shifting the image. */}
+      <div className="flex flex-col gap-[24px] items-end flex-1">
+        <div className="flex flex-col gap-[7px] items-start w-[261px]">
+          <p className="text-h4 font-demibold leading-[21.9px] text-black w-[204px]">
+            {title}
+          </p>
+          {description && (
+            <p className="text-sm font-regular leading-[18px] text-black w-full">
+              {description}
+            </p>
+          )}
+        </div>
+        {showCta && (
+          <Button
+            iconRight={<ArrowRightIcon size={16} />}
+            onClick={onCta}
+          >
+            {ctaLabel}
+          </Button>
+        )}
       </div>
     </div>
   )
