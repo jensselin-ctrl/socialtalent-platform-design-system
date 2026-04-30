@@ -430,13 +430,15 @@ export default function ExploreFilterBar({
       style={{ width }}
     >
       {/* Search row — typing reveals the canonical "Typing with
-          suggestions" variant directly under the field, mirroring
-          `SearchLearningBlock`'s autocomplete panel (white card,
-          rounded-[5px], Drop-1 shadow, 24px padding, 14px DemiBold rows
-          with `hover:bg-frost`). The panel hides when the user picks a
-          suggestion (committed) and reappears as soon as they type
-          something different. */}
-      <div className="flex flex-col gap-[4px] w-[410px]">
+          suggestions" panel as an absolute overlay below the field,
+          mirroring `SearchLearningBlock`'s autocomplete panel and
+          matching the same overlay convention every dropdown panel in
+          this bar uses (`top-full mt-[4px] z-30`). Floating instead of
+          in-flow keeps the card height stable — the panel hovers over
+          the filter row underneath without pushing it down. The panel
+          hides when the user picks a suggestion (committed) and
+          reappears as soon as they type something different. */}
+      <div className="relative w-[410px]">
         <SearchInput
           value={search}
           onChange={setSearch}
@@ -459,7 +461,7 @@ export default function ExploreFilterBar({
           if (matches.length === 0) return null
           return (
             <div
-              className="bg-white rounded-[5px] shadow-[0_0_10px_0_rgba(29,29,27,0.13)] p-[24px] flex flex-col items-start w-full"
+              className="absolute left-0 right-0 top-full mt-[4px] z-30 bg-white rounded-[5px] shadow-[0_0_10px_0_rgba(29,29,27,0.13)] p-[24px] flex flex-col items-start"
               role="listbox"
             >
               {matches.map((s, i) => (
