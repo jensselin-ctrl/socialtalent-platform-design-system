@@ -29,7 +29,7 @@ import hiringImg7 from './prototype-images/Hiring 7 1.png'
 import EricssonSvg from './Icons/svg/other-company-logos/ericsson.svg?react'
 import AccentureSvg from './Icons/svg/other-company-logos/accenture.svg?react'
 import {
-  Button, RoundFilledButton, NpsSmileyButton, MoveButton, TabButton, FilterButton, Checkbox, RadioButton, CheckItem, SearchTag, AlertBadge, ProgressCircle, ItemsPerPage, Scrollbar, Tooltip, Toggle, ContentFilter, ProgressBadge, Pagination, ProgressBar, InfoBar, BrowserDownloadButton, SurveyOption, LoadSpinner, CarouselDots, IconActionButton, AccessIndicator, PerformanceCard, PresentedByBadge, OnboardingChoice, ContentMetaRow, Avatar, StepIndicator, PresenterImageCircle, FilterApply, Dropdown, DropdownList, UserRow, DropdownMenuItem, DropdownMenu, SearchInput, TextInput, DateInput, CalendarDate, CalendarDayOfWeek, CalendarMonthButton, CalendarYearButton, CalendarDropdownItem, CalendarDropdown, CalendarHeader, Calendar, DatePicker, LoginInput, Popup, Message, DateRangePopup, InterviewMethodBlock, InterviewRoundBlock, InterviewAddCandidateBlock, InterviewCandidateBlock, LaunchInterviewPopup, SidebarOption, SidebarSubOption, SidebarSection, Sidebar, AiChatSidebar, NavbarItem, NavBlock, AskCara, MenuRow, NavbarDropdownItem, NavbarDropdown, Navbar, ViewByToggle, WeeklyGoalBlock, WeeklyGoalCard, SearchLearningBlock, FilterDropdown, FilterBar, PageHeader, OnboardingBackground, LoginFooter, LanguageSelector, LoginSignupPanel, FreeTrialBlock, HomeGreeting, HomeBlock, InterviewMetricsBlock, HiringBlock, ResumeLearning, AssignedLearningBlock, LearnAssignedBlock, ResumeContentBlock, NewestContentCarousel, InsightsRow, SortButton, InterviewFeedbackBlock, InterviewPerformanceBlock, RoleHeader, RolesBlock, DotsMenu, RolesPanel, CandidateHeader, CandidateBlock, CoPilotHeader, ConsentBlock, CoPilotContentBlock, CoPilotScoringPanel, CoPilotSection, InterviewCompleteButton, TalkingIndicator, RecordingComponent, InPersonInterviewHeader, InPersonHintBlock, InPersonNotes, InPersonInterviewBlock, CandidateNavRow, SpiderChartBlock, PostReviewBlock, ReviewQACard, ThinkingIndicator, CaraChatMessage, CaraChatInput, AiPoweredActivity, TalkingBlock, VoiceBackgroundAnimation, TalkingToCara, ContentMetaTitle, NewContentBlock, FadeBackground, ExploreFilterBar, PracticeBlock, ActivityBlock, PracticeHubTabBlock, ScoringBadge, InterviewPlanTabs, InterviewPlanTopbar, ScoringRubric, InterviewContentBlock, InterviewPlanBlock
+  Button, RoundFilledButton, NpsSmileyButton, MoveButton, TabButton, FilterButton, Checkbox, RadioButton, CheckItem, SearchTag, AlertBadge, ProgressCircle, ItemsPerPage, Scrollbar, Tooltip, Toggle, ContentFilter, ProgressBadge, Pagination, ProgressBar, InfoBar, BrowserDownloadButton, SurveyOption, LoadSpinner, CarouselDots, IconActionButton, AccessIndicator, PerformanceCard, PresentedByBadge, OnboardingChoice, ContentMetaRow, Avatar, StepIndicator, PresenterImageCircle, FilterApply, Dropdown, DropdownList, UserRow, DropdownMenuItem, DropdownMenu, SearchInput, TextInput, DateInput, CalendarDate, CalendarDayOfWeek, CalendarMonthButton, CalendarYearButton, CalendarDropdownItem, CalendarDropdown, CalendarHeader, Calendar, DatePicker, LoginInput, Popup, Message, DateRangePopup, InterviewMethodBlock, InterviewRoundBlock, InterviewAddCandidateBlock, InterviewCandidateBlock, LaunchInterviewPopup, SidebarOption, SidebarSubOption, SidebarSection, Sidebar, AiChatSidebar, NavbarItem, NavBlock, AskCara, MenuRow, NavbarDropdownItem, NavbarDropdown, Navbar, ViewByToggle, WeeklyGoalBlock, WeeklyGoalCard, SearchLearningBlock, FilterDropdown, FilterBar, PageHeader, OnboardingBackground, LoginFooter, LanguageSelector, LoginSignupPanel, FreeTrialBlock, HomeGreeting, HomeBlock, InterviewMetricsBlock, HiringBlock, ResumeLearning, AssignedLearningBlock, LearnAssignedBlock, ResumeContentBlock, NewestContentCarousel, InsightsRow, SortButton, InterviewFeedbackBlock, InterviewPerformanceBlock, RoleHeader, RolesBlock, DotsMenu, RolesPanel, CandidateHeader, CandidateBlock, CoPilotHeader, ConsentBlock, CoPilotContentBlock, CoPilotScoringPanel, CoPilotSection, InterviewCompleteButton, TalkingIndicator, RecordingComponent, InPersonInterviewHeader, InPersonHintBlock, InPersonNotes, InPersonInterviewBlock, CandidateNavRow, SpiderChartBlock, PostReviewBlock, ReviewQACard, ThinkingIndicator, CaraChatMessage, CaraChatInput, AiPoweredActivity, TalkingBlock, VoiceBackgroundAnimation, TalkingToCara, ContentMetaTitle, NewContentBlock, FadeBackground, ExploreFilterBar, ExploreBlock, ExploreHoverBar, PresenterWindow, ExploreContentBlock, PracticeBlock, ActivityBlock, PracticeHubTabBlock, ScoringBadge, InterviewPlanTabs, InterviewPlanTopbar, ScoringRubric, InterviewContentBlock, InterviewPlanBlock
 } from './components'
 import {
   StIcon, LogoHorizontal, LogoTextUnder, BetaIcon,
@@ -8383,6 +8383,205 @@ function LearnExploreTab() {
             defaultMore
             searchSuggestions={EXPLORE_SEARCH_SUGGESTIONS}
             onApply={() => {}}
+          />
+        </div>
+      </Section>
+
+      <Section title="Explore content block — right-side action (Figma 16486-37929)">
+        <p className="text-sm font-regular text-black-75 mb-4">
+          Right-side action block for Learn/Explore content cards: outlined
+          emerald View CTA + 1–2 progress circles, with a trailing
+          <code> DotsMenu</code> (default Mission/Course owner actions) or
+          <code> IconActionButton</code> with the X icon (My content remove).
+          6 variants = 3 content types × 2 variations.
+        </p>
+
+        <div className="grid grid-cols-3 gap-x-[80px] gap-y-[40px] w-fit mx-auto">
+          <ExploreBlock contentType="lp"      variation="default"   onView={() => {}} />
+          <ExploreBlock contentType="mission" variation="default"   onView={() => {}} onMenuSelect={() => {}} />
+          <ExploreBlock contentType="course"  variation="default"   onView={() => {}} onMenuSelect={() => {}} />
+          <ExploreBlock contentType="lp"      variation="myContent" onView={() => {}} onRemove={() => {}} />
+          <ExploreBlock contentType="mission" variation="myContent" onView={() => {}} onRemove={() => {}} />
+          <ExploreBlock contentType="course"  variation="myContent" onView={() => {}} onRemove={() => {}} />
+        </div>
+      </Section>
+
+      <Section title="Explore card hover bar (Figma 667-5471)">
+        <p className="text-sm font-regular text-black-75 mb-4">
+          329×55 hover-action overlay that sits at the bottom of an Explore
+          content card. 36 px lime/ocean Play button + Save / Recommend /
+          Copy link icons. Hover reveals each action's label inline (pure
+          CSS via Tailwind named groups). Reuses
+          <code> RoundFilledButton type="play"</code> at 36 px for the play
+          disc.
+        </p>
+
+        <div className="flex flex-col gap-[24px] w-fit">
+          <ExploreHoverBar
+            onPlay={() => {}}
+            onSave={() => {}}
+            onRecommend={() => {}}
+            onCopyLink={() => {}}
+          />
+        </div>
+      </Section>
+
+      <Section title="Presenter window — Explore thumbnail card (Figma 667-5855)">
+        <p className="text-sm font-regular text-black-75 mb-4">
+          329×189 thumbnail with optional "New" <code>InfoBar</code> top-left
+          and the <code>ExploreHoverBar</code> revealed on card hover. Pure
+          composition — no new SVG assets, hover reveal via the standard
+          Tailwind <code>group</code> + <code>group-hover:opacity-100</code> pattern.
+        </p>
+
+        <div className="grid grid-cols-2 gap-[40px] w-fit">
+          <PresenterWindow src={debbieImg}              alt="Debbie Danon" />
+          <PresenterWindow src={debbieImg} newBadge      alt="Debbie Danon" />
+          <PresenterWindow src={debbieImg}              alt="Debbie Danon" onPlay={() => {}} onSave={() => {}} onRecommend={() => {}} onCopyLink={() => {}} />
+          <PresenterWindow src={debbieImg} newBadge      alt="Debbie Danon" onPlay={() => {}} onSave={() => {}} onRecommend={() => {}} onCopyLink={() => {}} />
+        </div>
+        <p className="text-xs font-regular text-black-50 mt-2">
+          Hover any card to reveal its action bar.
+        </p>
+      </Section>
+
+      <Section title="Explore content block 2.0 — 1280 px (Figma 16479-28855)">
+        <p className="text-sm font-regular text-black-75 mb-4">
+          Full content row for the Explore page — 14 variants reachable via
+          three orthogonal props: <code>contentType</code>{' '}
+          (<code>lp</code>/<code>mission</code>/<code>course</code>) ×{' '}
+          <code>open</code> × <code>brand</code> (any{' '}
+          <code>PresentedByBadge</code> logo). Body composes
+          <code> ContentMetaRow</code> + <code>PresentedByBadge</code> +
+          <code> PresenterImageCircle</code>; right action reuses{' '}
+          <code>ExploreBlock</code> with the matching contentType.
+        </p>
+
+        <div className="bg-frost rounded-[20px] p-[40px] -mx-[56px] flex flex-col gap-[24px] items-center">
+          {/* LP — closed */}
+          <ExploreContentBlock
+            contentType="lp"
+            image={debbieImg}
+            duration="6 hr 35 mins"
+            count={7}
+            activities={6}
+            title="Licensed Inclusive Leader"
+            description="Teams thrive when they feel a sense of belonging and empowerment in their workplace. This learning path invites you to explore the essential principles of allyship and the vital language of inclusion. You will learn effective strategies for discussing mental health openly with your team, understand the significance of adapting your leadership style to meet diverse needs, and discover additional tools that will help you become a genuinely inclusion-focused leader. Embrace the journey towards fostering an inclusive environment where everyone can excel."
+            presenters={[
+              { src: hollyImg,  alt: 'Holly Fawcett' },
+              { src: aimeeImg,  alt: 'Aimee Bateman' },
+              { src: johnnyImg, alt: 'Johnny Campbell' },
+              { src: edImg,     alt: 'Ed Nathanson' },
+            ]}
+            totalPresenters={9}
+            onView={() => {}}
+          />
+
+          {/* LP — open + cobranding */}
+          <ExploreContentBlock
+            contentType="lp"
+            image={debbieImg}
+            duration="6 hr 35 mins"
+            count={7}
+            brand="ericsson"
+            title="Licensed Inclusive Leader"
+            defaultOpen
+            description="Teams thrive when they feel a sense of belonging and empowerment in their workplace. This learning path invites you to explore the essential principles of allyship and the vital language of inclusion. You will learn effective strategies for discussing mental health openly with your team, understand the significance of adapting your leadership style to meet diverse needs, and discover additional tools that will help you become a genuinely inclusion-focused leader. Embrace the journey towards fostering an inclusive environment where everyone can excel."
+            presenters={[
+              { src: hollyImg,  alt: 'Holly Fawcett' },
+              { src: aimeeImg,  alt: 'Aimee Bateman' },
+              { src: johnnyImg, alt: 'Johnny Campbell' },
+              { src: edImg,     alt: 'Ed Nathanson' },
+            ]}
+            totalPresenters={9}
+            onView={() => {}}
+          />
+
+          {/* LP long title — closed */}
+          <ExploreContentBlock
+            contentType="lp"
+            image={debbieImg}
+            duration="6 hr 35 mins"
+            count={7}
+            activities={6}
+            title="How to communicate effectively in an internal job interview as a inclusive leader for a multinational corporation without being bias"
+            description="Teams thrive when they feel a sense of belonging and empowerment in their workplace. This learning path invites you to explore the essential principles of allyship and the vital language of inclusion. You will learn effective strategies for discussing mental health openly with your team, understand the significance of adapting your leadership style to meet diverse needs, and discover additional tools."
+            presenters={[
+              { src: hollyImg,  alt: 'Holly Fawcett' },
+              { src: aimeeImg,  alt: 'Aimee Bateman' },
+              { src: johnnyImg, alt: 'Johnny Campbell' },
+              { src: edImg,     alt: 'Ed Nathanson' },
+            ]}
+            totalPresenters={9}
+            onView={() => {}}
+          />
+
+          {/* Mission — closed */}
+          <ExploreContentBlock
+            contentType="mission"
+            image={lianneImg}
+            duration="1 hr 45 mins"
+            count={5}
+            points={660}
+            activities={4}
+            title="Licensed Inclusive Leader"
+            description="Teams thrive when they feel a sense of belonging and empowerment in their workplace. This learning path invites you to explore the essential principles of allyship and the vital language of inclusion. You will learn effective strategies for discussing mental health openly with your team."
+            presenters={[
+              { src: hollyImg,  alt: 'Holly Fawcett' },
+              { src: aimeeImg,  alt: 'Aimee Bateman' },
+              { src: johnnyImg, alt: 'Johnny Campbell' },
+            ]}
+            onView={() => {}}
+            onMenuSelect={() => {}}
+          />
+
+          {/* Mission — open + cobranding */}
+          <ExploreContentBlock
+            contentType="mission"
+            image={lianneImg}
+            duration="1 hr 45 mins"
+            count={5}
+            points={660}
+            brand="ericsson"
+            title="Licensed Inclusive Leader"
+            defaultOpen
+            description="Teams thrive when they feel a sense of belonging and empowerment in their workplace. This learning path invites you to explore the essential principles of allyship and the vital language of inclusion. You will learn effective strategies for discussing mental health openly with your team, understand the significance of adapting your leadership style to meet diverse needs, and discover additional tools that will help you become a genuinely inclusion-focused leader. Embrace the journey towards fostering an inclusive environment where everyone can excel."
+            presenters={[
+              { src: hollyImg,  alt: 'Holly Fawcett' },
+              { src: aimeeImg,  alt: 'Aimee Bateman' },
+              { src: johnnyImg, alt: 'Johnny Campbell' },
+            ]}
+            onView={() => {}}
+            onMenuSelect={() => {}}
+          />
+
+          {/* Course — closed */}
+          <ExploreContentBlock
+            contentType="course"
+            image={glenImg}
+            duration="30 mins"
+            points={90}
+            activities={2}
+            title="Licensed Inclusive Leader"
+            description="Teams thrive when they feel a sense of belonging and empowerment in their workplace. This learning path invites you to explore the essential principles of allyship and the vital language of inclusion. You will learn effective strategies for discussing mental health openly with your team."
+            presenter={{ name: 'Cobih Obih', src: glenImg, alt: 'Cobih Obih' }}
+            onView={() => {}}
+            onMenuSelect={() => {}}
+          />
+
+          {/* Course — open + cobranding */}
+          <ExploreContentBlock
+            contentType="course"
+            image={glenImg}
+            duration="30 mins"
+            points={90}
+            brand="ericsson"
+            title="Licensed Inclusive Leader"
+            defaultOpen
+            description="Teams thrive when they feel a sense of belonging and empowerment in their workplace. This learning path invites you to explore the essential principles of allyship and the vital language of inclusion. You will learn effective strategies for discussing mental health openly with your team, understand the significance of adapting your leadership style to meet diverse needs, and discover additional tools that will help you become a genuinely inclusion-focused leader. Embrace the journey towards fostering an inclusive environment where everyone can excel."
+            presenter={{ name: 'Cobih Obih', src: glenImg, alt: 'Cobih Obih' }}
+            onView={() => {}}
+            onMenuSelect={() => {}}
           />
         </div>
       </Section>
