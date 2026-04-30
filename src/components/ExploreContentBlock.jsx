@@ -232,10 +232,14 @@ export default function ExploreContentBlock({
         </div>
       </div>
 
-      {/* Right: ExploreBlock — self-stretch so the View CTA + circles
-          centre vertically against the 189 px image regardless of how
-          much description text has expanded. */}
-      <div className="shrink-0 self-stretch flex items-center">
+      {/* Right: ExploreBlock — top-aligned (via the outer `items-start`)
+          so the 189 px action column stays glued to the image top regardless
+          of card height. Centring on the full card height (e.g. with
+          `self-stretch` + `items-center`) drops the cluster below the image
+          mid-line as the description expands; top-alignment keeps the View
+          CTA + circles in the same y-position the user already saw on the
+          closed card. */}
+      <div className="shrink-0">
         <ExploreBlock
           contentType={contentType}
           variation="default"
