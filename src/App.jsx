@@ -7996,6 +7996,21 @@ const NEWEST_CONTENT_ITEMS = [
 const NEWEST_CONTENT_DESCRIPTION =
   'Find out why the key to a thriving team is to develop a cultivation mindset, and how you can elevate the mindset of all your team members. Creating a ...'
 
+// Pool of autocomplete suggestions surfaced under the Explore search
+// field once the user starts typing — drives the canonical
+// `SearchLearningBlock` "Typing with suggestions" variant inside
+// `ExploreFilterBar`.
+const EXPLORE_SEARCH_SUGGESTIONS = [
+  'Optimizing Sourcing Strategies',
+  'Inclusive Hiring Foundations',
+  'Interview Feedback Mastery',
+  'Building a Strong Talent Pipeline',
+  'Diversity & Inclusion in Hiring',
+  'Candidate Experience Excellence',
+  'Structured Interviewing',
+  'Hiring Manager Mindset',
+]
+
 // Highest rated content — 8 in-progress course rows. Different
 // progress / time / presenter mix so this carousel reads as a
 // distinct content stream from Continue watching.
@@ -8360,8 +8375,15 @@ function LearnExploreTab() {
         </p>
 
         <div className="bg-frost rounded-[20px] p-[40px] -mx-[56px] flex flex-col gap-[24px] items-center">
-          <ExploreFilterBar onApply={() => {}} />
-          <ExploreFilterBar defaultMore onApply={() => {}} />
+          <ExploreFilterBar
+            searchSuggestions={EXPLORE_SEARCH_SUGGESTIONS}
+            onApply={() => {}}
+          />
+          <ExploreFilterBar
+            defaultMore
+            searchSuggestions={EXPLORE_SEARCH_SUGGESTIONS}
+            onApply={() => {}}
+          />
         </div>
       </Section>
     </div>

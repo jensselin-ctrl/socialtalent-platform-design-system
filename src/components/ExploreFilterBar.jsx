@@ -278,6 +278,13 @@ export default function ExploreFilterBar({
   onCreatedByChange,
   createdByOptions = DEFAULT_CREATED_BY,
 
+  // Search suggestions — `SearchLearningBlock`'s "Typing with suggestions"
+  // variant. Pool of strings filtered against the current search value;
+  // panel hides once the user picks one (committed) and reappears as soon
+  // as they type something that doesn't match the committed value.
+  searchSuggestions = [],
+  onSearchSuggestionClick,
+
   // Apply lifecycle. When `applyState` is omitted the bar runs the full
   // state machine internally:
   //   • idle, no pending change, no applied filters → 'sleep'
@@ -308,7 +315,16 @@ export default function ExploreFilterBar({
   }
 
   const [search, setSearchInternal] = useField(searchProp, defaultSearchValue)
-  const setSearch = (v) => setSearchInternal(v, onSearchChange)
+  // `committedSearch` mirrors the `SearchLearningBlock` "Applied" variant —
+  // once a suggestion is picked we stop showing the panel until the user
+  // types something different from the committed value.
+  const [committedSearch, setCommittedSearch] = useState(null)
+  const setSearch = (v) => {
+    setSearchInternal(v, onSearchChange)
+    if (committedSearch !== null && v !== committedSearch) {
+      setCommittedSearch(null)
+    }
+  }
 
   const [more, setMoreInternal] = useField(moreProp, defaultMore)
   const setMore = (v) => setMoreInternal(v, onMoreChange)
@@ -413,14 +429,60 @@ export default function ExploreFilterBar({
       className={`bg-white rounded-[20px] p-[24px] flex flex-col gap-[24px] ${className}`}
       style={{ width }}
     >
-      {/* Search row */}
-      <SearchInput
-        value={search}
-        onChange={setSearch}
-        onClear={() => setSearch('')}
-        placeholder={searchPlaceholder}
-        className="!w-[410px]"
-      />
+      {/* Search row — typing reveals the canonical "Typing with
+          suggestions" variant directly under the field, mirroring
+          `SearchLearningBlock`'s autocomplete panel (white card,
+          rounded-[5px], Drop-1 shadow, 24px padding, 14px DemiBold rows
+          with `hover:bg-frost`). The panel hides when the user picks a
+          suggestion (committed) and reappears as soon as they type
+          something different. */}
+      <div className="flex flex-col gap-[4px] w-[410px]">
+        <SearchInput
+          value={search}
+          onChange={setSearch}
+          onClear={() => { setSearch(''); setCommittedSearch(null) }}
+          placeholder={searchPlaceholder}
+          className="!w-full"
+        />
+
+        {(() => {
+          const q = search.trim().toLowerCase()
+          const showSuggestions =
+            q.length > 0 &&
+            search !== committedSearch &&
+            Array.isArray(searchSuggestions) &&
+            searchSuggestions.length > 0
+          if (!showSuggestions) return null
+          const matches = searchSuggestions.filter((s) =>
+            s.toLowerCase().includes(q)
+          )
+          if (matches.length === 0) return null
+          return (
+            <div
+              className="bg-white rounded-[5px] shadow-[0_0_10px_0_rgba(29,29,27,0.13)] p-[24px] flex flex-col items-start w-full"
+              role="listbox"
+            >
+              {matches.map((s, i) => (
+                <button
+                  key={`${s}-${i}`}
+                  type="button"
+                  role="option"
+                  onClick={() => {
+                    setSearch(s)
+                    setCommittedSearch(s)
+                    onSearchSuggestionClick?.(s)
+                  }}
+                  className="w-full flex items-center px-[20px] py-[12px] rounded-[10px] bg-white hover:bg-frost transition-colors text-left"
+                >
+                  <span className="text-sm-strong font-demibold text-black leading-[18px]">
+                    {s}
+                  </span>
+                </button>
+              ))}
+            </div>
+          )
+        })()}
+      </div>
 
       {/* Filter rows + Apply. The triggers are stacked vertically inside
           one column so the More variant naturally drops Levels + Created
