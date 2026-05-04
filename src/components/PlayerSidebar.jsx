@@ -20,6 +20,14 @@
  * card sits beside it), closed is 673px (the player card extends to fill
  * the space the sidebar vacates).
  *
+ * Outer wrapper is always a single `<div>` with `bg-pistache` and an
+ * animated inline `width` / `height`, so the sidebar smoothly resizes
+ * between open and closed (matches the Figma prototype's smart-animate
+ * behaviour, paired with the `Player`'s own width/height transition).
+ * Both states' content layers are rendered at the same time and toggled
+ * via opacity + pointer-events so the cross-fade lines up with the
+ * resize.
+ *
  * Children are the open-state mission blocks; nested fragments are flattened
  * automatically so consumers can inline rows or pull from arrays.
  *
@@ -41,6 +49,8 @@ import {
 } from 'react'
 import CloseOpenArrows from './CloseOpenArrows'
 import Scrollbar from './Scrollbar'
+
+const TRANSITION = 'transition-[width,height,opacity] duration-[400ms] ease-[cubic-bezier(0.4,0,0.2,1)]'
 
 const Divider = () => (
   <div className="h-[2px] w-[316px] bg-black-10 shrink-0" />
@@ -85,62 +95,83 @@ export default function PlayerSidebar({
     updateScroll()
   }, [updateScroll, children, open])
 
-  if (!open) {
-    return (
+  const rows = flattenChildren(children)
+
+  // Outer wrapper sizes:  85x673 (closed) ↔ 326x537 (open)
+  const width  = open ? 326 : 85
+  const height = open ? 537 : 673
+
+  return (
+    <div
+      className={`relative bg-pistache overflow-hidden ${TRANSITION} ${className}`}
+      style={{ width, height }}
+    >
+      {/* ── Closed-state content ─────────────────────────────────────────
+          85px-wide rail click target — covers the full closed footprint.
+          Hidden (opacity-0 + pointer-events-none) when open so the open
+          content sits on top. */}
       <button
         type="button"
         onClick={onToggle}
-        className={`group relative w-[85px] h-[673px] bg-pistache ${className}`}
+        aria-label="Open sidebar"
+        // `group` is required so the inner `CloseOpenArrows` glyph picks up
+        // the 5px hover slide via its `group-hover:` rules.
+        className={`group absolute top-0 left-0 w-[85px] h-full ${TRANSITION} ${
+          open ? 'opacity-0 pointer-events-none' : 'opacity-100 pointer-events-auto'
+        }`}
       >
         <span className="absolute top-[20px] left-[calc(50%+3px)] -translate-x-1/2">
           <CloseOpenArrows direction="right" />
         </span>
       </button>
-    )
-  }
 
-  const rows = flattenChildren(children)
-
-  return (
-    <div className={`relative w-[326px] h-[537px] bg-white ${className}`}>
-      {/* Scroll viewport — sits under the absolute close bar via pt-[40px].
-          Native scrollbar is hidden so the platform `Scrollbar` overlays. */}
+      {/* ── Open-state content ───────────────────────────────────────────
+          326px-wide white panel: scroll viewport with mission stack + close
+          bar + overlay scrollbar. Faded out when closed. */}
       <div
-        ref={scrollRef}
-        onScroll={updateScroll}
-        className="absolute inset-0 overflow-y-auto scrollbar-hide pt-[40px] pb-[80px]"
-        style={{ scrollbarWidth: 'none' }}
+        className={`absolute top-0 left-0 w-[326px] h-[537px] bg-white ${TRANSITION} ${
+          open ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
+        }`}
       >
-        <div className="flex flex-col items-start w-[316px]">
-          {rows.map((row, i) => (
-            <Fragment key={i}>
-              {i > 0 && <Divider />}
-              {row}
-            </Fragment>
-          ))}
+        {/* Scroll viewport — sits under the absolute close bar via pt-[40px]. */}
+        <div
+          ref={scrollRef}
+          onScroll={updateScroll}
+          className="absolute inset-0 overflow-y-auto scrollbar-hide pt-[40px] pb-[80px]"
+          style={{ scrollbarWidth: 'none' }}
+        >
+          <div className="flex flex-col items-start w-[316px]">
+            {rows.map((row, i) => (
+              <Fragment key={i}>
+                {i > 0 && <Divider />}
+                {row}
+              </Fragment>
+            ))}
+          </div>
         </div>
+
+        {/* Overlay scrollbar */}
+        {overflows && open && (
+          <div className="absolute right-[4px] top-[46px] bottom-[8px] flex items-stretch pointer-events-none">
+            <Scrollbar
+              thumbRatio={scrollState.thumbRatio}
+              scrollProgress={scrollState.progress}
+              className="h-full"
+            />
+          </div>
+        )}
+
+        {/* Close bar — sits on top of the scroll viewport. `group` is needed
+            here too so the inner `CloseOpenArrows` glyph hover-animates. */}
+        <button
+          type="button"
+          onClick={onToggle}
+          aria-label="Close sidebar"
+          className="group absolute top-0 right-0 w-[326px] h-[40px] bg-pistache flex items-center justify-end pr-[15px]"
+        >
+          <CloseOpenArrows direction="left" />
+        </button>
       </div>
-
-      {/* Overlay scrollbar — canonical right-[4px] geometry, top/bottom
-          mirror the inner scroll padding (40 bar + 6 ≈ 46 / 8). */}
-      {overflows && (
-        <div className="absolute right-[4px] top-[46px] bottom-[8px] flex items-stretch pointer-events-none">
-          <Scrollbar
-            thumbRatio={scrollState.thumbRatio}
-            scrollProgress={scrollState.progress}
-            className="h-full"
-          />
-        </div>
-      )}
-
-      {/* Close bar — sits on top of the scroll viewport */}
-      <button
-        type="button"
-        onClick={onToggle}
-        className="group absolute top-0 right-0 w-[326px] h-[40px] bg-pistache flex items-center justify-end pr-[15px]"
-      >
-        <CloseOpenArrows direction="left" />
-      </button>
     </div>
   )
 }

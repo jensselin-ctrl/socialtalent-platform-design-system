@@ -317,7 +317,9 @@ import { Button, RoundFilledButton, NpsSmileyButton, MoveButton, TabButton, Filt
   Checkbox, RadioButton, CheckItem, SearchTag, AlertBadge, ProgressCircle, ItemsPerPage, Scrollbar, Tooltip, Toggle, ContentFilter, ProgressBadge, Pagination, ProgressBar, InfoBar, BrowserDownloadButton, SurveyOption, LoadSpinner, CarouselDots, IconActionButton, AccessIndicator, PerformanceCard, PresentedByBadge, OnboardingChoice, ContentMetaRow, Avatar, StepIndicator, PresenterImageCircle, FilterApply, Dropdown, DropdownList, CalendarDate, CalendarDayOfWeek, CalendarMonthButton, CalendarYearButton, CalendarDropdownItem, CalendarDropdown, CalendarHeader, Calendar, DatePicker, LoginInput, Popup, Message, DateRangePopup, InterviewMethodBlock, InterviewRoundBlock, InterviewCandidateBlock, InterviewAddCandidateBlock, LaunchInterviewPopup, SidebarOption, SidebarSubOption, SidebarSection, Sidebar, AiChatSidebar, NavbarItem, NavBlock, AskCara, MenuRow, NavbarDropdownItem, NavbarDropdown, Navbar, ViewByToggle, WeeklyGoalBlock, WeeklyGoalCard, SearchLearningBlock, FilterDropdown, FilterBar, PageHeader, OnboardingBackground, LoginFooter, LanguageSelector, LoginSignupPanel, FreeTrialBlock, HomeGreeting, HomeBlock, InterviewMetricsBlock, HiringBlock, ResumeLearning, AssignedLearningBlock, SortButton, InsightsRow, InterviewFeedbackBlock, InterviewPerformanceBlock, RoleHeader, RolesBlock, DotsMenu, RolesPanel, ScoringBadge, InterviewPlanTabs, InterviewPlanTopbar, ScoringRubric, InterviewContentBlock, InterviewPlanBlock, CandidateHeader, CandidateBlock, CoPilotHeader, ConsentBlock, CoPilotContentBlock, CoPilotScoringPanel, CoPilotSection, InterviewCompleteButton, TalkingIndicator, RecordingComponent, InPersonInterviewHeader, InPersonHintBlock, InPersonNotes, InPersonInterviewBlock, CandidateNavRow, SpiderChartBlock, PostReviewBlock, ReviewQACard, ThinkingIndicator, CaraChatMessage, CaraTypewriter, CaraChatInput, AiPoweredActivity, TalkingBlock, VoiceBackgroundAnimation, TalkingToCara, ContentMetaTitle, NewContentBlock, FadeBackground, ExploreFilterDropdown, ExploreFilterBar,
   PlayerHeader, CloseOpenArrows, PlayerNavToggle, LearningItem,
   CourseBlockNumberCircle, CourseBlock, MissionBlockArrows, ChallengeBlock, MissionBlock,
-  PlayerSidebar, PlayerChoice } from './components'
+  PlayerSidebar, PlayerChoice,
+  Volume, Speed, CcLanguageChoice, Fullscreen,
+  PlayerHoverControlBar, Player, PlayerWithSidebar } from './components'
 ```
 
 ---
@@ -5144,6 +5146,222 @@ div. Tailwind orders `relative` after `absolute` in CSS, so passing
 | `onToggle` | function | — | Fired by both the close bar (open) and the expand rail (closed) |
 | `children` | node | — | Mission rows (Fragments are flattened, 2px black-10 dividers are auto-injected between rows) |
 
+### Volume
+
+Player action-bar volume control (Figma 899-11062). 32px speaker icon
+that, on hover, expands a 66px horizontal slider (white filled portion
+over `bg-black-50` track + 8px white thumb) and surfaces a "Volume {N}%"
+PlayerChoice-small tooltip floating 38px above. The icon swaps between
+`SoundOnIcon` and `SoundOffIcon` based on `muted`.
+
+```jsx
+<Volume value={75} onChange={setVolume} onToggleMute={toggleMute} />
+<Volume value={0} muted hovered />
+```
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `value` | number | `100` | 0–100 |
+| `muted` | boolean | `false` | Swaps icon to `SoundOffIcon` and forces displayed % to 0 |
+| `hovered` | boolean | `false` | Force the slider+tooltip frame open (showcase) |
+| `onChange` | `(v:number) => void` | — | Drag/click on slider track |
+| `onToggleMute` | function | — | Icon click |
+| `className` | string | `""` | |
+
+**Reveal logic:** `hovered` forces it open; otherwise CSS `:hover` via the
+wrapping `group` flips opacity + pointer-events. Slider supports pointer
+drag (captures pointermove on `window` until pointerup). Designed for a
+dark surface — track contrast disappears on `bg-black-25`; use a real
+video or `bg-ocean` showcase backdrop.
+
+### Speed
+
+Player action-bar playback-speed control (Figma 1540-11596). 20×20
+trigger showing `x{value}` (16px Regular white, "x" prefix per Figma).
+On hover a 43px popup of 6 PlayerChoice-small pills floats 2px above
+(`bottom-full mb-[2px]`, `left-[calc(50%+0.5px)] -translate-x-1/2`):
+`2x → 1.75x → 1.50x → 1.25x → 1x → 0.75x` (top→bottom, fastest first).
+The pill matching `value` flips to bg-white + black text; first pill
+gets `rounded-t-[4px]`, last pill `rounded-b-[4px]`. Pill labels
+preserve Figma's exact strings — `1.50x` keeps the trailing zero.
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `value` | `0.75 \| 1 \| 1.25 \| 1.5 \| 1.75 \| 2` | `1` | |
+| `hovered` | boolean | `false` | Force the menu open (showcase) |
+| `onChange` | `(next:number) => void` | — | Pill click |
+
+### CcLanguageChoice
+
+Player action-bar captions + language picker (Figma 1540-10477). 24×24
+trigger swaps between `CcOnIcon` (a language is selected) and
+`CcOffIcon` (`value === null` → captions off). Hover or controlled
+`open` reveals a 280px popup floating above; the popup wrapper uses
+`pb-[7px]` (not `mb-[7px]`) so its hit area bridges the 7px gap to the
+trigger — the cursor can travel into the menu without dropping the
+group's `:hover` scope.
+
+Popup geometry:
+- Outer fixed `h-[321px] rounded-[5px]` with the scroll viewport as a
+  positioned sibling of the overlay `Scrollbar` (NOT inside the scroller
+  — otherwise the bar scrolls with content). Canonical
+  `right-[4px] top-[4px] bottom-[4px]` geometry, 60% opacity per Figma.
+- Inner stack on `bg-pastel #C2F4C4` so the 1px `gap-px` between
+  "Captions off" and the first language reads as a subtle pastel
+  divider; remaining languages run flush.
+- Each row uses the canonical PlayerChoice-big frame
+  (`px-[9px] py-[13px]`, 12px Medium, `items-start`, **no
+  border-radius**).
+
+Default `languages` array mirrors Figma exactly (auto-translated suffix
+plus the "Português do Brasil (Pt-Br)Auto translated" no-space quirk
+and the `中國人（Zh-Hk)` full-width-paren).
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `value` | `string \| null` | `null` | `null` = captions off |
+| `open` | boolean | `false` | Controlled open state |
+| `hovered` | boolean | `false` | Force open (showcase) |
+| `languages` | `Array<{code,label}>` | `DEFAULT_LANGUAGES` | |
+| `onChange` | `(code\|null) => void` | — | Row click |
+| `onToggle` | function | — | Trigger click |
+
+**Reveal:** `open` or `hovered` keeps it visible; otherwise `:hover` on
+the `group` wrapper flips opacity. Selecting a row should also flip
+`open` to false in the parent (typically `setOpen(false)` after
+`onChange`). The trigger uses an ARIA-correct `aria-expanded`.
+
+### Fullscreen
+
+Player action-bar fullscreen toggle (Figma 1529-10372). 20×20 trigger
+swaps between `ExpandIcon` (`fullscreen=false`) and `MinimizeIcon`
+(`fullscreen=true`). Hover reveals a "Fullscreen" / "Exit fullscreen"
+PlayerChoice-small tooltip floating 8px above, **right-aligned with the
+icon's right edge** per Figma. Uses the same `pb-[8px]`-bridges-the-gap
+pattern as the other player controls.
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `fullscreen` | boolean | `false` | Drives icon + tooltip copy |
+| `hovered` | boolean | `false` | Force tooltip open (showcase) |
+| `onClick` | function | — | |
+
+### PlayerHoverControlBar
+
+Player canvas hover control bar (Figma 17355-28160). Composes the
+above four controls into a single bar that sits over the video.
+
+Layout (top → bottom):
+1. **3px progress track** — `bg-frost #EBF5EB` background with a
+   `bg-leaf #00A75D` filled overlay sized by `progress` (0–100).
+2. **64px action row** on `bg-black/35` — `flex justify-between
+   px-[40px] py-[12px]` between two clusters with `gap-[40px]` inside
+   each:
+
+   Left cluster:
+   - 40px `RoundFilledButton` Play/Pause
+   - Time label: `"{currentTime} / "` DemiBold + `"{duration}"`
+     Regular, 16/20 white
+   - `Volume`
+
+   Right cluster:
+   - `Speed`
+   - `CcLanguageChoice`
+   - `Fullscreen`
+
+Outer container is `w-full` (not `w-[1195px]`) — the parent constrains
+the width so the bar can be embedded in either the Large or Normal
+player canvas.
+
+The composition is purely presentational; every state lives in the
+caller (or the wrapping `Player`). Defaults render a static frame.
+
+### Player
+
+Full video player surface (Figma 909-2390). 12 frames = 2 sizes × 6
+states. Sizes:
+
+| Size | Canvas | Big play button | Button offset (left, bottom) |
+|---|---|---|---|
+| `large` | 1195×673 | 100px | (95, 77) |
+| `normal` | 954×537 | 80px | (76, 66) |
+
+States are derived from internal video state + hover:
+
+| State | Frame |
+|---|---|
+| Start | poster / first frame, idle |
+| Start hover | poster + big lime `RoundFilledButton type="play"` at the bottom-left offset |
+| Playing | video playing, no overlay |
+| Playing hover | video playing + `PlayerHoverControlBar` at the bottom |
+| Paused | video paused, no overlay |
+| Paused hover | same control bar — RoundFilled flips to play |
+
+The component composes a native `<video>` (object-cover, full canvas) +
+`RoundFilledButton type="play"` overlay (Start hover) +
+`PlayerHoverControlBar` overlay (Playing/Paused hover). It owns the
+playback state (started, playing, currentTime, duration, volume,
+muted, speed, captionLanguage, captionsOpen, fullscreen) and keeps the
+`<video>` element in sync via a `videoRef`. Volume / speed / mute
+propagate through to the element; captions are surfaced for UI only
+(the Figma list is illustrative — no `<track>` elements wired).
+
+**Important behaviour rules learned from feedback:**
+- Wrapper does NOT carry the Tailwind `group` class. Adding it would
+  make every player-canvas hover trigger descendant `group-hover:`
+  rules — most importantly, the captions menu would auto-open whenever
+  the cursor entered the video.
+- There is NO canvas-wide click-to-start overlay. Clicking the video
+  before playback has started must NOT play it; the user reaches for
+  the explicit Start-hover play button. Once started, clicking the
+  video toggles play/pause.
+- `<video preload="metadata">` so duration / dimensions load without
+  streaming the full file before the user starts.
+
+Inline `width` / `height` carry a `transition-[width,height]` over
+400ms `cubic-bezier(0.4,0,0.2,1)` so the canvas glides smoothly when
+`size` flips (used by `PlayerWithSidebar`). The Start-hover play
+button's `left` / `bottom` offsets transition in lockstep.
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `src` | string | — | Required (Vite-imported asset is fine) |
+| `poster` | string | — | Optional poster frame for Start state |
+| `size` | `'large' \| 'normal'` | `'large'` | |
+| `className` | string | `""` | |
+
+### PlayerWithSidebar
+
+Combined player + mission sidebar in a single composer (matches the
+Figma "Player - My learning" prototype). 0px gap between columns, 10px
+rounded-corner silhouette via `rounded-[10px] overflow-hidden` on the
+outer wrapper.
+
+| Sidebar state | Combined dims |
+|---|---|
+| Open | sidebar 326×537 + player Normal 954×537 = **1280×537** |
+| Closed | sidebar 85×673 + player Large 1195×673 = **1280×673** |
+
+Both columns share a 400ms `cubic-bezier(0.4,0,0.2,1)` transition so
+the canvas resize lines up with the sidebar's. `PlayerSidebar` was
+refactored specifically for this composer — it now renders a single
+`<div>` outer wrapper (always) with animated `width`/`height`/`opacity`
+and two layered content panels (closed-rail button + open-panel
+content) that cross-fade via `opacity` + `pointer-events`. Both toggle
+buttons keep the `group` class so the inner `CloseOpenArrows` glyph
+hover animation still works.
+
+Children populate the open sidebar's mission list (Fragments are
+flattened by `PlayerSidebar`).
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `src` | string | — | Required, video URL |
+| `poster` | string | — | Optional poster |
+| `defaultOpen` | boolean | `true` | Initial sidebar state |
+| `children` | node | — | `<MissionBlock>` rows for the open sidebar |
+| `className` | string | `""` | |
+
 ### PlayerChoice
 
 Pill option used inside the player overlay menus (Figma 899-11081). Two
@@ -5391,8 +5609,16 @@ Examples of the pattern in practice:
 | `src/components/MissionBlockArrows.jsx` | 74×134 collapse/expand tile (Figma 5909-21402). Pastel → pistache on hover; 32px chevron right (closed) / up (open) tinted `text-black-75`. Pass `fillHeight` when embedded in a flex row that uses `items-stretch` — `h-full` doesn't resolve when the parent row has no explicit height. |
 | `src/components/ChallengeBlock.jsx` | 316×72 footer (Figma 867-4737). 3 states × idle/hover frames. Locked default `black-5` / hover `black-75` swaps the message to "Watch all of the content…" via opacity cross-fade; available + completed both deepen `emerald → leaf`. Only `available` is a `<button>`; completed disc uses an inline white circle + emerald `CheckIcon` (NOT `CheckedFilledIcon` — colours are inverted). |
 | `src/components/MissionBlock.jsx` | 316px collapsible mission card (Figma 881-4934). Closed 154/186px (white bg, optional `InfoBar` for `isNew` / `isRefreshed`); open splits into a frost header + auto-injected 2px `black-10` dividers between body rows + optional `challenge` slot (typically `<ChallengeBlock />`). Children flatten Fragments recursively so `<>...</>` wrappers don't collapse all rows into one. Lower-meta icon swaps per `type` (`ClockIcon` for start/current, `CheckedFilledIcon` for completed). Embeds a fill-height `MissionBlockArrows` on the right via `fillHeight`. |
-| `src/components/PlayerSidebar.jsx` | Player-page mission sidebar shell (Figma 2-3946 / 3-1100). Heights are intentionally different: open 326×**537**, closed 85×**673** (player canvas extends when sidebar collapses). Open has a 40px pistache top bar with `<CloseOpenArrows direction="left" />` flush right + a 316px scrollable mission stack (auto 2px `black-10` dividers between rows) + 4px overlay `Scrollbar` at canonical `right-[4px] top-[46px] bottom-[8px]`, rendered only when content overflows (same `useRef` + `updateScroll` pattern as `AiChatSidebar`). Closed is a single right-pointing `CloseOpenArrows` at `top-[20px] left-[calc(50%+3px)] -translate-x-1/2` (the +3px compensates for the asymmetric `>>` glyph spacing per Figma). **Position-class gotcha:** `CloseOpenArrows` sets its own `relative` which Tailwind orders after `absolute` — wrap the icon in an absolutely-positioned `<span>` instead of passing `absolute` via className. |
+| `src/components/PlayerSidebar.jsx` | Player-page mission sidebar shell (Figma 2-3946 / 3-1100). Heights are intentionally different: open 326×**537**, closed 85×**673** (player canvas extends when sidebar collapses). **Refactored for `PlayerWithSidebar`:** outer wrapper is now ALWAYS a single `<div class="bg-pistache">` with animated inline `width`/`height` over 400ms `cubic-bezier(0.4,0,0.2,1)`. Two layered content panels are rendered concurrently and cross-faded via `opacity` + `pointer-events`: a 85px-wide closed-rail `<button>` with a right-pointing `CloseOpenArrows` at `top-[20px] left-[calc(50%+3px)] -translate-x-1/2` (the +3px compensates for the asymmetric `>>` glyph spacing per Figma), and a 326px-wide white open panel with the 40px pistache top bar holding the left-pointing `CloseOpenArrows` + 316px scrollable mission stack (auto 2px `black-10` dividers between rows) + 4px overlay `Scrollbar` at canonical `right-[4px] top-[46px] bottom-[8px]`, rendered only when content overflows (same `useRef` + `updateScroll` pattern as `AiChatSidebar`). Both toggle buttons MUST keep the `group` class so `CloseOpenArrows`'s 5px hover slide via `group-hover:` still triggers. **Position-class gotcha:** `CloseOpenArrows` sets its own `relative` which Tailwind orders after `absolute` — wrap the icon in an absolutely-positioned `<span>` instead of passing `absolute` via className. |
 | `src/components/PlayerChoice.jsx` | Player overlay menu pill (Figma 899-11081). 6 variants = 2 sizes × 3 states. Small 71×30 with `rounded-[4px]` + `items-center`; **big 98×40 has zero border-radius (sharp rectangle, NOT rounded) + `items-start`** — both deliberate per Figma. Default black / hover black-75 / selected white (sticks regardless of hover). |
+| `src/components/Volume.jsx` | Player action-bar volume control (Figma 899-11062). 32px speaker icon + hover-revealed 66px slider (white fill over `bg-black-50` track + 8px white thumb) + "Volume {N}%" PlayerChoice-small tooltip floating 38px above. Pointer-drag captures `pointermove` on `window` until pointerup so the user can drag past the slider bounds. Designed for a dark surface — track contrast disappears on light backdrops. |
+| `src/components/Speed.jsx` | Player action-bar playback-speed control (Figma 1540-11596). 20×20 trigger showing `x{value}` (Figma uses an "x" prefix, not "1x") with a 43px popup of 6 PlayerChoice-small pills above (`2x → 0.75x`). First/last pills get top/bottom 4px radius; middles flush. Pill labels preserve Figma exactly — `1.50x` keeps the trailing zero. The `left-[calc(50%+0.5px)]` Figma half-px nudge is preserved. |
+| `src/components/CcLanguageChoice.jsx` | Player action-bar captions + language picker (Figma 1540-10477). 24×24 trigger swaps between `CcOnIcon` / `CcOffIcon` based on `value === null`. Hover/controlled-`open` reveals a 280px popup floating above with `pb-[7px]` (NOT `mb-[7px]`) so the wrapper hit area bridges the gap and the cursor can travel into the menu without dropping `:hover`. Outer fixed `h-[321px] rounded-[5px]` frame holds the scroll viewport AND the overlay `Scrollbar` as **siblings** (the bar must NOT live inside the scroller — otherwise it scrolls with content). Pastel `#C2F4C4` inner layer reads as a 1px divider between "Captions off" header and the first language; the rest run flush. Default languages list mirrors Figma copy verbatim. |
+| `src/components/Fullscreen.jsx` | Player action-bar fullscreen toggle (Figma 1529-10372). 20×20 trigger swaps `ExpandIcon` ↔ `MinimizeIcon` per `fullscreen`. Hover reveals a "Fullscreen" / "Exit fullscreen" PlayerChoice-small tooltip floating 8px above, **right-aligned with the icon's right edge** per Figma. `pb-[8px]` bridges the gap between trigger and tooltip. |
+| `src/components/PlayerHoverControlBar.jsx` | Player canvas hover control bar (Figma 17355-28160). Composes 3px `bg-frost`/`bg-leaf` progress track + 64px `bg-black/35` action row (`flex justify-between px-[40px] py-[12px]`). Left cluster: 40px Play/Pause + time label (`{currentTime} / ` DemiBold + `{duration}` Regular, 16/20 white) + `Volume`. Right cluster: `Speed` + `CcLanguageChoice` + `Fullscreen` at 40px gap. Outer is `w-full` so the bar adapts to whichever player canvas it sits in. |
+| `src/components/Player.jsx` | Full video player surface (Figma 909-2390). 12 frames = 2 sizes (Large 1195×673 / Normal 954×537) × 6 states. Composes `<video>` (object-cover) + `RoundFilledButton type="play"` Start-hover overlay at per-size offsets (Large 95/77 / Normal 76/66) + `PlayerHoverControlBar`. Owns playback state, syncs to the `<video>` ref. **No `group` class on the wrapper** — would unintentionally trigger every descendant `group-hover:` (notably the CC menu auto-opening). **No canvas-wide click-to-start overlay** — Start state requires reaching for the explicit play button per Figma. `<video preload="metadata">` so we get duration without buffering the full file. Inline `width`/`height` and the play button's `left`/`bottom` carry 400ms transitions so the canvas glides smoothly when `size` flips. |
+| `src/components/PlayerWithSidebar.jsx` | Combined player + mission sidebar composer (matches the "Player - My learning" Figma prototype). 0px gap between columns; outer wrapper is `rounded-[10px] overflow-hidden` so both the sidebar's left edges and the player's right edges share the rounded silhouette. Open: sidebar 326×537 + player Normal 954×537. Closed: sidebar 85×673 + player Large 1195×673. Both 1280px wide; 400ms `cubic-bezier(0.4,0,0.2,1)` transitions on both columns. Both children get `shrink-0` so the flex row keeps them at intrinsic size in narrow containers. |
+| `src/prototype-videos/` | Sample videos used by `Player` showcase (`Moving Through Stress as a Manager.mp4` is the default). Vite handles `.mp4` natively — `import videoSrc from '../prototype-videos/foo.mp4'`. |
 | `src/Icons/svg/other-company-logos/` | Partner logo SVGs (accenture, avanade, cloudnova, equinix, ericsson) |
 | `src/prototype-images/` | Presenter headshots and reference photos used in Figma prototypes (not imported by components — for visual reference and ad-hoc use) |
 | `src/index.css` | Font loading + Tailwind directives |

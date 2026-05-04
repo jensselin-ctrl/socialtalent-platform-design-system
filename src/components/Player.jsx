@@ -1,0 +1,196 @@
+/**
+ * Player — Full video player surface (Figma 909-2390)
+ *
+ * Two sizes × six states = 12 frames. Sizes:
+ *   large    1195×673 — 100px play button at `left-[95px] bottom-[76.5px]`
+ *   normal    954×537 —  80px play button at `left-[76px] bottom-[66px]`
+ *
+ * States are derived from internal video state + hover:
+ *
+ *   Start          poster / first frame, idle (not started, not hovered)
+ *   Start hover    poster + big lime `RoundFilledButton type="play"` at the
+ *                  bottom-left (offsets per Figma)
+ *   Playing        video playing, no overlay
+ *   Playing hover  video playing + `PlayerHoverControlBar` at the bottom
+ *   Paused         video paused, no overlay
+ *   Paused hover   same control bar — the bar's RoundFilled flips to play
+ *
+ * The component composes:
+ *   • a native `<video>` element (full size, `object-cover`)
+ *   • `RoundFilledButton type="play"` overlay (Start hover)
+ *   • `PlayerHoverControlBar` overlay (Playing/Paused hover)
+ *
+ * It owns the playback state (started, playing, currentTime, duration,
+ * volume, muted, speed, captionLanguage, captionsOpen, fullscreen) and
+ * keeps the `<video>` element in sync via refs. Volume / speed / mute
+ * propagate to the element; captions are surfaced for UI only — they don't
+ * load actual <track> elements (the Figma list is illustrative).
+ *
+ * Props:
+ *   src        string — required, video URL (Vite-imported asset is fine)
+ *   poster     string — optional poster frame (used for Start state)
+ *   size       'large' | 'normal'    default 'large'
+ *   className  string
+ */
+
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+} from 'react'
+import RoundFilledButton from './RoundFilledButton'
+import PlayerHoverControlBar from './PlayerHoverControlBar'
+
+const DIMS = {
+  large:  { w: 1195, h: 673, btn: 100, btnLeft: 95, btnBottom: 77 },
+  normal: { w: 954,  h: 537, btn:  80, btnLeft: 76, btnBottom: 66 },
+}
+
+function formatTime(secs) {
+  if (!Number.isFinite(secs)) return '0:00'
+  const m = Math.floor(secs / 60)
+  const s = Math.floor(secs % 60)
+  return `${m}:${s.toString().padStart(2, '0')}`
+}
+
+export default function Player({
+  src,
+  poster,
+  size = 'large',
+  className = '',
+}) {
+  const videoRef = useRef(null)
+  const wrapperRef = useRef(null)
+
+  const [started, setStarted] = useState(false)
+  const [playing, setPlaying] = useState(false)
+  const [hovered, setHovered] = useState(false)
+  const [currentTime, setCurrentTime] = useState(0)
+  const [duration, setDuration] = useState(0)
+  const [volume, setVolume] = useState(100)
+  const [muted, setMuted] = useState(false)
+  const [speed, setSpeed] = useState(1)
+  const [captionLanguage, setCaptionLanguage] = useState(null)
+  const [captionsOpen, setCaptionsOpen] = useState(false)
+  const [fullscreen, setFullscreen] = useState(false)
+
+  const dims = DIMS[size] ?? DIMS.large
+
+  // Sync volume / speed / muted with the underlying video element.
+  useEffect(() => {
+    const v = videoRef.current
+    if (!v) return
+    v.volume = muted ? 0 : volume / 100
+    v.muted = muted
+  }, [volume, muted])
+
+  useEffect(() => {
+    const v = videoRef.current
+    if (v) v.playbackRate = speed
+  }, [speed])
+
+  // Track real fullscreen changes (esc key, system gestures).
+  useEffect(() => {
+    const handler = () => setFullscreen(document.fullscreenElement === wrapperRef.current)
+    document.addEventListener('fullscreenchange', handler)
+    return () => document.removeEventListener('fullscreenchange', handler)
+  }, [])
+
+  const startPlay = useCallback(() => {
+    setStarted(true)
+    const v = videoRef.current
+    if (v) v.play().catch(() => {})
+  }, [])
+
+  const togglePlay = useCallback(() => {
+    const v = videoRef.current
+    if (!v) return
+    if (v.paused) v.play().catch(() => {})
+    else v.pause()
+  }, [])
+
+  const toggleFullscreen = useCallback(() => {
+    const el = wrapperRef.current
+    if (!el) return
+    if (document.fullscreenElement === el) document.exitFullscreen?.()
+    else el.requestFullscreen?.().catch(() => {})
+  }, [])
+
+  const progress = duration > 0 ? (currentTime / duration) * 100 : 0
+  const showStartHover = !started && hovered
+  const showControls   = started && hovered
+
+  return (
+    <div
+      ref={wrapperRef}
+      // No `group` class here — descendants like `CcLanguageChoice` use
+      // `group-hover:` to reveal their own menus, and adding `group` to the
+      // outer wrapper would make every player-canvas hover trigger those
+      // menus (the captions menu opening when hovering the video itself).
+      // `transition-[width,height]` lets the canvas grow/shrink smoothly
+      // when `size` flips (used by `PlayerWithSidebar` to expand the player
+      // when the sidebar collapses).
+      className={`relative overflow-hidden bg-ocean transition-[width,height] duration-[400ms] ease-[cubic-bezier(0.4,0,0.2,1)] ${className}`}
+      style={{ width: dims.w, height: dims.h }}
+      onMouseEnter={() => setHovered(true)}
+      onMouseLeave={() => setHovered(false)}
+    >
+      <video
+        ref={videoRef}
+        src={src}
+        poster={poster}
+        playsInline
+        // `preload="metadata"` so we get duration / dimensions without
+        // streaming the whole file before the user actually starts.
+        preload="metadata"
+        className="absolute inset-0 w-full h-full object-cover"
+        onPlay={() => { setPlaying(true); setStarted(true) }}
+        onPause={() => setPlaying(false)}
+        onTimeUpdate={() => setCurrentTime(videoRef.current?.currentTime ?? 0)}
+        onLoadedMetadata={() => setDuration(videoRef.current?.duration ?? 0)}
+        onClick={() => { if (started) togglePlay() }}
+      />
+
+      {/* Big lime play button — Start hover frame. The big button is the
+          ONLY way to begin playback (no canvas-wide click-to-start overlay,
+          per Figma — clicking the video before it has started should not
+          play it; the user must reach for the explicit play button). The
+          left/bottom values transition alongside the canvas size so the
+          button glides into its new offset when the player resizes. */}
+      {showStartHover && (
+        <div
+          className="absolute transition-[left,bottom] duration-[400ms] ease-[cubic-bezier(0.4,0,0.2,1)]"
+          style={{ left: dims.btnLeft, bottom: dims.btnBottom }}
+        >
+          <RoundFilledButton type="play" size={dims.btn} onClick={startPlay} />
+        </div>
+      )}
+
+      {/* Hover control bar — Playing/Paused hover frames. */}
+      {showControls && (
+        <div className="absolute bottom-0 left-0 w-full">
+          <PlayerHoverControlBar
+            playing={playing}
+            currentTime={formatTime(currentTime)}
+            duration={formatTime(duration)}
+            progress={progress}
+            volume={volume}
+            muted={muted}
+            speed={speed}
+            captionLanguage={captionLanguage}
+            captionsOpen={captionsOpen}
+            fullscreen={fullscreen}
+            onPlayPause={togglePlay}
+            onVolumeChange={setVolume}
+            onToggleMute={() => setMuted(m => !m)}
+            onSpeedChange={setSpeed}
+            onCaptionChange={code => { setCaptionLanguage(code); setCaptionsOpen(false) }}
+            onToggleCaptionMenu={() => setCaptionsOpen(o => !o)}
+            onToggleFullscreen={toggleFullscreen}
+          />
+        </div>
+      )}
+    </div>
+  )
+}

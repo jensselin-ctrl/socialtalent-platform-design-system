@@ -26,10 +26,11 @@ import hiringImg4 from './prototype-images/Hiring 4 1.png'
 import hiringImg5 from './prototype-images/Hiring 5 1.png'
 import hiringImg6 from './prototype-images/Hiring 6 1.png'
 import hiringImg7 from './prototype-images/Hiring 7 1.png'
+import playerVideoSrc from './prototype-videos/Moving Through Stress as a Manager.mp4'
 import EricssonSvg from './Icons/svg/other-company-logos/ericsson.svg?react'
 import AccentureSvg from './Icons/svg/other-company-logos/accenture.svg?react'
 import {
-  Button, RoundFilledButton, NpsSmileyButton, MoveButton, TabButton, FilterButton, Checkbox, RadioButton, CheckItem, SearchTag, AlertBadge, ProgressCircle, ItemsPerPage, Scrollbar, Tooltip, Toggle, ContentFilter, ProgressBadge, Pagination, ProgressBar, InfoBar, BrowserDownloadButton, SurveyOption, LoadSpinner, CarouselDots, IconActionButton, AccessIndicator, PerformanceCard, PresentedByBadge, OnboardingChoice, ContentMetaRow, Avatar, StepIndicator, PresenterImageCircle, FilterApply, Dropdown, DropdownList, UserRow, DropdownMenuItem, DropdownMenu, SearchInput, TextInput, DateInput, CalendarDate, CalendarDayOfWeek, CalendarMonthButton, CalendarYearButton, CalendarDropdownItem, CalendarDropdown, CalendarHeader, Calendar, DatePicker, LoginInput, Popup, Message, DateRangePopup, InterviewMethodBlock, InterviewRoundBlock, InterviewAddCandidateBlock, InterviewCandidateBlock, LaunchInterviewPopup, SidebarOption, SidebarSubOption, SidebarSection, Sidebar, AiChatSidebar, NavbarItem, NavBlock, AskCara, MenuRow, NavbarDropdownItem, NavbarDropdown, Navbar, ViewByToggle, WeeklyGoalBlock, WeeklyGoalCard, SearchLearningBlock, FilterDropdown, FilterBar, PageHeader, OnboardingBackground, LoginFooter, LanguageSelector, LoginSignupPanel, FreeTrialBlock, HomeGreeting, HomeBlock, InterviewMetricsBlock, HiringBlock, ResumeLearning, AssignedLearningBlock, LearnAssignedBlock, ResumeContentBlock, NewestContentCarousel, InsightsRow, SortButton, InterviewFeedbackBlock, InterviewPerformanceBlock, RoleHeader, RolesBlock, DotsMenu, RolesPanel, CandidateHeader, CandidateBlock, CoPilotHeader, ConsentBlock, CoPilotContentBlock, CoPilotScoringPanel, CoPilotSection, InterviewCompleteButton, TalkingIndicator, RecordingComponent, InPersonInterviewHeader, InPersonHintBlock, InPersonNotes, InPersonInterviewBlock, CandidateNavRow, SpiderChartBlock, PostReviewBlock, ReviewQACard, ThinkingIndicator, CaraChatMessage, CaraChatInput, AiPoweredActivity, TalkingBlock, VoiceBackgroundAnimation, TalkingToCara, ContentMetaTitle, NewContentBlock, FadeBackground, ExploreFilterBar, ExploreBlock, ExploreHoverBar, PresenterWindow, ExploreContentBlock, PracticeBlock, ActivityBlock, PracticeHubTabBlock, ScoringBadge, InterviewPlanTabs, InterviewPlanTopbar, ScoringRubric, InterviewContentBlock, InterviewPlanBlock, PlayerHeader, CloseOpenArrows, PlayerNavToggle, LearningItem, CourseBlockNumberCircle, CourseBlock, MissionBlockArrows, ChallengeBlock, MissionBlock, PlayerSidebar, PlayerChoice
+  Button, RoundFilledButton, NpsSmileyButton, MoveButton, TabButton, FilterButton, Checkbox, RadioButton, CheckItem, SearchTag, AlertBadge, ProgressCircle, ItemsPerPage, Scrollbar, Tooltip, Toggle, ContentFilter, ProgressBadge, Pagination, ProgressBar, InfoBar, BrowserDownloadButton, SurveyOption, LoadSpinner, CarouselDots, IconActionButton, AccessIndicator, PerformanceCard, PresentedByBadge, OnboardingChoice, ContentMetaRow, Avatar, StepIndicator, PresenterImageCircle, FilterApply, Dropdown, DropdownList, UserRow, DropdownMenuItem, DropdownMenu, SearchInput, TextInput, DateInput, CalendarDate, CalendarDayOfWeek, CalendarMonthButton, CalendarYearButton, CalendarDropdownItem, CalendarDropdown, CalendarHeader, Calendar, DatePicker, LoginInput, Popup, Message, DateRangePopup, InterviewMethodBlock, InterviewRoundBlock, InterviewAddCandidateBlock, InterviewCandidateBlock, LaunchInterviewPopup, SidebarOption, SidebarSubOption, SidebarSection, Sidebar, AiChatSidebar, NavbarItem, NavBlock, AskCara, MenuRow, NavbarDropdownItem, NavbarDropdown, Navbar, ViewByToggle, WeeklyGoalBlock, WeeklyGoalCard, SearchLearningBlock, FilterDropdown, FilterBar, PageHeader, OnboardingBackground, LoginFooter, LanguageSelector, LoginSignupPanel, FreeTrialBlock, HomeGreeting, HomeBlock, InterviewMetricsBlock, HiringBlock, ResumeLearning, AssignedLearningBlock, LearnAssignedBlock, ResumeContentBlock, NewestContentCarousel, InsightsRow, SortButton, InterviewFeedbackBlock, InterviewPerformanceBlock, RoleHeader, RolesBlock, DotsMenu, RolesPanel, CandidateHeader, CandidateBlock, CoPilotHeader, ConsentBlock, CoPilotContentBlock, CoPilotScoringPanel, CoPilotSection, InterviewCompleteButton, TalkingIndicator, RecordingComponent, InPersonInterviewHeader, InPersonHintBlock, InPersonNotes, InPersonInterviewBlock, CandidateNavRow, SpiderChartBlock, PostReviewBlock, ReviewQACard, ThinkingIndicator, CaraChatMessage, CaraChatInput, AiPoweredActivity, TalkingBlock, VoiceBackgroundAnimation, TalkingToCara, ContentMetaTitle, NewContentBlock, FadeBackground, ExploreFilterBar, ExploreBlock, ExploreHoverBar, PresenterWindow, ExploreContentBlock, PracticeBlock, ActivityBlock, PracticeHubTabBlock, ScoringBadge, InterviewPlanTabs, InterviewPlanTopbar, ScoringRubric, InterviewContentBlock, InterviewPlanBlock, PlayerHeader, CloseOpenArrows, PlayerNavToggle, LearningItem, CourseBlockNumberCircle, CourseBlock, MissionBlockArrows, ChallengeBlock, MissionBlock, PlayerSidebar, PlayerChoice, Volume, Speed, CcLanguageChoice, Fullscreen as FullscreenControl, PlayerHoverControlBar, Player, PlayerWithSidebar
 } from './components'
 import {
   StIcon, LogoHorizontal, LogoTextUnder, BetaIcon,
@@ -8770,6 +8771,20 @@ function PlayerPageTab() {
       <PlayerSidebarSection />
 
       <PlayerChoiceSection />
+
+      <VolumeSection />
+
+      <SpeedSection />
+
+      <CcLanguageChoiceSection />
+
+      <FullscreenSection />
+
+      <PlayerHoverControlBarSection />
+
+      <PlayerSection />
+
+      <PlayerWithSidebarSection />
     </div>
   )
 }
@@ -8963,6 +8978,318 @@ function MissionBlockLiveDemo() {
       <ToggleableCourseBlock type="start"     number={3} timeLabel="22 mins" />
       <ToggleableCourseBlock type="start"     number={4} timeLabel="22 mins" />
     </MissionBlock>
+  )
+}
+
+function PlayerWithSidebarSection() {
+  return (
+    <Section title="Player + Sidebar (composed)">
+      <p className="text-sm text-black-75 max-w-[820px]">
+        Combined player surface — 0px gap, sidebar on the left of the
+        player. Open sidebar (326×537) pairs with the Normal player
+        (954×537); closing the sidebar (85×673) expands the player to
+        Large (1195×673) with a 400ms width/height transition. The big
+        Start-hover play button animates its left/bottom offset along
+        with the canvas resize.
+      </p>
+
+      <Label>Live — click the close arrows on the sidebar bar to collapse it</Label>
+      <PlayerWithSidebar src={playerVideoSrc}>
+        <MissionBlock type="current" missionNumber={1} title="Being an Ally" />
+        <MissionBlock type="start"   missionNumber={2} title="LGBTQI+ Inclusion in the Workplace" />
+        <MissionBlock type="start"   missionNumber={3} title="Personal Storytelling to Build Empathy at Work" />
+        <MissionBlock type="start"   missionNumber={4} title="Pronouns: It's not just about your email signature" />
+      </PlayerWithSidebar>
+    </Section>
+  )
+}
+
+function PlayerSection() {
+  return (
+    <Section title="Player (composed)">
+      <p className="text-sm text-black-75 max-w-[820px]">
+        Full video player surface (Figma 909-2390). Composes a native{' '}
+        <code>&lt;video&gt;</code> element with two overlays driven by
+        internal state: a 100px (Large) / 80px (Normal){' '}
+        <code>RoundFilledButton type="play"</code> in the bottom-left for
+        the Start-hover frame, and{' '}
+        <code>PlayerHoverControlBar</code> across the bottom for the
+        Playing/Paused-hover frames. Once playback starts, clicking the
+        canvas toggles play/pause; the control bar's controls (volume,
+        mute, speed, captions, fullscreen) all flow into the underlying
+        video element. Sample uses{' '}
+        <code>prototype-videos/Moving Through Stress as a Manager.mp4</code>.
+      </p>
+
+      <Label>Large (1195×673) — hover to reveal the play button, click to start</Label>
+      <div className="bg-ocean p-6">
+        <Player src={playerVideoSrc} size="large" />
+      </div>
+
+      <Label>Normal (954×537) — same behaviour, scaled-down play button</Label>
+      <div className="bg-ocean p-6">
+        <Player src={playerVideoSrc} size="normal" />
+      </div>
+    </Section>
+  )
+}
+
+function PlayerHoverControlBarLiveDemo() {
+  const [playing, setPlaying] = useState(false)
+  const [volume, setVolume] = useState(100)
+  const [muted, setMuted] = useState(false)
+  const [speed, setSpeed] = useState(1)
+  const [captionLanguage, setCaptionLanguage] = useState(null)
+  const [captionsOpen, setCaptionsOpen] = useState(false)
+  const [fullscreen, setFullscreen] = useState(false)
+  return (
+    <PlayerHoverControlBar
+      playing={playing}
+      onPlayPause={() => setPlaying(p => !p)}
+      volume={volume}
+      muted={muted}
+      onVolumeChange={setVolume}
+      onToggleMute={() => setMuted(m => !m)}
+      speed={speed}
+      onSpeedChange={setSpeed}
+      captionLanguage={captionLanguage}
+      captionsOpen={captionsOpen}
+      onToggleCaptionMenu={() => setCaptionsOpen(o => !o)}
+      onCaptionChange={code => { setCaptionLanguage(code); setCaptionsOpen(false) }}
+      fullscreen={fullscreen}
+      onToggleFullscreen={() => setFullscreen(f => !f)}
+    />
+  )
+}
+
+function PlayerHoverControlBarSection() {
+  return (
+    <Section title="Player hover control bar (composed)">
+      <p className="text-sm text-black-75 max-w-[820px]">
+        1195px-wide bar that overlays the player on hover (Figma
+        17355-28160). Composes a 3px <code>bg-frost</code> /{' '}
+        <code>bg-leaf</code> progress track on top of a 64px action row
+        (<code>bg-black/35</code>) with two clusters at 40px gap:
+        Play/Pause + time + <code>Volume</code> on the left,{' '}
+        <code>Speed</code> + <code>CcLanguageChoice</code> +{' '}
+        <code>Fullscreen</code> on the right.
+      </p>
+
+      <Label>Default — paused at 21%, full volume, no captions</Label>
+      <div className="bg-ocean p-6">
+        <div className="w-[1195px]">
+          <PlayerHoverControlBar />
+        </div>
+      </div>
+
+      <Label>Playing at 60%, captions on (English), 1.5× speed, fullscreen</Label>
+      <div className="bg-ocean p-6">
+        <div className="w-[1195px]">
+          <PlayerHoverControlBar
+            playing
+            progress={60}
+            currentTime="2:14"
+            duration="3:43"
+            speed={1.5}
+            captionLanguage="en-us"
+            fullscreen
+          />
+        </div>
+      </div>
+
+      <Label>Live — every control wired together</Label>
+      <div className="bg-ocean p-6 pt-[400px]">
+        <div className="w-[1195px]">
+          <PlayerHoverControlBarLiveDemo />
+        </div>
+      </div>
+    </Section>
+  )
+}
+
+function FullscreenLiveDemo() {
+  const [fs, setFs] = useState(false)
+  return <FullscreenControl fullscreen={fs} onClick={() => setFs(f => !f)} />
+}
+
+function FullscreenSection() {
+  return (
+    <Section title="Fullscreen">
+      <p className="text-sm text-black-75 max-w-[820px]">
+        Player action-bar fullscreen toggle (Figma 1529-10372). 20×20
+        trigger swaps between <code>ExpandIcon</code>{' '}
+        (<code>fullscreen=false</code>) and <code>MinimizeIcon</code>{' '}
+        (<code>fullscreen=true</code>). Hover reveals a "Fullscreen" /
+        "Exit fullscreen" tooltip floating 8px above the icon, right-aligned
+        with the icon's right edge (PlayerChoice-small frame).
+      </p>
+
+      <Label>Default — Fullscreen / Exit fullscreen (hover to reveal tooltip)</Label>
+      <div className="flex gap-12 justify-end bg-black-25 p-6 pl-[320px]">
+        <FullscreenControl />
+        <FullscreenControl fullscreen />
+      </div>
+
+      <Label>Forced hover — Fullscreen tooltip</Label>
+      <div className="bg-black-25 p-6 pt-[60px] flex justify-end pl-[320px]">
+        <FullscreenControl hovered />
+      </div>
+
+      <Label>Forced hover — Exit fullscreen tooltip</Label>
+      <div className="bg-black-25 p-6 pt-[60px] flex justify-end pl-[320px]">
+        <FullscreenControl fullscreen hovered />
+      </div>
+
+      <Label>Live (click to toggle, hover for tooltip)</Label>
+      <div className="bg-black-25 p-6 pt-[60px] flex justify-end pl-[320px]">
+        <FullscreenLiveDemo />
+      </div>
+    </Section>
+  )
+}
+
+function CcLanguageChoiceLiveDemo() {
+  const [value, setValue] = useState('en-us')
+  const [open, setOpen] = useState(false)
+  return (
+    <CcLanguageChoice
+      value={value}
+      open={open}
+      onChange={code => { setValue(code); setOpen(false) }}
+      onToggle={() => setOpen(o => !o)}
+    />
+  )
+}
+
+function CcLanguageChoiceSection() {
+  return (
+    <Section title="CC with language choice">
+      <p className="text-sm text-black-75 max-w-[820px]">
+        Player action-bar captions + language picker (Figma 1540-10477).
+        24×24 trigger swaps between <code>CcOnIcon</code> (a language is
+        selected) and <code>CcOffIcon</code> (<code>value = null</code> →
+        captions off). When open, a 280px popup floats above with
+        "Captions off" + the language list — the row matching{' '}
+        <code>value</code> renders bg-white + black text, all others
+        bg-black + white text. Inner pastel layer keeps a 1px divider
+        between the "Captions off" header and the first language; remaining
+        languages run flush.
+      </p>
+
+      <Label>Closed — captions on (English) / captions off</Label>
+      <div className="flex gap-12 justify-end bg-black-25 p-6 pl-[320px]">
+        <CcLanguageChoice value="en-us" />
+        <CcLanguageChoice value={null} />
+      </div>
+
+      <Label>Open — captions on (English selected)</Label>
+      <div className="bg-black-25 p-6 pt-[360px] flex justify-end pl-[320px]">
+        <CcLanguageChoice value="en-us" hovered />
+      </div>
+
+      <Label>Open — captions off (Captions off selected)</Label>
+      <div className="bg-black-25 p-6 pt-[360px] flex justify-end pl-[320px]">
+        <CcLanguageChoice value={null} hovered />
+      </div>
+
+      <Label>Live (click trigger to toggle, click a row to pick)</Label>
+      <div className="bg-black-25 p-6 pt-[360px] flex justify-end pl-[320px]">
+        <CcLanguageChoiceLiveDemo />
+      </div>
+    </Section>
+  )
+}
+
+function SpeedLiveDemo() {
+  const [value, setValue] = useState(1)
+  return <Speed value={value} onChange={setValue} />
+}
+
+function SpeedSection() {
+  return (
+    <Section title="Speed">
+      <p className="text-sm text-black-75 max-w-[820px]">
+        Player action-bar playback-speed control (Figma 1540-11596). 20×20
+        trigger showing <code>x{'{'}value{'}'}</code> in 16px white, with a
+        43px popup of 6 PlayerChoice-small pills floating 2px above on
+        hover. Pills run fastest → slowest (2x → 0.75x); the pill matching{' '}
+        <code>value</code> flips to white + black text.
+      </p>
+
+      <Label>Default — trigger only (hover to reveal menu)</Label>
+      <div className="bg-black-25 p-6 flex justify-center">
+        <Speed value={1} />
+      </div>
+
+      <Label>Forced hover — value 1 (selected)</Label>
+      <div className="bg-black-25 p-6 pt-[220px] flex justify-center">
+        <Speed value={1} hovered />
+      </div>
+
+      <Label>Forced hover — value 1.5 (selected)</Label>
+      <div className="bg-black-25 p-6 pt-[220px] flex justify-center">
+        <Speed value={1.5} hovered />
+      </div>
+
+      <Label>Forced hover — value 2 (selected, fastest)</Label>
+      <div className="bg-black-25 p-6 pt-[220px] flex justify-center">
+        <Speed value={2} hovered />
+      </div>
+
+      <Label>Live (hover to open, click a pill to change speed)</Label>
+      <div className="bg-black-25 p-6 pt-[220px] flex justify-center">
+        <SpeedLiveDemo />
+      </div>
+    </Section>
+  )
+}
+
+function VolumeLiveDemo() {
+  const [value, setValue] = useState(100)
+  const [muted, setMuted] = useState(false)
+  return (
+    <Volume
+      value={value}
+      muted={muted}
+      onChange={setValue}
+      onToggleMute={() => setMuted(m => !m)}
+    />
+  )
+}
+
+function VolumeSection() {
+  return (
+    <Section title="Volume">
+      <p className="text-sm text-black-75 max-w-[820px]">
+        Player action-bar volume control (Figma 899-11062). Default frame is
+        the speaker icon alone; on hover the 66px horizontal slider expands
+        to its right and a "Volume {'{'}N{'}'}%" tooltip floats 38px above
+        (PlayerChoice small frame). The icon swaps to <code>SoundOffIcon</code>
+        when <code>muted</code> is true.
+      </p>
+
+      {/* The control draws white iconography intended for a dark surface, so
+          mount the showcase rows on a dark backdrop. */}
+      <Label>Default — icon only (hover to reveal slider)</Label>
+      <div className="bg-black-25 p-6">
+        <Volume value={75} />
+      </div>
+
+      <Label>Forced hover — volume on (75%)</Label>
+      <div className="bg-black-25 p-6 pt-12">
+        <Volume value={75} hovered />
+      </div>
+
+      <Label>Forced hover — volume off (muted)</Label>
+      <div className="bg-black-25 p-6 pt-12">
+        <Volume value={0} muted hovered />
+      </div>
+
+      <Label>Live (hover to reveal slider, drag to change, click icon to mute)</Label>
+      <div className="bg-black-25 p-6 pt-12">
+        <VolumeLiveDemo />
+      </div>
+    </Section>
   )
 }
 
