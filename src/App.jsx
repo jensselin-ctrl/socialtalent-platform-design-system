@@ -8993,12 +8993,12 @@ function PlayerWithSidebarSection() {
         with the canvas resize.
       </p>
 
-      <Label>Live — click the close arrows on the sidebar bar to collapse it</Label>
+      <Label>Live — click the close arrows on the sidebar bar to collapse it; expand each mission and course inside the sidebar</Label>
       <PlayerWithSidebar src={playerVideoSrc}>
-        <MissionBlock type="current" missionNumber={1} title="Being an Ally" />
-        <MissionBlock type="start"   missionNumber={2} title="LGBTQI+ Inclusion in the Workplace" />
-        <MissionBlock type="start"   missionNumber={3} title="Personal Storytelling to Build Empathy at Work" />
-        <MissionBlock type="start"   missionNumber={4} title="Pronouns: It's not just about your email signature" />
+        <LiveMissionBlock type="current" missionNumber={1} title="Being an Ally"                                challengeState="available" />
+        <LiveMissionBlock type="start"   missionNumber={2} title="LGBTQI+ Inclusion in the Workplace"           challengeState="locked" />
+        <LiveMissionBlock type="start"   missionNumber={3} title="Personal Storytelling to Build Empathy at Work" challengeState="locked" />
+        <LiveMissionBlock type="start"   missionNumber={4} title="Pronouns: It's not just about your email signature" challengeState="locked" />
       </PlayerWithSidebar>
     </Section>
   )
