@@ -29,7 +29,7 @@ import hiringImg7 from './prototype-images/Hiring 7 1.png'
 import EricssonSvg from './Icons/svg/other-company-logos/ericsson.svg?react'
 import AccentureSvg from './Icons/svg/other-company-logos/accenture.svg?react'
 import {
-  Button, RoundFilledButton, NpsSmileyButton, MoveButton, TabButton, FilterButton, Checkbox, RadioButton, CheckItem, SearchTag, AlertBadge, ProgressCircle, ItemsPerPage, Scrollbar, Tooltip, Toggle, ContentFilter, ProgressBadge, Pagination, ProgressBar, InfoBar, BrowserDownloadButton, SurveyOption, LoadSpinner, CarouselDots, IconActionButton, AccessIndicator, PerformanceCard, PresentedByBadge, OnboardingChoice, ContentMetaRow, Avatar, StepIndicator, PresenterImageCircle, FilterApply, Dropdown, DropdownList, UserRow, DropdownMenuItem, DropdownMenu, SearchInput, TextInput, DateInput, CalendarDate, CalendarDayOfWeek, CalendarMonthButton, CalendarYearButton, CalendarDropdownItem, CalendarDropdown, CalendarHeader, Calendar, DatePicker, LoginInput, Popup, Message, DateRangePopup, InterviewMethodBlock, InterviewRoundBlock, InterviewAddCandidateBlock, InterviewCandidateBlock, LaunchInterviewPopup, SidebarOption, SidebarSubOption, SidebarSection, Sidebar, AiChatSidebar, NavbarItem, NavBlock, AskCara, MenuRow, NavbarDropdownItem, NavbarDropdown, Navbar, ViewByToggle, WeeklyGoalBlock, WeeklyGoalCard, SearchLearningBlock, FilterDropdown, FilterBar, PageHeader, OnboardingBackground, LoginFooter, LanguageSelector, LoginSignupPanel, FreeTrialBlock, HomeGreeting, HomeBlock, InterviewMetricsBlock, HiringBlock, ResumeLearning, AssignedLearningBlock, LearnAssignedBlock, ResumeContentBlock, NewestContentCarousel, InsightsRow, SortButton, InterviewFeedbackBlock, InterviewPerformanceBlock, RoleHeader, RolesBlock, DotsMenu, RolesPanel, CandidateHeader, CandidateBlock, CoPilotHeader, ConsentBlock, CoPilotContentBlock, CoPilotScoringPanel, CoPilotSection, InterviewCompleteButton, TalkingIndicator, RecordingComponent, InPersonInterviewHeader, InPersonHintBlock, InPersonNotes, InPersonInterviewBlock, CandidateNavRow, SpiderChartBlock, PostReviewBlock, ReviewQACard, ThinkingIndicator, CaraChatMessage, CaraChatInput, AiPoweredActivity, TalkingBlock, VoiceBackgroundAnimation, TalkingToCara, ContentMetaTitle, NewContentBlock, FadeBackground, ExploreFilterBar, ExploreBlock, ExploreHoverBar, PresenterWindow, ExploreContentBlock, PracticeBlock, ActivityBlock, PracticeHubTabBlock, ScoringBadge, InterviewPlanTabs, InterviewPlanTopbar, ScoringRubric, InterviewContentBlock, InterviewPlanBlock
+  Button, RoundFilledButton, NpsSmileyButton, MoveButton, TabButton, FilterButton, Checkbox, RadioButton, CheckItem, SearchTag, AlertBadge, ProgressCircle, ItemsPerPage, Scrollbar, Tooltip, Toggle, ContentFilter, ProgressBadge, Pagination, ProgressBar, InfoBar, BrowserDownloadButton, SurveyOption, LoadSpinner, CarouselDots, IconActionButton, AccessIndicator, PerformanceCard, PresentedByBadge, OnboardingChoice, ContentMetaRow, Avatar, StepIndicator, PresenterImageCircle, FilterApply, Dropdown, DropdownList, UserRow, DropdownMenuItem, DropdownMenu, SearchInput, TextInput, DateInput, CalendarDate, CalendarDayOfWeek, CalendarMonthButton, CalendarYearButton, CalendarDropdownItem, CalendarDropdown, CalendarHeader, Calendar, DatePicker, LoginInput, Popup, Message, DateRangePopup, InterviewMethodBlock, InterviewRoundBlock, InterviewAddCandidateBlock, InterviewCandidateBlock, LaunchInterviewPopup, SidebarOption, SidebarSubOption, SidebarSection, Sidebar, AiChatSidebar, NavbarItem, NavBlock, AskCara, MenuRow, NavbarDropdownItem, NavbarDropdown, Navbar, ViewByToggle, WeeklyGoalBlock, WeeklyGoalCard, SearchLearningBlock, FilterDropdown, FilterBar, PageHeader, OnboardingBackground, LoginFooter, LanguageSelector, LoginSignupPanel, FreeTrialBlock, HomeGreeting, HomeBlock, InterviewMetricsBlock, HiringBlock, ResumeLearning, AssignedLearningBlock, LearnAssignedBlock, ResumeContentBlock, NewestContentCarousel, InsightsRow, SortButton, InterviewFeedbackBlock, InterviewPerformanceBlock, RoleHeader, RolesBlock, DotsMenu, RolesPanel, CandidateHeader, CandidateBlock, CoPilotHeader, ConsentBlock, CoPilotContentBlock, CoPilotScoringPanel, CoPilotSection, InterviewCompleteButton, TalkingIndicator, RecordingComponent, InPersonInterviewHeader, InPersonHintBlock, InPersonNotes, InPersonInterviewBlock, CandidateNavRow, SpiderChartBlock, PostReviewBlock, ReviewQACard, ThinkingIndicator, CaraChatMessage, CaraChatInput, AiPoweredActivity, TalkingBlock, VoiceBackgroundAnimation, TalkingToCara, ContentMetaTitle, NewContentBlock, FadeBackground, ExploreFilterBar, ExploreBlock, ExploreHoverBar, PresenterWindow, ExploreContentBlock, PracticeBlock, ActivityBlock, PracticeHubTabBlock, ScoringBadge, InterviewPlanTabs, InterviewPlanTopbar, ScoringRubric, InterviewContentBlock, InterviewPlanBlock, PlayerHeader, CloseOpenArrows, PlayerNavToggle, LearningItem, CourseBlockNumberCircle, CourseBlock, MissionBlockArrows, ChallengeBlock, MissionBlock, PlayerSidebar, PlayerChoice
 } from './components'
 import {
   StIcon, LogoHorizontal, LogoTextUnder, BetaIcon,
@@ -54,7 +54,7 @@ import {
   ExpandIcon, MinimizeIcon, CcOnIcon, CcOffIcon, UserIcon, AccessKeyIcon,
   LanguagesIcon, IntegrationsIcon, InternetConnectedIcon, InternetNotConnectedIcon,
   VoiceExperienceIcon, ReflectionIcon, MoreQuestionsIcon, CoachStIcon, HelpCentreIcon, PlatformIcon, TagIcon,
-  HeartFilledIcon, SaveFilledIcon, InfoFilledIcon, ChecklistCircleIcon,
+  HeartFilledIcon, SaveFilledIcon, InfoFilledIcon, ChecklistCircleIcon, CheckedFilledIcon,
   PlayFilledIcon, FailFilledIcon, StarFilledIcon, RetiringContentIcon, LinkCopiedIcon,
   CertifiedIcon, PauseFilledIcon, RecFilledIcon,
   LevelFundamentalsIcon, LevelIntermediateIcon, LevelAdvancedIcon, LevelExpertIcon,
@@ -8589,6 +8589,680 @@ function LearnExploreTab() {
   )
 }
 
+// ── Player page tab ────────────────────────────────────────────────────────────
+
+function PlayerPageTab() {
+  return (
+    <div className="flex flex-col gap-12">
+      <Section title="Player header">
+        <p className="text-sm text-black-75 max-w-[820px]">
+          Player-page top header — content metadata for Learning path /
+          Program / Mission / Course (Figma node 865-4478). One row of meta
+          (clock + time, progress bar + %, optional challenges count, optional
+          due-date) above an H3 title with optional Beta and New chips.
+          Co-branding mode replaces the 56px type icon with a "Presented by"
+          partner logo + a 40px divider, and demotes the type icon to a 16px
+          inline mark. Completed state for LP/Program promotes the type label
+          to its own row above the meta row and swaps "Complete before" for
+          "Completed" + a check circle.
+        </p>
+
+        {/* ── Learning path: Start / Ongoing / Completed ─────────── */}
+        <Label>Learning path</Label>
+        <div className="flex flex-col gap-8">
+          <PlayerHeader type="learning-path" state="start" />
+          <PlayerHeader
+            type="learning-path"
+            state="ongoing"
+            timeLeft="1 hr 45 mins left"
+            progress={36}
+            challengesCompleted={2}
+          />
+          <PlayerHeader
+            type="learning-path"
+            state="completed"
+            timeLeft="0 mins left"
+            progress={100}
+          />
+        </div>
+
+        {/* ── Program: Start / Ongoing / Completed ───────────────── */}
+        <Label>Program (Learning path within a program)</Label>
+        <div className="flex flex-col gap-8">
+          <PlayerHeader type="program" state="start" />
+          <PlayerHeader
+            type="program"
+            state="ongoing"
+            timeLeft="1 hr 45 mins left"
+            progress={36}
+            challengesCompleted={2}
+          />
+          <PlayerHeader
+            type="program"
+            state="completed"
+            timeLeft="0 mins left"
+            progress={100}
+          />
+        </div>
+
+        {/* ── Mission: Start / Ongoing / Completed ───────────────── */}
+        <Label>Mission</Label>
+        <div className="flex flex-col gap-8">
+          <PlayerHeader type="mission" state="start" timeLeft="1 hr 25 mins left" />
+          <PlayerHeader type="mission" state="ongoing" timeLeft="35 mins left" progress={58} />
+          <PlayerHeader type="mission" state="completed" timeLeft="0 mins left" progress={100} />
+        </div>
+
+        {/* ── Course: Start / Ongoing / Completed ────────────────── */}
+        <Label>Course</Label>
+        <div className="flex flex-col gap-8">
+          <PlayerHeader type="course" state="start" timeLeft="25 mins left" />
+          <PlayerHeader type="course" state="ongoing" timeLeft="12 mins left" progress={51} />
+          <PlayerHeader type="course" state="completed" timeLeft="0 mins left" progress={100} />
+        </div>
+
+        {/* ── Beta = Yes ─────────────────────────────────────────── */}
+        <Label>Beta = Yes</Label>
+        <div className="flex flex-col gap-8">
+          <PlayerHeader type="learning-path" state="start" beta />
+          <PlayerHeader type="program" state="ongoing" beta timeLeft="1 hr 45 mins left" progress={36} challengesCompleted={2} />
+          <PlayerHeader type="mission" state="start" beta timeLeft="1 hr 25 mins left" />
+          <PlayerHeader type="course" state="start" beta timeLeft="25 mins left" />
+        </div>
+
+        {/* ── Co-branding = Yes ──────────────────────────────────── */}
+        <Label>Co-branding = Yes</Label>
+        <div className="flex flex-col gap-8">
+          <PlayerHeader type="learning-path" state="start" coBranding="ericsson" />
+          <PlayerHeader type="program" state="completed" coBranding="ericsson" timeLeft="0 mins left" progress={100} />
+          <PlayerHeader type="mission" state="ongoing" coBranding="ericsson" timeLeft="35 mins left" progress={58} />
+          <PlayerHeader type="course" state="start" coBranding="ericsson" timeLeft="25 mins left" />
+        </div>
+
+        {/* ── New tag = Yes (Beta + New) ─────────────────────────── */}
+        <Label>New tag = Yes (also showing Beta + New)</Label>
+        <div className="flex flex-col gap-8">
+          <PlayerHeader type="learning-path" state="start" beta newTag />
+          <PlayerHeader type="program" state="start" beta newTag />
+          <PlayerHeader type="mission" state="start" beta newTag timeLeft="1 hr 25 mins left" />
+          <PlayerHeader type="course" state="start" beta newTag timeLeft="25 mins left" />
+        </div>
+      </Section>
+
+      <Section title="Close/open arrows">
+        <p className="text-sm text-black-75 max-w-[820px]">
+          25×20 fold-direction indicator (Figma node 1830-13143). The arrow
+          sits flush to the side opposite its direction at rest, and slides
+          5px toward the direction it points on hover. Wrap the parent in
+          <code className="px-1 mx-1 bg-black-5 rounded">group</code>
+          to drive the animation, or pass <code className="px-1 mx-1 bg-black-5 rounded">state</code>
+          to lock it to a static frame.
+        </p>
+
+        <Label>Static frames (matches the 4 Figma symbols)</Label>
+        <div className="flex flex-wrap items-center gap-8">
+          <div className="flex flex-col items-center gap-2">
+            <CloseOpenArrows direction="left"  state="start" />
+            <span className="text-xs text-black-75">start left</span>
+          </div>
+          <div className="flex flex-col items-center gap-2">
+            <CloseOpenArrows direction="left"  state="move" />
+            <span className="text-xs text-black-75">move left</span>
+          </div>
+          <div className="flex flex-col items-center gap-2">
+            <CloseOpenArrows direction="right" state="start" />
+            <span className="text-xs text-black-75">start right</span>
+          </div>
+          <div className="flex flex-col items-center gap-2">
+            <CloseOpenArrows direction="right" state="move" />
+            <span className="text-xs text-black-75">move right</span>
+          </div>
+        </div>
+
+        <Label>Live (hover to animate)</Label>
+        <div className="flex items-center gap-8">
+          <button type="button" className="group p-2" aria-label="Fold left">
+            <CloseOpenArrows direction="left" />
+          </button>
+          <button type="button" className="group p-2" aria-label="Fold right">
+            <CloseOpenArrows direction="right" />
+          </button>
+        </div>
+      </Section>
+
+      <Section title="Player nav toggle">
+        <p className="text-sm text-black-75 max-w-[820px]">
+          Pistache strip that doubles as the clickable handle for opening /
+          closing the player's side navigation (Figma node 891-4956). Open
+          state is a 326×40 horizontal bar with <code>«</code> on the right
+          (sits on top of the player); closed state is an 85×673 vertical
+          bar with <code>»</code> near the top (the only thing visible on
+          the side when the sidebar is hidden). The whole bar is the click
+          target and the arrow auto-animates on hover.
+        </p>
+
+        <Label>Open (sidebar expanded — click to close)</Label>
+        <div className="flex items-start gap-8">
+          <PlayerNavToggle state="open" onToggle={() => {}} />
+        </div>
+
+        <Label>Closed (sidebar hidden — click to open)</Label>
+        <div className="flex items-start gap-8">
+          <PlayerNavToggle state="closed" onToggle={() => {}} />
+        </div>
+
+        <Label>Live (toggles between states)</Label>
+        <PlayerNavToggleLiveDemo />
+      </Section>
+
+      <LearningItemSection />
+
+      <CourseBlockNumberCircleSection />
+
+      <CourseBlockSection />
+
+      <MissionBlockArrowsSection />
+
+      <ChallengeBlockSection />
+
+      <MissionBlockSection />
+
+      <PlayerSidebarSection />
+
+      <PlayerChoiceSection />
+    </div>
+  )
+}
+
+function CourseBlockNumberCircleSection() {
+  return (
+    <Section title="Course block number circle">
+      <p className="text-sm text-black-75 max-w-[820px]">
+        24px course-step disc used in the player-page course block header
+        (Figma node 867-4754). Pastel ring + black step number, with an
+        emerald arc that fills clockwise as <code>progress</code> advances
+        (0 = start, 1–99 = in-progress). For the completed state, render{' '}
+        <code>CheckedFilledIcon</code> directly (emerald disc + white check).
+      </p>
+
+      <Label>Progress (0 → 100)</Label>
+      <div className="flex items-center gap-6 bg-white p-4">
+        <CourseBlockNumberCircle progress={0}  number={1} />
+        <CourseBlockNumberCircle progress={25} number={1} />
+        <CourseBlockNumberCircle progress={50} number={1} />
+        <CourseBlockNumberCircle progress={75} number={1} />
+        <CheckedFilledIcon size={24} />
+      </div>
+
+      <Label>Sequence</Label>
+      <div className="flex items-center gap-6 bg-white p-4">
+        <CheckedFilledIcon size={24} />
+        <CheckedFilledIcon size={24} />
+        <CourseBlockNumberCircle progress={40} number={3} />
+        <CourseBlockNumberCircle progress={0}  number={4} />
+        <CourseBlockNumberCircle progress={0}  number={5} />
+      </div>
+    </Section>
+  )
+}
+
+function ChallengeBlockSection() {
+  return (
+    <Section title="Challenge block">
+      <p className="text-sm text-black-75 max-w-[820px]">
+        316×72 footer above the mission block (Figma 867-4737). Three states
+        — <code>locked</code>, <code>available</code>, <code>completed</code>{' '}
+        — each with a hover frame. Locked hover swaps the message to "Watch
+        all of the content…", emerald states deepen to leaf.
+      </p>
+
+      <Label>Default — Locked / Available / Completed</Label>
+      <div className="flex flex-col gap-2 bg-white">
+        <ChallengeBlock state="locked" />
+        <ChallengeBlock state="available" />
+        <ChallengeBlock state="completed" />
+      </div>
+
+      <Label>Forced hover</Label>
+      <div className="flex flex-col gap-2 bg-white">
+        <ChallengeBlock state="locked"    hovered />
+        <ChallengeBlock state="available" hovered />
+        <ChallengeBlock state="completed" hovered />
+      </div>
+    </Section>
+  )
+}
+
+function MissionBlockSection() {
+  const sampleCourses = (
+    <>
+      <CourseBlock type="completed" timeLabel="0 mins left" />
+      <CourseBlock type="current"   progress={45} timeLabel="12 mins left" />
+      <CourseBlock type="start"     number={3} timeLabel="22 mins" />
+      <CourseBlock type="start"     number={4} timeLabel="22 mins" />
+    </>
+  )
+
+  return (
+    <Section title="Mission block (sidebar)">
+      <p className="text-sm text-black-75 max-w-[820px]">
+        316px collapsible mission card composed for the player sidebar
+        (Figma 881-4934). The closed card shows a mission badge eyebrow,
+        title, course count and time meta on the left, and the 74px
+        <code> MissionBlockArrows</code> tile on the right. When{' '}
+        <code>open</code>, the header sits on a frost background and the
+        body slot renders <code>CourseBlock</code> rows separated by 1px
+        dividers, capped by the optional <code>challenge</code> footer slot.
+        <code> isNew</code> / <code>isRefreshed</code> insert an
+        <code> InfoBar</code> between eyebrow and title.
+      </p>
+
+      <Label>Closed — Start / Current / Completed</Label>
+      <div className="flex gap-6 items-start">
+        <MissionBlock type="start" />
+        <MissionBlock type="current" />
+        <MissionBlock type="completed" />
+      </div>
+
+      <Label>Closed — New / Refreshed</Label>
+      <div className="flex gap-6 items-start">
+        <MissionBlock type="start" isNew />
+        <MissionBlock type="start" isRefreshed />
+      </div>
+
+      <Label>Open — Start (locked challenge)</Label>
+      <div className="flex gap-6 items-start">
+        <MissionBlock
+          type="start"
+          open
+          challenge={<ChallengeBlock state="locked" />}
+        >
+          {sampleCourses}
+        </MissionBlock>
+      </div>
+
+      <Label>Open — Current (take the challenge)</Label>
+      <div className="flex gap-6 items-start">
+        <MissionBlock
+          type="current"
+          open
+          challenge={<ChallengeBlock state="available" />}
+        >
+          {sampleCourses}
+        </MissionBlock>
+      </div>
+
+      <Label>Open — Completed (challenge completed)</Label>
+      <div className="flex gap-6 items-start">
+        <MissionBlock
+          type="completed"
+          open
+          challenge={<ChallengeBlock state="completed" />}
+        >
+          <CourseBlock type="completed" timeLabel="0 mins left" />
+          <CourseBlock type="completed" number={2} timeLabel="0 mins left" />
+          <CourseBlock type="completed" number={3} timeLabel="0 mins left" />
+          <CourseBlock type="completed" number={4} timeLabel="0 mins left" />
+        </MissionBlock>
+      </div>
+
+      <Label>Open + New / Open + Refreshed</Label>
+      <div className="flex gap-6 items-start">
+        <MissionBlock
+          type="start"
+          open
+          isNew
+          challenge={<ChallengeBlock state="locked" />}
+        >
+          {sampleCourses}
+        </MissionBlock>
+        <MissionBlock
+          type="start"
+          open
+          isRefreshed
+          challenge={<ChallengeBlock state="locked" />}
+        >
+          {sampleCourses}
+        </MissionBlock>
+      </div>
+
+      <Label>Live (click arrow to toggle)</Label>
+      <MissionBlockLiveDemo />
+    </Section>
+  )
+}
+
+function ToggleableCourseBlock(props) {
+  const [open, setOpen] = useState(false)
+  return (
+    <CourseBlock
+      {...props}
+      open={open}
+      onToggle={() => setOpen(o => !o)}
+    >
+      <LearningItem state="completed" title="The impact of racial discrimination" />
+      <LearningItem state="completed" title="Facing adversity" />
+      <LearningItem state="playing"   title="Inclusive language for correct interactions with your team members" />
+      <LearningItem state="beginning" title="Owning your mistakes" />
+      <LearningItem state="beginning" title="Quiz" />
+    </CourseBlock>
+  )
+}
+
+function MissionBlockLiveDemo() {
+  const [open, setOpen] = useState(false)
+  return (
+    <MissionBlock
+      type="current"
+      open={open}
+      onToggle={() => setOpen(o => !o)}
+      challenge={<ChallengeBlock state="available" />}
+    >
+      <ToggleableCourseBlock type="completed" timeLabel="0 mins left" />
+      <ToggleableCourseBlock type="current"   progress={45} timeLabel="12 mins left" />
+      <ToggleableCourseBlock type="start"     number={3} timeLabel="22 mins" />
+      <ToggleableCourseBlock type="start"     number={4} timeLabel="22 mins" />
+    </MissionBlock>
+  )
+}
+
+function PlayerChoiceSection() {
+  return (
+    <Section title="Player choice">
+      <p className="text-sm text-black-75 max-w-[820px]">
+        Pill-shaped option used inside the player overlay menus
+        (Figma 899-11081). Two sizes — <code>small</code> (71×30, 10px text,
+        rounded) and <code>big</code> (98×40, 12px text, sharp corners) —
+        each with three states: default (black), hover (black-75) and
+        selected (white bg + black text).
+      </p>
+
+      <Label>Small — Default / Hover / Selected</Label>
+      <div className="flex flex-col gap-2 items-start bg-white p-4">
+        <PlayerChoice size="small" label="Captions off" />
+        <PlayerChoice size="small" label="Captions off" hovered />
+        <PlayerChoice size="small" label="Captions off" selected />
+      </div>
+
+      <Label>Big — Default / Hover / Selected</Label>
+      <div className="flex flex-col gap-2 items-start bg-white p-4">
+        <PlayerChoice size="big" label="Text goes here" />
+        <PlayerChoice size="big" label="Text goes here" hovered />
+        <PlayerChoice size="big" label="Text goes here" selected />
+      </div>
+    </Section>
+  )
+}
+
+function LiveCourseBlock(props) {
+  const [open, setOpen] = useState(false)
+  return (
+    <CourseBlock
+      {...props}
+      open={open}
+      onToggle={() => setOpen(o => !o)}
+    >
+      <LearningItem state="completed" title="The impact of racial discrimination" />
+      <LearningItem state="completed" title="Facing adversity" />
+      <LearningItem state="playing"   title="Inclusive language for correct interactions with your team members" />
+      <LearningItem state="beginning" title="Owning your mistakes" />
+      <LearningItem state="beginning" title="Quiz" />
+    </CourseBlock>
+  )
+}
+
+function LiveMissionBlock({ challengeState = 'locked', ...props }) {
+  const [open, setOpen] = useState(false)
+  return (
+    <MissionBlock
+      {...props}
+      open={open}
+      onToggle={() => setOpen(o => !o)}
+      challenge={<ChallengeBlock state={challengeState} />}
+    >
+      <LiveCourseBlock type="completed" timeLabel="0 mins left" />
+      <LiveCourseBlock type="current"   progress={45} timeLabel="12 mins left" />
+      <LiveCourseBlock type="start"     number={3} timeLabel="22 mins" />
+      <LiveCourseBlock type="start"     number={4} timeLabel="22 mins" />
+    </MissionBlock>
+  )
+}
+
+function PlayerSidebarSection() {
+  const [open, setOpen] = useState(true)
+
+  const staticMissions = (
+    <>
+      <MissionBlock type="current" missionNumber={1} title="Being an Ally" />
+      <MissionBlock type="start"   missionNumber={2} title="LGBTQI+ Inclusion in the Workplace" />
+      <MissionBlock type="start"   missionNumber={3} title="Personal Storytelling to Build Empathy at Work" />
+      <MissionBlock type="start"   missionNumber={4} title="Pronouns: It's not just about your email signature" />
+    </>
+  )
+
+  return (
+    <Section title="Player sidebar (composed)">
+      <p className="text-sm text-black-75 max-w-[820px]">
+        Player-page mission sidebar (Figma 2-3946 / 3-1100). Composes
+        <code> MissionBlock</code> rows into a 326px shell with a 40px
+        pistache top bar (close arrows on the right) and a 4px overlay
+        <code> Scrollbar</code> on the right edge. Collapsed state is an
+        85px pistache rail with a single right-pointing
+        <code> CloseOpenArrows</code> button.
+      </p>
+
+      <Label>Open / Closed — side-by-side</Label>
+      <div className="flex gap-6 items-start bg-white">
+        <PlayerSidebar open>
+          {staticMissions}
+        </PlayerSidebar>
+        <PlayerSidebar open={false} />
+      </div>
+
+      <Label>Live (click bar / rail to toggle, expand each mission and course)</Label>
+      <div className="bg-white">
+        <PlayerSidebar open={open} onToggle={() => setOpen(o => !o)}>
+          <LiveMissionBlock type="current" missionNumber={1} title="Being an Ally" challengeState="available" />
+          <LiveMissionBlock type="start"   missionNumber={2} title="LGBTQI+ Inclusion in the Workplace" challengeState="locked" />
+          <LiveMissionBlock type="start"   missionNumber={3} title="Personal Storytelling to Build Empathy at Work" challengeState="locked" />
+          <LiveMissionBlock type="start"   missionNumber={4} title="Pronouns: It's not just about your email signature" challengeState="locked" />
+        </PlayerSidebar>
+      </div>
+    </Section>
+  )
+}
+
+function MissionBlockArrowsSection() {
+  const [open, setOpen] = useState(false)
+  return (
+    <Section title="Mission block arrows">
+      <p className="text-sm text-black-75 max-w-[820px]">
+        74×134 collapse/expand tile that sits beside a mission block in the
+        player sidebar (Figma node 5909-21402). Pastel by default, pistache
+        on hover; chevron points right when closed and up when open.
+      </p>
+
+      <Label>Closed / Open — default vs forced hover</Label>
+      <div className="flex gap-6 items-start">
+        <MissionBlockArrows />
+        <MissionBlockArrows hovered />
+        <MissionBlockArrows open />
+        <MissionBlockArrows open hovered />
+      </div>
+
+      <Label>Live (click to toggle)</Label>
+      <MissionBlockArrows open={open} onClick={() => setOpen(o => !o)} />
+    </Section>
+  )
+}
+
+function CourseBlockSection() {
+  const sampleRows = (
+    <>
+      <LearningItem state="completed" title="The impact of racial discrimination" />
+      <LearningItem state="completed" title="Facing adversity" />
+      <LearningItem state="playing"   title="Inclusive language for correct interactions with your team members" />
+      <LearningItem state="beginning" title="Owning your mistakes" />
+      <LearningItem state="beginning" title="Quiz" />
+    </>
+  )
+
+  return (
+    <Section title="Course block (sidebar)">
+      <p className="text-sm text-black-75 max-w-[820px]">
+        Collapsible 316px course group used in the player sidebar (Figma node
+        878-3525). Three <code>type</code> states drive the leading 24px disc
+        (<code>start</code>, <code>current</code>, <code>completed</code>),
+        plus an <code>open</code> flag that swaps the chevron and reveals the
+        body slot. Closed rows hover to frost; the open header is always
+        frost. <code>isNew</code> adds the "New ⭐" eyebrow above the title.
+      </p>
+
+      <Label>Closed — default vs forced hover (Start / Current / Completed)</Label>
+      <div className="flex gap-6 bg-white">
+        <CourseBlock type="start"     timeLabel="22 mins" />
+        <CourseBlock type="current"   progress={45} timeLabel="12 mins left" />
+        <CourseBlock type="completed" timeLabel="0 mins left" />
+      </div>
+      <div className="flex gap-6 bg-white">
+        <CourseBlock type="start"     hovered timeLabel="22 mins" />
+        <CourseBlock type="current"   hovered progress={45} timeLabel="12 mins left" />
+        <CourseBlock type="completed" hovered timeLabel="0 mins left" />
+      </div>
+
+      <Label>Open — Start / Current / Completed</Label>
+      <div className="flex gap-6 items-start bg-white">
+        <CourseBlock type="start"     open timeLabel="22 mins">
+          {sampleRows}
+        </CourseBlock>
+        <CourseBlock type="current"   open progress={45} timeLabel="12 mins left">
+          {sampleRows}
+        </CourseBlock>
+        <CourseBlock type="completed" open timeLabel="0 mins left">
+          <LearningItem state="completed" title="The impact of racial discrimination" />
+          <LearningItem state="completed" title="Facing adversity" />
+          <LearningItem state="completed" title="Inclusive language for correct interactions with your team members" />
+          <LearningItem state="completed" title="Owning your mistakes" />
+          <LearningItem state="completed" title="Quiz" />
+        </CourseBlock>
+      </div>
+
+      <Label>Open — forced hover (pear header)</Label>
+      <div className="flex gap-6 items-start bg-white">
+        <CourseBlock type="start"     open hovered timeLabel="22 mins">
+          {sampleRows}
+        </CourseBlock>
+        <CourseBlock type="current"   open hovered progress={45} timeLabel="12 mins left">
+          {sampleRows}
+        </CourseBlock>
+        <CourseBlock type="completed" open hovered timeLabel="0 mins left">
+          <LearningItem state="completed" title="The impact of racial discrimination" />
+          <LearningItem state="completed" title="Facing adversity" />
+          <LearningItem state="completed" title="Inclusive language for correct interactions with your team members" />
+          <LearningItem state="completed" title="Owning your mistakes" />
+          <LearningItem state="completed" title="Quiz" />
+        </CourseBlock>
+      </div>
+
+      <Label>New eyebrow — Closed</Label>
+      <div className="flex gap-6 bg-white">
+        <CourseBlock type="start"     isNew timeLabel="22 mins" />
+        <CourseBlock type="current"   isNew progress={45} timeLabel="12 mins left" />
+        <CourseBlock type="completed" isNew timeLabel="0 mins left" />
+      </div>
+
+      <Label>New eyebrow — Open</Label>
+      <div className="flex gap-6 items-start bg-white">
+        <CourseBlock type="start"   open isNew timeLabel="22 mins">
+          {sampleRows}
+        </CourseBlock>
+        <CourseBlock type="current" open isNew progress={45} timeLabel="12 mins left">
+          {sampleRows}
+        </CourseBlock>
+      </div>
+
+      <Label>Live (click header to toggle)</Label>
+      <CourseBlockLiveDemo />
+    </Section>
+  )
+}
+
+function CourseBlockLiveDemo() {
+  const [open, setOpen] = useState(true)
+  return (
+    <div className="bg-white border border-black-10 w-[316px]">
+      <CourseBlock
+        type="current"
+        progress={45}
+        timeLabel="12 mins left"
+        open={open}
+        onToggle={() => setOpen(o => !o)}
+      >
+        <LearningItem state="completed" title="The impact of racial discrimination" />
+        <LearningItem state="completed" title="Facing adversity" />
+        <LearningItem state="playing"   title="Inclusive language for correct interactions with your team members" />
+        <LearningItem state="beginning" title="Owning your mistakes" />
+        <LearningItem state="beginning" title="Quiz" />
+      </CourseBlock>
+    </div>
+  )
+}
+
+function LearningItemSection() {
+  return (
+    <Section title="Learning item (sidebar row)">
+      <p className="text-sm text-black-75 max-w-[820px]">
+        Single row in the player's sidebar list (Figma node 866-6145). Three
+        states drive the leading icon: <code>beginning</code> (lime play
+        circle), <code>playing</code> (ocean play circle + DemiBold title),
+        and <code>completed</code> (emerald check). Rows hover to a frost
+        background, and the beginning play circle inverts to ocean/lime on
+        hover. Long titles wrap automatically inside the 194px column.
+      </p>
+
+      <Label>One-line title — default vs forced hover</Label>
+      <div className="flex flex-col bg-white">
+        <LearningItem state="beginning" />
+        <LearningItem state="beginning" hovered />
+        <LearningItem state="playing" />
+        <LearningItem state="playing" hovered />
+        <LearningItem state="completed" />
+        <LearningItem state="completed" hovered />
+      </div>
+
+      <Label>Wrapping title (2+ lines) — same 6 frames</Label>
+      <div className="flex flex-col bg-white">
+        <LearningItem state="beginning" title="The impact of racial discrimination" />
+        <LearningItem state="beginning" hovered      title="The impact of racial discrimination" />
+        <LearningItem state="playing"   title="The impact of racial discrimination" />
+        <LearningItem state="playing"   hovered      title="The impact of racial discrimination" />
+        <LearningItem state="completed" title="The impact of racial discrimination" />
+        <LearningItem state="completed" hovered      title="The impact of racial discrimination" />
+      </div>
+
+      <Label>Live (hover to see real transition)</Label>
+      <div className="flex flex-col bg-white border border-black-10 w-[316px]">
+        <LearningItem state="beginning" title="Intro to inclusive language" />
+        <LearningItem state="playing"   title="The impact of racial discrimination" />
+        <LearningItem state="completed" title="Allyship in practice" />
+        <LearningItem state="beginning" title="Quiz" />
+      </div>
+    </Section>
+  )
+}
+
+function PlayerNavToggleLiveDemo() {
+  const [open, setOpen] = useState(true)
+  return (
+    <div className="flex items-start gap-8">
+      <PlayerNavToggle
+        state={open ? 'open' : 'closed'}
+        onToggle={() => setOpen(o => !o)}
+      />
+    </div>
+  )
+}
+
 const TABS = [
   { id: 'colours',    label: 'Colours',          Component: ColoursTab },
   { id: 'fonts',      label: 'Fonts',            Component: FontsTab },
@@ -8613,6 +9287,7 @@ const TABS = [
   { id: 'post-interview-review', label: 'Post interview review', Component: PostInterviewReviewTab },
   { id: 'practice',   label: 'Practice',         Component: PracticeTab },
   { id: 'learn-explore', label: 'Learn / Explore', Component: LearnExploreTab },
+  { id: 'player',     label: 'Player page',      Component: PlayerPageTab },
 ]
 
 export default function App() {

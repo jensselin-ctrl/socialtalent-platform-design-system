@@ -314,7 +314,10 @@ All components live in `src/components/` and are exported from `src/components/i
 
 ```jsx
 import { Button, RoundFilledButton, NpsSmileyButton, MoveButton, TabButton, FilterButton,
-  Checkbox, RadioButton, CheckItem, SearchTag, AlertBadge, ProgressCircle, ItemsPerPage, Scrollbar, Tooltip, Toggle, ContentFilter, ProgressBadge, Pagination, ProgressBar, InfoBar, BrowserDownloadButton, SurveyOption, LoadSpinner, CarouselDots, IconActionButton, AccessIndicator, PerformanceCard, PresentedByBadge, OnboardingChoice, ContentMetaRow, Avatar, StepIndicator, PresenterImageCircle, FilterApply, Dropdown, DropdownList, CalendarDate, CalendarDayOfWeek, CalendarMonthButton, CalendarYearButton, CalendarDropdownItem, CalendarDropdown, CalendarHeader, Calendar, DatePicker, LoginInput, Popup, Message, DateRangePopup, InterviewMethodBlock, InterviewRoundBlock, InterviewCandidateBlock, InterviewAddCandidateBlock, LaunchInterviewPopup, SidebarOption, SidebarSubOption, SidebarSection, Sidebar, AiChatSidebar, NavbarItem, NavBlock, AskCara, MenuRow, NavbarDropdownItem, NavbarDropdown, Navbar, ViewByToggle, WeeklyGoalBlock, WeeklyGoalCard, SearchLearningBlock, FilterDropdown, FilterBar, PageHeader, OnboardingBackground, LoginFooter, LanguageSelector, LoginSignupPanel, FreeTrialBlock, HomeGreeting, HomeBlock, InterviewMetricsBlock, HiringBlock, ResumeLearning, AssignedLearningBlock, SortButton, InsightsRow, InterviewFeedbackBlock, InterviewPerformanceBlock, RoleHeader, RolesBlock, DotsMenu, RolesPanel, ScoringBadge, InterviewPlanTabs, InterviewPlanTopbar, ScoringRubric, InterviewContentBlock, InterviewPlanBlock, CandidateHeader, CandidateBlock, CoPilotHeader, ConsentBlock, CoPilotContentBlock, CoPilotScoringPanel, CoPilotSection, InterviewCompleteButton, TalkingIndicator, RecordingComponent, InPersonInterviewHeader, InPersonHintBlock, InPersonNotes, InPersonInterviewBlock, CandidateNavRow, SpiderChartBlock, PostReviewBlock, ReviewQACard, ThinkingIndicator, CaraChatMessage, CaraTypewriter, CaraChatInput, AiPoweredActivity, TalkingBlock, VoiceBackgroundAnimation, TalkingToCara, ContentMetaTitle, NewContentBlock, FadeBackground, ExploreFilterDropdown, ExploreFilterBar } from './components'
+  Checkbox, RadioButton, CheckItem, SearchTag, AlertBadge, ProgressCircle, ItemsPerPage, Scrollbar, Tooltip, Toggle, ContentFilter, ProgressBadge, Pagination, ProgressBar, InfoBar, BrowserDownloadButton, SurveyOption, LoadSpinner, CarouselDots, IconActionButton, AccessIndicator, PerformanceCard, PresentedByBadge, OnboardingChoice, ContentMetaRow, Avatar, StepIndicator, PresenterImageCircle, FilterApply, Dropdown, DropdownList, CalendarDate, CalendarDayOfWeek, CalendarMonthButton, CalendarYearButton, CalendarDropdownItem, CalendarDropdown, CalendarHeader, Calendar, DatePicker, LoginInput, Popup, Message, DateRangePopup, InterviewMethodBlock, InterviewRoundBlock, InterviewCandidateBlock, InterviewAddCandidateBlock, LaunchInterviewPopup, SidebarOption, SidebarSubOption, SidebarSection, Sidebar, AiChatSidebar, NavbarItem, NavBlock, AskCara, MenuRow, NavbarDropdownItem, NavbarDropdown, Navbar, ViewByToggle, WeeklyGoalBlock, WeeklyGoalCard, SearchLearningBlock, FilterDropdown, FilterBar, PageHeader, OnboardingBackground, LoginFooter, LanguageSelector, LoginSignupPanel, FreeTrialBlock, HomeGreeting, HomeBlock, InterviewMetricsBlock, HiringBlock, ResumeLearning, AssignedLearningBlock, SortButton, InsightsRow, InterviewFeedbackBlock, InterviewPerformanceBlock, RoleHeader, RolesBlock, DotsMenu, RolesPanel, ScoringBadge, InterviewPlanTabs, InterviewPlanTopbar, ScoringRubric, InterviewContentBlock, InterviewPlanBlock, CandidateHeader, CandidateBlock, CoPilotHeader, ConsentBlock, CoPilotContentBlock, CoPilotScoringPanel, CoPilotSection, InterviewCompleteButton, TalkingIndicator, RecordingComponent, InPersonInterviewHeader, InPersonHintBlock, InPersonNotes, InPersonInterviewBlock, CandidateNavRow, SpiderChartBlock, PostReviewBlock, ReviewQACard, ThinkingIndicator, CaraChatMessage, CaraTypewriter, CaraChatInput, AiPoweredActivity, TalkingBlock, VoiceBackgroundAnimation, TalkingToCara, ContentMetaTitle, NewContentBlock, FadeBackground, ExploreFilterDropdown, ExploreFilterBar,
+  PlayerHeader, CloseOpenArrows, PlayerNavToggle, LearningItem,
+  CourseBlockNumberCircle, CourseBlock, MissionBlockArrows, ChallengeBlock, MissionBlock,
+  PlayerSidebar, PlayerChoice } from './components'
 ```
 
 ---
@@ -4931,6 +4934,246 @@ The component now lives in the **Small components** tab (with the other status i
 
 ---
 
+## Player page family
+
+The player-page surface composes a left sidebar (mission stack with course
+breakdown) beside the media-player canvas. Components are layered bottom-up
+so each level only knows about its direct children.
+
+### Icons added for the family
+
+- `CheckedFilledIcon` (24px) — emerald-filled disc with white check. Used as
+  the "complete" state in `CourseBlockNumberCircle` and as the leading
+  affordance in completed `CourseBlock` discs. **Distinct from**
+  `ChecklistCircleIcon` (black-filled disc + white check).
+- `ChallengeIcon` — graduation-cap glyph used as the leading icon in the
+  `available` `ChallengeBlock`. Path uses `currentColor` so colour is driven
+  by parent `text-*` (because the `wrap()` icon utility sets inline
+  `style="color: currentcolor"` which overrides any class on the SVG itself
+  — apply colour on a wrapping `<span>`).
+
+### CourseBlockNumberCircle
+
+24px course-step disc (Figma 867-4754). Pastel ring around a black step
+number with an emerald arc that fills clockwise as `progress` advances
+(0 = start, 1–99 = in-progress). For the completed state, render
+`<CheckedFilledIcon size={24} />` directly — the disc itself is not part of
+this component.
+
+```jsx
+<CourseBlockNumberCircle progress={0}  number={1} />   // start
+<CourseBlockNumberCircle progress={45} number={1} />   // in-progress arc
+<CheckedFilledIcon size={24} />                        // completed
+```
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `progress` | number | `0` | 0–100, drives the emerald arc length |
+| `number` | number | `1` | Centre digit |
+| `className` | string | `""` | |
+
+**Implementation:** SVG ring with `pastel` background circle + emerald arc
+(`-rotate-90` so the arc starts at the top). 2px stroke, `text-sm-strong
+font-demibold` digit absolutely centred.
+
+### CourseBlock
+
+316px collapsible course row inside a mission's body slot (Figma 878-3525).
+
+| State combo | Header bg |
+|---|---|
+| closed + idle | white |
+| closed + hover | frost `#EBF5EB` |
+| open + idle | frost `#EBF5EB` |
+| open + hover | **pear `#E2FFDC`** |
+| body (open) | white (LearningItem rows manage their own hover to frost) |
+
+Three `type` values drive the leading 24px disc:
+- `start` → `CourseBlockNumberCircle progress={0}`
+- `current` → `CourseBlockNumberCircle progress={N}` (defaults to 50 if
+  `progress` not provided)
+- `completed` → `CheckedFilledIcon`
+
+```jsx
+<CourseBlock type="start"     number={1} timeLabel="22 mins" />
+<CourseBlock type="current"   progress={45} timeLabel="12 mins left" />
+<CourseBlock type="completed" timeLabel="0 mins left" />
+<CourseBlock type="start" isNew open onToggle={...}>
+  <LearningItem state="completed" title="The impact of racial discrimination" />
+  ...
+</CourseBlock>
+```
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `type` | `'start' \| 'current' \| 'completed'` | `'start'` | Drives the disc |
+| `number` | number | `1` | Step digit (start / current) |
+| `progress` | number | `0` | Arc value for `current` |
+| `open` | boolean | `false` | |
+| `hovered` | boolean | `false` | Force the closed-hover frame |
+| `isNew` | boolean | `false` | Adds the "New ⭐" eyebrow above the title (10px DemiBold + 12px filled star) |
+| `title` | string | `'Perspective One: Socio-Economic Status'` | |
+| `timeLabel` | string | — | "22 mins" / "12 mins left" / "0 mins left" |
+| `onToggle` | function | — | |
+| `children` | node | — | Body rows (typically `<LearningItem>` instances) |
+
+### MissionBlockArrows
+
+74×134 collapse/expand tile (Figma 5909-21402) used inside `MissionBlock`.
+Pastel by default, pistache on hover; 32px chevron `text-black-75` —
+right-pointing when closed, up-pointing when open.
+
+| State | Bg |
+|---|---|
+| idle | `pastel #C2F4C4` |
+| hover | `pistache #CBE8C5` |
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `open` | boolean | `false` | Toggles chevron direction |
+| `hovered` | boolean | `false` | Force the pistache frame |
+| `fillHeight` | boolean | `false` | Drop the explicit `h-[134px]` so the tile picks up the parent flex row's stretched height (used inside `MissionBlock` so the arrow spans the full mission card height) |
+| `onClick` | function | — | |
+
+**Important:** when embedded inside a flex row that uses `items-stretch`,
+pass `fillHeight` — applying `h-full` here doesn't work because the parent
+row has no explicit height, so the child can't resolve `100%`. Dropping the
+explicit height lets `items-stretch` size it to the row's tallest child.
+
+### ChallengeBlock
+
+316×72 footer that closes an open `MissionBlock` (Figma 867-4737). Three
+states × idle/hover frames:
+
+| State | Idle bg | Hover bg | Icon | Idle text | Hover text |
+|---|---|---|---|---|---|
+| `locked` | `black-5 #EDEDED` | `black-75 #545452` | `LockIcon` (black → white) | "Challenge locked" | "Watch all of the content in this mission to unlock the challenge" |
+| `available` | `emerald` | `leaf #00A75D` | `ChallengeIcon` (white) | "Take the challenge" | same |
+| `completed` | `emerald` | `leaf` | white disc + emerald `CheckIcon` (NOT `CheckedFilledIcon` — colours are inverted vs the course disc) | "Challenge completed" | same |
+
+Only `available` renders as a `<button>` (the only interactive state).
+`locked` swaps its message to the long instruction copy on hover via
+opacity-cross-fade so both labels share the slot.
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `state` | `'locked' \| 'available' \| 'completed'` | `'locked'` | |
+| `hovered` | boolean | `false` | Force the hover frame |
+| `onClick` | function | — | Only fires for `available` |
+
+### MissionBlock
+
+316px collapsible mission card (Figma 881-4934). Composes the eyebrow
+(`MissionBadgeIcon` + "Mission N/T"), title, course count + time meta on the
+left and a fill-height `MissionBlockArrows` on the right.
+
+| State combo | Layout |
+|---|---|
+| closed + no badge | 154px tall, white bg |
+| closed + isNew / isRefreshed | 186px tall, `InfoBar` between eyebrow and title |
+| open | frost header (always) + 1px black-10 dividers + body slot + optional `challenge` slot |
+
+The `type` value drives the lower meta row icon:
+
+- `start` → `ClockIcon` + "22 mins" (default)
+- `current` → `ClockIcon` + "12 mins left" (default)
+- `completed` → `CheckedFilledIcon` + "0 mins left" (default)
+
+Children are flattened recursively (so `<>...</>` wrappers work) and each
+row is rendered with a divider after it. Pass `challenge={<ChallengeBlock />}`
+for the footer slot.
+
+```jsx
+<MissionBlock type="current" missionNumber={1} title="Being an Ally"
+              open isNew
+              challenge={<ChallengeBlock state="available" />}>
+  <CourseBlock type="completed" timeLabel="0 mins left" />
+  <CourseBlock type="current" progress={45} timeLabel="12 mins left" />
+</MissionBlock>
+```
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `type` | `'start' \| 'current' \| 'completed'` | `'start'` | Lower-meta icon + default `timeLabel` |
+| `missionNumber` | number | `1` | |
+| `totalMissions` | number | `4` | |
+| `title` | string | `'A guide to inclusive language'` | |
+| `courseCount` | number | `4` | |
+| `timeLabel` | string | per-type default | |
+| `open` | boolean | `false` | |
+| `isNew` | boolean | `false` | Adds `<InfoBar type="new" size="small" />` |
+| `isRefreshed` | boolean | `false` | Adds `<InfoBar type="refreshed" size="small" />` |
+| `arrowHovered` | boolean | `false` | Force the arrow tile's pistache frame |
+| `onToggle` | function | — | |
+| `children` | node | — | Course rows (Fragments are flattened) |
+| `challenge` | node | — | Footer slot (typically `<ChallengeBlock />`) |
+
+### PlayerSidebar
+
+The sidebar shell (Figma 2-3946 / 3-1100). Two states with intentionally
+different heights — the player canvas extends sideways when the sidebar
+collapses:
+
+| State | Width | Height | Bg |
+|---|---|---|---|
+| `open = true` | 326px | **537px** | white |
+| `open = false` | 85px | **673px** | `pistache` |
+
+Open layout:
+- 40px pistache top bar with `<CloseOpenArrows direction="left" />` flush to
+  the right (15px from the edge), absolutely positioned.
+- 316px mission stack below (pt-[40px] to clear the bar, pb-[80px]),
+  rendered inside a `scrollbar-hide` scroll viewport.
+- 4px overlay `Scrollbar` at canonical `right-[4px] top-[46px] bottom-[8px]`,
+  rendered only when content overflows. Driven by the same `useRef` +
+  `updateScroll` pattern as `AiChatSidebar` / `TextInput` textarea.
+
+Closed layout:
+- Single `<CloseOpenArrows direction="right" />` at `top-[20px]` with
+  `left-[calc(50%+3px)] -translate-x-1/2` (per Figma — the +3px compensates
+  for the asymmetric `>>` glyph spacing).
+
+**Position-class gotcha:** `CloseOpenArrows` sets `relative` on its outer
+div. Tailwind orders `relative` after `absolute` in CSS, so passing
+`absolute` via className loses. Wrap the icon in an absolutely-positioned
+`<span>` instead.
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `open` | boolean | `false` | |
+| `onToggle` | function | — | Fired by both the close bar (open) and the expand rail (closed) |
+| `children` | node | — | Mission rows (Fragments are flattened, 2px black-10 dividers are auto-injected between rows) |
+
+### PlayerChoice
+
+Pill option used inside the player overlay menus (Figma 899-11081). Two
+sizes × three states.
+
+| Size | Dimensions | Padding | Radius | Align | Font |
+|---|---|---|---|---|---|
+| `small` | 71×30 | `p-[8px]` | `rounded-[4px]` | `items-center justify-center` | 10px Medium / 14 line |
+| `big` | 98×40 | `px-[9px] py-[13px]` | **none (sharp)** | `items-start` | 12px Medium / 14 line |
+
+| State | Bg | Text |
+|---|---|---|
+| default | `black #1D1D1B` | white |
+| hover | `black-75 #545452` | white |
+| selected | white | black (sticks regardless of hover) |
+
+**Figma quirks preserved:** big variant has zero border-radius (sharp
+rectangle, NOT rounded), and uses `items-start` (top-aligned text) — both
+deliberate per Figma source.
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `size` | `'small' \| 'big'` | `'small'` | |
+| `label` | string | `'Captions off'` (small) / `'Text goes here'` (big) | |
+| `selected` | boolean | `false` | Locks the white/black frame |
+| `hovered` | boolean | `false` | Force the hover frame (showcase) |
+| `onClick` | function | — | |
+
+---
+
 ## Fonts
 
 Custom font: **TT Hoves Pro** — loaded via `@font-face` in `src/index.css` from `src/Fonts/`.
@@ -5141,6 +5384,15 @@ Examples of the pattern in practice:
 | `src/Icons/svg/Sendfilled.svg` | Up-arrow filled circle SVG used by `RoundFilledButton` `type="send"` (Cara chat / Send pill) |
 | `src/Icons/svg/Speakingfilled.svg` | Microphone filled circle SVG used by `RoundFilledButton` `type="speaking"` (Cara chat / Speaking pill) |
 | `src/Icons/svg/more-questions.svg` | Speech-bubble + plus glyph used by `CoPilotContentBlock` follow-up frost variant — sibling of `reflection.svg` (which uses a `?` glyph) |
+| `src/Icons/svg/checked-filled.svg` | 24px emerald disc + white check, used by `CourseBlockNumberCircle` (completed state) and `CourseBlock` (`type="completed"`). **Distinct from** `checklist-circle.svg` (black disc + white check) — colours are inverted. |
+| `src/Icons/svg/challenge.svg` | Graduation-cap glyph used by `ChallengeBlock` `state="available"`. `currentColor` fill so colour follows a parent `text-*` class (apply on a wrapping `<span>` — the icon `wrap()` utility sets inline `color: currentcolor` which beats class on the SVG itself). |
+| `src/components/CourseBlockNumberCircle.jsx` | 24px course-step disc (Figma 867-4754) — pastel ring + black step number + emerald progress arc (`-rotate-90`, drives by 0–100 `progress`). For completed render `<CheckedFilledIcon />` directly. |
+| `src/components/CourseBlock.jsx` | 316px collapsible course row (Figma 878-3525). 3 types × open/closed × hovered × isNew. Closed white → frost on hover; open header is frost → **pear `#E2FFDC`** on hover. `isNew` adds the "New ⭐" eyebrow. Body slot accepts `<LearningItem>` rows. Disc swaps between `CourseBlockNumberCircle` (start / current) and `CheckedFilledIcon` (completed). |
+| `src/components/MissionBlockArrows.jsx` | 74×134 collapse/expand tile (Figma 5909-21402). Pastel → pistache on hover; 32px chevron right (closed) / up (open) tinted `text-black-75`. Pass `fillHeight` when embedded in a flex row that uses `items-stretch` — `h-full` doesn't resolve when the parent row has no explicit height. |
+| `src/components/ChallengeBlock.jsx` | 316×72 footer (Figma 867-4737). 3 states × idle/hover frames. Locked default `black-5` / hover `black-75` swaps the message to "Watch all of the content…" via opacity cross-fade; available + completed both deepen `emerald → leaf`. Only `available` is a `<button>`; completed disc uses an inline white circle + emerald `CheckIcon` (NOT `CheckedFilledIcon` — colours are inverted). |
+| `src/components/MissionBlock.jsx` | 316px collapsible mission card (Figma 881-4934). Closed 154/186px (white bg, optional `InfoBar` for `isNew` / `isRefreshed`); open splits into a frost header + auto-injected 2px `black-10` dividers between body rows + optional `challenge` slot (typically `<ChallengeBlock />`). Children flatten Fragments recursively so `<>...</>` wrappers don't collapse all rows into one. Lower-meta icon swaps per `type` (`ClockIcon` for start/current, `CheckedFilledIcon` for completed). Embeds a fill-height `MissionBlockArrows` on the right via `fillHeight`. |
+| `src/components/PlayerSidebar.jsx` | Player-page mission sidebar shell (Figma 2-3946 / 3-1100). Heights are intentionally different: open 326×**537**, closed 85×**673** (player canvas extends when sidebar collapses). Open has a 40px pistache top bar with `<CloseOpenArrows direction="left" />` flush right + a 316px scrollable mission stack (auto 2px `black-10` dividers between rows) + 4px overlay `Scrollbar` at canonical `right-[4px] top-[46px] bottom-[8px]`, rendered only when content overflows (same `useRef` + `updateScroll` pattern as `AiChatSidebar`). Closed is a single right-pointing `CloseOpenArrows` at `top-[20px] left-[calc(50%+3px)] -translate-x-1/2` (the +3px compensates for the asymmetric `>>` glyph spacing per Figma). **Position-class gotcha:** `CloseOpenArrows` sets its own `relative` which Tailwind orders after `absolute` — wrap the icon in an absolutely-positioned `<span>` instead of passing `absolute` via className. |
+| `src/components/PlayerChoice.jsx` | Player overlay menu pill (Figma 899-11081). 6 variants = 2 sizes × 3 states. Small 71×30 with `rounded-[4px]` + `items-center`; **big 98×40 has zero border-radius (sharp rectangle, NOT rounded) + `items-start`** — both deliberate per Figma. Default black / hover black-75 / selected white (sticks regardless of hover). |
 | `src/Icons/svg/other-company-logos/` | Partner logo SVGs (accenture, avanade, cloudnova, equinix, ericsson) |
 | `src/prototype-images/` | Presenter headshots and reference photos used in Figma prototypes (not imported by components — for visual reference and ad-hoc use) |
 | `src/index.css` | Font loading + Tailwind directives |
