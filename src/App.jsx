@@ -30,7 +30,7 @@ import playerVideoSrc from './prototype-videos/Moving Through Stress as a Manage
 import EricssonSvg from './Icons/svg/other-company-logos/ericsson.svg?react'
 import AccentureSvg from './Icons/svg/other-company-logos/accenture.svg?react'
 import {
-  Button, RoundFilledButton, NpsSmileyButton, MoveButton, TabButton, FilterButton, Checkbox, RadioButton, CheckItem, SearchTag, AlertBadge, ProgressCircle, ItemsPerPage, Scrollbar, Tooltip, Toggle, ContentFilter, ProgressBadge, Pagination, ProgressBar, InfoBar, BrowserDownloadButton, SurveyOption, LoadSpinner, CarouselDots, IconActionButton, AccessIndicator, PerformanceCard, PresentedByBadge, OnboardingChoice, ContentMetaRow, Avatar, StepIndicator, PresenterImageCircle, FilterApply, Dropdown, DropdownList, UserRow, DropdownMenuItem, DropdownMenu, SearchInput, TextInput, DateInput, CalendarDate, CalendarDayOfWeek, CalendarMonthButton, CalendarYearButton, CalendarDropdownItem, CalendarDropdown, CalendarHeader, Calendar, DatePicker, LoginInput, Popup, Message, DateRangePopup, InterviewMethodBlock, InterviewRoundBlock, InterviewAddCandidateBlock, InterviewCandidateBlock, LaunchInterviewPopup, SidebarOption, SidebarSubOption, SidebarSection, Sidebar, AiChatSidebar, NavbarItem, NavBlock, AskCara, MenuRow, NavbarDropdownItem, NavbarDropdown, Navbar, ViewByToggle, WeeklyGoalBlock, WeeklyGoalCard, SearchLearningBlock, FilterDropdown, FilterBar, PageHeader, OnboardingBackground, LoginFooter, LanguageSelector, LoginSignupPanel, FreeTrialBlock, HomeGreeting, HomeBlock, InterviewMetricsBlock, HiringBlock, ResumeLearning, AssignedLearningBlock, LearnAssignedBlock, ResumeContentBlock, NewestContentCarousel, InsightsRow, SortButton, InterviewFeedbackBlock, InterviewPerformanceBlock, RoleHeader, RolesBlock, DotsMenu, RolesPanel, CandidateHeader, CandidateBlock, CoPilotHeader, ConsentBlock, CoPilotContentBlock, CoPilotScoringPanel, CoPilotSection, InterviewCompleteButton, TalkingIndicator, RecordingComponent, InPersonInterviewHeader, InPersonHintBlock, InPersonNotes, InPersonInterviewBlock, CandidateNavRow, SpiderChartBlock, PostReviewBlock, ReviewQACard, ThinkingIndicator, CaraChatMessage, CaraChatInput, AiPoweredActivity, TalkingBlock, VoiceBackgroundAnimation, TalkingToCara, ContentMetaTitle, NewContentBlock, FadeBackground, ExploreFilterBar, ExploreBlock, ExploreHoverBar, PresenterWindow, ExploreContentBlock, PracticeBlock, ActivityBlock, PracticeHubTabBlock, ScoringBadge, InterviewPlanTabs, InterviewPlanTopbar, ScoringRubric, InterviewContentBlock, InterviewPlanBlock, PlayerHeader, CloseOpenArrows, PlayerNavToggle, LearningItem, CourseBlockNumberCircle, CourseBlock, MissionBlockArrows, ChallengeBlock, MissionBlock, PlayerSidebar, PlayerChoice, Volume, Speed, CcLanguageChoice, Fullscreen as FullscreenControl, PlayerHoverControlBar, Player, PlayerWithSidebar
+  Button, RoundFilledButton, NpsSmileyButton, MoveButton, TabButton, FilterButton, Checkbox, RadioButton, CheckItem, SearchTag, AlertBadge, ProgressCircle, ItemsPerPage, Scrollbar, Tooltip, Toggle, ContentFilter, ProgressBadge, Pagination, ProgressBar, InfoBar, BrowserDownloadButton, SurveyOption, LoadSpinner, CarouselDots, IconActionButton, AccessIndicator, PerformanceCard, PresentedByBadge, OnboardingChoice, ContentMetaRow, Avatar, StepIndicator, PresenterImageCircle, FilterApply, Dropdown, DropdownList, UserRow, DropdownMenuItem, DropdownMenu, SearchInput, TextInput, DateInput, CalendarDate, CalendarDayOfWeek, CalendarMonthButton, CalendarYearButton, CalendarDropdownItem, CalendarDropdown, CalendarHeader, Calendar, DatePicker, LoginInput, Popup, Message, DateRangePopup, InterviewMethodBlock, InterviewRoundBlock, InterviewAddCandidateBlock, InterviewCandidateBlock, LaunchInterviewPopup, SidebarOption, SidebarSubOption, SidebarSection, Sidebar, AiChatSidebar, NavbarItem, NavBlock, AskCara, MenuRow, NavbarDropdownItem, NavbarDropdown, Navbar, ViewByToggle, WeeklyGoalBlock, WeeklyGoalCard, SearchLearningBlock, FilterDropdown, FilterBar, PageHeader, OnboardingBackground, LoginFooter, LanguageSelector, LoginSignupPanel, FreeTrialBlock, HomeGreeting, HomeBlock, InterviewMetricsBlock, HiringBlock, ResumeLearning, AssignedLearningBlock, LearnAssignedBlock, ResumeContentBlock, NewestContentCarousel, InsightsRow, SortButton, InterviewFeedbackBlock, InterviewPerformanceBlock, RoleHeader, RolesBlock, DotsMenu, RolesPanel, CandidateHeader, CandidateBlock, CoPilotHeader, ConsentBlock, CoPilotContentBlock, CoPilotScoringPanel, CoPilotSection, InterviewCompleteButton, TalkingIndicator, RecordingComponent, InPersonInterviewHeader, InPersonHintBlock, InPersonNotes, InPersonInterviewBlock, CandidateNavRow, SpiderChartBlock, PostReviewBlock, ReviewQACard, ThinkingIndicator, CaraChatMessage, CaraChatInput, AiPoweredActivity, TalkingBlock, VoiceBackgroundAnimation, TalkingToCara, ContentMetaTitle, NewContentBlock, FadeBackground, QuizChallengeBackground, ExploreFilterBar, ExploreBlock, ExploreHoverBar, PresenterWindow, ExploreContentBlock, PracticeBlock, ActivityBlock, PracticeHubTabBlock, ScoringBadge, InterviewPlanTabs, InterviewPlanTopbar, ScoringRubric, InterviewContentBlock, InterviewPlanBlock, PlayerHeader, CloseOpenArrows, PlayerNavToggle, LearningItem, CourseBlockNumberCircle, CourseBlock, MissionBlockArrows, ChallengeBlock, MissionBlock, PlayerSidebar, PlayerChoice, Volume, Speed, CcLanguageChoice, Fullscreen as FullscreenControl, PlayerHoverControlBar, Player, PlayerWithSidebar, LearningCard, Trailer, PlayerActionsMenu, PlayerTabs, Transcript, AddComment
 } from './components'
 import {
   StIcon, LogoHorizontal, LogoTextUnder, BetaIcon,
@@ -8785,7 +8785,261 @@ function PlayerPageTab() {
       <PlayerSection />
 
       <PlayerWithSidebarSection />
+
+      <QuizChallengeBackgroundSection />
+
+      <LearningCardSection />
+
+      <TrailerSection />
+
+      <PlayerActionsMenuSection />
+
+      <PlayerTabsSection />
+
+      <TranscriptSection />
+
+      <AddCommentSection />
     </div>
+  )
+}
+
+function AddCommentSection() {
+  const [v1, setV1] = useState('')
+  const [v2, setV2] = useState('@')
+  const [v3, setV3] = useState('@alic')
+  const [v4, setV4] = useState('[alice.brown@socialtalent.com] You will love this course :)')
+  return (
+    <Section title="Add comment — input field with @-mention dropdown">
+      <p className="text-sm text-black-75 max-w-[820px]">
+        Player-page comment input with @-mention dropdown (Figma node
+        960-10239, 4 variants). 902px row of pear-bg author avatar + line
+        input + 32px @-trigger; while the active token starts with "@"
+        the dropdown opens beneath, sticky "Colleagues and Teams" header
+        with a Drop-1 shadow + scrollable list of matching{' '}
+        <code>UserRow</code>s + canonical <code>Scrollbar</code> on the
+        right. Composes <code>Avatar</code>, <code>UserRow</code>,
+        <code>Scrollbar</code>, <code>Button</code>, and{' '}
+        <code>TeamIcon</code>.
+      </p>
+
+      <Label>1. Default — empty placeholder + grey "Comment" affordance</Label>
+      <AddComment value={v1} onChange={setV1} />
+
+      <Label>2. @ open — full Colleagues and Teams list with scrollbar</Label>
+      <AddComment value={v2} onChange={setV2} />
+
+      <Label>3. @ open typed — filtered to "@alic"</Label>
+      <AddComment value={v3} onChange={setV3} />
+
+      <Label>4. Text and tagged — Cancel / Comment actions</Label>
+      <AddComment value={v4} onChange={setV4} />
+    </Section>
+  )
+}
+
+function TranscriptSection() {
+  return (
+    <Section title="Transcript — scrollable transcript card">
+      <p className="text-sm text-black-75 max-w-[820px]">
+        Player-page transcript card (Figma node 1005-4350). 845×461
+        rounded card with a thin black-50 ring (drawn inside via{' '}
+        <code>ring-inset</code>), scrollable body and an overlay vertical{' '}
+        <code>Scrollbar</code> on the right edge. Paragraphs support
+        inline DemiBold spans for emphasised phrases like{' '}
+        <em>"Yasmin Sheikh's story"</em> and{' '}
+        <em>"I'm a former lawyer"</em>.
+      </p>
+
+      <Label>Default — Yasmin Sheikh's story</Label>
+      <Transcript />
+    </Section>
+  )
+}
+
+function PlayerTabsSection() {
+  const tabs = ['Team Comments', 'Transcript', 'Resources']
+  const [active, setActive] = useState('Team Comments')
+  return (
+    <Section title="Player tabs — Team Comments / Transcript / Resources">
+      <p className="text-sm text-black-75 max-w-[820px]">
+        Player-page tab row (Figma node 927-4316). 1280px wide with three
+        194×50 top-rounded tabs separated by 24px, plus a 1px black
+        baseline that spans the full width below them. Composes the
+        existing <code>TabButton</code> (size="small") — frost default /
+        pistache hover / forest+white active — so styling stays in sync
+        across the design system.
+      </p>
+
+      <Label>Interactive — click to switch active tab</Label>
+      <PlayerTabs tabs={tabs} activeTab={active} onTabChange={setActive} />
+    </Section>
+  )
+}
+
+function PlayerActionsMenuSection() {
+  return (
+    <Section title="Player actions menu — Recommend / Save / Report / Copy link">
+      <p className="text-sm text-black-75 max-w-[820px]">
+        Player-page action row (Figma node 938-5472, 5 variants). Reuses
+        the same trigger + absolute-panel pattern as <code>DotsMenu</code>
+        (the "Combined — dropdown menu with dots icon" example),
+        repeated four times: Recommend · Save · Report issue · Copy
+        link. Each 20px icon opens its own <code>DropdownMenu</code>{' '}
+        below it on hover / focus, with options scoped to learning path
+        / mission / course (or a single 2-line "Report an issue" item).
+        Every panel right-anchors to its trigger icon so the panel's
+        right edge sits flush with the icon — matching the canonical
+        <code> DotsMenu</code> behaviour.
+      </p>
+
+      <Label>Hover any icon to reveal its panel</Label>
+      <div className="pb-[200px] flex justify-end w-[328px]">
+        <PlayerActionsMenu />
+      </div>
+    </Section>
+  )
+}
+
+function TrailerSection() {
+  return (
+    <Section title="Trailer — end-of-Learning-Path video card">
+      <p className="text-sm text-black-75 max-w-[820px]">
+        End-of-Learning-Path "Congratulations" trailer (Figma node
+        927-4056, 4 variants = 2 sizes × 2 states). A still video frame
+        with a 119° dark→transparent overlay so left-side text stays
+        legible. Default state shows the completion + continue blocks
+        and stacked CTAs; hover state surfaces the player overlay
+        (move-left / move-right / pause / sound).
+      </p>
+
+      <Label>Large · Default (1195×673)</Label>
+      <Trailer size="large" state="default" />
+
+      <Label>Large · Hover (1195×673) — player controls</Label>
+      <Trailer size="large" state="hover" />
+
+      <Label>Normal · Default (954×537)</Label>
+      <Trailer size="normal" state="default" />
+
+      <Label>Normal · Hover (954×537) — player controls</Label>
+      <Trailer size="normal" state="hover" />
+    </Section>
+  )
+}
+
+function LearningCardSection() {
+  const variants = [
+    { type: 'challenge',          label: 'Challenge' },
+    { type: 'quiz',               label: 'Quiz' },
+    { type: 'external-link',      label: 'External link' },
+    { type: 'pdf-reader',         label: 'PDF reader' },
+    { type: 'lp-complete',        label: 'LP complete' },
+    { type: 'lp-complete-locked', label: 'LP complete — locked next' },
+    { type: 'ai-start',           label: 'AI start' },
+    { type: 'ai-completed',       label: 'AI completed' },
+  ]
+  return (
+    <Section title="Learning card — non-video learning surfaces">
+      <p className="text-sm text-black-75 max-w-[820px]">
+        Player-page card shown when the active learning step is something
+        other than a video — challenges, quizzes, external links, PDF
+        readers, learning-path completion screens, and AI-powered
+        activities (Figma node 1021-6902, 16 variants = 8 types × 2 sizes).
+        Backed by <code>QuizChallengeBackground</code> so the gradient
+        animation stays in sync with the rest of the player surface.
+      </p>
+
+      <Label>Normal — 954×536</Label>
+      <div className="flex flex-col gap-8">
+        {variants.map((v) => (
+          <div key={v.type} className="flex flex-col gap-2">
+            <p className="text-xs font-medium text-black-50">{v.label}</p>
+            <LearningCard type={v.type} size="normal" />
+          </div>
+        ))}
+      </div>
+
+      <Label>Big — 1195×673</Label>
+      <div className="flex flex-col gap-8">
+        {variants.map((v) => (
+          <div key={v.type} className="flex flex-col gap-2">
+            <p className="text-xs font-medium text-black-50">{v.label}</p>
+            <LearningCard type={v.type} size="big" />
+          </div>
+        ))}
+      </div>
+    </Section>
+  )
+}
+
+function QuizChallengeBackgroundSection() {
+  return (
+    <Section title="Quiz challenge background — animated quiz / challenge backdrop">
+      <p className="text-sm text-black-75 max-w-[820px]">
+        Sister motion of <code>FadeBackground</code> for the player-page
+        quiz / challenge surfaces (Figma node 1011-6341, 16 variants =
+        2 sizes × 2 colors × 4 directions). A 150° linear gradient on a
+        square layer rotates clockwise so the bright hot-spot orbits the
+        4 corners (TL → TR → BR → BL) over a 16s loop — same{' '}
+        <code>fade-bg</code> keyframe so the two backdrops feel related
+        when used together. <code>variant="quiz"</code> uses Gradient 6
+        (frost → lime); <code>variant="ai"</code> uses Gradient 1
+        (emerald → ocean) for AI-powered challenges.
+      </p>
+
+      <Label>Animated — Normal · Quiz (frost → lime, 954×536)</Label>
+      <QuizChallengeBackground />
+
+      <Label>Animated — Normal · AI (emerald → ocean, 954×536)</Label>
+      <QuizChallengeBackground variant="ai" />
+
+      <Label>Animated — Big · Quiz (1195×673)</Label>
+      <QuizChallengeBackground size="big" />
+
+      <Label>Animated — Big · AI (1195×673)</Label>
+      <QuizChallengeBackground variant="ai" size="big" />
+
+      <Label>Static — 4 Figma directions (Quiz)</Label>
+      <div className="flex flex-wrap gap-[16px]">
+        {[
+          { frame: 0, label: 'Direction 1 — light TL' },
+          { frame: 1, label: 'Direction 2 — light TR' },
+          { frame: 2, label: 'Direction 3 — light BR' },
+          { frame: 3, label: 'Direction 4 — light BL' },
+        ].map((f) => (
+          <div key={f.frame} className="flex flex-col gap-[8px] items-start">
+            <p className="text-xxs font-medium text-black-50">{f.label}</p>
+            <QuizChallengeBackground
+              width={320}
+              height={184}
+              animated={false}
+              frame={f.frame}
+            />
+          </div>
+        ))}
+      </div>
+
+      <Label>Static — 4 Figma directions (AI)</Label>
+      <div className="flex flex-wrap gap-[16px]">
+        {[
+          { frame: 0, label: 'Direction 1 — light TL' },
+          { frame: 1, label: 'Direction 2 — light TR' },
+          { frame: 2, label: 'Direction 3 — light BR' },
+          { frame: 3, label: 'Direction 4 — light BL' },
+        ].map((f) => (
+          <div key={f.frame} className="flex flex-col gap-[8px] items-start">
+            <p className="text-xxs font-medium text-black-50">{f.label}</p>
+            <QuizChallengeBackground
+              variant="ai"
+              width={320}
+              height={184}
+              animated={false}
+              frame={f.frame}
+            />
+          </div>
+        ))}
+      </div>
+    </Section>
   )
 }
 

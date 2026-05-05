@@ -28,7 +28,7 @@ export default function SurveyOption({ label = 'Option', selected = false, size 
       type="button"
       aria-pressed={selected}
       onClick={onChange}
-      className={`flex flex-col gap-[16px] items-center border border-black rounded-[10px] p-[20px] transition-colors
+      className={`flex flex-col gap-[16px] items-center ring-1 ring-inset ring-black rounded-[10px] p-[20px] transition-colors
         ${cardSize}
         ${selected ? 'bg-frost' : 'bg-white hover:bg-pear'}
         ${className}`}
@@ -43,7 +43,7 @@ export default function SurveyOption({ label = 'Option', selected = false, size 
       ) : (
         /* Empty circle ring */
         <div
-          className="rounded-full border border-black bg-white shrink-0"
+          className="rounded-full ring-1 ring-inset ring-black bg-white shrink-0"
           style={{ width: iconSize, height: iconSize }}
         />
       )}

@@ -85,9 +85,10 @@ export default function BrowserDownloadButton({
   //   bg-white         → bg-transparent
   //   hover:bg-frost   → hover:bg-ocean
   //   text-black       → text-white
+  // Stroke uses ring-inset so it doesn't add to layout height.
   const surfaceClasses = darkMode
-    ? 'border-black-25 bg-transparent hover:bg-ocean'
-    : 'border-black bg-white hover:bg-frost'
+    ? 'ring-black-25 bg-transparent hover:bg-ocean'
+    : 'ring-black bg-white hover:bg-frost'
   const labelClass = darkMode ? 'text-white' : 'text-black'
 
   return (
@@ -96,7 +97,7 @@ export default function BrowserDownloadButton({
       onClick={onClick}
       className={[
         'flex items-center px-[20px] py-[16px]',
-        'border rounded-[5px] transition-colors',
+        'ring-1 ring-inset rounded-[5px] transition-colors',
         surfaceClasses,
         // Only justify-between when a trailing icon exists; otherwise
         // the button hugs its content (leading gap handles spacing).

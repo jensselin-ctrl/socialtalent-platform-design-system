@@ -56,13 +56,17 @@ export default function Button({
       : 'px-4 py-2 text-xs-strong gap-3'
 
   // ── Colour / variant ─────────────────────────────────────────────
+  // Visible strokes use `ring-1 ring-inset` (a 1px box-shadow drawn
+  // INSIDE the box) instead of `border` so the stroke doesn't add to
+  // the button's layout height. Net result: secondary / danger render
+  // at the same 42px height as primary — matching Figma.
   let variantClasses
   if (disabled) {
-    variantClasses = 'bg-black-10 text-black border border-transparent'
+    variantClasses = 'bg-black-10 text-black'
   } else if (intent === 'danger') {
-    variantClasses = 'bg-white text-stop border border-stop hover:bg-frost'
+    variantClasses = 'bg-white text-stop ring-1 ring-inset ring-stop hover:bg-frost'
   } else if (intent === 'ghost') {
-    variantClasses = 'text-black border border-transparent hover:bg-pear'
+    variantClasses = 'text-black hover:bg-pear'
   } else if (variant === 'primary') {
     variantClasses = alt
       ? 'bg-ocean text-white hover:bg-forest focus-visible:ring-white'
@@ -70,8 +74,8 @@ export default function Button({
   } else {
     // secondary
     variantClasses = alt
-      ? 'bg-white text-ocean border border-ocean hover:bg-pear'
-      : 'bg-white text-emerald border border-emerald hover:bg-frost'
+      ? 'bg-white text-ocean ring-1 ring-inset ring-ocean hover:bg-pear'
+      : 'bg-white text-emerald ring-1 ring-inset ring-emerald hover:bg-frost'
   }
 
   return (

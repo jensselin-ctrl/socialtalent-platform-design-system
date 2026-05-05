@@ -23,12 +23,13 @@ export default function FilterButton({
 }) {
   const base = [
     'inline-flex items-center cursor-pointer',
-    'px-4 py-1 rounded-[12.5px] border border-solid',
+    // Stroke drawn inside via ring so it doesn't add to layout height
+    'px-4 py-1 rounded-[12.5px] ring-1 ring-inset',
     'transition-colors',
     'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-black',
     active
-      ? 'bg-black border-black text-white text-sm font-demibold'
-      : 'bg-transparent border-black text-black text-sm font-regular hover:bg-pistache hover:border-pistache',
+      ? 'bg-black ring-black text-white text-sm font-demibold'
+      : 'bg-transparent ring-black text-black text-sm font-regular hover:bg-pistache hover:ring-pistache',
     className,
   ].filter(Boolean).join(' ')
 
