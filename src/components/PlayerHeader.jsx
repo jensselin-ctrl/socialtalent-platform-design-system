@@ -47,8 +47,9 @@
 
 import {
   LearningPathIcon, MissionBadgeIcon, CourseIcon,
-  ClockIcon, ContentIcon, InfoIcon, ChecklistCircleIcon, BetaIcon,
+  ClockIcon, ContentIcon, InfoIcon, BetaIcon,
 } from '../Icons'
+import ChecklistCircleSvg from '../Icons/svg/checklist-circle.svg?react'
 import ProgressBar from './ProgressBar'
 import InfoBar from './InfoBar'
 import PresentedByBadge from './PresentedByBadge'
@@ -74,8 +75,16 @@ function FormatDate({ children }) {
   return parts.map((part, i) => {
     const slot = i % 3
     if (slot === 2) {
+      // Native `<sup>` UA styles + Tailwind's `align-super` raise the
+      // suffix ~0.5em above baseline — sitting above the cap-height
+      // of the digits, too high vs Figma. Reset vertical-align to
+      // baseline and use a small relative `-top` shift instead so
+      // the top of the "th" lines up with the top of "19".
       return (
-        <sup key={i} className="text-xxs-strong font-demibold leading-[14px] align-super">
+        <sup
+          key={i}
+          className="text-xxs-strong font-demibold leading-[14px] align-baseline relative top-[-3px]"
+        >
           {part}
         </sup>
       )
@@ -157,7 +166,16 @@ function CompletedDateItem({ date }) {
       <span className="text-sm-strong font-demibold text-black leading-[18px] whitespace-nowrap">
         Completed: <FormatDate>{date}</FormatDate>
       </span>
-      <ChecklistCircleIcon size={12} className="text-emerald" />
+      {/* Raw SVG with fill overrides — `ChecklistCircleIcon` is `wrapFixed`
+          (preserves baked-in #1D1D1B circle), so the canonical
+          [&_circle]:fill-emerald + [&_path]:fill-white pattern is used
+          here too (same as QuizQuestionResult). */}
+      <ChecklistCircleSvg
+        width={16}
+        height={16}
+        aria-hidden="true"
+        className="shrink-0 [&_circle]:fill-emerald [&_path]:fill-white"
+      />
     </div>
   )
 }

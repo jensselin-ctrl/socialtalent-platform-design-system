@@ -30,7 +30,7 @@ import playerVideoSrc from './prototype-videos/Moving Through Stress as a Manage
 import EricssonSvg from './Icons/svg/other-company-logos/ericsson.svg?react'
 import AccentureSvg from './Icons/svg/other-company-logos/accenture.svg?react'
 import {
-  Button, RoundFilledButton, NpsSmileyButton, MoveButton, TabButton, FilterButton, Checkbox, RadioButton, CheckItem, SearchTag, AlertBadge, ProgressCircle, ItemsPerPage, Scrollbar, Tooltip, Toggle, ContentFilter, ProgressBadge, Pagination, ProgressBar, InfoBar, BrowserDownloadButton, SurveyOption, LoadSpinner, CarouselDots, IconActionButton, AccessIndicator, PerformanceCard, PresentedByBadge, OnboardingChoice, ContentMetaRow, Avatar, StepIndicator, PresenterImageCircle, FilterApply, Dropdown, DropdownList, UserRow, DropdownMenuItem, DropdownMenu, SearchInput, TextInput, DateInput, CalendarDate, CalendarDayOfWeek, CalendarMonthButton, CalendarYearButton, CalendarDropdownItem, CalendarDropdown, CalendarHeader, Calendar, DatePicker, LoginInput, Popup, Message, DateRangePopup, InterviewMethodBlock, InterviewRoundBlock, InterviewAddCandidateBlock, InterviewCandidateBlock, LaunchInterviewPopup, SidebarOption, SidebarSubOption, SidebarSection, Sidebar, AiChatSidebar, NavbarItem, NavBlock, AskCara, MenuRow, NavbarDropdownItem, NavbarDropdown, Navbar, ViewByToggle, WeeklyGoalBlock, WeeklyGoalCard, SearchLearningBlock, FilterDropdown, FilterBar, PageHeader, OnboardingBackground, LoginFooter, LanguageSelector, LoginSignupPanel, FreeTrialBlock, HomeGreeting, HomeBlock, InterviewMetricsBlock, HiringBlock, ResumeLearning, AssignedLearningBlock, LearnAssignedBlock, ResumeContentBlock, NewestContentCarousel, InsightsRow, SortButton, InterviewFeedbackBlock, InterviewPerformanceBlock, RoleHeader, RolesBlock, DotsMenu, RolesPanel, CandidateHeader, CandidateBlock, CoPilotHeader, ConsentBlock, CoPilotContentBlock, CoPilotScoringPanel, CoPilotSection, InterviewCompleteButton, TalkingIndicator, RecordingComponent, InPersonInterviewHeader, InPersonHintBlock, InPersonNotes, InPersonInterviewBlock, CandidateNavRow, SpiderChartBlock, PostReviewBlock, ReviewQACard, ThinkingIndicator, CaraChatMessage, CaraChatInput, AiPoweredActivity, TalkingBlock, VoiceBackgroundAnimation, TalkingToCara, ContentMetaTitle, NewContentBlock, FadeBackground, QuizChallengeBackground, ExploreFilterBar, ExploreBlock, ExploreHoverBar, PresenterWindow, ExploreContentBlock, PracticeBlock, ActivityBlock, PracticeHubTabBlock, ScoringBadge, InterviewPlanTabs, InterviewPlanTopbar, ScoringRubric, InterviewContentBlock, InterviewPlanBlock, PlayerHeader, CloseOpenArrows, PlayerNavToggle, LearningItem, CourseBlockNumberCircle, CourseBlock, MissionBlockArrows, ChallengeBlock, MissionBlock, PlayerSidebar, PlayerChoice, Volume, Speed, CcLanguageChoice, Fullscreen as FullscreenControl, PlayerHoverControlBar, Player, PlayerWithSidebar, LearningCard, Trailer, PlayerActionsMenu, PlayerTabs, Transcript, AddComment
+  Button, RoundFilledButton, NpsSmileyButton, MoveButton, TabButton, FilterButton, Checkbox, RadioButton, CheckItem, SearchTag, AlertBadge, ProgressCircle, ItemsPerPage, Scrollbar, Tooltip, Toggle, ContentFilter, ProgressBadge, Pagination, ProgressBar, InfoBar, BrowserDownloadButton, SurveyOption, LoadSpinner, CarouselDots, IconActionButton, AccessIndicator, PerformanceCard, PresentedByBadge, OnboardingChoice, ContentMetaRow, Avatar, StepIndicator, PresenterImageCircle, FilterApply, Dropdown, DropdownList, UserRow, DropdownMenuItem, DropdownMenu, SearchInput, TextInput, DateInput, CalendarDate, CalendarDayOfWeek, CalendarMonthButton, CalendarYearButton, CalendarDropdownItem, CalendarDropdown, CalendarHeader, Calendar, DatePicker, LoginInput, Popup, Message, DateRangePopup, InterviewMethodBlock, InterviewRoundBlock, InterviewAddCandidateBlock, InterviewCandidateBlock, LaunchInterviewPopup, SidebarOption, SidebarSubOption, SidebarSection, Sidebar, AiChatSidebar, NavbarItem, NavBlock, AskCara, MenuRow, NavbarDropdownItem, NavbarDropdown, Navbar, ViewByToggle, WeeklyGoalBlock, WeeklyGoalCard, SearchLearningBlock, FilterDropdown, FilterBar, PageHeader, OnboardingBackground, LoginFooter, LanguageSelector, LoginSignupPanel, FreeTrialBlock, HomeGreeting, HomeBlock, InterviewMetricsBlock, HiringBlock, ResumeLearning, AssignedLearningBlock, LearnAssignedBlock, ResumeContentBlock, NewestContentCarousel, InsightsRow, SortButton, InterviewFeedbackBlock, InterviewPerformanceBlock, RoleHeader, RolesBlock, DotsMenu, RolesPanel, CandidateHeader, CandidateBlock, CoPilotHeader, ConsentBlock, CoPilotContentBlock, CoPilotScoringPanel, CoPilotSection, InterviewCompleteButton, TalkingIndicator, RecordingComponent, InPersonInterviewHeader, InPersonHintBlock, InPersonNotes, InPersonInterviewBlock, CandidateNavRow, SpiderChartBlock, PostReviewBlock, ReviewQACard, ThinkingIndicator, CaraChatMessage, CaraChatInput, AiPoweredActivity, TalkingBlock, VoiceBackgroundAnimation, TalkingToCara, ContentMetaTitle, NewContentBlock, FadeBackground, QuizChallengeBackground, ExploreFilterBar, ExploreBlock, ExploreHoverBar, PresenterWindow, ExploreContentBlock, PracticeBlock, ActivityBlock, PracticeHubTabBlock, ScoringBadge, InterviewPlanTabs, InterviewPlanTopbar, ScoringRubric, InterviewContentBlock, InterviewPlanBlock, PlayerHeader, CloseOpenArrows, PlayerNavToggle, LearningItem, CourseBlockNumberCircle, CourseBlock, MissionBlockArrows, ChallengeBlock, MissionBlock, PlayerSidebar, PlayerChoice, Volume, Speed, CcLanguageChoice, Fullscreen as FullscreenControl, PlayerHoverControlBar, Player, PlayerWithSidebar, LearningCard, Trailer, PlayerActionsMenu, PlayerTabs, Transcript, AddComment, Comment, IntroQuizChallenge, QuizAnswerOption, QuizQuestionResult, QuizMaxedOutMessage
 } from './components'
 import {
   StIcon, LogoHorizontal, LogoTextUnder, BetaIcon,
@@ -8799,7 +8799,66 @@ function PlayerPageTab() {
       <TranscriptSection />
 
       <AddCommentSection />
+
+      <CommentSection />
     </div>
+  )
+}
+
+function CommentSection() {
+  const replies = [
+    { author: 'Sandra David', initials: 'SD', time: '1 second ago', body: 'Me to it really makes you think' },
+    { author: 'Sandra David', initials: 'SD', time: '1 hour ago',   body: 'Me to it really makes you think' },
+  ]
+  return (
+    <Section title="Comment — thread row with replies">
+      <p className="text-sm text-black-75 max-w-[820px]">
+        Player-page comment row (Figma node 990-3628, 3 variants). 40px
+        pear-bg avatar + right column with header (author + time), body
+        (supports inline DemiBold for @-mentions), action row
+        (`HeartIcon` / `HeartFilledIcon` toggle, `CommentIcon` Reply,
+        optional View / Hide replies toggle), and nested reply stack
+        when expanded. Nested replies render header + body only (no
+        action row) per Figma. Reuses the canonical pear avatar
+        treatment from <code>AddComment</code>.
+      </p>
+
+      <Label>1. New comment — @-mention with 0 likes</Label>
+      <Comment
+        author="Sandra David"
+        initials="SD"
+        time="1 second ago"
+        body={{ parts: [
+          { text: '@Deanna Higgins', bold: true },
+          { text: ' So glad we get to watch this learning path' },
+        ] }}
+      />
+
+      <Label>2. Old reply hidden — 24 likes, 1 reply collapsed</Label>
+      <Comment
+        author="David byrne"
+        initials="DB"
+        time="1 days ago"
+        body="Brilliant content! I’ve learned so much from this course."
+        likes={24}
+        liked
+        replies={[
+          { author: 'Sandra David', initials: 'SD', time: '2 hours ago', body: 'Totally agree, the storytelling was on point.' },
+        ]}
+      />
+
+      <Label>3. Old reply show — 2 replies expanded</Label>
+      <Comment
+        author="Ally Boulder"
+        initials="AB"
+        time="3 days ago"
+        body="I feel so in lighted right now."
+        likes={24}
+        liked
+        replies={replies}
+        defaultShowReplies
+      />
+    </Section>
   )
 }
 
@@ -9869,7 +9928,140 @@ const TABS = [
   { id: 'practice',   label: 'Practice',         Component: PracticeTab },
   { id: 'learn-explore', label: 'Learn / Explore', Component: LearnExploreTab },
   { id: 'player',     label: 'Player page',      Component: PlayerPageTab },
+  { id: 'quiz-challenge', label: 'Quiz / Challenge', Component: QuizChallengeTab },
 ]
+
+function QuizChallengeTab() {
+  return (
+    <div className="flex flex-col gap-12">
+      <Section title="Intro card — Quiz / Challenge">
+        <p className="text-sm text-black-75 max-w-[820px]">
+          Quiz / Challenge intro card (Figma node 1932-12967, 2
+          variants). 519×390 rounded-10 card with a static frost → lime
+          143° gradient, a centred 100px <code>QuizIcon</code> /{' '}
+          <code>ChallengeIcon</code>, and a Montserrat Bold 18px caption
+          stacked 40px below. Lead-in card before the actual quiz or
+          challenge step (use <code>QuizChallengeBackground</code> if
+          you want the moving gradient instead).
+        </p>
+
+        <Label>Quiz</Label>
+        <IntroQuizChallenge type="quiz" />
+
+        <Label>Challenge</Label>
+        <IntroQuizChallenge type="challenge" />
+      </Section>
+
+      <QuizAnswerOptionSection />
+
+      <QuizQuestionResultSection />
+
+      <QuizMaxedOutMessageSection />
+    </div>
+  )
+}
+
+function QuizMaxedOutMessageSection() {
+  return (
+    <Section title="Maxed-out attempts notice">
+      <p className="text-sm text-black-75 max-w-[820px]">
+        "Maxed out attempts" notice for quiz / challenge (Figma node
+        1929-12388). 628×100 white card with a 1px stop-red stroke
+        drawn inside via <code>ring-inset</code>; centred Montserrat
+        Bold 16/20 message inside a 548px text column matching Figma.
+        Pure presentational — no actions.
+      </p>
+
+      <Label>Default — Figma copy</Label>
+      <QuizMaxedOutMessage />
+    </Section>
+  )
+}
+
+function QuizQuestionResultSection() {
+  const QUESTION = 'The best outcome from developing an employer brand is an increased number of candidates in your recruitment funnel.'
+  return (
+    <Section title="Question result — quiz review card">
+      <p className="text-sm text-black-75 max-w-[820px]">
+        Quiz review card showing a question + its answer status (Figma
+        node 1925-11800, 3 variants). 1062px-wide rounded-5 card with a
+        1px stroke drawn inside via <code>ring-inset</code>; emerald
+        when correct, stop red when incorrect. Header pairs a 24px
+        status icon with "Question N" + "Correct" / "Incorrect"
+        Montserrat Bold labels. Optional answer breakdown stacks
+        1016px-wide answer cards composing the canonical{' '}
+        <code>RadioButton</code> (size="big"); the user's wrong pick
+        swaps the radio for a stop-coloured <code>FailFilled</code>{' '}
+        glyph and appends "(Your answer)", while the correct answer
+        gets an emerald ring + checked radio + "(Correct answer)" suffix.
+      </p>
+
+      <Label>1. Incorrect — compact (header + body only)</Label>
+      <QuizQuestionResult status="incorrect" question={QUESTION} />
+
+      <Label>2. Correct — with answer breakdown (selected = correct)</Label>
+      <QuizQuestionResult
+        status="correct"
+        question={QUESTION}
+        options={[
+          { label: 'True',     state: 'default' },
+          { label: 'False',    state: 'selected' },
+          { label: 'Maybe',    state: 'default' },
+          { label: 'Could be', state: 'default' },
+        ]}
+      />
+
+      <Label>3. Incorrect — with answer breakdown (correct vs. user pick)</Label>
+      <QuizQuestionResult
+        status="incorrect"
+        question={QUESTION}
+        options={[
+          { label: 'True',     state: 'default' },
+          { label: 'False',    state: 'correct-answer' },
+          { label: 'Maybe',    state: 'default' },
+          { label: 'Could be', state: 'user-wrong' },
+        ]}
+      />
+    </Section>
+  )
+}
+
+function QuizAnswerOptionSection() {
+  const options = [
+    'Because it’s important to maintain appearances of diversity',
+    'Because diverse perspectives lead to better decisions and innovation',
+    'Because regulations require it',
+    'Because it improves company image only',
+  ]
+  const [selected, setSelected] = useState(options[0])
+  return (
+    <Section title="Answer option — quiz radio card">
+      <p className="text-sm text-black-75 max-w-[820px]">
+        Selectable quiz answer card (Figma node 1904-7276, 2 variants).
+        1062×wide rounded card with a 1px black stroke drawn inside via
+        <code> ring-inset</code>; selected state swaps the white
+        background for a soft 176° pistache → pastel vertical gradient
+        (Gradient 2). Composes the canonical <code>RadioButton</code>
+        (size="big") so radio styling stays in sync with the rest of
+        the design system. Click anywhere on the card to toggle.
+      </p>
+
+      <Label>Single-select group (click to change)</Label>
+      <div className="flex flex-col gap-[12px]">
+        {options.map((opt) => (
+          <QuizAnswerOption
+            key={opt}
+            label={opt}
+            name="quiz-q1"
+            value={opt}
+            checked={selected === opt}
+            onChange={() => setSelected(opt)}
+          />
+        ))}
+      </div>
+    </Section>
+  )
+}
 
 export default function App() {
   const [tab, setTab] = useState('colours')
