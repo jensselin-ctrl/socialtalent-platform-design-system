@@ -5,6 +5,7 @@ import debbieImg from './assets/debbie.png'
 import aimeeImg from './prototype-images/AimeeBateman.png'
 import edImg from './prototype-images/EdNathanson.png'
 import johnnyImg from './prototype-images/JohnnyCampbell.png'
+import johnVlastelicaImg from './prototype-images/JohnVlastelica.png'
 import glenImg from './prototype-images/GlenCathey 1.png'
 import hollyImg from './prototype-images/HollyFawcett.png'
 import joannaImg from './prototype-images/JoannaAbeyie.png'
@@ -30,7 +31,7 @@ import playerVideoSrc from './prototype-videos/Moving Through Stress as a Manage
 import EricssonSvg from './Icons/svg/other-company-logos/ericsson.svg?react'
 import AccentureSvg from './Icons/svg/other-company-logos/accenture.svg?react'
 import {
-  Button, RoundFilledButton, NpsSmileyButton, MoveButton, TabButton, FilterButton, Checkbox, RadioButton, CheckItem, SearchTag, AlertBadge, ProgressCircle, ItemsPerPage, Scrollbar, Tooltip, Toggle, ContentFilter, ProgressBadge, Pagination, ProgressBar, InfoBar, BrowserDownloadButton, SurveyOption, LoadSpinner, CarouselDots, IconActionButton, AccessIndicator, PerformanceCard, PresentedByBadge, OnboardingChoice, ContentMetaRow, Avatar, StepIndicator, PresenterImageCircle, FilterApply, Dropdown, DropdownList, UserRow, DropdownMenuItem, DropdownMenu, SearchInput, TextInput, DateInput, CalendarDate, CalendarDayOfWeek, CalendarMonthButton, CalendarYearButton, CalendarDropdownItem, CalendarDropdown, CalendarHeader, Calendar, DatePicker, LoginInput, Popup, Message, DateRangePopup, InterviewMethodBlock, InterviewRoundBlock, InterviewAddCandidateBlock, InterviewCandidateBlock, LaunchInterviewPopup, SidebarOption, SidebarSubOption, SidebarSection, Sidebar, AiChatSidebar, NavbarItem, NavBlock, AskCara, MenuRow, NavbarDropdownItem, NavbarDropdown, Navbar, ViewByToggle, WeeklyGoalBlock, WeeklyGoalCard, SearchLearningBlock, FilterDropdown, FilterBar, PageHeader, OnboardingBackground, LoginFooter, LanguageSelector, LoginSignupPanel, FreeTrialBlock, HomeGreeting, HomeBlock, InterviewMetricsBlock, HiringBlock, ResumeLearning, AssignedLearningBlock, LearnAssignedBlock, ResumeContentBlock, NewestContentCarousel, InsightsRow, SortButton, InterviewFeedbackBlock, InterviewPerformanceBlock, RoleHeader, RolesBlock, DotsMenu, RolesPanel, CandidateHeader, CandidateBlock, CoPilotHeader, ConsentBlock, CoPilotContentBlock, CoPilotScoringPanel, CoPilotSection, InterviewCompleteButton, TalkingIndicator, RecordingComponent, InPersonInterviewHeader, InPersonHintBlock, InPersonNotes, InPersonInterviewBlock, CandidateNavRow, SpiderChartBlock, PostReviewBlock, ReviewQACard, ThinkingIndicator, CaraChatMessage, CaraChatInput, AiPoweredActivity, TalkingBlock, VoiceBackgroundAnimation, TalkingToCara, ContentMetaTitle, NewContentBlock, FadeBackground, QuizChallengeBackground, ExploreFilterBar, ExploreBlock, ExploreHoverBar, PresenterWindow, ExploreContentBlock, PracticeBlock, ActivityBlock, PracticeHubTabBlock, ScoringBadge, InterviewPlanTabs, InterviewPlanTopbar, ScoringRubric, InterviewContentBlock, InterviewPlanBlock, PlayerHeader, CloseOpenArrows, PlayerNavToggle, LearningItem, CourseBlockNumberCircle, CourseBlock, MissionBlockArrows, ChallengeBlock, MissionBlock, PlayerSidebar, PlayerChoice, Volume, Speed, CcLanguageChoice, Fullscreen as FullscreenControl, PlayerHoverControlBar, Player, PlayerWithSidebar, LearningCard, Trailer, PlayerActionsMenu, PlayerTabs, Transcript, AddComment, Comment, IntroQuizChallenge, QuizAnswerOption, QuizQuestionResult, QuizMaxedOutMessage
+  Button, RoundFilledButton, NpsSmileyButton, MoveButton, TabButton, FilterButton, Checkbox, RadioButton, CheckItem, SearchTag, AlertBadge, ProgressCircle, ItemsPerPage, Scrollbar, Tooltip, Toggle, ContentFilter, ProgressBadge, Pagination, ProgressBar, InfoBar, BrowserDownloadButton, SurveyOption, LoadSpinner, CarouselDots, IconActionButton, AccessIndicator, PerformanceCard, PresentedByBadge, OnboardingChoice, ContentMetaRow, Avatar, StepIndicator, PresenterImageCircle, FilterApply, Dropdown, DropdownList, UserRow, DropdownMenuItem, DropdownMenu, SearchInput, TextInput, DateInput, CalendarDate, CalendarDayOfWeek, CalendarMonthButton, CalendarYearButton, CalendarDropdownItem, CalendarDropdown, CalendarHeader, Calendar, DatePicker, LoginInput, Popup, Message, DateRangePopup, InterviewMethodBlock, InterviewRoundBlock, InterviewAddCandidateBlock, InterviewCandidateBlock, LaunchInterviewPopup, SidebarOption, SidebarSubOption, SidebarSection, Sidebar, AiChatSidebar, NavbarItem, NavBlock, AskCara, MenuRow, NavbarDropdownItem, NavbarDropdown, Navbar, ViewByToggle, WeeklyGoalBlock, WeeklyGoalCard, SearchLearningBlock, FilterDropdown, FilterBar, PageHeader, OnboardingBackground, LoginFooter, LanguageSelector, LoginSignupPanel, FreeTrialBlock, HomeGreeting, HomeBlock, InterviewMetricsBlock, HiringBlock, ResumeLearning, AssignedLearningBlock, LearnAssignedBlock, ResumeContentBlock, NewestContentCarousel, InsightsRow, SortButton, InterviewFeedbackBlock, InterviewPerformanceBlock, RoleHeader, RolesBlock, DotsMenu, RolesPanel, CandidateHeader, CandidateBlock, CoPilotHeader, ConsentBlock, CoPilotContentBlock, CoPilotScoringPanel, CoPilotSection, InterviewCompleteButton, TalkingIndicator, RecordingComponent, InPersonInterviewHeader, InPersonHintBlock, InPersonNotes, InPersonInterviewBlock, CandidateNavRow, SpiderChartBlock, PostReviewBlock, ReviewQACard, ThinkingIndicator, CaraChatMessage, CaraChatInput, AiPoweredActivity, TalkingBlock, VoiceBackgroundAnimation, TalkingToCara, ContentMetaTitle, NewContentBlock, FadeBackground, QuizChallengeBackground, ExploreFilterBar, ExploreBlock, ExploreHoverBar, PresenterWindow, ExploreContentBlock, PracticeBlock, ActivityBlock, PracticeHubTabBlock, ScoringBadge, InterviewPlanTabs, InterviewPlanTopbar, ScoringRubric, InterviewContentBlock, InterviewPlanBlock, PlayerHeader, CloseOpenArrows, PlayerNavToggle, LearningItem, CourseBlockNumberCircle, CourseBlock, MissionBlockArrows, ChallengeBlock, MissionBlock, PlayerSidebar, PlayerChoice, Volume, Speed, CcLanguageChoice, Fullscreen as FullscreenControl, PlayerHoverControlBar, Player, PlayerWithSidebar, LearningCard, Trailer, PlayerActionsMenu, PlayerTabs, Transcript, AddComment, Comment, IntroQuizChallenge, QuizAnswerOption, QuizQuestionResult, QuizMaxedOutMessage, FeedbackHeader, LearningBlockFeedback, FeedbackBlock
 } from './components'
 import {
   StIcon, LogoHorizontal, LogoTextUnder, BetaIcon,
@@ -7931,6 +7932,119 @@ function PracticeHubShowcase({ items, tabs, defaultActiveTab, getItems }) {
   )
 }
 
+function FeedbackTab() {
+  return (
+    <div className="flex flex-col gap-[40px]">
+      <p className="text-sm text-black-75 max-w-[760px]">
+        Feedback — components used on the standalone interview-feedback page
+        where reviewers see the candidate, date and severity guidance for the
+        next steps. First component: <code>FeedbackHeader</code> (Figma node
+        15057-14174) — 20px-tall metadata strip pairing the page title,
+        candidate, date and severity-guidance level, separated by 1px black
+        hairlines.
+      </p>
+
+      <Section title="Default">
+        <FeedbackHeader />
+      </Section>
+
+      <Section title="Custom values">
+        <div className="flex flex-col items-start gap-[16px]">
+          <FeedbackHeader
+            candidate="Ethan Sunburst"
+            date="04 May 2026"
+            severity="High"
+          />
+          <FeedbackHeader
+            candidate="Maya Moonbeam"
+            date="22 Mar 2026"
+            severity="Medium"
+          />
+          <FeedbackHeader
+            candidate="Jonas Riverstone"
+            date="08 Feb 2026"
+            severity="Low"
+          />
+        </div>
+      </Section>
+
+      <Section title="Learning block — Figma 15069-23207">
+        <p className="text-sm text-black-75 max-w-[820px]">
+          686×104 white card suggesting follow-up learning after the
+          interview. <code>variant="video"</code> pairs a 100×72 presenter
+          thumbnail with a "Play video" emerald CTA;{' '}
+          <code>variant="activity"</code> swaps to the AI-powered Cara
+          activity with a "Start activity" arrow CTA. Showcased on the
+          intended <code>bg-frost</code> page background.
+        </p>
+
+        <div className="bg-frost rounded-[10px] p-[40px] flex flex-col gap-[16px] items-start">
+          <LearningBlockFeedback variant="video"    imageSrc={johnnyImg} imageAlt="Johnny Campbell" />
+          <LearningBlockFeedback variant="activity" imageSrc={caraImg}   imageAlt="Cara" />
+        </div>
+      </Section>
+
+      <Section title="Feedback block — Figma 15057-14172">
+        <p className="text-sm text-black-75 max-w-[820px]">
+          846×476 frost panel pairing a 60px circular Cara avatar header
+          with a variant-specific body. Five variants:{' '}
+          <code>default</code> (long-form feedback narrative),{' '}
+          <code>agreeOrNot</code> (4-up <code>SurveyOption</code> + textarea
+          + ocean <code>Submit feedback</code> CTA),{' '}
+          <code>trainingRec</code> (heading + two
+          <code>LearningBlockFeedback</code> rows),{' '}
+          <code>submitted</code> (centred emerald check disc), and{' '}
+          <code>multipleIssues</code> (312px scroll viewport with the
+          canonical <code>Scrollbar</code> overlay so multiple issues stay
+          inside the fixed card height).
+        </p>
+
+        <Label>Default</Label>
+        <FeedbackBlock variant="default" avatarSrc={caraImg} />
+
+        <Label>Agree or not</Label>
+        <FeedbackBlock variant="agreeOrNot" avatarSrc={caraImg} />
+
+        <Label>Training rec</Label>
+        <FeedbackBlock
+          variant="trainingRec"
+          avatarSrc={caraImg}
+          trainingCards={[
+            { variant: 'video',    imageSrc: johnnyImg, imageAlt: 'Johnny Campbell' },
+            { variant: 'activity', imageSrc: caraImg,   imageAlt: 'Cara' },
+          ]}
+        />
+
+        <Label>Feedback submitted</Label>
+        <FeedbackBlock variant="submitted" avatarSrc={caraImg} />
+
+        <Label>Multiple feedback issues</Label>
+        <FeedbackBlock variant="multipleIssues" avatarSrc={caraImg} />
+      </Section>
+
+      <Section title="Feedback video — Figma 14988-28124">
+        <p className="text-sm text-black-75 max-w-[820px]">
+          New <code>size="feedback"</code> Player variant — 845×476 (same
+          954/537 aspect as <code>size="normal"</code>, scaled to 88.6%).
+          The optional <code>title</code> + <code>description</code> props
+          render an H3 + 16/20 body caption centred over the poster on
+          Start and Start-hover only, paired with a near-vertical
+          dark→transparent gradient so the frost copy stays legible. Once
+          play begins the overlay disappears.
+        </p>
+
+        <Player
+          size="feedback"
+          src={playerVideoSrc}
+          poster={johnVlastelicaImg}
+          title="Avoiding Non-Job-Related Questions in Interviews"
+          description="To better understand how to keep interviews job-focused and fair, please watch this short video on how to avoid questions that may introduce bias or touch on protected topics."
+        />
+      </Section>
+    </div>
+  )
+}
+
 function PracticeTab() {
   return (
     <div className="flex flex-col gap-12">
@@ -9925,6 +10039,7 @@ const TABS = [
   { id: 'interview-assistant-dark', label: 'Interview assistant darkmode', Component: InterviewAssistantDarkTab },
   { id: 'in-person-interview', label: 'In person interview', Component: InPersonInterviewTab },
   { id: 'post-interview-review', label: 'Post interview review', Component: PostInterviewReviewTab },
+  { id: 'feedback',   label: 'Feedback',         Component: FeedbackTab },
   { id: 'practice',   label: 'Practice',         Component: PracticeTab },
   { id: 'learn-explore', label: 'Learn / Explore', Component: LearnExploreTab },
   { id: 'player',     label: 'Player page',      Component: PlayerPageTab },
