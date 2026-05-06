@@ -31,7 +31,7 @@ import playerVideoSrc from './prototype-videos/Moving Through Stress as a Manage
 import EricssonSvg from './Icons/svg/other-company-logos/ericsson.svg?react'
 import AccentureSvg from './Icons/svg/other-company-logos/accenture.svg?react'
 import {
-  Button, RoundFilledButton, NpsSmileyButton, MoveButton, TabButton, FilterButton, Checkbox, RadioButton, CheckItem, SearchTag, AlertBadge, ProgressCircle, ItemsPerPage, Scrollbar, Tooltip, Toggle, ContentFilter, ProgressBadge, Pagination, ProgressBar, InfoBar, BrowserDownloadButton, SurveyOption, LoadSpinner, CarouselDots, IconActionButton, AccessIndicator, PerformanceCard, PresentedByBadge, OnboardingChoice, ContentMetaRow, Avatar, StepIndicator, PresenterImageCircle, FilterApply, Dropdown, DropdownList, UserRow, DropdownMenuItem, DropdownMenu, SearchInput, TextInput, DateInput, CalendarDate, CalendarDayOfWeek, CalendarMonthButton, CalendarYearButton, CalendarDropdownItem, CalendarDropdown, CalendarHeader, Calendar, DatePicker, LoginInput, Popup, Message, DateRangePopup, InterviewMethodBlock, InterviewRoundBlock, InterviewAddCandidateBlock, InterviewCandidateBlock, LaunchInterviewPopup, SidebarOption, SidebarSubOption, SidebarSection, Sidebar, AiChatSidebar, NavbarItem, NavBlock, AskCara, MenuRow, NavbarDropdownItem, NavbarDropdown, Navbar, ViewByToggle, WeeklyGoalBlock, WeeklyGoalCard, SearchLearningBlock, FilterDropdown, FilterBar, PageHeader, OnboardingBackground, LoginFooter, LanguageSelector, LoginSignupPanel, FreeTrialBlock, HomeGreeting, HomeBlock, InterviewMetricsBlock, HiringBlock, ResumeLearning, AssignedLearningBlock, LearnAssignedBlock, ResumeContentBlock, NewestContentCarousel, InsightsRow, SortButton, InterviewFeedbackBlock, InterviewPerformanceBlock, RoleHeader, RolesBlock, DotsMenu, RolesPanel, CandidateHeader, CandidateBlock, CoPilotHeader, ConsentBlock, CoPilotContentBlock, CoPilotScoringPanel, CoPilotSection, InterviewCompleteButton, TalkingIndicator, RecordingComponent, InPersonInterviewHeader, InPersonHintBlock, InPersonNotes, InPersonInterviewBlock, CandidateNavRow, SpiderChartBlock, PostReviewBlock, ReviewQACard, ThinkingIndicator, CaraChatMessage, CaraChatInput, AiPoweredActivity, TalkingBlock, VoiceBackgroundAnimation, TalkingToCara, ContentMetaTitle, NewContentBlock, FadeBackground, QuizChallengeBackground, ExploreFilterBar, ExploreBlock, ExploreHoverBar, PresenterWindow, ExploreContentBlock, PracticeBlock, ActivityBlock, PracticeHubTabBlock, ScoringBadge, InterviewPlanTabs, InterviewPlanTopbar, ScoringRubric, InterviewContentBlock, InterviewPlanBlock, PlayerHeader, CloseOpenArrows, PlayerNavToggle, LearningItem, CourseBlockNumberCircle, CourseBlock, MissionBlockArrows, ChallengeBlock, MissionBlock, PlayerSidebar, PlayerChoice, Volume, Speed, CcLanguageChoice, Fullscreen as FullscreenControl, PlayerHoverControlBar, Player, PlayerWithSidebar, LearningCard, Trailer, PlayerActionsMenu, PlayerTabs, Transcript, AddComment, Comment, IntroQuizChallenge, QuizAnswerOption, QuizQuestionResult, QuizMaxedOutMessage, FeedbackHeader, LearningBlockFeedback, FeedbackBlock
+  Button, RoundFilledButton, NpsSmileyButton, MoveButton, TabButton, FilterButton, Checkbox, RadioButton, CheckItem, SearchTag, AlertBadge, ProgressCircle, ItemsPerPage, Scrollbar, Tooltip, Toggle, ContentFilter, ProgressBadge, Pagination, ProgressBar, InfoBar, BrowserDownloadButton, SurveyOption, LoadSpinner, CarouselDots, IconActionButton, AccessIndicator, PerformanceCard, PresentedByBadge, OnboardingChoice, ContentMetaRow, Avatar, StepIndicator, PresenterImageCircle, FilterApply, Dropdown, DropdownList, UserRow, DropdownMenuItem, DropdownMenu, SearchInput, TextInput, DateInput, CalendarDate, CalendarDayOfWeek, CalendarMonthButton, CalendarYearButton, CalendarDropdownItem, CalendarDropdown, CalendarHeader, Calendar, DatePicker, LoginInput, Popup, Message, DateRangePopup, InterviewMethodBlock, InterviewRoundBlock, InterviewAddCandidateBlock, InterviewCandidateBlock, LaunchInterviewPopup, SidebarOption, SidebarSubOption, SidebarSection, Sidebar, AiChatSidebar, NavbarItem, NavBlock, AskCara, MenuRow, NavbarDropdownItem, NavbarDropdown, Navbar, ViewByToggle, WeeklyGoalBlock, WeeklyGoalCard, SearchLearningBlock, FilterDropdown, FilterBar, PageHeader, OnboardingBackground, LoginFooter, LanguageSelector, LoginSignupPanel, FreeTrialBlock, HomeGreeting, HomeBlock, InterviewMetricsBlock, HiringBlock, ResumeLearning, AssignedLearningBlock, LearnAssignedBlock, ResumeContentBlock, NewestContentCarousel, InsightsRow, SortButton, InterviewFeedbackBlock, InterviewPerformanceBlock, RoleHeader, RolesBlock, DotsMenu, RolesPanel, CandidateHeader, CandidateBlock, CoPilotHeader, ConsentBlock, CoPilotContentBlock, CoPilotScoringPanel, CoPilotSection, InterviewCompleteButton, TalkingIndicator, RecordingComponent, InPersonInterviewHeader, InPersonHintBlock, InPersonNotes, InPersonInterviewBlock, CandidateNavRow, SpiderChartBlock, PostReviewBlock, ReviewQACard, ThinkingIndicator, CaraChatMessage, CaraChatInput, AiPoweredActivity, TalkingBlock, VoiceBackgroundAnimation, TalkingToCara, ContentMetaTitle, NewContentBlock, FadeBackground, QuizChallengeBackground, ExploreFilterBar, ExploreBlock, ExploreHoverBar, PresenterWindow, ExploreContentBlock, PracticeBlock, ActivityBlock, PracticeHubTabBlock, ScoringBadge, InterviewPlanTabs, InterviewPlanTopbar, ScoringRubric, InterviewContentBlock, InterviewPlanBlock, PlayerHeader, CloseOpenArrows, PlayerNavToggle, LearningItem, CourseBlockNumberCircle, CourseBlock, MissionBlockArrows, ChallengeBlock, MissionBlock, PlayerSidebar, PlayerChoice, Volume, Speed, CcLanguageChoice, Fullscreen as FullscreenControl, PlayerHoverControlBar, Player, PlayerWithSidebar, LearningCard, Trailer, PlayerActionsMenu, PlayerTabs, Transcript, AddComment, Comment, IntroQuizChallenge, QuizAnswerOption, QuizQuestionResult, QuizMaxedOutMessage, FeedbackHeader, LearningBlockFeedback, FeedbackBlock, AchievementBlock, NotificationsTabBar, MyNotificationsBlock, CoworkersNotificationBlock
 } from './components'
 import {
   StIcon, LogoHorizontal, LogoTextUnder, BetaIcon,
@@ -10044,7 +10044,200 @@ const TABS = [
   { id: 'learn-explore', label: 'Learn / Explore', Component: LearnExploreTab },
   { id: 'player',     label: 'Player page',      Component: PlayerPageTab },
   { id: 'quiz-challenge', label: 'Quiz / Challenge', Component: QuizChallengeTab },
+  { id: 'my-pages',   label: 'My pages',         Component: MyPagesTab },
 ]
+
+function MyPagesTab() {
+  const [notifTab, setNotifTab] = useState('All')
+  return (
+    <div className="flex flex-col gap-12">
+      <Section title="Notifications tab bar — page header with tab row">
+        <p className="text-sm text-black-75 max-w-[820px]">
+          Notifications page header (Figma node 644-2871). 1280×51 row pairing
+          a 24px DemiBold "Notifications" H3 on the left with three 194×50
+          top-rounded tabs (All / My notifications / Colleagues' activity)
+          starting 326px from the left, with a 1px black baseline spanning
+          the full width below. Composes the canonical{' '}
+          <code>TabButton</code> size="small" so frost default / pistache
+          hover / forest+white active states stay in sync with the rest of
+          the design system.
+        </p>
+
+        <Label>Default — "All" active</Label>
+        <NotificationsTabBar activeTab={notifTab} onTabChange={setNotifTab} />
+      </Section>
+
+      <Section title="My notifications block — single notification row">
+        <p className="text-sm text-black-75 max-w-[820px]">
+          Single notification row inside the "My notifications" feed (Figma
+          node 643-230, 4 variants = <code>type</code> ("New" / "Seen") ×{' '}
+          <code>cta</code> presence). 628px-wide rounded-20 card with a 1px
+          black inset stroke; <code>bg-pear</code> when New (plus an 8px
+          leaf-coloured dot pinned at top-right via absolute positioning),{' '}
+          <code>bg-white</code> when Seen. Default leading icon swaps with{' '}
+          <code>cta</code>: 36px <code>MissionBadgeIcon</code> for actionable
+          notifications, 36px leaf-coloured <code>StIcon</code> (speech
+          bubble) for status notifications. Body accepts any ReactNode so
+          callers pass inline <code>&lt;strong&gt;</code> spans for emphasis.
+          CTA is the canonical <code>Button size="small"</code> with a raw
+          play-filled SVG (white circle + emerald triangle) — same two-tone
+          override pattern as <code>Trailer</code>.
+        </p>
+
+        <div className="flex flex-col gap-[16px] bg-frost rounded-[20px] p-[40px]">
+          <Label>1. New + CTA — pear bg, mission badge, Watch CTA, leaf dot</Label>
+          <MyNotificationsBlock
+            type="New"
+            body={
+              <>
+                The new mission{' '}
+                <span className="font-demibold">
+                  Inclusion Spotlight: How to build a fair hiring process for
+                  transgender and non-binary people
+                </span>{' '}
+                is now available.
+              </>
+            }
+            cta={{ label: 'Watch', onClick: () => {} }}
+          />
+
+          <Label>2. Seen + CTA — white bg, mission badge, Watch CTA</Label>
+          <MyNotificationsBlock
+            type="Seen"
+            body={
+              <>
+                The new mission{' '}
+                <span className="font-demibold">
+                  Inclusion Spotlight: How to build a fair hiring process for
+                  transgender and non-binary people
+                </span>{' '}
+                is now available.
+              </>
+            }
+            cta={{ label: 'Watch', onClick: () => {} }}
+          />
+
+          <Label>3. Seen — white bg, status icon, no CTA</Label>
+          <MyNotificationsBlock
+            type="Seen"
+            body={
+              <>
+                Not an easy thing to do, but you've moved up a level. You're
+                now a level <span className="font-demibold">6</span>. Keep
+                earning points and learning badges, and hit your weekly goals
+                to get to level <span className="font-demibold">7</span>.
+              </>
+            }
+          />
+
+          <Label>4. New — pear bg, status icon, leaf dot, no CTA</Label>
+          <MyNotificationsBlock
+            type="New"
+            body={
+              <>
+                Not an easy thing to do, but you've moved up a level. You're
+                now a level <span className="font-demibold">6</span>. Keep
+                earning points and learning badges, and hit your weekly goals
+                to get to level <span className="font-demibold">7</span>.
+              </>
+            }
+          />
+        </div>
+      </Section>
+
+      <Section title="Coworkers notification block — colleagues' activity row">
+        <p className="text-sm text-black-75 max-w-[820px]">
+          Single row inside the "Colleagues' activity" tab (Figma node
+          643-265, 3 variants: <code>new</code> / <code>seen</code> /{' '}
+          <code>kudosSent</code>). 628px-wide rounded-20 card with a 1px
+          black inset stroke; <code>bg-pear</code> + 8px leaf dot for{' '}
+          <code>new</code>, <code>bg-white</code> for the rest. 40px{' '}
+          <code>Avatar variant="big"</code> at left displaying the
+          coworker's initials. Body accepts any ReactNode for inline
+          DemiBold spans. Outlined emerald "Send a kudos" CTA (canonical{' '}
+          <code>Button variant="secondary" size="small"</code> with{' '}
+          <code>ArrowRightIcon</code>) appears for <code>new</code> /{' '}
+          <code>seen</code>. <code>kudosSent</code> swaps the CTA for an
+          inline meta row: time + 4px black dot separator + "Kudos has been
+          sent to {'{name}'}".
+        </p>
+
+        <div className="flex flex-col gap-[16px] bg-frost rounded-[20px] p-[40px]">
+          <Label>1. New — pear bg, leaf dot, Send a kudos CTA</Label>
+          <CoworkersNotificationBlock
+            state="new"
+            body={
+              <>
+                <span className="font-demibold">Shane Dooly</span> completed
+                the course{' '}
+                <span className="font-demibold">
+                  Understanding AI Technologies
+                </span>
+                . Send kudos?
+              </>
+            }
+          />
+
+          <Label>2. Seen — white bg, Send a kudos CTA</Label>
+          <CoworkersNotificationBlock
+            state="seen"
+            body={
+              <>
+                <span className="font-demibold">Shane Dooly</span> completed
+                the course{' '}
+                <span className="font-demibold">
+                  Understanding AI Technologies
+                </span>
+                . Send kudos?
+              </>
+            }
+          />
+
+          <Label>3. Kudos sent — white bg, inline confirmation, no CTA</Label>
+          <CoworkersNotificationBlock
+            state="kudosSent"
+            kudosTarget="Shane"
+            body={
+              <>
+                <span className="font-demibold">Shane Dooly</span> completed
+                the course{' '}
+                <span className="font-demibold">
+                  Understanding AI Technologies
+                </span>
+                . Send kudos?
+              </>
+            }
+          />
+        </div>
+      </Section>
+
+      <Section title="Achievement block — earned certificate / badge card">
+        <p className="text-sm text-black-75 max-w-[820px]">
+          Achievement card for the "My pages" learning record (Figma node
+          643-142, 2 variants). 302px-wide white card with a 160px gradient
+          header — emerald → ocean (Gradient 1) holding a 100px white{' '}
+          <code>CertificateIcon</code> for the Certificate variant, forest →
+          lime (Gradient 3) holding a 76px white <code>MissionBadgeIcon</code>{' '}
+          for the Badge variant. Body: 16px DemiBold title (260px column),
+          16px emerald <code>ChecklistCircleIcon</code> + 12px Regular
+          "Awarded on …" caption, then a right-aligned row of two{' '}
+          <code>IconActionButton</code> triggers (LinkedIn share + Download).
+        </p>
+
+        <div className="flex flex-wrap gap-[40px] bg-frost rounded-[20px] p-[40px]">
+          <div className="flex flex-col gap-[12px]">
+            <Label>Certificate</Label>
+            <AchievementBlock type="certificate" />
+          </div>
+          <div className="flex flex-col gap-[12px]">
+            <Label>Badge</Label>
+            <AchievementBlock type="badge" />
+          </div>
+        </div>
+      </Section>
+    </div>
+  )
+}
 
 function QuizChallengeTab() {
   return (
