@@ -31,7 +31,7 @@ import playerVideoSrc from './prototype-videos/Moving Through Stress as a Manage
 import EricssonSvg from './Icons/svg/other-company-logos/ericsson.svg?react'
 import AccentureSvg from './Icons/svg/other-company-logos/accenture.svg?react'
 import {
-  Button, RoundFilledButton, NpsSmileyButton, MoveButton, TabButton, FilterButton, Checkbox, RadioButton, CheckItem, SearchTag, AlertBadge, ProgressCircle, ItemsPerPage, Scrollbar, Tooltip, Toggle, ContentFilter, ProgressBadge, Pagination, ProgressBar, InfoBar, BrowserDownloadButton, SurveyOption, LoadSpinner, CarouselDots, IconActionButton, AccessIndicator, PerformanceCard, PresentedByBadge, OnboardingChoice, ContentMetaRow, Avatar, StepIndicator, PresenterImageCircle, FilterApply, Dropdown, DropdownList, UserRow, DropdownMenuItem, DropdownMenu, SearchInput, TextInput, DateInput, CalendarDate, CalendarDayOfWeek, CalendarMonthButton, CalendarYearButton, CalendarDropdownItem, CalendarDropdown, CalendarHeader, Calendar, DatePicker, LoginInput, Popup, Message, DateRangePopup, InterviewMethodBlock, InterviewRoundBlock, InterviewAddCandidateBlock, InterviewCandidateBlock, LaunchInterviewPopup, SidebarOption, SidebarSubOption, SidebarSection, Sidebar, AiChatSidebar, NavbarItem, NavBlock, AskCara, MenuRow, NavbarDropdownItem, NavbarDropdown, Navbar, ViewByToggle, WeeklyGoalBlock, WeeklyGoalCard, SearchLearningBlock, FilterDropdown, FilterBar, PageHeader, OnboardingBackground, LoginFooter, LanguageSelector, LoginSignupPanel, FreeTrialBlock, HomeGreeting, HomeBlock, InterviewMetricsBlock, HiringBlock, ResumeLearning, AssignedLearningBlock, LearnAssignedBlock, ResumeContentBlock, NewestContentCarousel, InsightsRow, SortButton, InterviewFeedbackBlock, InterviewPerformanceBlock, RoleHeader, RolesBlock, DotsMenu, RolesPanel, CandidateHeader, CandidateBlock, CoPilotHeader, ConsentBlock, CoPilotContentBlock, CoPilotScoringPanel, CoPilotSection, InterviewCompleteButton, TalkingIndicator, RecordingComponent, InPersonInterviewHeader, InPersonHintBlock, InPersonNotes, InPersonInterviewBlock, CandidateNavRow, SpiderChartBlock, PostReviewBlock, ReviewQACard, ThinkingIndicator, CaraChatMessage, CaraChatInput, AiPoweredActivity, TalkingBlock, VoiceBackgroundAnimation, TalkingToCara, ContentMetaTitle, NewContentBlock, FadeBackground, QuizChallengeBackground, ExploreFilterBar, ExploreBlock, ExploreHoverBar, PresenterWindow, ExploreContentBlock, PracticeBlock, ActivityBlock, PracticeHubTabBlock, ScoringBadge, InterviewPlanTabs, InterviewPlanTopbar, ScoringRubric, InterviewContentBlock, InterviewPlanBlock, PlayerHeader, CloseOpenArrows, PlayerNavToggle, LearningItem, CourseBlockNumberCircle, CourseBlock, MissionBlockArrows, ChallengeBlock, MissionBlock, PlayerSidebar, PlayerChoice, Volume, Speed, CcLanguageChoice, Fullscreen as FullscreenControl, PlayerHoverControlBar, Player, PlayerWithSidebar, LearningCard, Trailer, PlayerActionsMenu, PlayerTabs, Transcript, AddComment, Comment, IntroQuizChallenge, QuizAnswerOption, QuizQuestionResult, QuizMaxedOutMessage, FeedbackHeader, LearningBlockFeedback, FeedbackBlock, AchievementBlock, NotificationsTabBar, MyNotificationsBlock, CoworkersNotificationBlock, LeaderboardHeader, LeaderboardBlock, LeaderboardCard, NextLevelProgressBlock, LeaderboardSlideIn, SkillsPointBlock, SkillsProgressBarBlock, MyProgressInfoBlock, AssignedLearningInfoBlock, MyLearningProgressBlock, LatestAchievementsBlock
+  Button, RoundFilledButton, NpsSmileyButton, MoveButton, TabButton, FilterButton, Checkbox, RadioButton, CheckItem, SearchTag, AlertBadge, ProgressCircle, ItemsPerPage, Scrollbar, Tooltip, Toggle, ContentFilter, ProgressBadge, Pagination, ProgressBar, InfoBar, BrowserDownloadButton, SurveyOption, LoadSpinner, CarouselDots, IconActionButton, AccessIndicator, PerformanceCard, PresentedByBadge, OnboardingChoice, ContentMetaRow, Avatar, StepIndicator, PresenterImageCircle, FilterApply, Dropdown, DropdownList, UserRow, DropdownMenuItem, DropdownMenu, SearchInput, TextInput, DateInput, CalendarDate, CalendarDayOfWeek, CalendarMonthButton, CalendarYearButton, CalendarDropdownItem, CalendarDropdown, CalendarHeader, Calendar, DatePicker, LoginInput, Popup, Message, DateRangePopup, InterviewMethodBlock, InterviewRoundBlock, InterviewAddCandidateBlock, InterviewCandidateBlock, LaunchInterviewPopup, SidebarOption, SidebarSubOption, SidebarSection, Sidebar, AiChatSidebar, NavbarItem, NavBlock, AskCara, MenuRow, NavbarDropdownItem, NavbarDropdown, Navbar, ViewByToggle, WeeklyGoalBlock, WeeklyGoalCard, SearchLearningBlock, FilterDropdown, FilterBar, PageHeader, OnboardingBackground, LoginFooter, LanguageSelector, LoginSignupPanel, FreeTrialBlock, HomeGreeting, HomeBlock, InterviewMetricsBlock, HiringBlock, ResumeLearning, AssignedLearningBlock, LearnAssignedBlock, ResumeContentBlock, NewestContentCarousel, InsightsRow, SortButton, InterviewFeedbackBlock, InterviewPerformanceBlock, RoleHeader, RolesBlock, DotsMenu, RolesPanel, CandidateHeader, CandidateBlock, CoPilotHeader, ConsentBlock, CoPilotContentBlock, CoPilotScoringPanel, CoPilotSection, InterviewCompleteButton, TalkingIndicator, RecordingComponent, InPersonInterviewHeader, InPersonHintBlock, InPersonNotes, InPersonInterviewBlock, CandidateNavRow, SpiderChartBlock, PostReviewBlock, ReviewQACard, ThinkingIndicator, CaraChatMessage, CaraChatInput, AiPoweredActivity, TalkingBlock, VoiceBackgroundAnimation, TalkingToCara, ContentMetaTitle, NewContentBlock, FadeBackground, QuizChallengeBackground, ExploreFilterBar, ExploreBlock, ExploreHoverBar, PresenterWindow, ExploreContentBlock, PracticeBlock, ActivityBlock, PracticeHubTabBlock, ScoringBadge, InterviewPlanTabs, InterviewPlanTopbar, ScoringRubric, InterviewContentBlock, InterviewPlanBlock, PlayerHeader, CloseOpenArrows, PlayerNavToggle, LearningItem, CourseBlockNumberCircle, CourseBlock, MissionBlockArrows, ChallengeBlock, MissionBlock, PlayerSidebar, PlayerChoice, Volume, Speed, CcLanguageChoice, Fullscreen as FullscreenControl, PlayerHoverControlBar, Player, PlayerWithSidebar, LearningCard, Trailer, PlayerActionsMenu, PlayerTabs, Transcript, AddComment, Comment, IntroQuizChallenge, QuizAnswerOption, QuizQuestionResult, QuizMaxedOutMessage, FeedbackHeader, LearningBlockFeedback, FeedbackBlock, AchievementBlock, NotificationsTabBar, MyNotificationsBlock, CoworkersNotificationBlock, LeaderboardHeader, LeaderboardBlock, LeaderboardCard, NextLevelProgressBlock, LeaderboardSlideIn, SkillsPointBlock, SkillsProgressBarBlock, MyProgressInfoBlock, AssignedLearningInfoBlock, MyLearningProgressBlock, LatestAchievementsBlock, IconBlockHeader, ToolUsageBlock, AdoptionEngagementBlock, BarGraph, Histogram, PrevNextRow, InterviewQualityBlock
 } from './components'
 import {
   StIcon, LogoHorizontal, LogoTextUnder, BetaIcon,
@@ -63,7 +63,7 @@ import {
   GoogleLogo, MicrosoftLogo, MicrosoftTeamsLogo, ZoomLogo, FirefoxLogo, ChromeLogo,
   SafariLogo, EdgeLogo, AppStoreLogo, GooglePlayLogo,
   FaceHappyIcon, FaceNeutralIcon, FaceSadIcon, FaceSomewhatHappyIcon, FaceSomewhatSadIcon,
-  InterviewingIcon,
+  InterviewingIcon, Hire1Icon,
 } from './Icons'
 
 // ── Layout helpers ─────────────────────────────────────────────────────────────
@@ -364,7 +364,7 @@ function IconsTab() {
         [LoadSpinIcon, 'LoadSpin'], [AiPoweredIcon, 'AiPowered'],
         [AiEditIcon, 'AiEdit'], [SoundOnIcon, 'SoundOn'], [SoundOffIcon, 'SoundOff'],
         [ExpandIcon, 'Expand'], [MinimizeIcon, 'Minimize'],
-        [CcOnIcon, 'CCOn'], [CcOffIcon, 'CCOff'], [UserIcon, 'User'],
+        [CcOnIcon, 'CCOn'], [CcOffIcon, 'CCOff'], [UserIcon, 'User'], [Hire1Icon, 'Hire1'],
         [AccessKeyIcon, 'AccessKey'], [LanguagesIcon, 'Languages'],
         [IntegrationsIcon, 'Integrations'],
         [InternetConnectedIcon, 'InternetOn'], [InternetNotConnectedIcon, 'InternetOff'],
@@ -10047,7 +10047,299 @@ const TABS = [
   { id: 'player',     label: 'Player page',      Component: PlayerPageTab },
   { id: 'quiz-challenge', label: 'Quiz / Challenge', Component: QuizChallengeTab },
   { id: 'my-pages',   label: 'My pages',         Component: MyPagesTab },
+  { id: 'insights',   label: 'Insights',         Component: InsightsTab },
 ]
+
+function InsightsTab() {
+  return (
+    <div className="flex flex-col gap-12">
+      <Section title="Icon and block header">
+        <p className="text-sm text-black-75 max-w-[820px]">
+          Reusable section header for the Insights page (Figma node
+          15232-22385). 32px leading icon + 24px gap + 24px DemiBold black H3
+          label. Pure composition — pass any{' '}
+          <code>Icon</code> as the <code>icon</code> prop and any string as{' '}
+          <code>label</code>. Defaults to <code>InterviewingIcon</code> +{' '}
+          &quot;Interviewer performance&quot;.
+        </p>
+
+        <Label>Default — InterviewingIcon + &quot;Interviewer performance&quot;</Label>
+        <IconBlockHeader />
+      </Section>
+
+      <Section title="Tool usage block">
+        <p className="text-sm text-black-75 max-w-[820px]">
+          Lime stat tile for the Insights page (Figma node 15532-23161). 224px
+          wide rounded-10 lime card with a 32px ocean icon, a 40px DemiBold
+          ocean stat, and a 14px DemiBold ocean caption. Pure presentational
+          — pass <code>icon</code>, <code>value</code>, and <code>label</code>{' '}
+          for any usage stat. Defaults to <code>HireIcon</code> + 1840000 +{' '}
+          &quot;Roles Created&quot;.
+        </p>
+
+        <Label>Default — Roles Created</Label>
+        <ToolUsageBlock />
+      </Section>
+
+      <Section title="Adoption and engagement block — Tool usage section">
+        <p className="text-sm text-black-75 max-w-[820px]">
+          1280px white rounded-20 card (Figma node 15532-23150) — composes{' '}
+          <code>IconBlockHeader</code> + Regular subtitle (indented{' '}
+          <code>pl-56</code> under the heading) + a 24px-gap row of{' '}
+          <code>ToolUsageBlock</code> tiles. Two variants: Default (Interview
+          Intelligence — 5 fixed-width 224px tiles) and non II (learning
+          platform — 6 stretch tiles via <code>stretch=true</code>, equal
+          widths inside a 1216px row). Pure composition.
+        </p>
+
+        <Label>Default — Interview Intelligence (5 fixed tiles)</Label>
+        <div className="bg-frost rounded-[20px] p-[20px] w-fit">
+          <AdoptionEngagementBlock />
+        </div>
+
+        <Label>non II — Learning platform (6 stretch tiles)</Label>
+        <div className="bg-frost rounded-[20px] p-[20px] w-fit">
+          <AdoptionEngagementBlock
+            subtitle="Track how the learning platform has been used"
+            stretch
+            tiles={[
+              { icon: <TeamIcon size={32} />,        value: '2400',   label: 'Active users' },
+              { icon: <VideoIcon size={32} />,       value: '7567.2', label: 'Hours of content watched' },
+              { icon: <UserIcon size={32} />,        value: '24 min', label: 'Avg. time spent learning/user/week' },
+              { icon: <CertificateIcon size={32} />, value: '3400',   label: 'Learning paths completed' },
+              { icon: <AiPoweredIcon size={32} />,   value: '6451',   label: 'AI activities completed' },
+              { icon: <FaceHappyIcon size={32} />,   value: '94%',    label: 'Happy learners' },
+            ]}
+          />
+        </div>
+      </Section>
+
+      <Section title="Bar graph — Hiring criteria / Risky interviews / Candidate talk ratio">
+        <p className="text-sm text-black-75 max-w-[820px]">
+          Insights bar chart (Figma node 15183-10494, 33 variants = 3 types ×
+          11 states). 1216×222 chart with a 5-row Y-axis (100/75/50/25/0%),
+          dashed horizontal + vertical gridlines, a solid 0% baseline, and up
+          to 12 bars. Each <code>type</code> swaps the bar gradient: Hiring
+          criteria → emerald → ocean (Gradient&nbsp;1), Risky interviews →
+          dark forest → lime (Gradient&nbsp;3), Candidate talk → moss → lime
+          (Gradient&nbsp;5). Hover any bar with a <code>tooltip</code> to
+          reveal the multi-line dark tooltip from the existing primitive.
+        </p>
+
+        <Label>Hiring criteria — emerald → ocean</Label>
+        <BarGraph
+          type="hiringCriteria"
+          bars={[
+            { value: 79, label: 'Software Engineer',    tooltip: 'Hiring criteria coverage: 79%\nRole name: Software Engineer\nCreated by: Tristam@socialtalent.com\nCreated date: 21 Nov 2025\nStatus: Open' },
+            { value: 92, label: 'Product Manager',      tooltip: 'Hiring criteria coverage: 92%\nRole name: Product Manager\nCreated by: Tristam@socialtalent.com\nCreated date: 21 Nov 2025\nStatus: Open' },
+            { value: 75, label: 'Sales Representative', tooltip: 'Hiring criteria coverage: 75%\nRole name: Sales Representative\nCreated by: Tristam@socialtalent.com\nCreated date: 21 Nov 2025\nStatus: Open' },
+            { value: 84, label: 'Product Designer',     tooltip: 'Hiring criteria coverage: 84%\nRole name: Product Designer\nCreated by: Tristam@socialtalent.com\nCreated date: 21 Nov 2025\nStatus: Open' },
+            { value: 84, label: 'HR manager',           tooltip: 'Hiring criteria coverage: 84%\nRole name: HR manager\nCreated by: Tristam@socialtalent.com\nCreated date: 21 Nov 2025\nStatus: Open' },
+            { value: 92, label: 'Product Designer',     tooltip: 'Hiring criteria coverage: 92%\nRole name: Product Designer\nCreated by: Tristam@socialtalent.com\nCreated date: 21 Nov 2025\nStatus: Open' },
+            { value: 75, label: 'Customer Success Rep', tooltip: 'Hiring criteria coverage: 75%\nRole name: Customer Success Rep\nCreated by: Tristam@socialtalent.com\nCreated date: 21 Nov 2025\nStatus: Open' },
+            { value: 84, label: 'Front-end Engineer',   tooltip: 'Hiring criteria coverage: 84%\nRole name: Front-end Engineer\nCreated by: Tristam@socialtalent.com\nCreated date: 21 Nov 2025\nStatus: Open' },
+          ]}
+        />
+
+        <Label>Risky interviews — dark forest → lime</Label>
+        <BarGraph
+          type="riskyInterviews"
+          bars={[
+            { value: 5,  label: 'Software Engineer',    tooltip: 'Risky behaviours: 5%\nRole name: Software Engineer' },
+            { value: 9,  label: 'Product Manager',      tooltip: 'Risky behaviours: 9%\nRole name: Product Manager' },
+            { value: 3,  label: 'Sales Representative', tooltip: 'Risky behaviours: 3%\nRole name: Sales Representative' },
+            { value: 5,  label: 'Product Designer',     tooltip: 'Risky behaviours: 5%\nRole name: Product Designer' },
+            { value: 2,  label: 'HR manager',           tooltip: 'Risky behaviours: 2%\nRole name: HR manager' },
+            { value: 13, label: 'Product Designer',     tooltip: 'Risky behaviours: 13%\nRole name: Product Designer' },
+            { value: 2,  label: 'Customer Success Rep', tooltip: 'Risky behaviours: 2%\nRole name: Customer Success Rep' },
+            { value: 3,  label: 'Front-end Engineer',   tooltip: 'Risky behaviours: 3%\nRole name: Front-end Engineer' },
+          ]}
+        />
+
+        <Label>Candidate talk ratio — moss → lime</Label>
+        <BarGraph
+          type="candidateTalk"
+          bars={[
+            { value: 43, label: 'Software Engineer',    tooltip: 'Candidate talk ratio: 43%\nRole name: Software Engineer' },
+            { value: 60, label: 'Product Manager',      tooltip: 'Candidate talk ratio: 60%\nRole name: Product Manager' },
+            { value: 51, label: 'Sales Representative', tooltip: 'Candidate talk ratio: 51%\nRole name: Sales Representative' },
+            { value: 47, label: 'Product Designer',     tooltip: 'Candidate talk ratio: 47%\nRole name: Product Designer' },
+            { value: 39, label: 'HR manager',           tooltip: 'Candidate talk ratio: 39%\nRole name: HR manager' },
+            { value: 68, label: 'Product Designer',     tooltip: 'Candidate talk ratio: 68%\nRole name: Product Designer' },
+            { value: 39, label: 'Customer Success Rep', tooltip: 'Candidate talk ratio: 39%\nRole name: Customer Success Rep' },
+            { value: 50, label: 'Front-end Engineer',   tooltip: 'Candidate talk ratio: 50%\nRole name: Front-end Engineer' },
+          ]}
+        />
+      </Section>
+
+      <Section title="Histogram — Hiring criteria / Risky interviews / Talk ratio">
+        <p className="text-sm text-black-75 max-w-[820px]">
+          Insights distribution histogram (Figma node 15591-5006, 19 variants
+          = 3 types × Default + per-bar hover tooltips). Outer wrapper stacks
+          a rotated Y-axis title (&quot;Number of interviews&quot;), the chart
+          itself (1186×222 — 30px narrower than <code>BarGraph</code> to
+          make room for the rotated title + 16px gap), and an X-axis title.
+          Bars are bin-wide: 5-bin charts use 200px cells × 160px bars
+          (close-set chunky bars); 6-bin charts use 120px cells × 120px
+          bars. Type swaps the gradient — Hiring criteria → emerald → ocean,
+          Risky interviews → dark forest → lime, Talk ratio → moss → lime.
+          Hover any bar to reveal its tooltip.
+        </p>
+
+        <Label>Hiring criteria — coverage rate distribution</Label>
+        <Histogram
+          type="hiringCriteria"
+          yMax={300}
+          yLabels={[300, 225, 150, 75, 0]}
+          yAxisTitle="Number of interviews"
+          xAxisTitle="Coverage rate"
+          bars={[
+            { binLabel: '< 40%',    value: 19,  tooltip: '27/612 interviews' },
+            { binLabel: '40–55%',   value: 53,  tooltip: '53/612 interviews' },
+            { binLabel: '55–70%',   value: 105, tooltip: '105/612 interviews' },
+            { binLabel: '70–85%',   value: 116, tooltip: '116/612 interviews' },
+            { binLabel: '85–100%',  value: 254, tooltip: '254/612 interviews' },
+          ]}
+        />
+
+        <Label>Risky interviews — red-flag count distribution</Label>
+        <Histogram
+          type="riskyInterviews"
+          yMax={640}
+          yLabels={[640, 480, 320, 160, 0]}
+          yAxisTitle="Number of interviews"
+          xAxisTitle="Number of red flags"
+          bars={[
+            { binLabel: '0',   value: 564, tooltip: '564/612 interviews' },
+            { binLabel: '1',   value: 33,  tooltip: '33/612 interviews' },
+            { binLabel: '2',   value: 21,  tooltip: '21/612 interviews' },
+            { binLabel: '3',   value: 12,  tooltip: '12/612 interviews' },
+            { binLabel: '4',   value: 9,   tooltip: '9/612 interviews' },
+            { binLabel: '5+',  value: 6,   tooltip: '6/612 interviews' },
+          ]}
+        />
+
+        <Label>Candidate talk ratio — distribution</Label>
+        <Histogram
+          type="candidateTalk"
+          yMax={300}
+          yLabels={[300, 225, 150, 75, 0]}
+          yAxisTitle="Number of interviews"
+          xAxisTitle="Candidate talk ratio"
+          bars={[
+            { binLabel: '< 40%',    value: 37,  tooltip: '37/612 interviews' },
+            { binLabel: '40–55%',   value: 60,  tooltip: '60/612 interviews' },
+            { binLabel: '55–70%',   value: 85,  tooltip: '85/612 interviews' },
+            { binLabel: '70–85%',   value: 92,  tooltip: '92/612 interviews' },
+            { binLabel: '85–100%',  value: 240, tooltip: '240/612 interviews' },
+          ]}
+        />
+      </Section>
+
+      <Section title="Interview metrics — top block nav">
+        <p className="text-sm text-black-75 max-w-[820px]">
+          Interview metrics top row (Figma node 15536-1326, 4 variants —
+          Default + 3 hover states for the per-tile info tooltip). 768px
+          row of three 240px pear cards with a 68px percentage progress
+          ring, an Info icon with hover tooltip, and a 14px Regular
+          caption. Reuses the existing{' '}
+          <code>InterviewMetricsBlock size=&quot;long&quot;</code> — the risky
+          tile uses <code>tone=&quot;negative&quot;</code> for the red arc.
+        </p>
+
+        <Label>Default — hover any info icon to reveal the tooltip</Label>
+        <InterviewMetricsBlock
+          size="long"
+          items={[
+            {
+              progress: 84,
+              label: 'Average hiring plan coverage rate.',
+              tooltip: '% of interview guide focus areas covered during an interview on average',
+            },
+            {
+              progress: 7.6,
+              tone: 'negative',
+              label: 'Interviews with risky behaviours.',
+              tooltip: '% of interviews where risky questions were asked or risky behaviours displayed',
+            },
+            {
+              progress: 52,
+              label: 'Average candidate talk ratio.',
+              tooltip: '% of time candidates talked during an interview on average',
+            },
+          ]}
+        />
+      </Section>
+
+      <Section title="Prev / Next row — chart paginator">
+        <p className="text-sm text-black-75 max-w-[820px]">
+          1216px paginator row used inside <code>InterviewQualityBlock</code>{' '}
+          (Figma node 16174-29452, 3 variants).{' '}
+          <code>position=&quot;first&quot;</code> → just &quot;Next →&quot;
+          right-aligned (justify-end).{' '}
+          <code>position=&quot;middle&quot;</code> → &quot;← Prew&quot; left
+          + &quot;Next →&quot; right (justify-between).{' '}
+          <code>position=&quot;last&quot;</code> → just &quot;← Prew&quot;,
+          left-aligned (also justify-between, single child sits at the
+          start). Each CTA is a 12px DemiBold black ghost button (px-16 /
+          py-8 / rounded-4) with the project arrow icons. Spelling
+          (&quot;Prew&quot;) preserved from Figma.
+        </p>
+
+        <Label>position=&quot;first&quot; — Next only (right-aligned)</Label>
+        <PrevNextRow position="first" />
+
+        <Label>position=&quot;middle&quot; — Prev + Next (justify-between)</Label>
+        <PrevNextRow position="middle" />
+
+        <Label>position=&quot;last&quot; — Prev only (left-aligned)</Label>
+        <PrevNextRow position="last" />
+      </Section>
+
+      <Section title="Interview quality — full performance block (5 variants)">
+        <p className="text-sm text-black-75 max-w-[820px]">
+          1280px page-section card (Figma node 15183-10922, 5 variants =
+          3 types × Toggle on/off). Composes <code>IconBlockHeader</code> +{' '}
+          <code>InterviewMetricsBlock size=&quot;long&quot;</code> + 3
+          chart sections (each: H4 title + caption + chart). Type{' '}
+          <code>roles</code> uses 3 <code>BarGraph</code>s,{' '}
+          <code>rolesMore</code> adds a ghost &quot;Next →&quot; link below
+          each chart, <code>frequency</code> swaps in 3{' '}
+          <code>Histogram</code>s. Setting <code>toggle</code> reveals the
+          existing <code>ViewByToggle</code> in the top-right of the header
+          (uncontrolled by default; pass <code>toggleValue</code>/
+          <code>onToggleChange</code> to control). Pure composition — no new
+          primitives.
+        </p>
+
+        <Label>Type=Roles, Toggle=No</Label>
+        <div className="bg-frost rounded-[20px] p-[20px] w-fit">
+          <InterviewQualityBlock type="roles" />
+        </div>
+
+        <Label>Type=Roles more, Toggle=No (Next link below each chart)</Label>
+        <div className="bg-frost rounded-[20px] p-[20px] w-fit">
+          <InterviewQualityBlock type="rolesMore" />
+        </div>
+
+        <Label>Type=Frequency, Toggle=Yes (Histograms)</Label>
+        <div className="bg-frost rounded-[20px] p-[20px] w-fit">
+          <InterviewQualityBlock type="frequency" toggle />
+        </div>
+
+        <Label>Type=Roles, Toggle=Yes (BarGraphs + toggle in header)</Label>
+        <div className="bg-frost rounded-[20px] p-[20px] w-fit">
+          <InterviewQualityBlock type="roles" toggle />
+        </div>
+
+        <Label>Type=Roles more, Toggle=Yes</Label>
+        <div className="bg-frost rounded-[20px] p-[20px] w-fit">
+          <InterviewQualityBlock type="rolesMore" toggle />
+        </div>
+      </Section>
+    </div>
+  )
+}
 
 function MyPagesTab() {
   const [notifTab, setNotifTab] = useState('All')
