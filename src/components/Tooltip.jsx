@@ -44,7 +44,7 @@ export default function Tooltip({
           and long text wraps at the 340/280 cap instead of collapsing to the
           narrowest word (which happens in absolute-positioned parents). */}
       <div className={`${bubbleBg} rounded-[5px] mb-[-10px] relative z-10 shrink-0 w-max ${isSmall ? 'px-3 py-2 max-w-[280px]' : 'px-4 py-3 max-w-[340px]'}`}>
-        <p className={`m-0 leading-[14px] ${bubbleText} ${isSmall ? 'text-xxs font-medium' : 'text-xs font-medium'}`}>
+        <p className={`m-0 leading-[14px] whitespace-pre-line ${bubbleText} ${isSmall ? 'text-xxs font-medium' : 'text-xs font-medium'}`}>
           {text}
         </p>
       </div>

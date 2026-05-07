@@ -31,7 +31,7 @@ import playerVideoSrc from './prototype-videos/Moving Through Stress as a Manage
 import EricssonSvg from './Icons/svg/other-company-logos/ericsson.svg?react'
 import AccentureSvg from './Icons/svg/other-company-logos/accenture.svg?react'
 import {
-  Button, RoundFilledButton, NpsSmileyButton, MoveButton, TabButton, FilterButton, Checkbox, RadioButton, CheckItem, SearchTag, AlertBadge, ProgressCircle, ItemsPerPage, Scrollbar, Tooltip, Toggle, ContentFilter, ProgressBadge, Pagination, ProgressBar, InfoBar, BrowserDownloadButton, SurveyOption, LoadSpinner, CarouselDots, IconActionButton, AccessIndicator, PerformanceCard, PresentedByBadge, OnboardingChoice, ContentMetaRow, Avatar, StepIndicator, PresenterImageCircle, FilterApply, Dropdown, DropdownList, UserRow, DropdownMenuItem, DropdownMenu, SearchInput, TextInput, DateInput, CalendarDate, CalendarDayOfWeek, CalendarMonthButton, CalendarYearButton, CalendarDropdownItem, CalendarDropdown, CalendarHeader, Calendar, DatePicker, LoginInput, Popup, Message, DateRangePopup, InterviewMethodBlock, InterviewRoundBlock, InterviewAddCandidateBlock, InterviewCandidateBlock, LaunchInterviewPopup, SidebarOption, SidebarSubOption, SidebarSection, Sidebar, AiChatSidebar, NavbarItem, NavBlock, AskCara, MenuRow, NavbarDropdownItem, NavbarDropdown, Navbar, ViewByToggle, WeeklyGoalBlock, WeeklyGoalCard, SearchLearningBlock, FilterDropdown, FilterBar, PageHeader, OnboardingBackground, LoginFooter, LanguageSelector, LoginSignupPanel, FreeTrialBlock, HomeGreeting, HomeBlock, InterviewMetricsBlock, HiringBlock, ResumeLearning, AssignedLearningBlock, LearnAssignedBlock, ResumeContentBlock, NewestContentCarousel, InsightsRow, SortButton, InterviewFeedbackBlock, InterviewPerformanceBlock, RoleHeader, RolesBlock, DotsMenu, RolesPanel, CandidateHeader, CandidateBlock, CoPilotHeader, ConsentBlock, CoPilotContentBlock, CoPilotScoringPanel, CoPilotSection, InterviewCompleteButton, TalkingIndicator, RecordingComponent, InPersonInterviewHeader, InPersonHintBlock, InPersonNotes, InPersonInterviewBlock, CandidateNavRow, SpiderChartBlock, PostReviewBlock, ReviewQACard, ThinkingIndicator, CaraChatMessage, CaraChatInput, AiPoweredActivity, TalkingBlock, VoiceBackgroundAnimation, TalkingToCara, ContentMetaTitle, NewContentBlock, FadeBackground, QuizChallengeBackground, ExploreFilterBar, ExploreBlock, ExploreHoverBar, PresenterWindow, ExploreContentBlock, PracticeBlock, ActivityBlock, PracticeHubTabBlock, ScoringBadge, InterviewPlanTabs, InterviewPlanTopbar, ScoringRubric, InterviewContentBlock, InterviewPlanBlock, PlayerHeader, CloseOpenArrows, PlayerNavToggle, LearningItem, CourseBlockNumberCircle, CourseBlock, MissionBlockArrows, ChallengeBlock, MissionBlock, PlayerSidebar, PlayerChoice, Volume, Speed, CcLanguageChoice, Fullscreen as FullscreenControl, PlayerHoverControlBar, Player, PlayerWithSidebar, LearningCard, Trailer, PlayerActionsMenu, PlayerTabs, Transcript, AddComment, Comment, IntroQuizChallenge, QuizAnswerOption, QuizQuestionResult, QuizMaxedOutMessage, FeedbackHeader, LearningBlockFeedback, FeedbackBlock, AchievementBlock, NotificationsTabBar, MyNotificationsBlock, CoworkersNotificationBlock
+  Button, RoundFilledButton, NpsSmileyButton, MoveButton, TabButton, FilterButton, Checkbox, RadioButton, CheckItem, SearchTag, AlertBadge, ProgressCircle, ItemsPerPage, Scrollbar, Tooltip, Toggle, ContentFilter, ProgressBadge, Pagination, ProgressBar, InfoBar, BrowserDownloadButton, SurveyOption, LoadSpinner, CarouselDots, IconActionButton, AccessIndicator, PerformanceCard, PresentedByBadge, OnboardingChoice, ContentMetaRow, Avatar, StepIndicator, PresenterImageCircle, FilterApply, Dropdown, DropdownList, UserRow, DropdownMenuItem, DropdownMenu, SearchInput, TextInput, DateInput, CalendarDate, CalendarDayOfWeek, CalendarMonthButton, CalendarYearButton, CalendarDropdownItem, CalendarDropdown, CalendarHeader, Calendar, DatePicker, LoginInput, Popup, Message, DateRangePopup, InterviewMethodBlock, InterviewRoundBlock, InterviewAddCandidateBlock, InterviewCandidateBlock, LaunchInterviewPopup, SidebarOption, SidebarSubOption, SidebarSection, Sidebar, AiChatSidebar, NavbarItem, NavBlock, AskCara, MenuRow, NavbarDropdownItem, NavbarDropdown, Navbar, ViewByToggle, WeeklyGoalBlock, WeeklyGoalCard, SearchLearningBlock, FilterDropdown, FilterBar, PageHeader, OnboardingBackground, LoginFooter, LanguageSelector, LoginSignupPanel, FreeTrialBlock, HomeGreeting, HomeBlock, InterviewMetricsBlock, HiringBlock, ResumeLearning, AssignedLearningBlock, LearnAssignedBlock, ResumeContentBlock, NewestContentCarousel, InsightsRow, SortButton, InterviewFeedbackBlock, InterviewPerformanceBlock, RoleHeader, RolesBlock, DotsMenu, RolesPanel, CandidateHeader, CandidateBlock, CoPilotHeader, ConsentBlock, CoPilotContentBlock, CoPilotScoringPanel, CoPilotSection, InterviewCompleteButton, TalkingIndicator, RecordingComponent, InPersonInterviewHeader, InPersonHintBlock, InPersonNotes, InPersonInterviewBlock, CandidateNavRow, SpiderChartBlock, PostReviewBlock, ReviewQACard, ThinkingIndicator, CaraChatMessage, CaraChatInput, AiPoweredActivity, TalkingBlock, VoiceBackgroundAnimation, TalkingToCara, ContentMetaTitle, NewContentBlock, FadeBackground, QuizChallengeBackground, ExploreFilterBar, ExploreBlock, ExploreHoverBar, PresenterWindow, ExploreContentBlock, PracticeBlock, ActivityBlock, PracticeHubTabBlock, ScoringBadge, InterviewPlanTabs, InterviewPlanTopbar, ScoringRubric, InterviewContentBlock, InterviewPlanBlock, PlayerHeader, CloseOpenArrows, PlayerNavToggle, LearningItem, CourseBlockNumberCircle, CourseBlock, MissionBlockArrows, ChallengeBlock, MissionBlock, PlayerSidebar, PlayerChoice, Volume, Speed, CcLanguageChoice, Fullscreen as FullscreenControl, PlayerHoverControlBar, Player, PlayerWithSidebar, LearningCard, Trailer, PlayerActionsMenu, PlayerTabs, Transcript, AddComment, Comment, IntroQuizChallenge, QuizAnswerOption, QuizQuestionResult, QuizMaxedOutMessage, FeedbackHeader, LearningBlockFeedback, FeedbackBlock, AchievementBlock, NotificationsTabBar, MyNotificationsBlock, CoworkersNotificationBlock, LeaderboardHeader, LeaderboardBlock, LeaderboardCard, NextLevelProgressBlock, LeaderboardSlideIn, SkillsPointBlock, SkillsProgressBarBlock, MyProgressInfoBlock, AssignedLearningInfoBlock, MyLearningProgressBlock, LatestAchievementsBlock
 } from './components'
 import {
   StIcon, LogoHorizontal, LogoTextUnder, BetaIcon,
@@ -180,6 +180,8 @@ function ColoursTab() {
           <Swatch name="forest" hex="#124035" />
           <Swatch name="pistache" hex="#CBE8C5" isLight />
           <Swatch name="pear" hex="#E2FFDC" isLight />
+          <Swatch name="snow" hex="#F2F6F2" isLight />
+          <Swatch name="black-2-5" hex="#EDEDED" isLight />
         </div>
       </Section>
 
@@ -10235,7 +10237,299 @@ function MyPagesTab() {
           </div>
         </div>
       </Section>
+
+      <LeaderboardHeaderSection />
     </div>
+  )
+}
+
+function LeaderboardHeaderSection() {
+  const [metric, setMetric] = useState('Points')
+  const [period, setPeriod] = useState('Year to date')
+
+  return (
+    <Section title="Leaderboard header — title + sort selectors">
+      <p className="text-sm text-black-75 max-w-[820px]">
+        Compact 515×169 white panel header (Figma node 1759-1410). 28×28{' '}
+        <code>IconActionButton</code> with a right arrow at top-left
+        (lime hover + "Hide leaderboard" tooltip), H3 "Leaderboard"
+        heading, and a 4px-gap row of two 186px{' '}
+        <code>FilterDropdown</code> single-select triggers
+        (metric · period). Reuses the canonical filter dropdown so the
+        closed white + black-border / open emerald + white-text states
+        stay aligned with the rest of the system; the standard frost-row
+        popup hangs below the active trigger. Only one panel is open at
+        a time.
+      </p>
+
+      <Label>Interactive — metric: <span className="font-demibold text-black">{metric}</span> · period: <span className="font-demibold text-black">{period}</span></Label>
+      <div className="bg-frost rounded-[20px] p-[40px] w-fit">
+        <LeaderboardHeader
+          metric={metric}
+          onMetricChange={setMetric}
+          period={period}
+          onPeriodChange={setPeriod}
+          onHide={() => {}}
+        />
+      </div>
+
+      <h2 className="text-h3 font-demibold text-black pt-8">Leaderboard block — entry row</h2>
+      <p className="text-sm text-black-75 max-w-[820px]">
+        Single 60px-tall leaderboard row (Figma node 1719-2533, 12 variants
+        = 4 types × 3 states). The state drives the border colour, rank
+        colour, and trend indicator: <span className="font-demibold text-emerald">Up</span> = emerald +{' '}
+        <code>ArrowUpIcon</code>, <span className="font-demibold text-stop">Down</span> = stop +{' '}
+        <code>ArrowDownIcon</code>, Neutral = black + 16px{' '}
+        <code>bg-black-10</code> filled disc. The four types swap the
+        left cluster: <code>home</code> (27px circle + 154px wrapping
+        name), <code>fullBoard</code> (411px wide, justify-between,
+        nowrap name), <code>myProgress</code> (270px left column with
+        231px name), <code>emailReport</code> (no circle — bold 44px
+        rank + 263px Regular name). Points stay Montserrat Medium 12px
+        black across every variant.
+      </p>
+
+      <div className="grid grid-cols-[max-content_max-content_max-content_max-content] gap-x-[24px] gap-y-[16px] w-fit">
+        <Label>Home</Label>
+        <Label>Full board</Label>
+        <Label>My progress</Label>
+        <Label>Email report</Label>
+
+        <LeaderboardBlock type="home" state="up" />
+        <LeaderboardBlock type="fullBoard" state="up" />
+        <LeaderboardBlock type="myProgress" state="up" />
+        <LeaderboardBlock type="emailReport" state="up" />
+
+        <LeaderboardBlock type="home" state="down" />
+        <LeaderboardBlock type="fullBoard" state="down" />
+        <LeaderboardBlock type="myProgress" state="down" />
+        <LeaderboardBlock type="emailReport" state="down" />
+
+        <LeaderboardBlock type="home" state="neutral" />
+        <LeaderboardBlock type="fullBoard" state="neutral" />
+        <LeaderboardBlock type="myProgress" state="neutral" />
+        <LeaderboardBlock type="emailReport" state="neutral" />
+      </div>
+
+      <h2 className="text-h3 font-demibold text-black pt-8">Leaderboard card — My progress widget</h2>
+      <p className="text-sm text-black-75 max-w-[820px]">
+        411×461 leaderboard widget for the My progress page (Figma node
+        1789-2384, 2 variants: Default / dropdown open). Composes the
+        H4 "Leaderboard" heading + 186px <code>FilterDropdown</code>{' '}
+        period selector at the top, a stack of 5{' '}
+        <code>LeaderboardBlock</code> rows
+        (<code>type="myProgress"</code>) with 8px gaps, and a bottom-right
+        "Full leaderboard" link in <code>text-link</code> blue. The
+        FilterDropdown's right edge aligns with the row-stack right
+        edge (the H4 sits 6px inset further from the left, matching
+        the Figma <code>+3px</code> centring shift on the header row).
+      </p>
+
+      <Label>Default — period: Year to date</Label>
+      <div className="bg-frost rounded-[20px] p-[40px] w-fit">
+        <LeaderboardCard onViewFull={() => {}} />
+      </div>
+
+      <h2 className="text-h3 font-demibold text-black pt-8">Next level progress block</h2>
+      <p className="text-sm text-black-75 max-w-[820px]">
+        411×580 white "Next level progress" widget (Figma node 1808-2343,
+        2 variants: Default / Co branding 616px). H4 heading + a top frost
+        panel with a 16px fully-rounded <code>ProgressBar</code> +
+        emerald 56×36 level badge (white <code>StIcon</code> + level
+        number) + caption. Below: "To reach Level N you need to:" sub-
+        heading and a stack of 3 frost task panels (Badges / Points /
+        Weekly Goals) — each with a 16px progress bar, optional 36px
+        trailing icon (<code>MissionBadgeIcon</code> /{' '}
+        <code>GoalIcon</code>), and a 12px caption. Points caption uses
+        Montserrat Bold per Figma. Bottom-right blue "More info" link.
+      </p>
+
+      <div className="flex flex-wrap gap-[40px] bg-frost rounded-[20px] p-[40px] w-fit">
+        <div className="flex flex-col gap-[12px]">
+          <Label>Default · 411×580</Label>
+          <NextLevelProgressBlock onMoreInfo={() => {}} />
+        </div>
+        <div className="flex flex-col gap-[12px]">
+          <Label>Co branding · 411×616</Label>
+          <NextLevelProgressBlock coBranding onMoreInfo={() => {}} />
+        </div>
+      </div>
+
+      <LeaderboardSlideInSection />
+
+      <h2 className="text-h3 font-demibold text-black pt-8">Skills point block — title + improve CTA</h2>
+      <p className="text-sm text-black-75 max-w-[820px]">
+        Compact skill / point summary block (Figma node 1808-2557).
+        16px DemiBold title + 1px-gap 12px DemiBold subtitle (e.g.
+        "0 total points") + 12px gap + outlined emerald{' '}
+        <code>Button variant="secondary" size="small"</code> with{' '}
+        <code>ArrowRightIcon</code> — matches the Figma CTA 1:1 (12px
+        text / 12px gap / 12px arrow / 4px radius / emerald ring).
+      </p>
+
+      <div className="flex flex-wrap gap-[40px] bg-frost rounded-[20px] p-[40px] w-fit">
+        <SkillsPointBlock onImprove={() => {}} />
+        <SkillsPointBlock title="Communication" subtitle="120 total points" onImprove={() => {}} />
+        <SkillsPointBlock title="Critical thinking" subtitle="2.4k total points" onImprove={() => {}} />
+      </div>
+
+      <h2 className="text-h3 font-demibold text-black pt-8">Skills progress bar block — bar segment</h2>
+      <p className="text-sm text-black-75 max-w-[820px]">
+        30×212 segment of a skills progress bar (Figma node 1811-2643,
+        4 variants: 2 colours × 2 end-shapes). Default <code>moss</code>{' '}
+        fill (Figma's <code>#659A7E</code>, hard-coded — see component
+        notes for the discrepancy with the global <code>moss</code>{' '}
+        token); <code>hover</code> swaps to <code>pistache</code>;{' '}
+        <code>rounded</code> applies a 15px right-end radius for the
+        last segment in a stack.
+      </p>
+
+      <div className="flex flex-col gap-[8px] bg-white rounded-[20px] p-[40px] w-fit">
+        <Label>1. Default — moss + square</Label>
+        <SkillsProgressBarBlock />
+        <Label>2. Hover — pistache + square</Label>
+        <SkillsProgressBarBlock hover />
+        <Label>3. Rounded — moss + 15px right radius</Label>
+        <SkillsProgressBarBlock rounded />
+        <Label>4. Rounded hover — pistache + 15px right radius</Label>
+        <SkillsProgressBarBlock hover rounded />
+      </div>
+
+      <h2 className="text-h3 font-demibold text-black pt-8">My progress info block — Skill Points panel</h2>
+      <p className="text-sm text-black-75 max-w-[820px]">
+        845×761 "Skill Points" panel for the My-progress page (Figma
+        node 1822-2206). Composes the H4 + <code>InfoIcon</code>{' '}
+        header, 5 <code>SkillsPointBlock</code> entries on the left
+        (Career Mobility / DEI / Hiring / Leadership / Onboarding),
+        and a horizontal stacked bar chart on the right —{' '}
+        <code>SkillsProgressBarBlock</code> segments separated by
+        explicit 2px white dividers, last segment in every row{' '}
+        <code>rounded</code>. 6 vertical 1px <code>black-25</code>{' '}
+        gridlines span the full chart with 10px DemiBold axis labels
+        below (0 / 660 / 1320 / 1980 / 2640 / 3300).
+      </p>
+
+      <Label>Default</Label>
+      <div className="bg-frost rounded-[20px] p-[40px] w-fit">
+        <MyProgressInfoBlock onImprove={() => {}} />
+      </div>
+
+      <h2 className="text-h3 font-demibold text-black pt-8">Assigned learning info block — Home (18 variants)</h2>
+      <p className="text-sm text-black-75 max-w-[820px]">
+        413px self-contained metadata + progress block (Figma node
+        1724-3179). Covers all 18 variants: <code>type</code>{' '}
+        (<code>learningPath</code> / <code>program</code>) ×{' '}
+        <code>state</code> (<code>start</code> /{' '}
+        <code>ongoing</code> / <code>complete</code>) × modifier
+        (default / <code>beta</code> / <code>brand</code>). Composes
+        the canonical <code>ProgressBar</code>,{' '}
+        <code>ClockIcon</code>, <code>MissionBadgeIcon</code> /{' '}
+        <code>LearningPathIcon</code>, <code>BetaIcon</code>, and{' '}
+        <code>PresentedByBadge</code> — no new visual primitives. The
+        <code>brand</code> variant swaps the eyebrow into the
+        co-brand layout (PresentedByBadge + 40px vertical divider +
+        2-line eyebrow above the H4 title).
+      </p>
+
+      <div className="grid grid-cols-2 gap-x-[60px] gap-y-[48px] w-fit">
+        <div className="flex flex-col gap-[12px]"><Label>LP · Start · Default</Label>
+          <AssignedLearningInfoBlock /></div>
+        <div className="flex flex-col gap-[12px]"><Label>Program · Start · Default</Label>
+          <AssignedLearningInfoBlock type="program" timeLeft="7 hr 45 mins left" /></div>
+
+        <div className="flex flex-col gap-[12px]"><Label>LP · Ongoing · Default</Label>
+          <AssignedLearningInfoBlock state="ongoing" /></div>
+        <div className="flex flex-col gap-[12px]"><Label>Program · Ongoing · Default</Label>
+          <AssignedLearningInfoBlock type="program" state="ongoing" timeLeft="3 hr 50 mins left" /></div>
+
+        <div className="flex flex-col gap-[12px]"><Label>LP · Complete · Default</Label>
+          <AssignedLearningInfoBlock state="complete" /></div>
+        <div className="flex flex-col gap-[12px]"><Label>Program · Complete · Default</Label>
+          <AssignedLearningInfoBlock type="program" state="complete" /></div>
+
+        <div className="flex flex-col gap-[12px]"><Label>LP · Start · Beta</Label>
+          <AssignedLearningInfoBlock beta title="Licensed Interviewer: AI-Powered Exercises" timeLeft="45 mins left" /></div>
+        <div className="flex flex-col gap-[12px]"><Label>Program · Start · Beta</Label>
+          <AssignedLearningInfoBlock type="program" beta title="Licensed Interviewer: AI-Powered Exercises" timeLeft="45 mins left" /></div>
+
+        <div className="flex flex-col gap-[12px]"><Label>LP · Start · Brand (Ericsson)</Label>
+          <AssignedLearningInfoBlock brand="ericsson" timeLeft="45 mins left" /></div>
+        <div className="flex flex-col gap-[12px]"><Label>Program · Complete · Brand (Accenture)</Label>
+          <AssignedLearningInfoBlock type="program" state="complete" brand="accenture" /></div>
+      </div>
+
+      <h2 className="text-h3 font-demibold text-black pt-8">My learning progress block — assigned-learning card</h2>
+      <p className="text-sm text-black-75 max-w-[820px]">
+        845px white card (Figma node 1788-5903) wrapping the
+        metadata-only <code>AssignedLearningInfoBlock</code> on the
+        left + a vertical column of two CTAs on the right: ghost
+        "More info" pinned top-right and primary emerald "Resume my
+        learning" pinned bottom-right (white-circle/emerald-triangle
+        play glyph — same two-tone override as <code>Trailer</code>{' '}
+        and <code>MyNotificationsBlock</code>). All info-block props
+        are forwarded so callers can configure the metadata without
+        piercing past this wrapper.
+      </p>
+
+      <div className="flex flex-col gap-[24px] bg-frost rounded-[20px] p-[40px] w-fit">
+        <Label>Default · Start · Learning path</Label>
+        <MyLearningProgressBlock onMoreInfo={() => {}} onResume={() => {}} />
+
+        <Label>Ongoing · Learning path</Label>
+        <MyLearningProgressBlock state="ongoing" onMoreInfo={() => {}} onResume={() => {}} />
+      </div>
+
+      <h2 className="text-h3 font-demibold text-black pt-8">Latest achievements block — gallery card</h2>
+      <p className="text-sm text-black-75 max-w-[820px]">
+        1280px white card (Figma node 1871-28489) wrapping a 6-up
+        responsive grid of <code>AchievementBlock</code> cards
+        (Certificate / Badge alternating per the Figma sample). Each
+        card carries a 5px diffuse "Drop-1" shadow so they lift off
+        the white surface. Header pairs an H4 + <code>InfoIcon</code>{' '}
+        on the left with a 186px <code>FilterDropdown</code>{' '}
+        ("All") on the right; bottom-right footer CTA is an outlined
+        ocean <code>Button</code> ("More Badges, Certificates" with{' '}
+        <code>ArrowRightIcon</code>).
+      </p>
+
+      <Label>Default — All filter, 6 sample achievements</Label>
+      <div className="bg-frost rounded-[20px] p-[40px] w-fit">
+        <LatestAchievementsBlock onMoreClick={() => {}} />
+      </div>
+    </Section>
+  )
+}
+
+function LeaderboardSlideInSection() {
+  const [metric, setMetric] = useState('Points')
+  const [period, setPeriod] = useState('Year to date')
+
+  return (
+    <>
+      <h2 className="text-h3 font-demibold text-black pt-8">Leaderboard slide-in — full leaderboard fold-out</h2>
+      <p className="text-sm text-black-75 max-w-[820px]">
+        515px-wide right-side slide-in (Figma node 1759-2758). In
+        production the panel uses <code>position: fixed</code> with{' '}
+        <code>h-screen</code> and slides in from the right edge
+        (Escape / right-arrow closes); for this design-system
+        showcase we render it inline via the <code>embedded</code>{' '}
+        prop at <code>h-[840px]</code> so it can sit alongside other
+        components. Composes the existing{' '}
+        <code>LeaderboardHeader</code> at the top + a scrollable
+        column of <code>LeaderboardBlock type="fullBoard"</code> rows
+        + an overlay <code>Scrollbar</code>.
+      </p>
+
+      <Label>Embedded preview — metric: <span className="font-demibold text-black">{metric}</span> · period: <span className="font-demibold text-black">{period}</span></Label>
+      <LeaderboardSlideIn
+        embedded
+        className="h-[840px]"
+        metric={metric}
+        onMetricChange={setMetric}
+        period={period}
+        onPeriodChange={setPeriod}
+      />
+    </>
   )
 }
 
