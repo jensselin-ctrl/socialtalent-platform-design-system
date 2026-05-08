@@ -21,7 +21,7 @@ module.exports = {
         pistache: "#CBE8C5",
         pear:     "#E2FFDC",
         snow:     "#F2F6F2",
-        "black-2-5": "#EDEDED",
+        "black-2-5": "#F3F3F2",
 
         // Black scale
         "black-75": "#545452",

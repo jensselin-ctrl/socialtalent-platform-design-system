@@ -31,7 +31,7 @@ import playerVideoSrc from './prototype-videos/Moving Through Stress as a Manage
 import EricssonSvg from './Icons/svg/other-company-logos/ericsson.svg?react'
 import AccentureSvg from './Icons/svg/other-company-logos/accenture.svg?react'
 import {
-  Button, RoundFilledButton, NpsSmileyButton, MoveButton, TabButton, FilterButton, Checkbox, RadioButton, CheckItem, SearchTag, AlertBadge, ProgressCircle, ItemsPerPage, Scrollbar, Tooltip, Toggle, ContentFilter, ProgressBadge, Pagination, ProgressBar, InfoBar, BrowserDownloadButton, SurveyOption, LoadSpinner, CarouselDots, IconActionButton, AccessIndicator, PerformanceCard, PresentedByBadge, OnboardingChoice, ContentMetaRow, Avatar, StepIndicator, PresenterImageCircle, FilterApply, Dropdown, DropdownList, UserRow, DropdownMenuItem, DropdownMenu, SearchInput, TextInput, DateInput, CalendarDate, CalendarDayOfWeek, CalendarMonthButton, CalendarYearButton, CalendarDropdownItem, CalendarDropdown, CalendarHeader, Calendar, DatePicker, LoginInput, Popup, Message, DateRangePopup, InterviewMethodBlock, InterviewRoundBlock, InterviewAddCandidateBlock, InterviewCandidateBlock, LaunchInterviewPopup, SidebarOption, SidebarSubOption, SidebarSection, Sidebar, AiChatSidebar, NavbarItem, NavBlock, AskCara, MenuRow, NavbarDropdownItem, NavbarDropdown, Navbar, ViewByToggle, WeeklyGoalBlock, WeeklyGoalCard, SearchLearningBlock, FilterDropdown, FilterBar, PageHeader, OnboardingBackground, LoginFooter, LanguageSelector, LoginSignupPanel, FreeTrialBlock, HomeGreeting, HomeBlock, InterviewMetricsBlock, HiringBlock, ResumeLearning, AssignedLearningBlock, LearnAssignedBlock, ResumeContentBlock, NewestContentCarousel, InsightsRow, SortButton, InterviewFeedbackBlock, InterviewPerformanceBlock, RoleHeader, RolesBlock, DotsMenu, RolesPanel, CandidateHeader, CandidateBlock, CoPilotHeader, ConsentBlock, CoPilotContentBlock, CoPilotScoringPanel, CoPilotSection, InterviewCompleteButton, TalkingIndicator, RecordingComponent, InPersonInterviewHeader, InPersonHintBlock, InPersonNotes, InPersonInterviewBlock, CandidateNavRow, SpiderChartBlock, PostReviewBlock, ReviewQACard, ThinkingIndicator, CaraChatMessage, CaraChatInput, AiPoweredActivity, TalkingBlock, VoiceBackgroundAnimation, TalkingToCara, ContentMetaTitle, NewContentBlock, FadeBackground, QuizChallengeBackground, ExploreFilterBar, ExploreBlock, ExploreHoverBar, PresenterWindow, ExploreContentBlock, PracticeBlock, ActivityBlock, PracticeHubTabBlock, ScoringBadge, InterviewPlanTabs, InterviewPlanTopbar, ScoringRubric, InterviewContentBlock, InterviewPlanBlock, PlayerHeader, CloseOpenArrows, PlayerNavToggle, LearningItem, CourseBlockNumberCircle, CourseBlock, MissionBlockArrows, ChallengeBlock, MissionBlock, PlayerSidebar, PlayerChoice, Volume, Speed, CcLanguageChoice, Fullscreen as FullscreenControl, PlayerHoverControlBar, Player, PlayerWithSidebar, LearningCard, Trailer, PlayerActionsMenu, PlayerTabs, Transcript, AddComment, Comment, IntroQuizChallenge, QuizAnswerOption, QuizQuestionResult, QuizMaxedOutMessage, FeedbackHeader, LearningBlockFeedback, FeedbackBlock, AchievementBlock, NotificationsTabBar, MyNotificationsBlock, CoworkersNotificationBlock, LeaderboardHeader, LeaderboardBlock, LeaderboardCard, NextLevelProgressBlock, LeaderboardSlideIn, SkillsPointBlock, SkillsProgressBarBlock, MyProgressInfoBlock, AssignedLearningInfoBlock, MyLearningProgressBlock, LatestAchievementsBlock, IconBlockHeader, ToolUsageBlock, AdoptionEngagementBlock, BarGraph, Histogram, PrevNextRow, InterviewQualityBlock
+  Button, RoundFilledButton, NpsSmileyButton, MoveButton, TabButton, FilterButton, Checkbox, RadioButton, CheckItem, SearchTag, AlertBadge, ProgressCircle, ItemsPerPage, Scrollbar, Tooltip, Toggle, ContentFilter, ProgressBadge, Pagination, ProgressBar, InfoBar, BrowserDownloadButton, SurveyOption, LoadSpinner, CarouselDots, IconActionButton, AccessIndicator, PerformanceCard, PresentedByBadge, OnboardingChoice, ContentMetaRow, Avatar, StepIndicator, PresenterImageCircle, FilterApply, Dropdown, DropdownList, UserRow, DropdownMenuItem, DropdownMenu, SearchInput, TextInput, DateInput, CalendarDate, CalendarDayOfWeek, CalendarMonthButton, CalendarYearButton, CalendarDropdownItem, CalendarDropdown, CalendarHeader, Calendar, DatePicker, LoginInput, Popup, Message, DateRangePopup, InterviewMethodBlock, InterviewRoundBlock, InterviewAddCandidateBlock, InterviewCandidateBlock, LaunchInterviewPopup, SidebarOption, SidebarSubOption, SidebarSection, Sidebar, AiChatSidebar, NavbarItem, NavBlock, AskCara, MenuRow, NavbarDropdownItem, NavbarDropdown, Navbar, ViewByToggle, WeeklyGoalBlock, WeeklyGoalCard, SearchLearningBlock, FilterDropdown, FilterBar, PageHeader, OnboardingBackground, LoginFooter, LanguageSelector, LoginSignupPanel, FreeTrialBlock, HomeGreeting, HomeBlock, InterviewMetricsBlock, HiringBlock, ResumeLearning, AssignedLearningBlock, LearnAssignedBlock, ResumeContentBlock, NewestContentCarousel, InsightsRow, SortButton, InterviewFeedbackBlock, InterviewPerformanceBlock, RoleHeader, RolesBlock, DotsMenu, RolesPanel, CandidateHeader, CandidateBlock, CoPilotHeader, ConsentBlock, CoPilotContentBlock, CoPilotScoringPanel, CoPilotSection, InterviewCompleteButton, TalkingIndicator, RecordingComponent, InPersonInterviewHeader, InPersonHintBlock, InPersonNotes, InPersonInterviewBlock, CandidateNavRow, SpiderChartBlock, PostReviewBlock, ReviewQACard, ThinkingIndicator, CaraChatMessage, CaraChatInput, AiPoweredActivity, TalkingBlock, VoiceBackgroundAnimation, TalkingToCara, ContentMetaTitle, NewContentBlock, FadeBackground, QuizChallengeBackground, ExploreFilterBar, ExploreBlock, ExploreHoverBar, PresenterWindow, ExploreContentBlock, PracticeBlock, ActivityBlock, PracticeHubTabBlock, ScoringBadge, InterviewPlanTabs, InterviewPlanTopbar, ScoringRubric, InterviewContentBlock, InterviewPlanBlock, PlayerHeader, CloseOpenArrows, PlayerNavToggle, LearningItem, CourseBlockNumberCircle, CourseBlock, MissionBlockArrows, ChallengeBlock, MissionBlock, PlayerSidebar, PlayerChoice, Volume, Speed, CcLanguageChoice, Fullscreen as FullscreenControl, PlayerHoverControlBar, Player, PlayerWithSidebar, LearningCard, Trailer, PlayerActionsMenu, PlayerTabs, Transcript, AddComment, Comment, IntroQuizChallenge, QuizAnswerOption, QuizQuestionResult, QuizMaxedOutMessage, FeedbackHeader, LearningBlockFeedback, FeedbackBlock, AchievementBlock, NotificationsTabBar, MyNotificationsBlock, CoworkersNotificationBlock, LeaderboardHeader, LeaderboardBlock, LeaderboardCard, NextLevelProgressBlock, LeaderboardSlideIn, SkillsPointBlock, SkillsProgressBarBlock, MyProgressInfoBlock, AssignedLearningInfoBlock, MyLearningProgressBlock, LatestAchievementsBlock, IconBlockHeader, ToolUsageBlock, AdoptionEngagementBlock, BarGraph, Histogram, PrevNextRow, InterviewQualityBlock, PerformanceMetricsBlock, LearningGraphs
 } from './components'
 import {
   StIcon, LogoHorizontal, LogoTextUnder, BetaIcon,
@@ -172,16 +172,15 @@ function ColoursTab() {
 
       <Section title="Complementary">
         <div className="grid grid-cols-4 gap-4">
-          <Swatch name="leaf" hex="#00A75D" />
-          <Swatch name="lime" hex="#97F881" isLight />
-          <Swatch name="pastel" hex="#C2F4C4" isLight />
-          <Swatch name="frost" hex="#EBF5EB" isLight />
-          <Swatch name="moss" hex="#6B9F83" />
           <Swatch name="forest" hex="#124035" />
+          <Swatch name="leaf" hex="#00A75D" />
+          <Swatch name="moss" hex="#6B9F83" />
+          <Swatch name="lime" hex="#97F881" isLight />
           <Swatch name="pistache" hex="#CBE8C5" isLight />
+          <Swatch name="pastel" hex="#C2F4C4" isLight />
           <Swatch name="pear" hex="#E2FFDC" isLight />
+          <Swatch name="frost" hex="#EBF5EB" isLight />
           <Swatch name="snow" hex="#F2F6F2" isLight />
-          <Swatch name="black-2-5" hex="#EDEDED" isLight />
         </div>
       </Section>
 
@@ -192,6 +191,7 @@ function ColoursTab() {
           <Swatch name="black-25" hex="#C1C1C1" isLight />
           <Swatch name="black-10" hex="#E2E2E2" isLight />
           <Swatch name="black-5"  hex="#EDEDED" isLight />
+          <Swatch name="black-2-5" hex="#F3F3F2" isLight />
         </div>
       </Section>
 
@@ -10336,6 +10336,133 @@ function InsightsTab() {
         <div className="bg-frost rounded-[20px] p-[20px] w-fit">
           <InterviewQualityBlock type="rolesMore" toggle />
         </div>
+      </Section>
+
+      <Section title="User performance insights — table row (header / green / grey)">
+        <p className="text-sm text-black-75 max-w-[820px]">
+          1216px interviewer-performance table row (Figma node 15552-10091
+          "UserBlocksInsights", 3 variants: Header / Green / Grey). Reuses
+          the canonical <code>InsightsRow</code> shell with seven configurable
+          columns (Interviewer / # Interviews / Plan coverage % / Risky
+          interviews % / Candidate talk ratio % / Learning minutes /
+          Activities completed) plus a 32px trailer slot. The header pairs
+          each label with a <code>SortButton</code> except "Candidate talk
+          ratio %" per Figma; data rows render a 32px <code>DotsMenu</code>
+          in the trailer slot. Green rows bg <code>frost</code>, grey rows
+          bg <code>black-5</code>; both use the shared{' '}
+          <code>hover:bg-pear</code> / <code>hover:bg-black-10</code>{' '}
+          treatment from the existing feedback-table variant.
+        </p>
+
+        <div className="flex flex-col gap-[8px] w-[1216px]">
+          <InsightsRow
+            variant="header"
+            cells={[
+              'Interviewer',
+              '# Interviews',
+              'Plan coverage %',
+              'Risky interviews %',
+              'Candidate talk ratio %',
+              'Learning minutes',
+              'Activities completed',
+            ]}
+            columnWidths={[140, 90, 140, 140, 140, 140, 140]}
+            sortable={[true, true, true, true, false, true, true]}
+            trailerWidth={32}
+          />
+          <InsightsRow
+            colour="green"
+            cells={['Andrea Hookmann', '12', '89', '2', '47', '19', '4']}
+            columnWidths={[140, 90, 140, 140, 140, 140, 140]}
+            trailerWidth={32}
+            trailer={
+              <DotsMenu
+                options={['View profile', 'View interviews', 'Send a message']}
+              />
+            }
+          />
+          <InsightsRow
+            colour="grey"
+            cells={['Andrea Hookmann', '12', '89', '2', '47', '19', '4']}
+            columnWidths={[140, 90, 140, 140, 140, 140, 140]}
+            trailerWidth={32}
+            trailer={
+              <DotsMenu
+                options={['View profile', 'View interviews', 'Send a message']}
+              />
+            }
+          />
+        </div>
+      </Section>
+
+      <Section title="Performance metrics block — Interviewer / Team (2 variants)">
+        <p className="text-sm text-black-75 max-w-[820px]">
+          1280px white rounded-20 page-section card (Figma node 15553-10354
+          "InterviewerMetric"). Pure composition over{' '}
+          <code>IconBlockHeader</code>, <code>InsightsRow</code>,{' '}
+          <code>FilterDropdown</code> (131px Export trigger),{' '}
+          <code>DotsMenu</code> (per-row trailer) and — for the interviewer
+          variant — <code>ItemsPerPage</code> + <code>Pagination</code>. Two
+          variants:{' '}
+          <code>variant=&quot;interviewer&quot;</code> (default) uses{' '}
+          <code>InterviewingIcon</code> + 10 default rows + footer;{' '}
+          <code>variant=&quot;team&quot;</code> swaps in <code>TeamIcon</code>
+          {' '}+ 5 default team rows + no footer. Columns and widths match Figma
+          1:1; "Candidate talk ratio %" is non-sortable in both variants.
+        </p>
+
+        <Label>Variant=Interviewer (default — 10 rows + Items + Pagination)</Label>
+        <div className="bg-frost rounded-[20px] p-[20px] w-fit">
+          <PerformanceMetricsBlock variant="interviewer" />
+        </div>
+
+        <Label>Variant=Team (5 rows, no footer)</Label>
+        <div className="bg-frost rounded-[20px] p-[20px] w-fit">
+          <PerformanceMetricsBlock variant="team" />
+        </div>
+      </Section>
+
+      <Section title="Learning graphs — 7 chart types (Figma 15932-42176)">
+        <p className="text-sm text-black-75 max-w-[820px]">
+          1216px Insights chart used on the Learning surface. One component,
+          seven <code>type</code> variants — bar / grouped-bar / line shells
+          share a common y-axis + dashed gridline + x-axis label scaffold,
+          differing only in bar count, gradient, scale, and the optional
+          colour-dot legend below.{' '}
+          <code>assigned</code> renders 3 grouped bars per category
+          (moss / lime / forest);{' '}
+          <code>nonAssigned</code> renders 2;{' '}
+          <code>skills</code>, <code>recruiting</code>,{' '}
+          <code>hiring</code>, <code>lpMostCompleted</code> render a single
+          gradient bar each (4 different gradient palettes per Figma);{' '}
+          <code>weeklyEngagement</code> renders a leaf line + leaf-to-pastel
+          area fill across 12 weekly date stops. Every data point is
+          hoverable — the canonical <code>Tooltip</code> floats above the
+          bar / point with the Figma sample copy as the default. Defaults
+          seed the Figma sample data for every type; override via{' '}
+          <code>categories</code> + <code>data</code>.
+        </p>
+
+        <Label>Type=Assigned learning</Label>
+        <LearningGraphs type="assigned" />
+
+        <Label>Type=Non assigned</Label>
+        <LearningGraphs type="nonAssigned" />
+
+        <Label>Type=Skills</Label>
+        <LearningGraphs type="skills" />
+
+        <Label>Type=Recruiting activities</Label>
+        <LearningGraphs type="recruiting" />
+
+        <Label>Type=Hiring activities</Label>
+        <LearningGraphs type="hiring" />
+
+        <Label>Type=LP most completed</Label>
+        <LearningGraphs type="lpMostCompleted" />
+
+        <Label>Type=Weekly engagement (line + area)</Label>
+        <LearningGraphs type="weeklyEngagement" />
       </Section>
     </div>
   )

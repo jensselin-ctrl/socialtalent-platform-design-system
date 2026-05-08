@@ -29,11 +29,11 @@ export default function BarGraph({
             <span className="w-[32px] text-[10px] font-medium text-ocean leading-[14px] text-right">
               {y}%
             </span>
-            <div
-              className={`flex-1 border-t ${
-                y === 0 ? 'border-solid border-ocean' : 'border-dashed border-moss'
-              }`}
-            />
+            {/* Skip the gridline at the 0 baseline — the solid ocean
+                L-axis below carries that line instead. */}
+            {y !== 0 && (
+              <div className="flex-1 border-t border-dashed border-moss" />
+            )}
           </div>
         ))}
       </div>
@@ -93,6 +93,16 @@ export default function BarGraph({
           )
         })}
       </div>
+
+      {/* L-shaped solid axes — left vertical + bottom horizontal in
+          ocean. Drawn AFTER the bars so the solid lines paint over
+          them (matches Figma's `Vector2` overlay). Left edge x=40 lines
+          up with where the dashed gridlines start; bottom edge sits on
+          the 0% gridline at y=200. */}
+      <div
+        className="absolute border-l border-b border-ocean pointer-events-none"
+        style={{ left: 40, right: 0, top: 13, height: 187 }}
+      />
     </div>
   )
 }

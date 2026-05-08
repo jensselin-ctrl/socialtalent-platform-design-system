@@ -45,20 +45,21 @@ export default function Histogram({
           {/* Y-axis labels + horizontal gridlines (5 rows). Solid bottom line
               marks the 0 baseline; everything above is dashed. */}
           <div className="absolute top-[6px] bottom-[15px] left-0 right-0 flex flex-col justify-between pointer-events-none">
-            {yLabels.map((y, i) => (
-              <div key={i} className="flex gap-[8px] items-center">
-                <span className="w-[32px] text-[10px] font-medium text-ocean leading-[14px] text-right">
-                  {y}
-                </span>
-                <div
-                  className={`flex-1 border-t ${
-                    i === yLabels.length - 1
-                      ? 'border-solid border-ocean'
-                      : 'border-dashed border-moss'
-                  }`}
-                />
-              </div>
-            ))}
+            {yLabels.map((y, i) => {
+              const isBottom = i === yLabels.length - 1
+              return (
+                <div key={i} className="flex gap-[8px] items-center">
+                  <span className="w-[32px] text-[10px] font-medium text-ocean leading-[14px] text-right">
+                    {y}
+                  </span>
+                  {/* Skip the gridline at the 0 baseline — the solid
+                      ocean L-axis below carries that line instead. */}
+                  {!isBottom && (
+                    <div className="flex-1 border-t border-dashed border-moss" />
+                  )}
+                </div>
+              )
+            })}
           </div>
 
           {/* Plot area — bins distributed via flex justify-between, each
@@ -115,6 +116,15 @@ export default function Histogram({
               )
             })}
           </div>
+
+          {/* L-shaped solid axes — left vertical + bottom horizontal in
+              ocean. Drawn AFTER the bars so the solid lines paint over
+              them. Left edge x=40 lines up with where the dashed
+              gridlines start; bottom edge sits on the 0 gridline. */}
+          <div
+            className="absolute border-l border-b border-ocean pointer-events-none"
+            style={{ left: 40, right: 0, top: 13, height: 187 }}
+          />
         </div>
       </div>
 

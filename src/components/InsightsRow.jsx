@@ -1,6 +1,6 @@
 /**
- * InsightsRow — interview-performance insights table row (Figma node
- * 15831-3518 "UserBlocksInsights").
+ * InsightsRow — Insights / interview-performance table row (Figma nodes
+ * 15831-3518 feedback-table and 15552-10091 user-blocks-insights table).
  *
  * Two shape variants:
  *   - `variant="header"` — pear-filled column header row. Each cell pairs
@@ -8,20 +8,46 @@
  *   - `variant="row"`   — data row. Two colour schemes (green / grey) each
  *     with a native CSS hover state (frost → pear / black-5 → black-10).
  *
- * Data rows carry three text cells (feedback type / severity / date per
- * Figma, but fully configurable via `cells` + `columnWidths`) followed by
- * a right-aligned 200px action slot with a small emerald "View" CTA +
- * trailing `ShowIcon`.
+ * Trailer slot — the right-most fixed-width column. Two modes:
+ *   - **Default (feedback table)** — pass nothing. Header reserves a 200px
+ *     empty slot; data rows render the canonical emerald "View" CTA +
+ *     trailing `ShowIcon` (overridable via `ctaLabel` / `ctaIcon` /
+ *     `onCta`).
+ *   - **Custom (user-blocks-insights table)** — pass a `trailer` ReactNode
+ *     and `trailerWidth` to swap the slot for any element (e.g. a 32px
+ *     `DotsMenu`). Header still renders an empty slot of the same width
+ *     so columns stay aligned with the rows below.
  *
  * Intended usage — stack rows inside a flex column to build the full
  * insights table:
  *
+ *   // Feedback table — default ViewCta trailer
  *   <div className="flex flex-col w-[1216px]">
  *     <InsightsRow variant="header" cells={['Feedback type', 'Severity Guidance:', 'Date']} />
  *     <InsightsRow colour="green" cells={['Confidential…', 'Critical', '23 Feb 2026']} onCta={…} />
  *     <InsightsRow colour="grey"  cells={['Confidential…', 'Critical', '23 Feb 2026']} onCta={…} />
  *     …
  *   </div>
+ *
+ *   // User-blocks-insights table — custom DotsMenu trailer, 7 columns
+ *   const widths = [140, 90, 140, 140, 140, 140, 140]
+ *   const headers = ['Interviewer', '# Interviews', 'Plan coverage %',
+ *                    'Risky interviews %', 'Candidate talk ratio %',
+ *                    'Learning minutes', 'Activities completed']
+ *   <InsightsRow
+ *     variant="header"
+ *     cells={headers}
+ *     columnWidths={widths}
+ *     sortable={[true, true, true, true, false, true, true]}
+ *     trailerWidth={32}
+ *   />
+ *   <InsightsRow
+ *     colour="green"
+ *     cells={['Andrea Hookmann', '12', '89', '2', '47', '19', '4']}
+ *     columnWidths={widths}
+ *     trailerWidth={32}
+ *     trailer={<DotsMenu options={['Edit', 'Delete']} />}
+ *   />
  *
  * Atomic composition — reuses `SortButton` (Figma "Secont filter custom")
  * in every header cell and `ShowIcon` from the icon library in the data-row
@@ -30,17 +56,20 @@
  * Props:
  *   variant         "header" | "row"                          default: "row"
  *   colour          "green" | "grey"                          default: "green"   (data rows only)
- *   cells           string[]                                  — 3 text cells
+ *   cells           string[]                                  — text cells
  *   columnWidths    number[]                                  default: [400, 140, 140]
- *   actionWidth     number                                    default: 200
+ *   actionWidth     number                                    default: 200       (legacy alias for trailerWidth)
+ *   trailerWidth    number                                    default: actionWidth — width of the right-most slot
+ *   trailer         ReactNode                                 — replaces the default ViewCta when supplied (data rows only)
  *
- *   // Data row action CTA
+ *   // Default ViewCta props (only used when `trailer` is omitted)
  *   ctaLabel        string                                    default: "View"
  *   ctaIcon         ReactNode                                 default: <ShowIcon size={12} />
  *   onCta           function
  *
  *   // Header row sort
  *   sortable        boolean[] | boolean                       default: true (all columns)
+ *   sortState       string | string[]                         default: "none"
  *   onSort          function — `(index: number) => void`
  *
  *   className       string
@@ -82,6 +111,8 @@ export default function InsightsRow({
   cells = [],
   columnWidths = [400, 140, 140],
   actionWidth = 200,
+  trailerWidth,
+  trailer,
 
   ctaLabel = 'View',
   ctaIcon,
@@ -105,6 +136,8 @@ export default function InsightsRow({
   const textColour = isHeader ? 'text-black-75' : 'text-black'
 
   const resolvedIcon = ctaIcon ?? <ShowIcon size={12} />
+  const slotWidth = trailerWidth ?? actionWidth
+  const hasCustomTrailer = trailer !== undefined
 
   return (
     <div
@@ -139,12 +172,17 @@ export default function InsightsRow({
         )
       })}
 
-      {/* Right-aligned action column — matches Figma's 200px reserved slot. */}
+      {/* Right-aligned trailer column. In header variant the slot is empty
+          and just reserves width to keep columns aligned with data rows. */}
       <div
         className="flex items-center justify-end shrink-0"
-        style={{ width: actionWidth }}
+        style={{ width: slotWidth }}
       >
-        {!isHeader && <ViewCta label={ctaLabel} icon={resolvedIcon} onClick={onCta} />}
+        {!isHeader && (
+          hasCustomTrailer
+            ? trailer
+            : <ViewCta label={ctaLabel} icon={resolvedIcon} onClick={onCta} />
+        )}
       </div>
     </div>
   )
