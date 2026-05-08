@@ -31,7 +31,7 @@ import playerVideoSrc from './prototype-videos/Moving Through Stress as a Manage
 import EricssonSvg from './Icons/svg/other-company-logos/ericsson.svg?react'
 import AccentureSvg from './Icons/svg/other-company-logos/accenture.svg?react'
 import {
-  Button, RoundFilledButton, NpsSmileyButton, MoveButton, TabButton, FilterButton, Checkbox, RadioButton, CheckItem, SearchTag, AlertBadge, ProgressCircle, ItemsPerPage, Scrollbar, Tooltip, Toggle, ContentFilter, ProgressBadge, Pagination, ProgressBar, InfoBar, BrowserDownloadButton, SurveyOption, LoadSpinner, CarouselDots, IconActionButton, AccessIndicator, PerformanceCard, PresentedByBadge, OnboardingChoice, ContentMetaRow, Avatar, StepIndicator, PresenterImageCircle, FilterApply, Dropdown, DropdownList, UserRow, DropdownMenuItem, DropdownMenu, SearchInput, TextInput, DateInput, CalendarDate, CalendarDayOfWeek, CalendarMonthButton, CalendarYearButton, CalendarDropdownItem, CalendarDropdown, CalendarHeader, Calendar, DatePicker, LoginInput, Popup, Message, DateRangePopup, InterviewMethodBlock, InterviewRoundBlock, InterviewAddCandidateBlock, InterviewCandidateBlock, LaunchInterviewPopup, SidebarOption, SidebarSubOption, SidebarSection, Sidebar, AiChatSidebar, NavbarItem, NavBlock, AskCara, MenuRow, NavbarDropdownItem, NavbarDropdown, Navbar, ViewByToggle, WeeklyGoalBlock, WeeklyGoalCard, SearchLearningBlock, FilterDropdown, FilterBar, PageHeader, OnboardingBackground, LoginFooter, LanguageSelector, LoginSignupPanel, FreeTrialBlock, HomeGreeting, HomeBlock, InterviewMetricsBlock, HiringBlock, ResumeLearning, AssignedLearningBlock, LearnAssignedBlock, ResumeContentBlock, NewestContentCarousel, InsightsRow, SortButton, InterviewFeedbackBlock, InterviewPerformanceBlock, RoleHeader, RolesBlock, DotsMenu, RolesPanel, CandidateHeader, CandidateBlock, CoPilotHeader, ConsentBlock, CoPilotContentBlock, CoPilotScoringPanel, CoPilotSection, InterviewCompleteButton, TalkingIndicator, RecordingComponent, InPersonInterviewHeader, InPersonHintBlock, InPersonNotes, InPersonInterviewBlock, CandidateNavRow, SpiderChartBlock, PostReviewBlock, ReviewQACard, ThinkingIndicator, CaraChatMessage, CaraChatInput, AiPoweredActivity, TalkingBlock, VoiceBackgroundAnimation, TalkingToCara, ContentMetaTitle, NewContentBlock, FadeBackground, QuizChallengeBackground, ExploreFilterBar, ExploreBlock, ExploreHoverBar, PresenterWindow, ExploreContentBlock, PracticeBlock, ActivityBlock, PracticeHubTabBlock, ScoringBadge, InterviewPlanTabs, InterviewPlanTopbar, ScoringRubric, InterviewContentBlock, InterviewPlanBlock, PlayerHeader, CloseOpenArrows, PlayerNavToggle, LearningItem, CourseBlockNumberCircle, CourseBlock, MissionBlockArrows, ChallengeBlock, MissionBlock, PlayerSidebar, PlayerChoice, Volume, Speed, CcLanguageChoice, Fullscreen as FullscreenControl, PlayerHoverControlBar, Player, PlayerWithSidebar, LearningCard, Trailer, PlayerActionsMenu, PlayerTabs, Transcript, AddComment, Comment, IntroQuizChallenge, QuizAnswerOption, QuizQuestionResult, QuizMaxedOutMessage, FeedbackHeader, LearningBlockFeedback, FeedbackBlock, AchievementBlock, NotificationsTabBar, MyNotificationsBlock, CoworkersNotificationBlock, LeaderboardHeader, LeaderboardBlock, LeaderboardCard, NextLevelProgressBlock, LeaderboardSlideIn, SkillsPointBlock, SkillsProgressBarBlock, MyProgressInfoBlock, AssignedLearningInfoBlock, MyLearningProgressBlock, LatestAchievementsBlock, IconBlockHeader, ToolUsageBlock, AdoptionEngagementBlock, BarGraph, Histogram, PrevNextRow, InterviewQualityBlock, PerformanceMetricsBlock, LearningGraphs
+  Button, RoundFilledButton, NpsSmileyButton, MoveButton, TabButton, FilterButton, Checkbox, RadioButton, CheckItem, SearchTag, AlertBadge, ProgressCircle, ItemsPerPage, Scrollbar, Tooltip, Toggle, ContentFilter, ProgressBadge, Pagination, ProgressBar, InfoBar, BrowserDownloadButton, SurveyOption, LoadSpinner, CarouselDots, IconActionButton, AccessIndicator, PerformanceCard, PresentedByBadge, OnboardingChoice, ContentMetaRow, Avatar, StepIndicator, PresenterImageCircle, FilterApply, Dropdown, DropdownList, UserRow, DropdownMenuItem, DropdownMenu, SearchInput, TextInput, DateInput, CalendarDate, CalendarDayOfWeek, CalendarMonthButton, CalendarYearButton, CalendarDropdownItem, CalendarDropdown, CalendarHeader, Calendar, DatePicker, LoginInput, Popup, Message, DateRangePopup, InterviewMethodBlock, InterviewRoundBlock, InterviewAddCandidateBlock, InterviewCandidateBlock, LaunchInterviewPopup, SidebarOption, SidebarSubOption, SidebarSection, Sidebar, AiChatSidebar, NavbarItem, NavBlock, AskCara, MenuRow, NavbarDropdownItem, NavbarDropdown, Navbar, ViewByToggle, WeeklyGoalBlock, WeeklyGoalCard, SearchLearningBlock, FilterDropdown, FilterBar, PageHeader, OnboardingBackground, LoginFooter, LanguageSelector, LoginSignupPanel, FreeTrialBlock, HomeGreeting, HomeBlock, InterviewMetricsBlock, HiringBlock, ResumeLearning, AssignedLearningBlock, LearnAssignedBlock, ResumeContentBlock, NewestContentCarousel, InsightsRow, SortButton, InterviewFeedbackBlock, InterviewPerformanceBlock, RoleHeader, RolesBlock, DotsMenu, RolesPanel, CandidateHeader, CandidateBlock, CoPilotHeader, ConsentBlock, CoPilotContentBlock, CoPilotScoringPanel, CoPilotSection, InterviewCompleteButton, TalkingIndicator, RecordingComponent, InPersonInterviewHeader, InPersonHintBlock, InPersonNotes, InPersonInterviewBlock, CandidateNavRow, SpiderChartBlock, PostReviewBlock, ReviewQACard, ThinkingIndicator, CaraChatMessage, CaraChatInput, AiPoweredActivity, TalkingBlock, VoiceBackgroundAnimation, TalkingToCara, ContentMetaTitle, NewContentBlock, FadeBackground, QuizChallengeBackground, ExploreFilterBar, ExploreBlock, ExploreHoverBar, PresenterWindow, ExploreContentBlock, PracticeBlock, ActivityBlock, PracticeHubTabBlock, ScoringBadge, InterviewPlanTabs, InterviewPlanTopbar, ScoringRubric, InterviewContentBlock, InterviewPlanBlock, PlayerHeader, CloseOpenArrows, PlayerNavToggle, LearningItem, CourseBlockNumberCircle, CourseBlock, MissionBlockArrows, ChallengeBlock, MissionBlock, PlayerSidebar, PlayerChoice, Volume, Speed, CcLanguageChoice, Fullscreen as FullscreenControl, PlayerHoverControlBar, Player, PlayerWithSidebar, LearningCard, Trailer, PlayerActionsMenu, PlayerTabs, Transcript, AddComment, Comment, IntroQuizChallenge, QuizAnswerOption, QuizQuestionResult, QuizMaxedOutMessage, FeedbackHeader, LearningBlockFeedback, FeedbackBlock, AchievementBlock, NotificationsTabBar, MyNotificationsBlock, CoworkersNotificationBlock, LeaderboardHeader, LeaderboardBlock, LeaderboardCard, NextLevelProgressBlock, LeaderboardSlideIn, SkillsPointBlock, SkillsProgressBarBlock, MyProgressInfoBlock, AssignedLearningInfoBlock, MyLearningProgressBlock, LatestAchievementsBlock, IconBlockHeader, ToolUsageBlock, AdoptionEngagementBlock, BarGraph, Histogram, PrevNextRow, InterviewQualityBlock, PerformanceMetricsBlock, LearningGraphs, SentimentCell, SentimentRow, LpFeedbackBlock, SurveyResults, TeamLearningFeedback, LearningInsightBlocks
 } from './components'
 import {
   StIcon, LogoHorizontal, LogoTextUnder, BetaIcon,
@@ -10463,6 +10463,146 @@ function InsightsTab() {
 
         <Label>Type=Weekly engagement (line + area)</Label>
         <LearningGraphs type="weeklyEngagement" />
+      </Section>
+
+      <Section title="Sentiment cell — 4-point Likert (Figma 15937-3776)">
+        <p className="text-sm text-black-75 max-w-[820px]">
+          122 px sentiment-distribution tile (Figma node 15937-3776, 4
+          variants for a 4-point Likert scale). Right-aligned 12 px DemiBold
+          label inside a flat coloured cell. Variants:{' '}
+          <code>stronglyAgree</code> (emerald, white text) /{' '}
+          <code>agree</code> (pistache, black text) /{' '}
+          <code>disagree</code> (forest, white text) /{' '}
+          <code>stronglyDisagree</code> (stop, white text). Pass{' '}
+          <code>value</code> to override the percentage; pass a Tailwind
+          width class via <code>className</code> to override the default
+          122 px when stacking inside a proportional bar.
+        </p>
+
+        <Label>4 variants stacked vertically (Figma sample)</Label>
+        <div className="flex flex-col w-fit">
+          <SentimentCell sentiment="stronglyAgree" value={90} />
+          <SentimentCell sentiment="agree" value={90} />
+          <SentimentCell sentiment="disagree" value={90} />
+          <SentimentCell sentiment="stronglyDisagree" value={90} />
+        </div>
+      </Section>
+
+      <Section title="Sentiment row — stacked-bar (Figma 15938-3806, 12 variants)">
+        <p className="text-sm text-black-75 max-w-[820px]">
+          Horizontal stacked-bar sentiment-distribution row composing{' '}
+          <code>SentimentCell</code> at varying widths. Two types:{' '}
+          <code>lp</code> (597 px wide, 4 cells with the pistache "agree"
+          flex-filling the middle) and <code>course</code> (568 px wide,
+          3 cells — no "agree", emerald flex-fills the leading space).
+          Drive the data via{' '}
+          <code>number=&quot;01&quot;…&quot;06&quot;</code> (Figma seed)
+          or pass <code>values</code> for proportional widths derived from
+          the percentages directly. Bar uses{' '}
+          <code>rounded-[10px] overflow-clip</code> so cells clip into the
+          rounded silhouette.
+        </p>
+
+        <Label>LP variant — 6 sample rows (Figma seed 01–06)</Label>
+        <div className="flex flex-col gap-[8px] w-fit">
+          {['01', '02', '03', '04', '05', '06'].map((n) => (
+            <SentimentRow key={`lp-${n}`} type="lp" number={n} />
+          ))}
+        </div>
+
+        <Label>Course variant — 6 sample rows (Figma seed 01–06)</Label>
+        <div className="flex flex-col gap-[8px] w-fit">
+          {['01', '02', '03', '04', '05', '06'].map((n) => (
+            <SentimentRow key={`course-${n}`} type="course" number={n} />
+          ))}
+        </div>
+      </Section>
+
+      <Section title="LP feedback block — single LP/course feedback card (Figma 15986-39003)">
+        <p className="text-sm text-black-75 max-w-[820px]">
+          568 px white card with 1 px pistache border surfacing learner
+          feedback for a single learning path / course. Pure composition:
+          24 px <code>LearningPathIcon</code> top-left + "View detailed
+          feedback" inline CTA top-right + H4 title + 14 px caption +
+          3-up sentiment legend (Happy emerald / Neutral forest / Unhappy
+          stop face icons) + full-width <code>SentimentRow type=&quot;course&quot;</code>
+          stacked bar + Open feedback heading + free-text quote. Pass{' '}
+          <code>sentimentNumber</code> ("01"–"06") to swap between the
+          Figma seeds, or <code>sentimentValues</code> for custom data.
+        </p>
+
+        <Label>Default (Figma seed 01)</Label>
+        <LpFeedbackBlock />
+      </Section>
+
+      <Section title="Survey results — questions / open feedback (Figma 15939-4067)">
+        <p className="text-sm text-black-75 max-w-[820px]">
+          Two-variant Insights survey-results panel.{' '}
+          <code>variant=&quot;questions&quot;</code> renders an H4 + 6
+          question rows (each: 14 px Regular wording above a full-width{' '}
+          <code>SentimentRow type=&quot;lp&quot;</code>) + a 4-dot "Survey
+          options" legend (emerald / pistache / warning / stop).{' '}
+          <code>variant=&quot;openFeedback&quot;</code> is a 597 × 720 px
+          column with a scrollable list of dated free-text feedback
+          entries and an overlay <code>Scrollbar</code> on the right edge
+          driven by a real-scroll <code>useRef</code> + scroll listener.
+        </p>
+
+        <Label>Variant=Questions (Figma seed)</Label>
+        <SurveyResults variant="questions" />
+
+        <Label>Variant=Open feedback (Figma seed, 720 × 597 scrollable column)</Label>
+        <SurveyResults variant="openFeedback" />
+      </Section>
+
+      <Section title="Team learning feedback — 1280px LP feedback page card (Figma 15941-4442)">
+        <p className="text-sm text-black-75 max-w-[820px]">
+          1280 px white rounded-20 page-section card. Header pairs a 32 px{' '}
+          <code>LearningPathIcon</code> + H3 title + indented 14 px caption
+          ("Completed by N users") with a 24 px close <code>XIcon</code> on
+          the right. Body lays the two <code>SurveyResults</code> variants
+          side-by-side at <code>gap-24 items-start</code> — questions panel
+          on the left drives the intrinsic height, and the openFeedback
+          panel uses <code>self-stretch</code> + <code>height={'{null}'}</code>{' '}
+          so its scroll viewport fills the same vertical space.
+        </p>
+
+        <Label>Default</Label>
+        <TeamLearningFeedback />
+      </Section>
+
+      <Section title="Learning insight blocks — 4 variants (Figma 16639-6092)">
+        <p className="text-sm text-black-75 max-w-[820px]">
+          1280 px Insights summary card. Pure composition — same shell
+          (32 px padding, 60 px gap, icon + H3 + indented caption header)
+          across all variants; body composes existing primitives:{' '}
+          <code>learningDetails</code> (3 <code>LearningGraphs</code>:
+          assigned, lpMostCompleted, weeklyEngagement),{' '}
+          <code>practiceHub</code> (recruiting + hiring),{' '}
+          <code>skillsDevelopment</code> (single skills chart),{' '}
+          <code>userSentiment</code> (2-up <code>LpFeedbackBlock</code>{' '}
+          grid + top-right "View all" link).
+        </p>
+
+        <Label>Variant=Learning details (3 charts)</Label>
+        <div className="bg-frost rounded-[20px] p-[20px] w-fit">
+          <LearningInsightBlocks variant="learningDetails" />
+        </div>
+
+        <Label>Variant=Practice hub (2 charts)</Label>
+        <div className="bg-frost rounded-[20px] p-[20px] w-fit">
+          <LearningInsightBlocks variant="practiceHub" />
+        </div>
+
+        <Label>Variant=Skills development (1 chart)</Label>
+        <div className="bg-frost rounded-[20px] p-[20px] w-fit">
+          <LearningInsightBlocks variant="skillsDevelopment" />
+        </div>
+
+        <Label>Variant=User sentiment (2-up LpFeedbackBlock grid + View all)</Label>
+        <div className="bg-frost rounded-[20px] p-[20px] w-fit">
+          <LearningInsightBlocks variant="userSentiment" />
+        </div>
       </Section>
     </div>
   )
