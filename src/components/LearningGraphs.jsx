@@ -311,10 +311,18 @@ function BarGroup({ config, datum }) {
   const { bars, barWidth, barColors, barGradient } = config
   const totalWidth = bars.length * barWidth
 
+  // Auto-height (no explicit `height`) so the BarGroup container hugs
+  // the tallest bar in the group. Combined with `absolute bottom-0` and
+  // `items-end`, bars sit on the 0 % gridline and the container's TOP
+  // = tallest bar's TOP. The tooltip's `bottom-[calc(100%-6px)]` then
+  // resolves to the canonical "caret 6 px below the tallest bar's top
+  // edge" position used by `BarGraph` / `Histogram` (Figma node
+  // 15932-42007 — the tooltip floats just above the tallest bar in the
+  // group with the caret tip overlapping the bar's top edge).
   return (
     <div
       className="absolute bottom-0 left-1/2 -translate-x-1/2 flex items-end group cursor-default"
-      style={{ width: totalWidth, height: PLOT_HEIGHT }}
+      style={{ width: totalWidth }}
     >
       {bars.map((key) => {
         const value = Number(datum?.[key]) || 0

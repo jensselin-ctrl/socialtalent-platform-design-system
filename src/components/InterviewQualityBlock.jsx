@@ -26,36 +26,43 @@ const DEFAULT_KPIS = [
   },
 ]
 
+// Per-type tooltip helpers — each bar's hover text is `{role}\n{metric}:
+// {value}%`. Mirrors the Figma 15932-42007 "tooltip" pattern used across
+// the Insights surface (ocean bg, white text, downward caret, multi-line).
+const tipHC = (role, value) => `${role}\nHiring plan coverage: ${value}%`
+const tipRI = (role, value) => `${role}\nRisky interviews: ${value}%`
+const tipCT = (role, value) => `${role}\nCandidate talk ratio: ${value}%`
+
 const DEFAULT_BAR_BARS = {
   hiringCriteria: [
-    { value: 79, label: 'Software Engineer' },
-    { value: 92, label: 'Product Manager' },
-    { value: 75, label: 'Sales Representative' },
-    { value: 84, label: 'Product Designer' },
-    { value: 84, label: 'HR manager' },
-    { value: 92, label: 'Product Designer' },
-    { value: 75, label: 'Customer Success Rep' },
-    { value: 84, label: 'Front-end Engineer' },
+    { value: 79, label: 'Software Engineer',     tooltip: tipHC('Software Engineer', 79) },
+    { value: 92, label: 'Product Manager',       tooltip: tipHC('Product Manager', 92) },
+    { value: 75, label: 'Sales Representative',  tooltip: tipHC('Sales Representative', 75) },
+    { value: 84, label: 'Product Designer',      tooltip: tipHC('Product Designer', 84) },
+    { value: 84, label: 'HR manager',            tooltip: tipHC('HR manager', 84) },
+    { value: 92, label: 'Product Designer',      tooltip: tipHC('Product Designer', 92) },
+    { value: 75, label: 'Customer Success Rep',  tooltip: tipHC('Customer Success Rep', 75) },
+    { value: 84, label: 'Front-end Engineer',    tooltip: tipHC('Front-end Engineer', 84) },
   ],
   riskyInterviews: [
-    { value: 5,  label: 'Software Engineer' },
-    { value: 9,  label: 'Product Manager' },
-    { value: 3,  label: 'Sales Representative' },
-    { value: 5,  label: 'Product Designer' },
-    { value: 2,  label: 'HR manager' },
-    { value: 13, label: 'Product Designer' },
-    { value: 2,  label: 'Customer Success Rep' },
-    { value: 3,  label: 'Front-end Engineer' },
+    { value: 5,  label: 'Software Engineer',     tooltip: tipRI('Software Engineer', 5) },
+    { value: 9,  label: 'Product Manager',       tooltip: tipRI('Product Manager', 9) },
+    { value: 3,  label: 'Sales Representative',  tooltip: tipRI('Sales Representative', 3) },
+    { value: 5,  label: 'Product Designer',      tooltip: tipRI('Product Designer', 5) },
+    { value: 2,  label: 'HR manager',            tooltip: tipRI('HR manager', 2) },
+    { value: 13, label: 'Product Designer',      tooltip: tipRI('Product Designer', 13) },
+    { value: 2,  label: 'Customer Success Rep',  tooltip: tipRI('Customer Success Rep', 2) },
+    { value: 3,  label: 'Front-end Engineer',    tooltip: tipRI('Front-end Engineer', 3) },
   ],
   candidateTalk: [
-    { value: 43, label: 'Software Engineer' },
-    { value: 60, label: 'Product Manager' },
-    { value: 51, label: 'Sales Representative' },
-    { value: 47, label: 'Product Designer' },
-    { value: 39, label: 'HR manager' },
-    { value: 68, label: 'Product Designer' },
-    { value: 39, label: 'Customer Success Rep' },
-    { value: 50, label: 'Front-end Engineer' },
+    { value: 43, label: 'Software Engineer',     tooltip: tipCT('Software Engineer', 43) },
+    { value: 60, label: 'Product Manager',       tooltip: tipCT('Product Manager', 60) },
+    { value: 51, label: 'Sales Representative',  tooltip: tipCT('Sales Representative', 51) },
+    { value: 47, label: 'Product Designer',      tooltip: tipCT('Product Designer', 47) },
+    { value: 39, label: 'HR manager',            tooltip: tipCT('HR manager', 39) },
+    { value: 68, label: 'Product Designer',      tooltip: tipCT('Product Designer', 68) },
+    { value: 39, label: 'Customer Success Rep',  tooltip: tipCT('Customer Success Rep', 39) },
+    { value: 50, label: 'Front-end Engineer',    tooltip: tipCT('Front-end Engineer', 50) },
   ],
 }
 
@@ -68,11 +75,11 @@ const DEFAULT_HISTOGRAMS = [
     yLabels: [300, 225, 150, 75, 0],
     xAxisTitle: 'Coverage rate',
     bars: [
-      { binLabel: '< 40%',   value: 19  },
-      { binLabel: '40–55%',  value: 53  },
-      { binLabel: '55–70%',  value: 105 },
-      { binLabel: '70–85%',  value: 116 },
-      { binLabel: '85–100%', value: 254 },
+      { binLabel: '< 40%',   value: 19,  tooltip: 'Coverage < 40%\n19 interviews'   },
+      { binLabel: '40–55%',  value: 53,  tooltip: 'Coverage 40–55%\n53 interviews'  },
+      { binLabel: '55–70%',  value: 105, tooltip: 'Coverage 55–70%\n105 interviews' },
+      { binLabel: '70–85%',  value: 116, tooltip: 'Coverage 70–85%\n116 interviews' },
+      { binLabel: '85–100%', value: 254, tooltip: 'Coverage 85–100%\n254 interviews' },
     ],
   },
   {
@@ -83,12 +90,12 @@ const DEFAULT_HISTOGRAMS = [
     yLabels: [640, 480, 320, 160, 0],
     xAxisTitle: 'Number of red flags',
     bars: [
-      { binLabel: '0',  value: 564 },
-      { binLabel: '1',  value: 33  },
-      { binLabel: '2',  value: 21  },
-      { binLabel: '3',  value: 12  },
-      { binLabel: '4',  value: 9   },
-      { binLabel: '5+', value: 6   },
+      { binLabel: '0',  value: 564, tooltip: '0 red flags\n564 interviews' },
+      { binLabel: '1',  value: 33,  tooltip: '1 red flag\n33 interviews'   },
+      { binLabel: '2',  value: 21,  tooltip: '2 red flags\n21 interviews'  },
+      { binLabel: '3',  value: 12,  tooltip: '3 red flags\n12 interviews'  },
+      { binLabel: '4',  value: 9,   tooltip: '4 red flags\n9 interviews'   },
+      { binLabel: '5+', value: 6,   tooltip: '5+ red flags\n6 interviews'  },
     ],
   },
   {
@@ -99,11 +106,11 @@ const DEFAULT_HISTOGRAMS = [
     yLabels: [300, 225, 150, 75, 0],
     xAxisTitle: 'Candidate talk ratio',
     bars: [
-      { binLabel: '< 40%',   value: 37  },
-      { binLabel: '40–55%',  value: 60  },
-      { binLabel: '55–70%',  value: 85  },
-      { binLabel: '70–85%',  value: 92  },
-      { binLabel: '85–100%', value: 240 },
+      { binLabel: '< 40%',   value: 37,  tooltip: 'Talk ratio < 40%\n37 interviews'   },
+      { binLabel: '40–55%',  value: 60,  tooltip: 'Talk ratio 40–55%\n60 interviews'  },
+      { binLabel: '55–70%',  value: 85,  tooltip: 'Talk ratio 55–70%\n85 interviews'  },
+      { binLabel: '70–85%',  value: 92,  tooltip: 'Talk ratio 70–85%\n92 interviews'  },
+      { binLabel: '85–100%', value: 240, tooltip: 'Talk ratio 85–100%\n240 interviews' },
     ],
   },
 ]
