@@ -6,14 +6,16 @@
  * Cara chat surface. A 4-pill `TalkingIndicator` on the left + a
  * 48px `RoundFilledButton` on the right. Two states:
  *
- *   - `recording={false}` (Paused) — indicator at rest (frame 0
- *      "Start"), button shows the microphone glyph
+ *   - `recording={false}` (Paused) — indicator at rest (Start frame,
+ *      all 24px pills), button shows the microphone glyph
  *      (`RoundFilledButton type="speaking"`). Tapping the button
  *      starts recording.
- *   - `recording={true}` (Recording) — indicator animates through
- *      Talking 1 → 4, button flips to the up-arrow Send glyph
- *      (`RoundFilledButton type="send"`). Tapping the button
- *      submits the recording (fires `onSend` and stops).
+ *   - `recording={true}` (Recording) — indicator cycles through the
+ *      canonical Talking 1 → 4 animation (each frame has one 40px
+ *      pill, pills snap discretely so the cluster envelope stays a
+ *      constant 40px), button flips to the up-arrow Send glyph
+ *      (`RoundFilledButton type="send"`). Tapping the button submits
+ *      the recording (fires `onSend` and stops).
  *
  * Atomic composition: pure assembly of existing primitives —
  * `TalkingIndicator` (the small 4-pill voice glyph also used by
@@ -79,7 +81,7 @@ export default function TalkingToCara({
   }
 
   return (
-    <div className={`inline-flex items-end gap-[42px] ${className}`}>
+    <div className={`inline-flex items-center gap-[42px] ${className}`}>
       <TalkingIndicator
         animated={isRecording}
         frame={0}

@@ -1067,14 +1067,26 @@ function SmallComponentsTab() {
       </Section>
 
       <Section title="Load spinner">
-        <div>
-          <Label>Sizes — colour cycles emerald → ocean each quarter turn</Label>
-          <div className="flex items-center gap-8 mt-4">
-            <LoadSpinner size={24} />
-            <LoadSpinner size={32} />
-            <LoadSpinner size={40} />
-            <LoadSpinner size={48} />
-            <LoadSpinner size={64} />
+        <div className="flex flex-col gap-6">
+          <div>
+            <Label>Default — colour cycles emerald → ocean each quarter turn</Label>
+            <div className="flex items-center gap-8 mt-4">
+              <LoadSpinner size={24} />
+              <LoadSpinner size={32} />
+              <LoadSpinner size={40} />
+              <LoadSpinner size={48} />
+              <LoadSpinner size={64} />
+            </div>
+          </div>
+          <div>
+            <Label>Leaf — Lottie animation</Label>
+            <div className="flex items-center gap-8 mt-4">
+              <LoadSpinner variant="leaf" size={24} />
+              <LoadSpinner variant="leaf" size={32} />
+              <LoadSpinner variant="leaf" size={40} />
+              <LoadSpinner variant="leaf" size={48} />
+              <LoadSpinner variant="leaf" size={64} />
+            </div>
           </div>
         </div>
       </Section>

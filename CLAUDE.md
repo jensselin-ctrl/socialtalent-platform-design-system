@@ -831,26 +831,33 @@ const [slide, setSlide] = useState(0)
 
 ### LoadSpinner
 
-Animated circular loading indicator. The Figma shows 4 rotation frames — in code this is a single component with a custom CSS animation that handles **both rotation and colour** simultaneously, cycling `emerald → ocean → emerald → ocean` at each quarter turn (matching the 4 Figma frames exactly).
+Animated circular loading indicator. Two variants:
+
+- `variant="default"` — the Figma 4-frame rotation, in code a single custom CSS animation that handles **both rotation and colour** simultaneously, cycling `emerald → ocean → emerald → ocean` at each quarter turn.
+- `variant="leaf"` — a Lottie animation (`src/assets/Leaf_LL_160_json.json`, native 160×160, rendered via `lottie-react`).
 
 ```jsx
-<LoadSpinner />           // 40px, colour cycles automatically
-<LoadSpinner size={24} /> // small
-<LoadSpinner size={64} /> // large
+<LoadSpinner />                          // 40px default spinner
+<LoadSpinner size={24} />                // small
+<LoadSpinner size={64} />                // large
+<LoadSpinner variant="leaf" size={48} /> // leaf Lottie animation
 ```
 
 | Prop | Type | Default | Notes |
 |---|---|---|---|
+| `variant` | `"default"` \| `"leaf"` | `"default"` | `leaf` renders the Lottie animation |
 | `size` | number | `40` | Diameter in px |
 | `className` | string | `""` | Positioning/layout helpers (colour is baked into the animation) |
 
-**Animation:** A custom `spin-color` keyframe is defined in `tailwind.config.js` under `extend.keyframes`. It animates both `transform: rotate()` and `color` together:
+**Default animation:** A custom `spin-color` keyframe is defined in `tailwind.config.js` under `extend.keyframes`. It animates both `transform: rotate()` and `color` together:
 - 0° → `emerald` (#147D5C)
 - 90° → `ocean` (#02271F)
 - 180° → `emerald`
 - 270° → `ocean`
 
 `[&_path]:fill-current` on the SVG element ensures all paths follow `currentColor`, so the animated `color` property drives the fill. Applied via `animate-spin-color` Tailwind class (defined in `extend.animation`).
+
+**Leaf animation:** Wraps `lottie-react`'s `<Lottie>` component with `loop autoplay` and a fixed `width`/`height` matching `size`. JSON lives at `src/assets/Leaf_LL_160_json.json` — the animation is authored at 160×160 / 60fps and is colour-baked (emerald), so `size` is the only knob.
 
 Imports `Loadspin.svg` directly via `?react` (bypasses `wrap()`) so `width`/`height` can be set on the SVG element. Has `role="status"` + `aria-label="Loading"` for accessibility.
 
@@ -4133,7 +4140,7 @@ Footer CTA / state for the in-call assistant (Figma node 15318-20783). Sits at t
 
 ### TalkingIndicator
 
-Voice-activity glyph for the in-person interview flow (Figma node 16333-57926 "Talking small no button"). Row of 4 24px-wide pills (`rounded-[12px]`) inside a 40px-tall container, all pills vertically centred. The 5 Figma frames vary per-pill height (24 / 32 / 40) and colour to suggest a wave of speech moving across the row. Frame 0 (**Start**) is the resting state — all pills at 24px. The animation loop cycles **only through Talking 1 → Talking 4**; Start is never part of the cycle, it's just where the indicator sits when nobody's speaking. Pass `animated={false}` and a `frame` index for a static frame in showcases.
+Voice-activity glyph for the in-person interview flow (Figma node 16333-57926 "Talking small no button"). Row of 4 24px-wide `bg-ocean` pills (`rounded-[12px]`) inside a 40px-tall container, all pills vertically centred. The 5 Figma frames vary per-pill **height** (24 / 32 / 40) to suggest a wave of speech moving across the row — every pill paints in the single `ocean` token (#02271F), so colour no longer cycles. Frame 0 (**Start**) is the resting state — all pills at 24px. The animation loop cycles **only through Talking 1 → Talking 4** — each of those frames has one 40px pill, and pills snap discretely between frames (no CSS height transition), so the cluster's envelope stays a constant 40px throughout the loop with no breathing. Pass `animated={false}` and a `frame` index for a static frame in showcases.
 
 ```jsx
 <TalkingIndicator />                                {/* auto-animates, ~200ms per frame */}
@@ -4150,17 +4157,19 @@ Voice-activity glyph for the in-person interview flow (Figma node 16333-57926 "T
 | `ariaLabel` | string | `"Speaking"` | `role="img"` label |
 | `className` | string | `""` | |
 
-**Frame data (per Figma — all pills vertically centred):**
+**Frame data (per Figma — all pills `bg-ocean`, vertically centred):**
 
-| Frame | Pills (colour × height) | In animation loop? |
-|---|---|---|
-| 0 Start | ocean 24 · lime 24 · moss 24 · leaf 24 | No (resting state) |
-| 1 Talking 1 | leaf 24 · black 32 · lime 40 · moss 24 | Yes |
-| 2 Talking 2 | moss 40 · leaf 24 · black 32 · lime 24 | Yes |
-| 3 Talking 3 | lime 24 · moss 32 · leaf 24 · black 40 | Yes |
-| 4 Talking 4 | black 24 · lime 40 · moss 32 · leaf 24 | Yes |
+| Frame | Pill heights | Peak pair | In animation loop? |
+|---|---|---|---|
+| 0 Start | 24 · 24 · 24 · 24 | — | No (resting state) |
+| 1 Talking 1 | 40 · 40 · 24 · 24 | pills 1–2 | Yes |
+| 2 Talking 2 | 24 · 40 · 40 · 24 | pills 2–3 | Yes |
+| 3 Talking 3 | 24 · 24 · 40 · 40 | pills 3–4 | Yes |
+| 4 Talking 4 | 40 · 24 · 24 · 40 | pills 4–1 | Yes |
 
-**Atomic composition:** pure layout primitive — no other components reused, no SVG assets. Pills are coloured `<div>` elements using existing palette tokens (`bg-ocean`, `bg-black`, `bg-lime`, `bg-moss`, `bg-leaf`). Figma calls out moss as `#659A7E`; the design-system `moss` token is `#6B9F83` and is used here so the indicator stays consistent with every other moss-coloured surface in the system.
+Each Talking frame has an **adjacent pair** of pills at 40px, and the pair shifts one position per frame. The shared pill between consecutive frames (e.g. pill 2 is at 40 in both Talking 1 and Talking 2) stays at 40 throughout the smooth transition — so the cluster's max pill height never dips below 40 during the wave. No breathing, no bouncing.
+
+**Atomic composition:** pure layout primitive — no other components reused, no SVG assets. Pills are `<div>` elements with the single `bg-ocean` Tailwind token; only inline `height` changes between frames. The container is locked to 40px (`h-[40px] min-h-[40px] max-h-[40px]`); wrappers don't override the height.
 
 ---
 
@@ -4824,8 +4833,8 @@ In code we collapse the four Figma frames into one continuous rotation: `animate
 
 Cara chat voice-input control (Figma node 17331-40618). Sister of `RecordingComponent` for the in-person flow. Two states:
 
-- `recording={false}` (Paused) — `TalkingIndicator` resting (frame 0) + 48 px `RoundFilledButton type="speaking"` (mic). Tap mic to start.
-- `recording={true}` (Recording) — indicator animating (cycles Talking 1 → 4) + 48 px `RoundFilledButton type="send"` (up arrow). Tap to fire `onSend` and drop back to paused.
+- `recording={false}` (Paused) — `TalkingIndicator` resting (Start frame, all 24px pills) + 48 px `RoundFilledButton type="speaking"` (mic). Tap mic to start.
+- `recording={true}` (Recording) — `TalkingIndicator` animating through Talking 1 → 4 (pills snap discretely, cluster envelope a constant 40px) + 48 px `RoundFilledButton type="send"` (up arrow). Tap to fire `onSend` and drop back to paused.
 
 ```jsx
 {/* Uncontrolled — internal state */}
@@ -4845,6 +4854,8 @@ Cara chat voice-input control (Figma node 17331-40618). Sister of `RecordingComp
 | `className` | string | `""` | |
 
 Pure assembly of existing primitives — no new SVG assets, no inline styling. Lives in the **Small components** tab next to `TalkingIndicator`.
+
+Row layout uses `inline-flex items-center gap-[42px]` — the canonical 40px `TalkingIndicator` sits next to the 48px `RoundFilledButton`, both vertically centred. The indicator is used **without modification** (no className override, no transform). `animated={isRecording}` is passed so the indicator cycles its canonical Talking 1 → 4 animation while recording (each frame has one 40px pill, pills snap discretely so the cluster envelope stays a constant 40px), and rests at the Start frame while paused.
 
 #### ContentMetaTitle
 
