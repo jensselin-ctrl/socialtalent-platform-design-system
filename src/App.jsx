@@ -31,7 +31,7 @@ import playerVideoSrc from './prototype-videos/Moving Through Stress as a Manage
 import EricssonSvg from './Icons/svg/other-company-logos/ericsson.svg?react'
 import AccentureSvg from './Icons/svg/other-company-logos/accenture.svg?react'
 import {
-  Button, RoundFilledButton, NpsSmileyButton, MoveButton, TabButton, FilterButton, Checkbox, RadioButton, CheckItem, SearchTag, AlertBadge, ProgressCircle, ItemsPerPage, Scrollbar, Tooltip, Toggle, ContentFilter, ProgressBadge, Pagination, ProgressBar, InfoBar, BrowserDownloadButton, SurveyOption, LoadSpinner, CarouselDots, IconActionButton, AccessIndicator, PerformanceCard, PresentedByBadge, OnboardingChoice, ContentMetaRow, Avatar, StepIndicator, PresenterImageCircle, FilterApply, Dropdown, DropdownList, UserRow, DropdownMenuItem, DropdownMenu, SearchInput, TextInput, DateInput, CalendarDate, CalendarDayOfWeek, CalendarMonthButton, CalendarYearButton, CalendarDropdownItem, CalendarDropdown, CalendarHeader, Calendar, DatePicker, LoginInput, Popup, Message, DateRangePopup, InterviewMethodBlock, InterviewRoundBlock, InterviewAddCandidateBlock, InterviewCandidateBlock, LaunchInterviewPopup, SidebarOption, SidebarSubOption, SidebarSection, Sidebar, AiChatSidebar, NavbarItem, NavBlock, AskCara, MenuRow, NavbarDropdownItem, NavbarDropdown, Navbar, ViewByToggle, WeeklyGoalBlock, WeeklyGoalCard, SearchLearningBlock, FilterDropdown, FilterBar, PageHeader, OnboardingBackground, LoginFooter, LanguageSelector, LoginSignupPanel, FreeTrialBlock, HomeGreeting, HomeBlock, InterviewMetricsBlock, HiringBlock, ResumeLearning, AssignedLearningBlock, LearnAssignedBlock, ResumeContentBlock, NewestContentCarousel, InsightsRow, SortButton, InterviewFeedbackBlock, InterviewPerformanceBlock, RoleHeader, RolesBlock, DotsMenu, RolesPanel, CandidateHeader, CandidateBlock, CoPilotHeader, ConsentBlock, CoPilotContentBlock, CoPilotScoringPanel, CoPilotSection, InterviewCompleteButton, TalkingIndicator, RecordingComponent, InPersonInterviewHeader, InPersonHintBlock, InPersonNotes, InPersonInterviewBlock, CandidateNavRow, SpiderChartBlock, PostReviewBlock, ReviewQACard, ThinkingIndicator, CaraChatMessage, CaraChatInput, AiPoweredActivity, TalkingBlock, VoiceBackgroundAnimation, TalkingToCara, ContentMetaTitle, NewContentBlock, FadeBackground, QuizChallengeBackground, ExploreFilterBar, ExploreBlock, ExploreHoverBar, PresenterWindow, ExploreContentBlock, PracticeBlock, ActivityBlock, PracticeHubTabBlock, ScoringBadge, InterviewPlanTabs, InterviewPlanTopbar, ScoringRubric, InterviewContentBlock, InterviewPlanBlock, PlayerHeader, CloseOpenArrows, PlayerNavToggle, LearningItem, CourseBlockNumberCircle, CourseBlock, MissionBlockArrows, ChallengeBlock, MissionBlock, PlayerSidebar, PlayerChoice, Volume, Speed, CcLanguageChoice, Fullscreen as FullscreenControl, PlayerHoverControlBar, Player, PlayerWithSidebar, LearningCard, Trailer, PlayerActionsMenu, PlayerTabs, Transcript, AddComment, Comment, IntroQuizChallenge, QuizAnswerOption, QuizQuestionResult, QuizMaxedOutMessage, FeedbackHeader, LearningBlockFeedback, FeedbackBlock, AchievementBlock, NotificationsTabBar, MyNotificationsBlock, CoworkersNotificationBlock, LeaderboardHeader, LeaderboardBlock, LeaderboardCard, NextLevelProgressBlock, LeaderboardSlideIn, SkillsPointBlock, SkillsProgressBarBlock, MyProgressInfoBlock, AssignedLearningInfoBlock, MyLearningProgressBlock, LatestAchievementsBlock, IconBlockHeader, ToolUsageBlock, AdoptionEngagementBlock, BarGraph, Histogram, PrevNextRow, InterviewQualityBlock, PerformanceMetricsBlock, LearningGraphs, SentimentCell, SentimentRow, LpFeedbackBlock, SurveyResults, TeamLearningFeedback, LearningInsightBlocks
+  Button, RoundFilledButton, NpsSmileyButton, MoveButton, TabButton, FilterButton, Checkbox, RadioButton, CheckItem, SearchTag, AlertBadge, ProgressCircle, ItemsPerPage, Scrollbar, Tooltip, Toggle, ContentFilter, ProgressBadge, Pagination, ProgressBar, InfoBar, BrowserDownloadButton, SurveyOption, LoadSpinner, CarouselDots, IconActionButton, AccessIndicator, PerformanceCard, PresentedByBadge, OnboardingChoice, ContentMetaRow, Avatar, StepIndicator, PresenterImageCircle, FilterApply, Dropdown, DropdownList, UserRow, DropdownMenuItem, DropdownMenu, SearchInput, TextInput, DateInput, CalendarDate, CalendarDayOfWeek, CalendarMonthButton, CalendarYearButton, CalendarDropdownItem, CalendarDropdown, CalendarHeader, Calendar, DatePicker, LoginInput, Popup, Message, DateRangePopup, InterviewMethodBlock, InterviewRoundBlock, InterviewAddCandidateBlock, InterviewCandidateBlock, LaunchInterviewPopup, SidebarOption, SidebarSubOption, SidebarSection, Sidebar, AiChatSidebar, NavbarItem, NavBlock, AskCara, MenuRow, NavbarDropdownItem, NavbarDropdown, Navbar, ViewByToggle, WeeklyGoalBlock, WeeklyGoalCard, SearchLearningBlock, FilterDropdown, FilterBar, PageHeader, OnboardingBackground, LoginFooter, LanguageSelector, LoginSignupPanel, FreeTrialBlock, HomeGreeting, HomeBlock, InterviewMetricsBlock, HiringBlock, ResumeLearning, AssignedLearningBlock, LearnAssignedBlock, ResumeContentBlock, NewestContentCarousel, InsightsRow, SortButton, InterviewFeedbackBlock, InterviewPerformanceBlock, RoleHeader, RolesBlock, DotsMenu, RolesPanel, CandidateHeader, CandidateBlock, CoPilotHeader, ConsentBlock, CoPilotContentBlock, CoPilotScoringPanel, CoPilotSection, InterviewCompleteButton, TalkingIndicator, RecordingComponent, InPersonInterviewHeader, InPersonHintBlock, InPersonNotes, InPersonInterviewBlock, CandidateNavRow, SpiderChartBlock, PostReviewBlock, ReviewQACard, ThinkingIndicator, CaraChatMessage, CaraChatInput, AiPoweredActivity, TalkingBlock, VoiceBackgroundAnimation, TalkingToCara, ContentMetaTitle, NewContentBlock, FadeBackground, QuizChallengeBackground, ExploreFilterBar, ExploreBlock, ExploreHoverBar, PresenterWindow, ExploreContentBlock, PracticeBlock, ActivityBlock, PracticeHubTabBlock, ScoringBadge, InterviewPlanTabs, InterviewPlanTopbar, ScoringRubric, InterviewContentBlock, InterviewPlanBlock, PlayerHeader, CloseOpenArrows, PlayerNavToggle, LearningItem, CourseBlockNumberCircle, CourseBlock, MissionBlockArrows, ChallengeBlock, MissionBlock, PlayerSidebar, PlayerChoice, Volume, Speed, CcLanguageChoice, Fullscreen as FullscreenControl, PlayerHoverControlBar, Player, PlayerWithSidebar, LearningCard, Trailer, PlayerActionsMenu, PlayerTabs, Transcript, AddComment, Comment, IntroQuizChallenge, QuizAnswerOption, QuizQuestionResult, QuizMaxedOutMessage, FeedbackHeader, LearningBlockFeedback, FeedbackBlock, AchievementBlock, NotificationsTabBar, MyNotificationsBlock, CoworkersNotificationBlock, LeaderboardHeader, LeaderboardBlock, LeaderboardCard, NextLevelProgressBlock, LeaderboardSlideIn, SkillsPointBlock, SkillsProgressBarBlock, MyProgressInfoBlock, AssignedLearningInfoBlock, MyLearningProgressBlock, LatestAchievementsBlock, IconBlockHeader, ToolUsageBlock, AdoptionEngagementBlock, BarGraph, Histogram, PrevNextRow, InterviewQualityBlock, PerformanceMetricsBlock, LearningGraphs, SentimentCell, SentimentRow, LpFeedbackBlock, SurveyResults, TeamLearningFeedback, LearningInsightBlocks, AiWorkingIndicator
 } from './components'
 import {
   StIcon, LogoHorizontal, LogoTextUnder, BetaIcon,
@@ -1067,27 +1067,13 @@ function SmallComponentsTab() {
       </Section>
 
       <Section title="Load spinner">
-        <div className="flex flex-col gap-6">
-          <div>
-            <Label>Default — colour cycles emerald → ocean each quarter turn</Label>
-            <div className="flex items-center gap-8 mt-4">
-              <LoadSpinner size={24} />
-              <LoadSpinner size={32} />
-              <LoadSpinner size={40} />
-              <LoadSpinner size={48} />
-              <LoadSpinner size={64} />
-            </div>
-          </div>
-          <div>
-            <Label>Leaf — Lottie animation</Label>
-            <div className="flex items-center gap-8 mt-4">
-              <LoadSpinner variant="leaf" size={24} />
-              <LoadSpinner variant="leaf" size={32} />
-              <LoadSpinner variant="leaf" size={40} />
-              <LoadSpinner variant="leaf" size={48} />
-              <LoadSpinner variant="leaf" size={64} />
-            </div>
-          </div>
+        <Label>Default — colour cycles emerald → ocean each quarter turn</Label>
+        <div className="flex items-center gap-8 mt-4">
+          <LoadSpinner size={24} />
+          <LoadSpinner size={32} />
+          <LoadSpinner size={40} />
+          <LoadSpinner size={48} />
+          <LoadSpinner size={64} />
         </div>
       </Section>
 
@@ -10031,10 +10017,45 @@ function PlayerNavToggleLiveDemo() {
   )
 }
 
+function LogoAnimationTab() {
+  return (
+    <div className="flex flex-col gap-12">
+      <Section title="Leaf — Lottie animation">
+        <div className="flex items-center gap-8">
+          <LoadSpinner variant="leaf" size={24} />
+          <LoadSpinner variant="leaf" size={32} />
+          <LoadSpinner variant="leaf" size={40} />
+          <LoadSpinner variant="leaf" size={48} />
+          <LoadSpinner variant="leaf" size={64} />
+        </div>
+      </Section>
+
+      <Section title="AI working indicator">
+        <p className="text-sm text-black-75 max-w-[820px]">
+          Background status row for when the AI is working on a chat reply.
+          Pairs the 24×24 leaf Lottie with a streaming label that cycles
+          forever: each phrase types in character-by-character using the
+          same <code>cara-fade-in</code> gradient as Cara streaming
+          (grey → black with a soft blur drift), holds for a beat, then
+          fades to blank before the next phrase begins. Defaults to
+          &quot;Thinking&quot; → &quot;Fetching data&quot; → &quot;Building dashboard&quot;.
+          Font is <code>text-xs</code> Regular black; pass{' '}
+          <code>phrases</code>, <code>cps</code>, <code>holdMs</code>, or{' '}
+          <code>fadeOutMs</code> to override the cadence.
+        </p>
+
+        <Label>Default — Thinking · Fetching data · Building dashboard</Label>
+        <AiWorkingIndicator />
+      </Section>
+    </div>
+  )
+}
+
 const TABS = [
   { id: 'colours',    label: 'Colours',          Component: ColoursTab },
   { id: 'fonts',      label: 'Fonts',            Component: FontsTab },
   { id: 'icons',      label: 'Icons',            Component: IconsTab },
+  { id: 'logo-animation', label: 'Logo animation', Component: LogoAnimationTab },
   { id: 'buttons',    label: 'Buttons',          Component: ButtonsTab },
   { id: 'components', label: 'Small Components', Component: SmallComponentsTab },
   { id: 'dropdown',   label: 'Dropdown',         Component: DropdownTab },

@@ -9,20 +9,41 @@
  *   [&_path]:fill-current ensures the SVG paths follow currentColor.
  *
  * variant="leaf"
- *   Looping Lottie animation (Leaf_LL_160_json) at native 160×160 — scaled
- *   to the requested `size` via the Lottie wrapper.
+ *   Looping Lottie animation (`Logo_loop.json`) at native 160×160 — scaled
+ *   to the requested `size` via the Lottie wrapper. The source file is a
+ *   designer-prepared continuous 120-frame loop at 60fps (2s) with no
+ *   still tail, so the logo never holds still mid-loop. Any visible pause
+ *   comes from the consumer toggling the `playing` prop (e.g.
+ *   `AiWorkingIndicator` pausing it during fade-out).
  *
  * Props:
  *   variant   "default" | "leaf"  default: "default"
  *   size      number   — diameter in px    default: 40
+ *   playing   boolean  — leaf only; pauses/resumes the Lottie playback
+ *                        without losing position (used by
+ *                        `AiWorkingIndicator` to halt the logo while
+ *                        the label is hidden between phrases).  default: true
  *   className string   — additional classes (e.g. positioning helpers)
  */
 
+import { useEffect, useRef } from 'react'
 import Lottie from 'lottie-react'
 import LoadSpinSvg from '../Icons/svg/load-spin.svg?react'
-import leafAnimation from '../assets/Leaf_LL_160_json.json'
+import leafAnimation from '../assets/Logo_loop.json'
 
-export default function LoadSpinner({ variant = 'default', size = 40, className = '' }) {
+export default function LoadSpinner({ variant = 'default', size = 40, playing = true, className = '' }) {
+  const lottieRef = useRef(null)
+
+  useEffect(() => {
+    if (variant !== 'leaf') return
+    const inst = lottieRef.current
+    if (!inst) return
+    if (playing) inst.play()
+    // Snap back to frame 0 on pause so the still state always shows
+    // the loop's start position (instead of freezing mid-motion).
+    else inst.goToAndStop(0, true)
+  }, [playing, variant])
+
   if (variant === 'leaf') {
     return (
       <div
@@ -31,7 +52,13 @@ export default function LoadSpinner({ variant = 'default', size = 40, className 
         style={{ width: size, height: size }}
         className={className}
       >
-        <Lottie animationData={leafAnimation} loop autoplay style={{ width: size, height: size }} />
+        <Lottie
+          lottieRef={lottieRef}
+          animationData={leafAnimation}
+          loop
+          autoplay={playing}
+          style={{ width: size, height: size }}
+        />
       </div>
     )
   }

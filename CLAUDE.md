@@ -65,7 +65,8 @@ src/
 │   ├── InfoBar.jsx           # Content badge: New / Added AI / Refreshed
 │   ├── BrowserDownloadButton.jsx # Browser download row button
 │   ├── SurveyOption.jsx      # Survey / Likert-scale selection card
-│   ├── LoadSpinner.jsx       # Animated circular loading indicator
+│   ├── LoadSpinner.jsx       # Animated circular loading indicator (default CSS spin / leaf Lottie with `playing` prop)
+│   ├── AiWorkingIndicator.jsx # 24px leaf Lottie + streaming label molecule — cycles "Thinking..." / "Fetching data..." / "Building dashboard..." with cara-fade-in gradient; logo pauses at frame 0 between phrases
 │   ├── CarouselDots.jsx      # Slide/carousel position indicator dots
 │   ├── IconActionButton.jsx  # Small icon button with lime hover + tooltip
 │   ├── AccessIndicator.jsx   # Yes/No access state indicator with coloured icon
@@ -335,7 +336,7 @@ All components live in `src/components/` and are exported from `src/components/i
 
 ```jsx
 import { Button, RoundFilledButton, NpsSmileyButton, MoveButton, TabButton, FilterButton,
-  Checkbox, RadioButton, CheckItem, SearchTag, AlertBadge, ProgressCircle, ItemsPerPage, Scrollbar, Tooltip, Toggle, ContentFilter, ProgressBadge, Pagination, ProgressBar, InfoBar, BrowserDownloadButton, SurveyOption, LoadSpinner, CarouselDots, IconActionButton, AccessIndicator, PerformanceCard, PresentedByBadge, OnboardingChoice, ContentMetaRow, Avatar, StepIndicator, PresenterImageCircle, FilterApply, Dropdown, DropdownList, CalendarDate, CalendarDayOfWeek, CalendarMonthButton, CalendarYearButton, CalendarDropdownItem, CalendarDropdown, CalendarHeader, Calendar, DatePicker, LoginInput, Popup, Message, DateRangePopup, InterviewMethodBlock, InterviewRoundBlock, InterviewCandidateBlock, InterviewAddCandidateBlock, LaunchInterviewPopup, SidebarOption, SidebarSubOption, SidebarSection, Sidebar, AiChatSidebar, NavbarItem, NavBlock, AskCara, MenuRow, NavbarDropdownItem, NavbarDropdown, Navbar, ViewByToggle, WeeklyGoalBlock, WeeklyGoalCard, SearchLearningBlock, FilterDropdown, FilterBar, PageHeader, OnboardingBackground, LoginFooter, LanguageSelector, LoginSignupPanel, FreeTrialBlock, HomeGreeting, HomeBlock, InterviewMetricsBlock, HiringBlock, ResumeLearning, AssignedLearningBlock, SortButton, InsightsRow, InterviewFeedbackBlock, InterviewPerformanceBlock, RoleHeader, RolesBlock, DotsMenu, RolesPanel, ScoringBadge, InterviewPlanTabs, InterviewPlanTopbar, ScoringRubric, InterviewContentBlock, InterviewPlanBlock, CandidateHeader, CandidateBlock, CoPilotHeader, ConsentBlock, CoPilotContentBlock, CoPilotScoringPanel, CoPilotSection, InterviewCompleteButton, TalkingIndicator, RecordingComponent, InPersonInterviewHeader, InPersonHintBlock, InPersonNotes, InPersonInterviewBlock, CandidateNavRow, SpiderChartBlock, PostReviewBlock, ReviewQACard, ThinkingIndicator, CaraChatMessage, CaraTypewriter, CaraChatInput, AiPoweredActivity, TalkingBlock, VoiceBackgroundAnimation, TalkingToCara, ContentMetaTitle, NewContentBlock, FadeBackground, ExploreFilterDropdown, ExploreFilterBar,
+  Checkbox, RadioButton, CheckItem, SearchTag, AlertBadge, ProgressCircle, ItemsPerPage, Scrollbar, Tooltip, Toggle, ContentFilter, ProgressBadge, Pagination, ProgressBar, InfoBar, BrowserDownloadButton, SurveyOption, LoadSpinner, CarouselDots, IconActionButton, AccessIndicator, PerformanceCard, PresentedByBadge, OnboardingChoice, ContentMetaRow, Avatar, StepIndicator, PresenterImageCircle, FilterApply, Dropdown, DropdownList, CalendarDate, CalendarDayOfWeek, CalendarMonthButton, CalendarYearButton, CalendarDropdownItem, CalendarDropdown, CalendarHeader, Calendar, DatePicker, LoginInput, Popup, Message, DateRangePopup, InterviewMethodBlock, InterviewRoundBlock, InterviewCandidateBlock, InterviewAddCandidateBlock, LaunchInterviewPopup, SidebarOption, SidebarSubOption, SidebarSection, Sidebar, AiChatSidebar, NavbarItem, NavBlock, AskCara, MenuRow, NavbarDropdownItem, NavbarDropdown, Navbar, ViewByToggle, WeeklyGoalBlock, WeeklyGoalCard, SearchLearningBlock, FilterDropdown, FilterBar, PageHeader, OnboardingBackground, LoginFooter, LanguageSelector, LoginSignupPanel, FreeTrialBlock, HomeGreeting, HomeBlock, InterviewMetricsBlock, HiringBlock, ResumeLearning, AssignedLearningBlock, SortButton, InsightsRow, InterviewFeedbackBlock, InterviewPerformanceBlock, RoleHeader, RolesBlock, DotsMenu, RolesPanel, ScoringBadge, InterviewPlanTabs, InterviewPlanTopbar, ScoringRubric, InterviewContentBlock, InterviewPlanBlock, CandidateHeader, CandidateBlock, CoPilotHeader, ConsentBlock, CoPilotContentBlock, CoPilotScoringPanel, CoPilotSection, InterviewCompleteButton, TalkingIndicator, RecordingComponent, InPersonInterviewHeader, InPersonHintBlock, InPersonNotes, InPersonInterviewBlock, CandidateNavRow, SpiderChartBlock, PostReviewBlock, ReviewQACard, ThinkingIndicator, CaraChatMessage, CaraTypewriter, CaraChatInput, AiPoweredActivity, TalkingBlock, VoiceBackgroundAnimation, TalkingToCara, ContentMetaTitle, NewContentBlock, FadeBackground, ExploreFilterDropdown, ExploreFilterBar, AiWorkingIndicator,
   PlayerHeader, CloseOpenArrows, PlayerNavToggle, LearningItem,
   CourseBlockNumberCircle, CourseBlock, MissionBlockArrows, ChallengeBlock, MissionBlock,
   PlayerSidebar, PlayerChoice,
@@ -834,19 +835,21 @@ const [slide, setSlide] = useState(0)
 Animated circular loading indicator. Two variants:
 
 - `variant="default"` — the Figma 4-frame rotation, in code a single custom CSS animation that handles **both rotation and colour** simultaneously, cycling `emerald → ocean → emerald → ocean` at each quarter turn.
-- `variant="leaf"` — a Lottie animation (`src/assets/Leaf_LL_160_json.json`, native 160×160, rendered via `lottie-react`).
+- `variant="leaf"` — a Lottie animation (`src/assets/Logo_loop.json`, native 160×160, rendered via `lottie-react`). Designer-prepared continuous 120-frame loop at 60fps (2s) with no still tail, so the logo never holds still mid-loop.
 
 ```jsx
 <LoadSpinner />                          // 40px default spinner
 <LoadSpinner size={24} />                // small
 <LoadSpinner size={64} />                // large
 <LoadSpinner variant="leaf" size={48} /> // leaf Lottie animation
+<LoadSpinner variant="leaf" size={24} playing={false} /> // paused, frame 0
 ```
 
 | Prop | Type | Default | Notes |
 |---|---|---|---|
 | `variant` | `"default"` \| `"leaf"` | `"default"` | `leaf` renders the Lottie animation |
 | `size` | number | `40` | Diameter in px |
+| `playing` | boolean | `true` | Leaf only. `false` calls `goToAndStop(0, true)` so the paused state always shows frame 0 (loop start), then `play()` on resume |
 | `className` | string | `""` | Positioning/layout helpers (colour is baked into the animation) |
 
 **Default animation:** A custom `spin-color` keyframe is defined in `tailwind.config.js` under `extend.keyframes`. It animates both `transform: rotate()` and `color` together:
@@ -857,7 +860,7 @@ Animated circular loading indicator. Two variants:
 
 `[&_path]:fill-current` on the SVG element ensures all paths follow `currentColor`, so the animated `color` property drives the fill. Applied via `animate-spin-color` Tailwind class (defined in `extend.animation`).
 
-**Leaf animation:** Wraps `lottie-react`'s `<Lottie>` component with `loop autoplay` and a fixed `width`/`height` matching `size`. JSON lives at `src/assets/Leaf_LL_160_json.json` — the animation is authored at 160×160 / 60fps and is colour-baked (emerald), so `size` is the only knob.
+**Leaf animation:** Wraps `lottie-react`'s `<Lottie>` component with `loop` + a fixed `width`/`height` matching `size`. JSON lives at `src/assets/Logo_loop.json` — the animation is authored at 160×160 / 60fps as a continuous 120-frame loop (no still tail) and is colour-baked (emerald), so `size` is the only visual knob. A `lottieRef` is captured so the consumer-controlled `playing` prop can call `play()` / `goToAndStop(0, true)` — used by `AiWorkingIndicator` to halt the logo at frame 0 while the label is hidden between phrases.
 
 Imports `Loadspin.svg` directly via `?react` (bypasses `wrap()`) so `width`/`height` can be set on the SVG element. Has `role="status"` + `aria-label="Loading"` for accessibility.
 
@@ -5511,7 +5514,8 @@ Examples of the pattern in practice:
 | `src/components/InfoBar.jsx` | Content badge: New / Added AI / Refreshed |
 | `src/components/BrowserDownloadButton.jsx` | Browser download row button |
 | `src/components/SurveyOption.jsx` | Survey / Likert-scale selection card |
-| `src/components/LoadSpinner.jsx` | Animated circular loading indicator |
+| `src/components/LoadSpinner.jsx` | Animated circular loading indicator. Two variants — `default` (CSS `spin-color` keyframe) and `leaf` (Lottie `Logo_loop.json`, 120-frame continuous loop). Leaf accepts a `playing` prop; `false` calls `goToAndStop(0, true)` so the paused state always shows frame 0 |
+| `src/components/AiWorkingIndicator.jsx` | "AI is working in the background" molecule for chat — composes 24×24 leaf `LoadSpinner` + a streaming label that cycles forever through `phrases` (default: `Thinking... → Fetching data... → Building dashboard...`). Each phrase types in char-by-char with the canonical `animate-cara-fade-in` gradient (same as `CaraTypewriter`), holds for `holdMs` (4000), fades to opacity 0 over `fadeOutMs` (380), then sits blank for `blankMs` (380) before the next phrase begins. Logo plays while the label is on screen and pauses (snapped to frame 0) for the combined fade-out + blank gap, so the leaf's motion mirrors the lifecycle of each phrase. Atomic composition — reuses `LoadSpinner` + the existing `cara-fade-in` keyframe; no new visual primitives |
 | `src/components/CarouselDots.jsx` | Slide/carousel position indicator dots |
 | `src/components/IconActionButton.jsx` | Small icon button with lime hover + tooltip |
 | `src/components/AccessIndicator.jsx` | Yes/No access state indicator with coloured icon |
@@ -5694,6 +5698,7 @@ Examples of the pattern in practice:
 | `src/Icons/svg/other-company-logos/` | Partner logo SVGs (accenture, avanade, cloudnova, equinix, ericsson) |
 | `src/prototype-images/` | Presenter headshots and reference photos used in Figma prototypes (not imported by components — for visual reference and ad-hoc use) |
 | `src/index.css` | Font loading + Tailwind directives |
-| `src/App.jsx` | Root component / component showcase. Shell layout: 273px aiChat-style `SidebarOption` nav on the left (sticky, full-height, no icons, no "New chat" row), and a `max-w-[1440px] px-[80px]` main column on the right that renders an `text-h1` page heading + the active section |
+| `src/App.jsx` | Root component / component showcase. Shell layout: 273px aiChat-style `SidebarOption` nav on the left (sticky, full-height, no icons, no "New chat" row), and a `max-w-[1440px] px-[80px]` main column on the right that renders an `text-h1` page heading + the active section. **"Logo animation" tab** (between Icons and Buttons) hosts the leaf Lottie sizes (24/32/40/48/64) + the `AiWorkingIndicator` molecule showcase |
+| `src/assets/Logo_loop.json` | Designer-prepared continuous leaf-logo Lottie animation (160×160 / 60fps, 120-frame loop, no still tail). Imported by `LoadSpinner variant="leaf"`. Replaces the older `Leaf_LL_160_json.json` (deleted) which had a 55-frame still tail in its 220-frame loop |
 | `vite.config.js` | Build configuration (includes vite-plugin-svgr) |
 | `eslint.config.js` | Linting rules (flat config) |
