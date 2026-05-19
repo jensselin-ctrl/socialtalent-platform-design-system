@@ -36,13 +36,16 @@
  *   headerAction    ReactNode                  optional top-right element (replaces the default "View all" on userSentiment)
  *   sentimentBlocks { title, caption, sentimentNumber?, sentimentValues?, feedbackQuote }[]   userSentiment only
  *   onViewAll       function                   userSentiment "View all" handler
+ *   nudge           boolean | NudgeBlocksProps[]   optional row of 3 `NudgeBlocks` inserted after the first body section. `true` seeds the Figma sample copy (Warning / Calender / Content icons)
  *   className       string
  */
 
-import { LearningPathIcon, AiPoweredIcon, AchievementIcon, FaceHappyIcon } from '../Icons'
+import { Fragment } from 'react'
+import { LearningPathIcon, AiPoweredIcon, AchievementIcon, FaceHappyIcon, WarningIcon, CalenderIcon, ContentIcon } from '../Icons'
 import Button from './Button'
 import LearningGraphs from './LearningGraphs'
 import LpFeedbackBlock from './LpFeedbackBlock'
+import NudgeBlocks from './NudgeBlocks'
 
 const VARIANT_DEFAULTS = {
   learningDetails: {
@@ -103,6 +106,27 @@ const VARIANT_DEFAULTS = {
   },
 }
 
+const DEFAULT_NUDGES = [
+  {
+    icon: <WarningIcon size={20} />,
+    title: 'Learners falling behind',
+    description:
+      '{X} users have not started or completed less than 40% of their learning path. Would you like to send them a reminder email?',
+  },
+  {
+    icon: <CalenderIcon size={20} />,
+    title: 'Completion deadline approaching',
+    description:
+      '{X} users have less than 2 weeks left to complete their learning path. Would you like to send them a nudge email?',
+  },
+  {
+    icon: <ContentIcon size={20} />,
+    title: 'Celebrate learner success',
+    description:
+      '{X} users have successfully completed their assigned learning path. Would you like to send them a congratulatory email?',
+  },
+]
+
 const DEFAULT_SENTIMENT_BLOCKS = [
   {
     title: 'Neurodiversity Awareness Learning Path for Managers',
@@ -141,8 +165,17 @@ export default function LearningInsightBlocks({
   headerAction,
   sentimentBlocks = DEFAULT_SENTIMENT_BLOCKS,
   onViewAll,
+  nudge = false,
   className = '',
 }) {
+  const nudgeItems = nudge === true ? DEFAULT_NUDGES : Array.isArray(nudge) ? nudge : null
+  const nudgeRow = nudgeItems ? (
+    <div className="flex items-start justify-between w-[1216px]">
+      {nudgeItems.map((n, i) => (
+        <NudgeBlocks key={i} {...n} />
+      ))}
+    </div>
+  ) : null
   const config = VARIANT_DEFAULTS[variant] ?? VARIANT_DEFAULTS.learningDetails
   const resolvedIcon = icon ?? config.icon
   const resolvedTitle = title ?? config.title
@@ -197,29 +230,35 @@ export default function LearningInsightBlocks({
           headerColumn
         )}
 
-        {/* Body — chart sections OR sentiment block grid */}
+        {/* Body — chart sections OR sentiment block grid; nudge row (if any)
+            is inserted after the first body item, matching Figma 16639-6171. */}
         {isSentiment ? (
-          <div className="flex gap-[24px] items-start">
-            {sentimentBlocks.map((block, i) => (
-              <LpFeedbackBlock
-                key={i}
-                title={block.title}
-                caption={block.caption}
-                ctaLabel={block.ctaLabel ?? 'View detailed feedback'}
-                sentimentNumber={block.sentimentNumber}
-                sentimentValues={block.sentimentValues}
-                feedbackQuote={block.feedbackQuote}
-              />
-            ))}
-          </div>
+          <>
+            <div className="flex gap-[24px] items-start">
+              {sentimentBlocks.map((block, i) => (
+                <LpFeedbackBlock
+                  key={i}
+                  title={block.title}
+                  caption={block.caption}
+                  ctaLabel={block.ctaLabel ?? 'View detailed feedback'}
+                  sentimentNumber={block.sentimentNumber}
+                  sentimentValues={block.sentimentValues}
+                  feedbackQuote={block.feedbackQuote}
+                />
+              ))}
+            </div>
+            {nudgeRow}
+          </>
         ) : (
           resolvedSections.map((section, i) => (
-            <ChartSection
-              key={i}
-              title={section.title}
-              caption={section.caption}
-              chartType={section.chartType}
-            />
+            <Fragment key={i}>
+              <ChartSection
+                title={section.title}
+                caption={section.caption}
+                chartType={section.chartType}
+              />
+              {i === 0 && nudgeRow}
+            </Fragment>
           ))
         )}
       </div>

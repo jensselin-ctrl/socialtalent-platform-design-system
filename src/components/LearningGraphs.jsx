@@ -416,9 +416,6 @@ function LineOverlay({ config, data, plotRowWidth }) {
           strokeLinecap="round"
           strokeLinejoin="round"
         />
-        {points.map((p, i) => (
-          <circle key={i} cx={p.x} cy={p.y} r={3.5} fill="#00A75D" />
-        ))}
       </svg>
       {/* Hover targets — invisible cells centred on each datapoint so the
           canonical Tooltip can fade in above. Tooltip uses absolute

@@ -90,7 +90,7 @@ import TemplateSvg         from './svg/template.svg?react';
 
 // Status / feedback
 import InfoSvg             from './svg/info.svg?react';
-import WarningSvg          from './svg/warning.svg?react';
+import WarningSvg          from './svg/Warning.svg?react';
 import HeartSvg            from './svg/heart.svg?react';
 import StarSvg             from './svg/star.svg?react';
 import LockSvg             from './svg/lock.svg?react';
