@@ -42,8 +42,12 @@ export default function Button({
     icon ? cloneElement(icon, { size: iconSize }) : null
 
   // ── Base ──────────────────────────────────────────────────────────
+  // `group/cta` is a named Tailwind group scope so icons inside the
+  // button can opt into the button's hover state via
+  // `group-hover/cta:…` modifiers without colliding with any unnamed
+  // `group` used by surrounding markup.
   const base = [
-    'inline-flex items-center justify-center rounded font-demibold whitespace-nowrap transition-colors',
+    'group/cta inline-flex items-center justify-center rounded font-demibold whitespace-nowrap transition-colors',
     'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-black',
     disabled ? 'cursor-not-allowed' : 'cursor-pointer',
   ].join(' ')

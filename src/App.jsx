@@ -31,7 +31,7 @@ import playerVideoSrc from './prototype-videos/Moving Through Stress as a Manage
 import EricssonSvg from './Icons/svg/other-company-logos/ericsson.svg?react'
 import AccentureSvg from './Icons/svg/other-company-logos/accenture.svg?react'
 import {
-  Button, RoundFilledButton, NpsSmileyButton, MoveButton, TabButton, FilterButton, Checkbox, RadioButton, CheckItem, SearchTag, AlertBadge, ProgressCircle, ItemsPerPage, Scrollbar, Tooltip, Toggle, ContentFilter, ProgressBadge, Pagination, ProgressBar, InfoBar, BrowserDownloadButton, SurveyOption, LoadSpinner, CarouselDots, IconActionButton, AccessIndicator, PerformanceCard, PresentedByBadge, OnboardingChoice, ContentMetaRow, Avatar, StepIndicator, PresenterImageCircle, FilterApply, Dropdown, DropdownList, UserRow, DropdownMenuItem, DropdownMenu, SearchInput, TextInput, DateInput, CalendarDate, CalendarDayOfWeek, CalendarMonthButton, CalendarYearButton, CalendarDropdownItem, CalendarDropdown, CalendarHeader, Calendar, DatePicker, LoginInput, Popup, Message, DateRangePopup, InterviewMethodBlock, InterviewRoundBlock, InterviewAddCandidateBlock, InterviewCandidateBlock, LaunchInterviewPopup, SidebarOption, SidebarSubOption, SidebarSection, Sidebar, AiChatSidebar, NavbarItem, NavBlock, AskCara, MenuRow, NavbarDropdownItem, NavbarDropdown, Navbar, ViewByToggle, WeeklyGoalBlock, WeeklyGoalCard, SearchLearningBlock, FilterDropdown, FilterBar, PageHeader, OnboardingBackground, LoginFooter, LanguageSelector, LoginSignupPanel, FreeTrialBlock, HomeGreeting, HomeBlock, InterviewMetricsBlock, HiringBlock, ResumeLearning, AssignedLearningBlock, LearnAssignedBlock, ResumeContentBlock, NewestContentCarousel, InsightsRow, SortButton, InterviewFeedbackBlock, InterviewPerformanceBlock, RoleHeader, RolesBlock, DotsMenu, RolesPanel, CandidateHeader, CandidateBlock, CoPilotHeader, ConsentBlock, CoPilotContentBlock, CoPilotScoringPanel, CoPilotSection, InterviewCompleteButton, TalkingIndicator, RecordingComponent, InPersonInterviewHeader, InPersonHintBlock, InPersonNotes, InPersonInterviewBlock, CandidateNavRow, SpiderChartBlock, PostReviewBlock, ReviewQACard, ThinkingIndicator, CaraChatMessage, CaraChatInput, AiPoweredActivity, TalkingBlock, VoiceBackgroundAnimation, TalkingToCara, ContentMetaTitle, NewContentBlock, FadeBackground, QuizChallengeBackground, ExploreFilterBar, ExploreBlock, ExploreHoverBar, PresenterWindow, ExploreContentBlock, PracticeBlock, ActivityBlock, PracticeHubTabBlock, ScoringBadge, InterviewPlanTabs, InterviewPlanTopbar, ScoringRubric, InterviewContentBlock, InterviewPlanBlock, PlayerHeader, CloseOpenArrows, PlayerNavToggle, LearningItem, CourseBlockNumberCircle, CourseBlock, MissionBlockArrows, ChallengeBlock, MissionBlock, PlayerSidebar, PlayerChoice, Volume, Speed, CcLanguageChoice, Fullscreen as FullscreenControl, PlayerHoverControlBar, Player, PlayerWithSidebar, LearningCard, Trailer, PlayerActionsMenu, PlayerTabs, Transcript, AddComment, Comment, IntroQuizChallenge, QuizAnswerOption, QuizQuestionResult, QuizMaxedOutMessage, FeedbackHeader, LearningBlockFeedback, FeedbackBlock, AchievementBlock, NotificationsTabBar, MyNotificationsBlock, CoworkersNotificationBlock, LeaderboardHeader, LeaderboardBlock, LeaderboardCard, NextLevelProgressBlock, LeaderboardSlideIn, SkillsPointBlock, SkillsProgressBarBlock, MyProgressInfoBlock, AssignedLearningInfoBlock, MyLearningProgressBlock, LatestAchievementsBlock, IconBlockHeader, ToolUsageBlock, AdoptionEngagementBlock, BarGraph, Histogram, PrevNextRow, InterviewQualityBlock, PerformanceMetricsBlock, LearningGraphs, SentimentCell, SentimentRow, LpFeedbackBlock, SurveyResults, TeamLearningFeedback, LearningInsightBlocks, AiWorkingIndicator, NudgeBlocks
+  Button, RoundFilledButton, NpsSmileyButton, MoveButton, TabButton, FilterButton, Checkbox, RadioButton, CheckItem, SearchTag, AlertBadge, ProgressCircle, ItemsPerPage, Scrollbar, Tooltip, Toggle, ContentFilter, ProgressBadge, Pagination, ProgressBar, InfoBar, BrowserDownloadButton, SurveyOption, LoadSpinner, CarouselDots, IconActionButton, AccessIndicator, PerformanceCard, PresentedByBadge, OnboardingChoice, ContentMetaRow, Avatar, StepIndicator, PresenterImageCircle, FilterApply, Dropdown, DropdownList, UserRow, DropdownMenuItem, DropdownMenu, SearchInput, TextInput, DateInput, CalendarDate, CalendarDayOfWeek, CalendarMonthButton, CalendarYearButton, CalendarDropdownItem, CalendarDropdown, CalendarHeader, Calendar, DatePicker, LoginInput, Popup, Message, DateRangePopup, InterviewMethodBlock, InterviewRoundBlock, InterviewAddCandidateBlock, InterviewCandidateBlock, LaunchInterviewPopup, SidebarOption, SidebarSubOption, SidebarSection, Sidebar, AiChatSidebar, NavbarItem, NavBlock, AskCara, MenuRow, NavbarDropdownItem, NavbarDropdown, Navbar, ViewByToggle, WeeklyGoalBlock, WeeklyGoalCard, SearchLearningBlock, FilterDropdown, FilterBar, PageHeader, OnboardingBackground, LoginFooter, LanguageSelector, LoginSignupPanel, FreeTrialBlock, HomeGreeting, HomeBlock, InterviewMetricsBlock, HiringBlock, ResumeLearning, AssignedLearningBlock, LearnAssignedBlock, ResumeContentBlock, NewestContentCarousel, InsightsRow, SortButton, InterviewFeedbackBlock, InterviewPerformanceBlock, RoleHeader, RolesBlock, DotsMenu, RolesPanel, CandidateHeader, CandidateBlock, CoPilotHeader, ConsentBlock, CoPilotContentBlock, CoPilotScoringPanel, CoPilotSection, InterviewCompleteButton, TalkingIndicator, RecordingComponent, InPersonInterviewHeader, InPersonHintBlock, InPersonNotes, InPersonInterviewBlock, CandidateNavRow, SpiderChartBlock, PostReviewBlock, ReviewQACard, ThinkingIndicator, CaraChatMessage, CaraChatInput, AiPoweredActivity, TalkingBlock, VoiceBackgroundAnimation, TalkingToCara, ContentMetaTitle, NewContentBlock, FadeBackground, QuizChallengeBackground, ExploreFilterBar, ExploreBlock, ExploreHoverBar, PresenterWindow, ExploreContentBlock, PracticeBlock, ActivityBlock, PracticeHubTabBlock, ScoringBadge, InterviewPlanTabs, InterviewPlanTopbar, ScoringRubric, InterviewContentBlock, InterviewPlanBlock, PlayerHeader, CloseOpenArrows, PlayerNavToggle, LearningItem, CourseBlockNumberCircle, CourseBlock, MissionBlockArrows, ChallengeBlock, MissionBlock, PlayerSidebar, PlayerChoice, Volume, Speed, CcLanguageChoice, Fullscreen as FullscreenControl, PlayerHoverControlBar, Player, PlayerWithSidebar, LearningCard, Trailer, PlayerActionsMenu, PlayerTabs, Transcript, AddComment, Comment, IntroQuizChallenge, QuizAnswerOption, QuizQuestionResult, QuizMaxedOutMessage, FeedbackHeader, LearningBlockFeedback, FeedbackBlock, AchievementBlock, NotificationsTabBar, MyNotificationsBlock, CoworkersNotificationBlock, LeaderboardHeader, LeaderboardBlock, LeaderboardCard, NextLevelProgressBlock, LeaderboardSlideIn, SkillsPointBlock, SkillsProgressBarBlock, MyProgressInfoBlock, AssignedLearningInfoBlock, MyLearningProgressBlock, LatestAchievementsBlock, IconBlockHeader, ToolUsageBlock, AdoptionEngagementBlock, BarGraph, Histogram, PrevNextRow, InterviewQualityBlock, PerformanceMetricsBlock, LearningGraphs, SentimentCell, SentimentRow, LpFeedbackBlock, SurveyResults, TeamLearningFeedback, LearningInsightBlocks, AiWorkingIndicator, NudgeBlocks, Presenter, CsatScore, LevelLabel, SpecialTagRow, CourseDetailsBlock, MissionDetailsBlock, ContentPageTopBlock, ContentInfoPopup
 } from './components'
 import {
   StIcon, LogoHorizontal, LogoTextUnder, BetaIcon,
@@ -10081,6 +10081,7 @@ const TABS = [
   { id: 'quiz-challenge', label: 'Quiz / Challenge', Component: QuizChallengeTab },
   { id: 'my-pages',   label: 'My pages',         Component: MyPagesTab },
   { id: 'insights',   label: 'Insights',         Component: InsightsTab },
+  { id: 'content-info-popup', label: 'Content information pop up', Component: ContentInformationPopupTab },
 ]
 
 function InsightsTab() {
@@ -11274,6 +11275,376 @@ function QuizAnswerOptionSection() {
         ))}
       </div>
     </Section>
+  )
+}
+
+function ContentInformationPopupTab() {
+  return (
+    <div className="flex flex-col gap-12">
+      <Section title="Presenter">
+        <p className="text-sm text-black-75 max-w-[820px]">
+          Presenter row for the content-information pop up (Figma node
+          9423-13322). 60px circular photo (<code>PresenterImageCircle</code>{' '}
+          size=&quot;big&quot;) + 24px gap + a stacked column with the
+          presenter&apos;s name (<code>text-accent</code> DemiBold 16/20) on
+          top and their role (<code>text-sm</code> Regular 14/18, wraps inside
+          a 376px column) underneath, 8px apart.
+        </p>
+
+        <Label>Default — Holly Fawcett / SocialTalent Expert</Label>
+        <Presenter src={hollyImg} alt="Holly Fawcett" />
+      </Section>
+
+      <Section title="CSAT Score">
+        <p className="text-sm text-black-75 max-w-[820px]">
+          &quot;Loved this content&quot; CSAT score (Figma node 9440-15233).
+          60px emerald <code>HeartFilledIcon</code> with a centred white
+          percentage (<code>text-accent</code> DemiBold 16/20) + 12px gap +{' '}
+          <code>text-h4</code> DemiBold caption to the right. <code>value</code>{' '}
+          accepts a number (auto-suffixed with <code>%</code>) or a custom
+          string; <code>label</code> overrides the caption.
+        </p>
+
+        <Label>Default — 100% of learners loved this content</Label>
+        <CsatScore />
+      </Section>
+
+      <Section title="Level">
+        <p className="text-sm text-black-75 max-w-[820px]">
+          Difficulty-level chip (Figma node 9444-1307) — 4 variants ramping
+          through the <code>black-*</code> scale (<code>fundamentals</code>{' '}
+          → <code>black-5</code>, <code>intermediate</code> →{' '}
+          <code>black-10</code>, <code>advanced</code> → <code>black-25</code>,
+          <code>expert</code> → <code>black-75</code> + white text). Pairs a{' '}
+          <code>text-body</code> Regular 16/20 label with the 16px{' '}
+          <code>Level*Icon</code> that already lives in the icon library.
+        </p>
+
+        <Label>All four levels</Label>
+        <div className="flex flex-col items-start gap-[16px]">
+          <LevelLabel level="fundamentals" />
+          <LevelLabel level="intermediate" />
+          <LevelLabel level="advanced" />
+          <LevelLabel level="expert" />
+        </div>
+      </Section>
+
+      <Section title="Special tagging">
+        <p className="text-sm text-black-75 max-w-[820px]">
+          Special-tag rows (Figma node 9499-24704) — 9 variants in one
+          component: 3 leading tags (<code>coBranding</code> /{' '}
+          <code>new</code> / <code>beta</code>) × 3 content types
+          (<code>lp</code> / <code>mission</code> / <code>course</code>).
+          Composes <code>PresentedByBadge</code> / <code>InfoBar</code> /{' '}
+          <code>BetaIcon</code> as the leading chip + a vertical hairline
+          divider (40px for co-branding, 24px for new / beta) +{' '}
+          <code>ContentMetaRow</code> with the AI badge + activity count on
+          the right. Defaults seed the Figma sample copy per content type.
+        </p>
+
+        <Label>Co-branding</Label>
+        <div className="flex flex-col items-start gap-[16px]">
+          <SpecialTagRow type="coBranding" contentType="lp" />
+          <SpecialTagRow type="coBranding" contentType="mission" />
+          <SpecialTagRow type="coBranding" contentType="course" />
+        </div>
+
+        <Label>New tag</Label>
+        <div className="flex flex-col items-start gap-[16px]">
+          <SpecialTagRow type="new" contentType="lp" />
+          <SpecialTagRow type="new" contentType="mission" />
+          <SpecialTagRow type="new" contentType="course" />
+        </div>
+
+        <Label>Beta</Label>
+        <div className="flex flex-col items-start gap-[16px]">
+          <SpecialTagRow type="beta" contentType="lp" />
+          <SpecialTagRow type="beta" contentType="mission" />
+          <SpecialTagRow type="beta" contentType="course" />
+        </div>
+      </Section>
+
+      <Section title="Course details block">
+        <p className="text-sm text-black-75 max-w-[820px]">
+          Collapsible course-details accordion row (Figma node 9423-13142, 8
+          variants = 2 <code>type</code> × 2 <code>open</code> × 2{' '}
+          <code>newTag</code>). Closed renders the eyebrow meta + title +
+          arrow-down; open expands an 80px-gap body row with description, a
+          &quot;Skills covered&quot; pistache pill cloud, and a
+          &quot;Presenters include&quot; column composing <code>Presenter</code>.
+          Two 1px black hairline rules span the full outer width above and
+          below the row. Click the arrow to toggle (controlled via{' '}
+          <code>open</code> / <code>onToggle</code>, or uncontrolled via{' '}
+          <code>defaultOpen</code>).
+        </p>
+
+        <Label>Big — closed (no new tag)</Label>
+        <CourseDetailsBlock type="big" />
+
+        <Label>Big — closed (new tag)</Label>
+        <CourseDetailsBlock type="big" newTag />
+
+        <Label>Big — open (no new tag)</Label>
+        <CourseDetailsBlock
+          type="big"
+          defaultOpen
+          presenter={{ src: hollyImg, alt: 'Holly Fawcett' }}
+        />
+
+        <Label>Big — open (new tag)</Label>
+        <CourseDetailsBlock
+          type="big"
+          newTag
+          defaultOpen
+          presenter={{ src: hollyImg, alt: 'Holly Fawcett' }}
+        />
+
+        <Label>Inside mission — closed (no new tag)</Label>
+        <CourseDetailsBlock type="insideMission" />
+
+        <Label>Inside mission — closed (new tag)</Label>
+        <CourseDetailsBlock type="insideMission" newTag />
+
+        <Label>Inside mission — open (no new tag)</Label>
+        <CourseDetailsBlock
+          type="insideMission"
+          defaultOpen
+          presenter={{ src: hollyImg, alt: 'Holly Fawcett' }}
+        />
+
+        <Label>Inside mission — open (new tag)</Label>
+        <CourseDetailsBlock
+          type="insideMission"
+          newTag
+          defaultOpen
+          presenter={{ src: hollyImg, alt: 'Holly Fawcett' }}
+        />
+      </Section>
+
+      <Section title="Mission details block">
+        <p className="text-sm text-black-75 max-w-[820px]">
+          1280px collapsible mission-details accordion (Figma node 9420-12731,
+          6 variants = 3 <code>type</code> × 2 <code>open</code>). Closed
+          renders the eyebrow meta + H4 title + arrow-down. Open expands a
+          80px-gap body row (description + Skills covered + &quot;This mission
+          contains N courses&quot; caption + Presenters include column) and
+          a nested stack of <code>CourseDetailsBlock type=&quot;insideMission&quot;</code>{' '}
+          cards. Legacy eyebrow (<code>type=&quot;default&quot;</code>) uses
+          Montserrat Medium values and shows Mission N, courses, points and AI
+          activities; <code>new</code> / <code>refreshed</code> swap to the
+          small <code>InfoBar</code> + divider + canonical TT Hoves Pro meta
+          (no points).
+        </p>
+
+        {(() => {
+          const presenters = [
+            { name: 'Glen Cathey', role: 'SVP, Consulting Principal, Talent Advisory and Digital Strategy', src: glenImg, alt: 'Glen Cathey' },
+            { name: 'Holly Fawcett', role: 'SocialTalent Expert', src: hollyImg, alt: 'Holly Fawcett' },
+          ]
+          const courses = [
+            { title: 'Introduction to sourcing and recruiting analytics' },
+            { title: 'Holding Career Conversations with Your Direct Reports to advance faster within your organisation' },
+          ]
+          return (
+            <>
+              <Label>Default — closed</Label>
+              <MissionDetailsBlock type="default" />
+
+              <Label>New — closed</Label>
+              <MissionDetailsBlock type="new" />
+
+              <Label>Refreshed — closed</Label>
+              <MissionDetailsBlock type="refreshed" />
+
+              <Label>Default — open</Label>
+              <MissionDetailsBlock type="default" defaultOpen presenters={presenters} courses={courses} />
+
+              <Label>New — open</Label>
+              <MissionDetailsBlock type="new" defaultOpen presenters={presenters} courses={courses} />
+
+              <Label>Refreshed — open (first course has newTag)</Label>
+              <MissionDetailsBlock
+                type="refreshed"
+                defaultOpen
+                presenters={presenters}
+                courses={[
+                  { ...courses[0], newTag: true },
+                  courses[1],
+                ]}
+              />
+            </>
+          )
+        })()}
+      </Section>
+
+      <Section title="Content page — top block">
+        <p className="text-sm text-black-75 max-w-[820px]">
+          1280px top section of the content-information pop up (Figma node
+          9795-42737, 16 variants = 4 <code>type</code> × 2{' '}
+          <code>newTag</code> × 2 <code>coBranding</code> × 2 <code>beta</code>).
+          Two-column layout (519 px left / 628 px right, 133 px gap)
+          composing the eyebrow meta + H2 title + description + Level +
+          progress badges + Target roles + Skills + &quot;What you&apos;ll
+          learn&quot; bullets on the left, and the hero image + Play CTA
+          (Admin variant adds an outlined &quot;Assign to learners&quot;
+          CTA) + <code>CsatScore</code> + Presenters list on the right.
+          Tagging axes mirror <code>SpecialTagRow</code>: combinations of{' '}
+          <code>coBranding</code> / <code>newTag</code> / <code>beta</code>{' '}
+          prepend chips and a vertical hairline divider before the canonical
+          meta row.
+        </p>
+
+        {(() => {
+          const presenters = [
+            { name: 'Maisha Cannon', role: 'SocialTalent Expert', src: aimeeImg, alt: 'Maisha Cannon' },
+            { name: 'Glen Cathey',  role: 'SVP, Consulting Principal, Talent Advisory and Digital Strategy', src: glenImg, alt: 'Glen Cathey' },
+            { name: 'Holly Fawcett', role: 'SocialTalent Expert', src: hollyImg, alt: 'Holly Fawcett' },
+            { name: 'Maisha Cannon', role: 'SocialTalent Expert', src: aimeeImg, alt: 'Maisha Cannon' },
+            { name: 'Lisa Luxx', role: 'SocialTalent Expert', src: lianneImg, alt: 'Lisa Luxx' },
+          ]
+          return (
+            <div className="flex flex-col gap-[80px]">
+              <div className="flex flex-col gap-[20px]">
+                <Label>LP — default</Label>
+                <ContentPageTopBlock heroSrc={glenImg} heroAlt="Glen Cathey" presenters={presenters} onPlay={() => {}} />
+              </div>
+
+              <div className="flex flex-col gap-[20px]">
+                <Label>LP admin — default (with Assign to learners CTA)</Label>
+                <ContentPageTopBlock
+                  type="lpAdmin"
+                  heroSrc={glenImg}
+                  heroAlt="Glen Cathey"
+                  presenters={presenters}
+                  onPlay={() => {}}
+                  onAssignToLearners={() => {}}
+                />
+              </div>
+
+              <div className="flex flex-col gap-[20px]">
+                <Label>Mission — default</Label>
+                <ContentPageTopBlock type="mission" heroSrc={glenImg} heroAlt="Glen Cathey" onPlay={() => {}} />
+              </div>
+
+              <div className="flex flex-col gap-[20px]">
+                <Label>Course — default</Label>
+                <ContentPageTopBlock type="course" heroSrc={glenImg} heroAlt="Glen Cathey" onPlay={() => {}} />
+              </div>
+
+              <div className="flex flex-col gap-[20px]">
+                <Label>LP — new tag</Label>
+                <ContentPageTopBlock newTag heroSrc={glenImg} heroAlt="Glen Cathey" presenters={presenters} onPlay={() => {}} />
+              </div>
+
+              <div className="flex flex-col gap-[20px]">
+                <Label>LP admin — new tag</Label>
+                <ContentPageTopBlock type="lpAdmin" newTag heroSrc={glenImg} heroAlt="Glen Cathey" presenters={presenters} onPlay={() => {}} onAssignToLearners={() => {}} />
+              </div>
+
+              <div className="flex flex-col gap-[20px]">
+                <Label>Mission — new tag</Label>
+                <ContentPageTopBlock type="mission" newTag heroSrc={glenImg} heroAlt="Glen Cathey" onPlay={() => {}} />
+              </div>
+
+              <div className="flex flex-col gap-[20px]">
+                <Label>Course — new tag</Label>
+                <ContentPageTopBlock type="course" newTag heroSrc={glenImg} heroAlt="Glen Cathey" onPlay={() => {}} />
+              </div>
+
+              <div className="flex flex-col gap-[20px]">
+                <Label>LP — co-branding</Label>
+                <ContentPageTopBlock coBranding presenters={presenters} onPlay={() => {}} />
+              </div>
+
+              <div className="flex flex-col gap-[20px]">
+                <Label>LP admin — co-branding</Label>
+                <ContentPageTopBlock type="lpAdmin" coBranding presenters={presenters} onPlay={() => {}} onAssignToLearners={() => {}} />
+              </div>
+
+              <div className="flex flex-col gap-[20px]">
+                <Label>Mission — co-branding</Label>
+                <ContentPageTopBlock type="mission" coBranding onPlay={() => {}} />
+              </div>
+
+              <div className="flex flex-col gap-[20px]">
+                <Label>Course — co-branding</Label>
+                <ContentPageTopBlock type="course" coBranding onPlay={() => {}} />
+              </div>
+
+              <div className="flex flex-col gap-[20px]">
+                <Label>LP — new tag + beta</Label>
+                <ContentPageTopBlock newTag beta heroSrc={glenImg} heroAlt="Glen Cathey" presenters={presenters} onPlay={() => {}} />
+              </div>
+
+              <div className="flex flex-col gap-[20px]">
+                <Label>LP admin — new tag + beta</Label>
+                <ContentPageTopBlock type="lpAdmin" newTag beta heroSrc={glenImg} heroAlt="Glen Cathey" presenters={presenters} onPlay={() => {}} onAssignToLearners={() => {}} />
+              </div>
+
+              <div className="flex flex-col gap-[20px]">
+                <Label>Mission — new tag + beta</Label>
+                <ContentPageTopBlock type="mission" newTag beta heroSrc={glenImg} heroAlt="Glen Cathey" onPlay={() => {}} />
+              </div>
+
+              <div className="flex flex-col gap-[20px]">
+                <Label>Course — new tag + beta</Label>
+                <ContentPageTopBlock type="course" newTag beta heroSrc={glenImg} heroAlt="Glen Cathey" onPlay={() => {}} />
+              </div>
+            </div>
+          )
+        })()}
+      </Section>
+
+      <Section title="Content info pop up">
+        <p className="text-sm text-black-75 max-w-[820px]">
+          1444 × 886 white rounded-20 modal shell (Figma node 17648-13319, 4
+          variants: LP admin / LP / Mission / Course). Composes{' '}
+          <code>ContentPageTopBlock</code> at the top + an optional
+          &quot;This learning path includes N missions&quot; section with a
+          stack of closed <code>MissionDetailsBlock</code>s (LP variants
+          only). Right column hosts a 32 px close <code>XIcon</code> button +
+          a live overlay <code>Scrollbar</code> that tracks the scrollable
+          content column.
+        </p>
+
+        {(() => {
+          const sharedTopProps = {
+            title: 'Licensed Inclusive Leader',
+            heroSrc: glenImg,
+            heroAlt: 'Glen Cathey',
+            onPlay: () => {},
+          }
+          return (
+            <div className="flex flex-col gap-[80px]">
+              <div className="flex flex-col gap-[20px]">
+                <Label>Learning path</Label>
+                <div className="bg-frost rounded-[20px] p-[20px] w-fit">
+                  <ContentInfoPopup {...sharedTopProps} type="lp" onClose={() => {}} />
+                </div>
+              </div>
+              <div className="flex flex-col gap-[20px]">
+                <Label>Learning path — admin</Label>
+                <div className="bg-frost rounded-[20px] p-[20px] w-fit">
+                  <ContentInfoPopup {...sharedTopProps} type="lpAdmin" onClose={() => {}} onAssignToLearners={() => {}} />
+                </div>
+              </div>
+              <div className="flex flex-col gap-[20px]">
+                <Label>Mission</Label>
+                <div className="bg-frost rounded-[20px] p-[20px] w-fit">
+                  <ContentInfoPopup {...sharedTopProps} type="mission" onClose={() => {}} />
+                </div>
+              </div>
+              <div className="flex flex-col gap-[20px]">
+                <Label>Course</Label>
+                <div className="bg-frost rounded-[20px] p-[20px] w-fit">
+                  <ContentInfoPopup {...sharedTopProps} type="course" onClose={() => {}} />
+                </div>
+              </div>
+            </div>
+          )
+        })()}
+      </Section>
+    </div>
   )
 }
 
