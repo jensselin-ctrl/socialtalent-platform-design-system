@@ -1553,14 +1553,14 @@ Single calendar date cell with multiple visual states. 54×44px outer cell with 
 |---|---|---|---|
 | `day` | number | `1` | Day number to display |
 | `selected` | boolean | `false` | Emerald bg, white text |
-| `today` | boolean | `false` | White bg with 2px emerald border |
+| `today` | boolean | `false` | White bg with 2px emerald border, black text |
 | `disabled` | boolean | `false` | No bg, muted text, 20px horizontal strikethrough |
-| `outside` | boolean | `false` | No bg, muted text (previous/next month days) |
+| `outside` | boolean | `false` | Black-2.5 bg, black-75 text (previous/next month days) |
 | `inRange` | boolean | `false` | Date sits between the start/end of a selected range — pastel bg, black-75 text (used by `DateRangePopup`). Ignored when `selected` |
 | `onClick` | function | — | Makes cell interactive (renders as `<button>`) |
 | `className` | string | `""` | |
 
-**States:** regular = `bg-frost text-forest`; today = `bg-white border-2 border-emerald text-black-75`; selected = `bg-emerald text-white`; outside = `bg-transparent text-black-75`; disabled = `bg-transparent text-black-75` + 20×3px `bg-black-75 rounded-full` horizontal strikethrough. Interactive cells get `hover:bg-pastel hover:text-black-75`.
+**States** (Figma 5813:7555): regular = `bg-white text-black`; today = `bg-white border-2 border-emerald text-black`; selected = `bg-emerald text-white`; outside = `bg-black-2-5 text-black-75`; disabled = `bg-transparent text-black-75` + 20×3px `bg-black-75 rounded-full` horizontal strikethrough. Interactive basic cells get `hover:bg-pastel hover:text-black-75`; interactive today cells get `hover:bg-pastel hover:border-emerald hover:text-black` (keeps the emerald border + black text on hover).
 
 ---
 

@@ -21,10 +21,10 @@
  *   disabled            → no bg, text, strikethrough
  *   selected + today    → emerald bg, white text
  *   selected            → emerald bg, white text
- *   today (not selected)→ white bg, emerald 2px border, black-75 text
- *   outside             → no bg, black-75 text (dimmed, non-interactive)
- *   regular             → frost bg, forest text
- *   hover (CSS only)    → pastel bg, black-75 text
+ *   today (not selected)→ white bg, emerald 2px border, black text
+ *   outside             → black-2-5 bg, black-75 text (dimmed, non-interactive)
+ *   regular             → white bg, black text
+ *   hover (CSS only)    → pastel bg, black-75 text (today hover keeps black text + emerald border)
  */
 
 export default function CalendarDate({
@@ -52,14 +52,14 @@ export default function CalendarDate({
       : selected
         ? 'bg-emerald text-white'
         : today
-          ? 'bg-white border-2 border-emerald text-black-75'
+          ? 'bg-white border-2 border-emerald text-black'
           : outside
-            ? 'bg-transparent text-black-75'
+            ? 'bg-black-2-5 text-black-75'
             : inRange
               ? 'bg-pastel text-black-75'
-              : 'bg-frost text-forest',
-    isInteractive ? 'hover:bg-pastel hover:text-black-75' : '',
-    today && isInteractive && !selected ? 'hover:bg-pastel hover:border-emerald' : '',
+              : 'bg-white text-black',
+    isInteractive && !today ? 'hover:bg-pastel hover:text-black-75' : '',
+    today && isInteractive && !selected ? 'hover:bg-pastel hover:border-emerald hover:text-black' : '',
   ].filter(Boolean).join(' ')
 
   const Tag = isInteractive ? 'button' : 'div'

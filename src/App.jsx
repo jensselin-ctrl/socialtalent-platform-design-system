@@ -2434,7 +2434,7 @@ function CalendarTab() {
           <CalendarDate day={12} />
           <CalendarDate day={28} />
         </div>
-        <p className="text-xs text-black-50">Frost background, forest text. Hover for pastel bg.</p>
+        <p className="text-xs text-black-50">White background, black text. Hover for pastel bg.</p>
       </Section>
 
       <Section title="Today — not selected">
@@ -2458,7 +2458,7 @@ function CalendarTab() {
           <CalendarDate day={30} outside />
           <CalendarDate day={31} outside />
         </div>
-        <p className="text-xs text-black-50">No background, muted text. Non-interactive.</p>
+        <p className="text-xs text-black-50">Black-2.5 background, black-75 text. Non-interactive.</p>
       </Section>
 
       <Section title="Disabled">
